@@ -659,7 +659,10 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const wpick=ws=>{const s=ws.reduce((a,b)=>a+b,0);let x=Math.random()*s;for(let i=0;i<ws.length;i++){x-=ws[i];if(x<=0)return i}return ws.length-1};
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
 const AB=[["fin","決定力"],["sht","シュート"],["hdl","ドリブル"],["pas","パス"],["def","守備"],["reb","リバウンド"],["ath","身体能力"],["iq","IQ"]];
-const RAR=[{p:.10,lo:0,hi:0},{p:.42,lo:1,hi:2},{p:.28,lo:3,hi:4},{p:.13,lo:5,hi:6},{p:.05,lo:7,hi:9},{p:.017,lo:10,hi:13},{p:.003,lo:15,hi:20}];
+/* white +1, blue +2-3, green +4-5: an average life grows about as fast as the rest of the year (OVR +2.5 a year against 2.3),
+   so the rank holds in an ordinary year and falls in a bad one. Setting 6 reaches the NBA about 30% of the time, 1.9% overall
+   (40,000 simulated lives). Red, gold and rainbow and every hit rate are unchanged */
+const RAR=[{p:.10,lo:0,hi:0},{p:.42,lo:1,hi:1},{p:.28,lo:2,hi:3},{p:.13,lo:4,hi:5},{p:.05,lo:7,hi:9},{p:.017,lo:10,hi:13},{p:.003,lo:15,hi:20}];
 const RC=["#8b9099","#f2f2f2","#3d8bff","#2fc25f","#ff4040","#ffc928","#ffffff"];
 const HB=n=>`url(img/ui/hold${n}.webp) center/contain no-repeat`;
 const HC=["#f2f4f8","#2f7bff","#22b455","#ff4040","#ffc928","conic-gradient(#ff3b3b,#ffb000,#ffe600,#30d158,#2fa8ff,#7a5cff,#ff3bd2,#ff3b3b)"];
@@ -859,11 +862,13 @@ const GRADE_N=130000;
 const RK12=[[0,130000],[30,110000],[36.5,78000],[44.3,32500],[49,2000],[53,350],[58,30],[62,5],[66,1]],
   RK16=[[0,130000],[37.2,110000],[45.2,78000],[54.7,32500],[60,600],[66,60],[70,43],[73,30],[76,18],[80,1]];
 const rkLog=(A,o)=>{if(o<=A[0][0])return Math.log(A[0][1]);for(let i=1;i<A.length;i++)if(o<A[i][0]){const [x0,r0]=A[i-1],[x1,r1]=A[i],t=(o-x0)/(x1-x0);return Math.log(r0)+(Math.log(r1)-Math.log(r0))*t}return 0};
+/* after college the rest of the year grows by what a life in the NBA grows a year (OVR +2.6, measured over 40,000 simulated lives),
+   so an ordinary year keeps the rank, a bad year loses ground and only a good year climbs */
+const NBA_PEER=2.6;
 function rankAt(o,g){const mo=x=>11+2.3*x;
   if(g<=8){const m=mo(g),sd=3+.45*g,z=(o-m)/sd;return Math.max(1,Math.round(GRADE_N*(1-.5*(1+erf(z/Math.SQRT2)))))}
-  let lr;if(g<=12)lr=rkLog(RK12,o-(mo(g)-mo(12)));else{const G=Math.min(16,g),w=(G-12)/4;lr=(1-w)*rkLog(RK12,o-(mo(G)-mo(12)))+w*rkLog(RK16,o-(mo(g)-mo(16)))}
+  let lr;if(g<=12)lr=rkLog(RK12,o-(mo(g)-mo(12)));else{const G=Math.min(16,g),w=(G-12)/4;lr=(1-w)*rkLog(RK12,o-(mo(G)-mo(12)))+w*rkLog(RK16,o-NBA_PEER*(g-16))}
   return Math.max(1,Math.min(GRADE_N,Math.round(Math.exp(lr))))}
-/* in the NBA the rest of the year keeps growing too, so a year in the league moves the bar up */
 function rankOf(){return rankAt(ovr(),S.cy?12+S.cy+(S.ny||0):Math.max(0,S.grade))}
 const envOf=()=>S&&!S.cy?S.env||null:null;
 /* a strong team makes the starting five harder to reach: top 5% instead of top 25% */
