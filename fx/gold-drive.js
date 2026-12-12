@@ -24,6 +24,8 @@
 .gd-badge{display:inline-block;padding:1.3cqh 6cqw;background:#ffc44f;color:#100c09;font-size:min(5cqw,2.8cqh);letter-spacing:.14em;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
 .gd-kicker{position:absolute;top:7%;left:7%;right:7%;display:flex;gap:3cqw;align-items:center;font:italic 900 3.3cqw Arial;letter-spacing:.15em;color:#ffdf98}
 .gd-kicker:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffcd6b,transparent)}
+.gd-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0}
+.gd-dim{position:absolute;inset:0;background:#03070e;opacity:0}
 .gd-ball{position:absolute;width:48%;left:10%;top:0;filter:drop-shadow(0 12px 30px #f0902244);will-change:transform}
 .gd-wipe{position:absolute;inset:-30%;background:linear-gradient(154deg,transparent 39%,#ffbc31 46%,#fffde0 50%,#fdb531 52%,transparent 58%)}
 `;
@@ -31,6 +33,27 @@
   const labels = {rapid:'急成長',big_growth:'大成長',amazing:'驚異の成長'};
   /* the play matches the skill (owner's choice, 2026-12-12): 3P = シュート, board layup = 決定力, dunk = 身体能力 */
   const plays = {ドリブル:'pl_drib',シュート:'pl_shot',決定力:'pl_layup',パス:'pl_pas',守備:'pl_def',リバウンド:'pl_reb',身体能力:'pl_dunk',IQ:'pl_iq'};
+  /* v1.6.6: Codex's gold-kit clips (media/gold/, 1.10 s, silent) take the place of the picture, the ball and the slash when the
+     clip of the skill is ready. At the key (1.1 s) its last frame stays as a still, a dark veil comes up, and the copy, the dust
+     and the hit sounds of the picture scene follow. prepare(name) starts loading the clip of the year's skill once the year is
+     decided (index.html playYear); a clip not ready by the cut, less motion or short effects keep the picture scene, and a play()
+     refused in the scene shows the still from then. [file, time of the play's own sound, that sound] from gold-kit/clips.json */
+  const CLIPS = {決定力:['layup',.61,'bounce'],シュート:['shot',.45,'swish'],ドリブル:['drive',.36,'bounce'],パス:['pas',.43,'swish'],
+    守備:['def',.43,'boom'],リバウンド:['reb',.267,'metal'],身体能力:['dunk',.45,'whoosh'],IQ:['iq',.63,'glint']};
+  const clipOf = new Map(), KEEP_CLIPS = 2;
+  function prepare(name) {
+    const k = CLIPS[name]?.[0]; if (!k || !FX.scenes.clip?.make) return false;
+    let e = clipOf.get(name);
+    if (e) { clipOf.delete(name); clipOf.set(name, e); return true; }
+    e = { c: FX.scenes.clip.make('media/gold/gold-' + k + '-intro.mp4', 'gold-' + k), still: new Image(), ready: false };
+    e.still.decoding = 'async'; e.still.src = (FX.opts.base || '') + 'media/gold/gold-' + k + '-hold.webp';
+    e.still.decode().then(() => { e.ready = true; }, () => { });
+    e.c.load(); clipOf.set(name, e);
+    /* a loaded video keeps its frames in memory: only the last 2 skills stay */
+    while (clipOf.size > KEEP_CLIPS) { const [n, o] = clipOf.entries().next().value; clipOf.delete(n); o.c.v.removeAttribute('src'); o.c.v.load(); }
+    return true;
+  }
+  const clipReady = name => { const e = clipOf.get(name); return e && e.ready && e.c.ok && !e.c.bad && !FX.opts.reduce && !FX.opts.short ? e : null; };
   function parse(p) {
     const m = /^金\s+([^\s]+) \+(\d{1,2})$/.exec((p.sub || '').trim());
     return m && Object.hasOwn(plays,m[1]) && Object.hasOwn(labels,p.logo)
@@ -58,13 +81,14 @@
   // sizes are container-query units (Safari 16, Chrome 105); without them the old gold cut-in plays
   const cq = !!(window.CSS && CSS.supports && CSS.supports('container-type','size'));
   FX.scenes.goldDrive = {
-    preload,
+    preload, prepare, clipReady: name => !!clipReady(name),
     accepts(p) { const hit=parse(p); return cq && !!hit && loaded(hit,p); },
     build(sc,p) {
       const hit = parse(p);
       if (!hit || (FX.scenes.gold && !loaded(hit,p))) return FX.scenes.gold.build(sc,p);
       const base = FX.opts.base || '';
       const art = p.compareDunk ? 'pl_dunk' : hit.art;
+      const clipE = !p.compareDunk && !p.noClip && sc.kill ? clipReady(hit.name) : null;
       const reduced = FX.opts.reduce;
       const safe = reduced || FX.opts.flashSafe;
       const stage = document.createElement('div');
@@ -88,8 +112,19 @@
       sc.dom.append(stage);
       const tl = sc.tl;
       sc.key(1.1);
+      if (clipE) {
+        for (const s of ['bg','court','light','slash','hero','ball','wipe']) q(s).style.display = 'none';
+        const still = clipE.still.cloneNode(), dim = document.createElement('div');
+        still.className = 'gd-still'; still.alt = ''; dim.className = 'gd-dim';
+        q('frame').insertBefore(still, q('shade')); q('frame').insertBefore(dim, q('shade'));
+        FX.scenes.clip.use(sc, clipE.c, { until: 1.1, parent: q('frame'), before: dim, fail: t => tl.set(still, {opacity:1}, t) });
+        tl.set(still, {opacity:1}, 1.1).to(dim, {opacity:.58, duration:.25}, 1.1);
+        const [, at2, snd] = CLIPS[hit.name];
+        sc.sfx(0,'whoosh',{d:.3}); sc.sfx(at2, snd, {v:1.1}); sc.sfx(.61,'riser',{d:.46});
+      }
       if (!reduced) {
         // The horizontal velocity stays constant through both parabolic flight arcs.
+        if (!clipE) {
         const ball = q('ball'), fh = k => () => q('frame').clientHeight * k;
         tl.fromTo(ball,{xPercent:-65,rotation:-90},{xPercent:90,rotation:155,duration:.76,ease:'none'},0)
           .fromTo(ball,{y:fh(-.28)},{y:fh(.49),duration:.36,ease:'power1.in'},0)
@@ -105,6 +140,7 @@
           .fromTo(q('hero'),{xPercent:-42,yPercent:18,scale:1.45},{xPercent:0,yPercent:0,scale:1,duration:.44,ease:'expo.out'},.68)
           .to(q('hero'),{scale:1.055,xPercent:1,duration:1.4,ease:'sine.out'},1.12);
         if(!safe) tl.fromTo(q('wipe'),{yPercent:90},{yPercent:-90,duration:.42,ease:'power1.inOut'},.5);
+        }
         for(let i=0;i<44;i++){
           const el = document.createElement('i'), a = i*2.4, d = 110+(i*79%240);
           el.style.cssText = 'left:47%;top:56%;width:'+(1+i%3)+'px;height:'+(2+i%7)+'px';
@@ -118,9 +154,9 @@
       if(safe) q('wipe').hidden=true;
       tl.from(q('bg'),{opacity:0,duration:.65},0)
         .from([q('hero'),q('light'),q('court'),q('slash')],{opacity:0,duration:reduced ? .4 : .13},.68)
-        .from([q('kicker'),name],{opacity:0,xPercent:reduced?0:12,duration:.24},.83)
-        .from(q('score'),{opacity:0,scale:reduced?1:1.7,duration:.15,ease:'expo.out'},1.06)
-        .from(q('badge'),{opacity:0,yPercent:reduced?0:40,duration:.23},1.23)
+        .from([q('kicker'),name],{opacity:0,xPercent:reduced?0:12,duration:.24},clipE ? 1.12 : .83)
+        .from(q('score'),{opacity:0,scale:reduced?1:1.7,duration:.15,ease:'expo.out'},clipE ? 1.14 : 1.06)
+        .from(q('badge'),{opacity:0,yPercent:reduced?0:40,duration:.23},clipE ? 1.3 : 1.23)
         .to({}, {duration:2.55},0);
       if(!safe) tl.to(q('score'),{backgroundPosition:'0% 0%, 0% 0%',duration:.62,ease:'sine.inOut'},1.36);
       sc.sfx(1.1,'impact',{v:.85});
@@ -142,7 +178,7 @@
       document.body.append(d);
       const tl = gsap.timeline({paused: true});
       try {
-        FX.scenes.goldDrive.build({dom: d, tl, key() {}, sfx() {}}, {sub: '金 ' + name + ' +13', logo: 'amazing'});
+        FX.scenes.goldDrive.build({dom: d, tl, key() {}, sfx() {}}, {sub: '金 ' + name + ' +13', logo: 'amazing', noClip: true});
         // draw the moments in between too (the wipe, the slash and the enlarged player are drawn there first), and every digit
         for (const t of [.25, .55, .7, .85, 1.1, 1.5]) { tl.seek(t, true); await frames(1); }
         d.querySelector('.gd-score').textContent = '+0123456789'; d.querySelector('.gd-badge').textContent = Object.values(labels).join('');

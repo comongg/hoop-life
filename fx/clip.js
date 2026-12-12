@@ -30,13 +30,14 @@
   }
   const clips = { rush: clip('media/rush-intro.mp4', 'rush'), rain: clip('media/rain-mobile.mp4', 'rain'), bloom: clip('media/full-bloom.mp4', 'bloom') };
   /* o.from: when the clip starts (its time is the timeline's minus this); o.until: when it leaves; o.under: below the canvas
-     (a background) rather than over everything; o.fadeAt: fade out from then; o.fail: called once if play() is refused during the scene */
+     (a background) rather than over everything; o.parent / o.before: where to put it otherwise (default: the scene's DOM layer);
+     o.fadeAt: fade out from then; o.fail: called once if play() is refused during the scene */
   function use(sc, c, o) {
     if (!c.ok || c.bad || FX.opts.reduce || FX.opts.short || !FX.layer) return false;
     const v = c.v, tl = sc.tl, end = o.until, from = o.from || 0;
     v.pause(); v.style.opacity = '0';
     try { v.currentTime = 0; } catch (e) { }
-    if (o.under) FX.layer.insertBefore(v, FX.layer.firstChild); else sc.dom.append(v);
+    if (o.under) FX.layer.insertBefore(v, FX.layer.firstChild); else (o.parent || sc.dom).insertBefore(v, o.before || null);
     tl.set(v, { opacity: 1 }, from);
     if (o.fadeAt != null) tl.to(v, { opacity: 0, duration: end - o.fadeAt, ease: 'power1.in' }, o.fadeAt);
     tl.set(v, { opacity: 0 }, end);
@@ -69,6 +70,8 @@
     rain: (sc, fail) => use(sc, clips.rain, { until: 4.4, under: true, fadeAt: 4.0, fail }),
     bloom: (sc, fail) => use(sc, clips.bloom, { from: .75, until: 3.1, under: true, fadeAt: 2.85, fail }),
     failed: null,
+    /* for other scenes' own clips (fx/gold-drive.js): make(src, name) gives a clip to load(), use(sc, clip, o) plays it in a scene */
+    make: clip, use,
     /* loading starts once the home screen is idle, after the engine's own warm-up */
     load() { clips.rush.load(); setTimeout(() => clips.rain.load(), 1500); setTimeout(() => clips.bloom.load(), 3000); }
   };
