@@ -88,7 +88,8 @@
     build(sc, p) {
       const v = p.v || pick(this.variants), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'big_growth';
       // the cut-in for one skill is the 2.5D play scene of fx/gold-drive.js when its picture is ready (otherwise the cut-in below)
-      if (v === 'cutin' && S.goldDrive?.accepts(p)) return S.goldDrive.build(sc, p);
+      /* v1.6.9: noDrive when the courtside reach has just shown the same skill's play (Codex's courtside README) */
+      if (v === 'cutin' && !p.noDrive && S.goldDrive?.accepts(p)) return S.goldDrive.build(sc, p);
       const bg = sc.sprite(p.bg || 'bg_final', { cover: 1.15 }, sc.bg); bg.alpha = 0; bg.tint = 0x8a6a30;
       const r = rays(sc, 'raysGold', { y: cy, spin: .25 }); const vg = vig(sc, 0);
       const blk = sc.rect(0x000000, 0, sc.top);
