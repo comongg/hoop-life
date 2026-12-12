@@ -79,7 +79,8 @@
   S.rush = {
     variants: ['blaze', 'meteor'],
     build(sc, p) {
-      const v = p.v || pick(this.variants), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'gp_enter';
+      /* v1.6.12: the meteor variant whenever Codex's RUSH clip can play (it was one variant in two) */
+      const v = p.v || (S.clip?.ready?.('rush') ? 'meteor' : pick(this.variants)), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'gp_enter';
       const bg = sc.sprite('bg_zone', { cover: 1.1 }, sc.bg); bg.alpha = 0; const dk = sc.rect(0x000000, 0, sc.bg); const vg = vig(sc, 0);
       const flames = (t0, d, rate) => sc.emit(t0, d, rate, () => fire(sc, rnd(-20, sc.w + 20), sc.h + 20, { speed: rnd(500, 950), life: rnd(.6, 1.1), size: rnd(.7, 1.4) }));
       if (v === 'blaze') {
@@ -392,7 +393,8 @@
   S.revive = {
     variants: ['slit', 'rewind'],
     build(sc, p) {
-      const v = p.v || pick(this.variants), x = p.x ?? sc.w / 2, y = p.y ?? sc.h / 2, cx = sc.w / 2, cy = sc.h * .4;
+      /* v1.6.12: the rewind variant whenever Codex's rewind clip can play (it was one variant in two) */
+      const v = p.v || (S.clip?.ready?.('rewind') ? 'rewind' : pick(this.variants)), x = p.x ?? sc.w / 2, y = p.y ?? sc.h / 2, cx = sc.w / 2, cy = sc.h * .4;
       /* p.gold: the tile comes back gold (a hit), so the light after the key is gold, not rainbow (Codex's review, v1.6.5) */
       const gd = !!p.gold, C = gd ? GOLD : RB;
       const blk = sc.rect(0x000000, 0, sc.top); const r = rays(sc, gd ? 'raysGold' : 'raysRb', { y: cy, spin: .9, k: 2.4 }); const vg = vig(sc, 0);

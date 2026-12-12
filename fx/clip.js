@@ -71,6 +71,8 @@
     rain: (sc, fail) => use(sc, clips.rain, { until: 4.4, under: true, fadeAt: 4.0, fail }),
     bloom: (sc, fail) => use(sc, clips.bloom, { from: .75, until: 3.1, under: true, fadeAt: 2.85, fail }),
     failed: null,
+    /* v1.6.12: whether a scene's own clip can play now (the scene then picks the variant that uses it, not one in two) */
+    ready: name => { const c = clips[name]; return !!c && c.ok && !c.bad && !FX.opts.reduce && !FX.opts.short && !!FX.layer; },
     /* for other scenes' own clips (fx/gold-drive.js): make(src, name) gives a clip to load(), use(sc, clip, o) plays it in a scene */
     make: clip, use,
     /* loading starts once the home screen is idle, after the engine's own warm-up */

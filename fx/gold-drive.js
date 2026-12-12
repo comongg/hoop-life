@@ -21,6 +21,7 @@
 .gd-copy{position:absolute;inset:57% 0 auto;text-align:center;transform:rotate(-5deg) skewX(-8deg)}
 .gd-copy b{display:block;font-size:min(10cqw,5.6cqh);line-height:1.25;text-shadow:0 3px 10px #000;letter-spacing:.04em}
 .gd-score{display:block;font:400 min(39cqw,20cqh)/1.09 Anton,Impact,"Arial Black",sans-serif;letter-spacing:-.02em;background:linear-gradient(117deg,transparent 39%,#fff 49%,transparent 59%) 100% 0/280% 100%,linear-gradient(#fffceb 13%,#ffe79d 40%,#ffbe32 70%,#f99718);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 3px #7a3702) drop-shadow(0 8px 10px #0008);font-variant-numeric:tabular-nums}
+.gd-more{display:block;margin-top:1.6cqh;font-size:min(6.4cqw,3.6cqh);line-height:1.35;white-space:pre-line;letter-spacing:.04em;text-shadow:0 2px 8px #000,0 0 3px #000}
 .gd-badge{display:inline-block;padding:1.3cqh 6cqw;background:#ffc44f;color:#100c09;font-size:min(5cqw,2.8cqh);letter-spacing:.14em;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
 .gd-kicker{position:absolute;top:7%;left:7%;right:7%;display:flex;gap:3cqw;align-items:center;font:italic 900 3.3cqw Arial;letter-spacing:.15em;color:#ffdf98}
 .gd-kicker:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffcd6b,transparent)}
@@ -55,9 +56,11 @@
   }
   const clipReady = name => { const e = clipOf.get(name); return e && e.ready && e.c.ok && !e.c.bad && !FX.opts.reduce && !FX.opts.short ? e : null; };
   function parse(p) {
-    const m = /^金\s+([^\s]+) \+(\d{1,2})$/.exec((p.sub || '').trim());
-    return m && Object.hasOwn(plays,m[1]) && Object.hasOwn(labels,p.logo)
-      ? {name:m[1],gain:m[2],art:plays[m[1]]} : null;
+    /* v1.6.12: the first line is the skill of the scene; the other gold or rainbow lines of the year are shown under the badge */
+    const ls = (p.sub || '').trim().split('\n').map(l => l.trim()).filter(Boolean), m = /^金\s+([^\s]+) \+(\d{1,2})$/.exec(ls[0] || '');
+    const more = ls.slice(1);
+    return m && Object.hasOwn(plays,m[1]) && Object.hasOwn(labels,p.logo) && more.length <= 3 && more.every(l => /^(金|虹)\s+\S+ \+\d{1,2}$/.test(l))
+      ? {name:m[1],gain:m[2],art:plays[m[1]],more} : null;
   }
   // Keep decoded sources alive. Never wait on the network in a live cut.
   const asset = k => (FX.opts.extraPlays && /^pl_(pas|def|reb|ath|iq)$/.test(k) ? FX.opts.extraPlays : 'img/ui/')+k+'.webp';
@@ -99,7 +102,7 @@
         <circle cx="195" cy="360" r="85"/><path d="M-33 118V312a228 228 0 0 0 456 0V118"/><circle cx="195" cy="695" r="85"/></svg>
         <div class="gd-light"></div><div class="gd-slash"></div><img class="gd-hero" alt="">
         <div class="gd-shade"></div><div class="gd-dust"></div><div class="gd-kicker">HOOP LIFE</div>
-        <div class="gd-copy"><b></b><strong class="gd-score"></strong><span class="gd-badge"></span></div>
+        <div class="gd-copy"><b></b><strong class="gd-score"></strong><span class="gd-badge"></span><span class="gd-more"></span></div>
         <img class="gd-ball" alt=""><div class="gd-wipe"></div></div>`;
       const q = s => stage.querySelector('.gd-'+s);
       q('hero').src = base+asset(art); if(art==='pl_ath') Object.assign(q('hero').style,{width:'93%',left:'3%',top:'18%'}); if(art==='pl_shot') Object.assign(q('hero').style,{height:'77%',top:'12%'});
@@ -109,6 +112,7 @@
       name.textContent = hit.name;
       q('score').textContent = '+'+hit.gain;
       q('badge').textContent = labels[p.logo];
+      q('more').textContent = hit.more.join('\n'); if (!hit.more.length) q('more').hidden = true;
       sc.dom.append(stage);
       const tl = sc.tl;
       sc.key(1.1);
@@ -157,6 +161,7 @@
         .from([q('kicker'),name],{opacity:0,xPercent:reduced?0:12,duration:.24},clipE ? 1.12 : .83)
         .from(q('score'),{opacity:0,scale:reduced?1:1.7,duration:.15,ease:'expo.out'},clipE ? 1.14 : 1.06)
         .from(q('badge'),{opacity:0,yPercent:reduced?0:40,duration:.23},clipE ? 1.3 : 1.23)
+        .from(q('more'),{opacity:0,duration:.25},clipE ? 1.42 : 1.35)
         .to({}, {duration:2.55},0);
       if(!safe) tl.to(q('score'),{backgroundPosition:'0% 0%, 0% 0%',duration:.62,ease:'sine.inOut'},1.36);
       sc.sfx(1.1,'impact',{v:.85});

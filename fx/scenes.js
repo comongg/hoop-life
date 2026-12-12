@@ -86,7 +86,9 @@
   S.gold = {
     variants: ['crack', 'charge', 'cutin'],
     build(sc, p) {
-      const v = p.v || pick(this.variants), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'big_growth';
+      /* v1.6.12: a skill's gold growth always gets the play scene of fx/gold-drive.js when it can (it was one variant in three); crack and
+         charge stay for the other gold cut-ins and for a play scene that cannot run */
+      const v = p.v || (!p.noDrive && S.goldDrive?.accepts(p) ? 'cutin' : pick(this.variants)), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'big_growth';
       // the cut-in for one skill is the 2.5D play scene of fx/gold-drive.js when its picture is ready (otherwise the cut-in below)
       /* v1.6.9: noDrive when the courtside reach has just shown the same skill's play (Codex's courtside README) */
       if (v === 'cutin' && !p.noDrive && S.goldDrive?.accepts(p)) return S.goldDrive.build(sc, p);
@@ -157,7 +159,8 @@
   S.rainbow = {
     variants: ['prism', 'white'],
     build(sc, p) {
-      const v = p.v || pick(this.variants), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'awaken';
+      /* v1.6.12: the prism variant whenever Codex's rainbow clip can play (it was one variant in two) */
+      const v = p.v || (S.clip?.ready?.('rain') ? 'prism' : pick(this.variants)), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'awaken';
       const blk = sc.rect(0x000000, 0, sc.bg);
       const tun = rays(sc, 'raysRb', { y: cy, spin: .9, k: 2.4 }); const tun2 = rays(sc, 'raysWhite', { y: cy, spin: -.5, k: 2.6 });
       const vg = vig(sc, 0);
