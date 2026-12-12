@@ -1098,6 +1098,27 @@ body.calm .tile.hit::after{display:none}
 .cw:is([data-frame="mythic"],[data-frame="mvp"]) .front .ovr{top:46%;right:calc(var(--wx) + 2%);font:400 clamp(17px,5vw,21px)/1 Impact,sans-serif;background:#06091dde;border-radius:5px;padding:2px 4px;color:white}
 .cw:is([data-frame="mythic"],[data-frame="mvp"]) .front .nkr{top:57%}
 .cw[data-frame="mythic"]{--au:#bfefff}.cw[data-frame="mvp"]{--au:#c46bff}
+/* Keep the original foil frame. Leave the GOAT wordmark clear of the portrait. */
+.cw.t0,.slot.t0 .mc{--wy:19.4%;--wh:47.3%}
+.cw.t0 .card{width:min(294px,75vw)}
+.cw.t0 .front .pic,.slot.t0 .mc i{clip-path:polygon(0 3%,20% 4%,40% 0,60% 0,80% 4%,100% 3%,100% 100%,0 100%)}
+.cw:is(.t0,.t1,.t2,.t3):not([data-frame]) .front .ovr{
+ top:calc(var(--py) - 19.55%);right:calc(100% - var(--wx) - var(--ww) + 1%);
+ font:400 clamp(17px,5.4vw,22px)/1 Anton,Impact,sans-serif;letter-spacing:.015em;color:#fff3ba;
+ background:linear-gradient(165deg,#312939,#080916 70%);padding:3px 6px 3px 7px;
+ border:1px solid #f7cb6b;border-radius:5px;box-shadow:0 2px 4px #0007
+}
+.cw:is(.t0,.t1,.t2,.t3):not([data-frame]) .front .ovr small{font:900 9px/1 sans-serif;letter-spacing:.03em;color:#ffcd60;margin-right:3px}
+.cw.t0 .front .nkr{top:60.45%}
+.cw + .cinfo.on{position:relative;z-index:1;background:rgba(8,11,18,.96)}
+.cw.t0 .hl-aura{transform:translate(-50%,-50%) scale(.93)!important}
+.cw:is(.t0,.t1,.t2,.t3):not([data-frame]) .front .no1m{
+ top:calc(var(--py) - 19.55%);left:calc(var(--wx) + 1%);padding:4px 5px;
+ font-size:clamp(10px,2.95vw,12px);line-height:1.35;border-radius:5px
+}
+
+.cv>div{overflow-x:clip}
+.cw:is(.t1,.t2,.t3):not([data-frame]) .front .nkr{top:calc(var(--py) - 8%)}
 /* Match log artwork and postgame player statistics */
 .mt .mtip{display:flex;align-items:center;justify-content:center;gap:14px;color:#c4cadd}
 #artSwitch{border:1px solid #ffffff40;border-radius:8px;background:#101928;padding:7px 12px;font:700 12px "Noto Sans JP",sans-serif;color:#dae2f1}
@@ -1161,6 +1182,9 @@ body.calm .tile.hit::after{display:none}
  .mres:has(.boxscore) .mvp{padding:6px 9px}
  .mres:has(.boxscore) .mvp i{width:42px;height:42px}
 }
+.itm.t,.itm.t.sm{background:none;box-shadow:none;border-radius:0;-webkit-mask:none;mask:none;text-shadow:none;filter:drop-shadow(0 1px 1px #050612)}
+.itm.t svg{display:block;width:100%;height:100%;overflow:visible}
+.mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
 </head>
 <body>
@@ -1192,6 +1216,12 @@ body.calm .tile.hit::after{display:none}
 <div id="quitp" role="dialog" aria-modal="true" aria-labelledby="quitH"><div class="box"><h2 id="quitH">ホームに戻る？</h2><p>この人生はここで終わり、選手もカードも残らない。チケットを使って始めた人生なら、チケットは持ち物に戻る。</p><div class="qbt"><button type="button" id="quitN">続ける</button><button type="button" class="y" id="quitY">ホームに戻る</button></div></div></div>
 <div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="gase">ハズレ</button><button type="button" data-v="4">赤</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button><button type="button" data-v="freeze">フリーズ</button><button type="button" data-v="bloom">全回転</button></div><small>次に「回す」を押した1年だけ、結果を固定します。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="gold">リーチ当たり</button><button type="button" data-d="sp">決勝リーチ</button><button type="button" data-d="gase">ガセリーチ</button><button type="button" data-d="revive">黒画面復活</button><button type="button" data-d="tip">リーチ復活</button><button type="button" data-d="ft">コート動画リーチ</button><button type="button" data-d="coach">セリフ予告</button><button type="button" data-d="panel">視察団</button><button type="button" data-d="chain">連続カット</button><button type="button" data-d="rtell">ライバル予告</button><button type="button" data-d="step">STEP</button><button type="button" data-d="gim">役物・群・STEP5</button><button type="button" data-d="rain">虹</button><button type="button" data-d="freeze">フリーズ</button><button type="button" data-d="bloom">全回転</button><button type="button" data-d="zone">ゾーン</button><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><small id="admRs">2回押すと消えます。元に戻せません。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
+<script src="fx/hl-spotlight.js?v=1"></script>
+<script src="fx/hl-adapter.js?v=1"></script>
+<script src="fx/hl-multi.js?v=1"></script>
+<script src="fx/hl-encore.js?v=1"></script>
+<script src="fx/hl-live.js?v=1"></script>
+<script src="fx/hl-routes.js?v=1"></script>
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
@@ -1264,7 +1294,7 @@ window.HL_QA={/* tests: the tournaments */tn:{list:()=>TOURN,field:i=>tnField(i)
   ovrTo(v){if(!S)return 0;AB.forEach(([k])=>{S.st[k]=v});render();return ovr()},
   get audio(){return AC?AC.state:""},audioSleep(){return AC?AC.suspend():null},
   /* the iOS case: sound left "interrupted"; counts the resume() calls that a return to the page and one tap make */
-  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
+  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),stamp:(t,c,ms,sub)=>stamp(t,c,ms,sub),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* reach scene (original drawing) */
@@ -1389,8 +1419,8 @@ const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
 const fxOn=()=>!!(window.FX&&FX.ok&&FX.ready);
 function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flash);document.body.classList.toggle("calm",!!FXO.calm);if(!window.FX)return;FX.opts.flashSafe=!!FXO.flash;FX.opts.reduce=!!FXO.calm||RM;FX.opts.short=!!FXO.short;FX.opts.mute=muted;if(muted&&FX.A&&FX.A.stopBgm)FX.A.stopBgm(.2)}
-function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=10"],["fx/scenes2.js?v=17"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=4"],["fx/coach-panel.js?v=5"],["fx/coach-chain.js?v=1"],["fx/clip.js?v=6"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
-async function fxBoot(){try{FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
+function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=10"],["fx/scenes2.js?v=hl01"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=4"],["fx/coach-panel.js?v=hl01"],["fx/coach-chain.js?v=1"],["fx/clip.js?v=6"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
+async function fxBoot(){try{window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
 async function fx(name,p){fxAudio();fxApply();await FX.play(name,p||{})}
@@ -1408,7 +1438,31 @@ function fxCut(kind,lg,sub){const s=(sub||"").split("\n")[0].replace(/\s+/g," ")
   return null}
 fxLoad();
 setTimeout(()=>{"rapid big_growth amazing awaken super_awaken true_awaken full_bloom comeback gp_enter five nat_watch pick1 round1 draft_conf goat legend superstar allstar starter ace miracle buzzer state_champ growth_sign something talent_glimpse awaken_sign c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe legend_begin notyet freeze allspin varsity nopick gm s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list".split(" ").forEach(n=>{new Image().src=`img/logo/${n}.webp`});"hold0 hold1 hold2 hold3 hold4 hold5 push3 push4 push5 pl_shot pl_dunk pl_drib pl_layup star0 star1 star2 trophy fire cf0 cf1 cf2 cf3 cf4 cback bd0 bd1 bd2 bd3 bd4 dr0 dr1 dr2 dr3 dr4 dr5 dr6 dr7 dr8 dr9".split(" ").forEach(n=>{new Image().src=`img/ui/${n}.webp`})},1200);
-async function stamp(t,c,ms,sub){if(skipping)return;const e=document.createElement("div");e.className="stamp "+(c||"");if(t[0]==="@"){e.classList.add("logo");e.innerHTML=LG(t.slice(1))}else{e.textContent=t;const L=[...t].length;if(L>6)e.style.fontSize=`min(${(86/L).toFixed(1)}vw,60px)`}if(sub){const i=document.createElement("i");i.textContent=sub;e.appendChild(i)}$("#stp").appendChild(e);await wait(ms);e.remove()}
+function extraStamp(t,c,ms,sub) {
+  const key=({'@growth_sign':'growth_sign','@something':'something','@talent_glimpse':'talent_glimpse','@awaken_sign':'awaken_sign',
+    'RUSH終了':'rush_end','@gm':'gm','@notyet':'notyet',
+    '@../ui/bd1':'bd1','@../ui/bd4':'bd4','連続予告':'chain'})[t]
+    ;
+  const api=window.Encore;
+  if(typeof key!=='string'||!fxOn()||!api?.ready?.(key)||!(ms>0))return null;
+  const canvas=document.createElement('canvas');
+  canvas.width=540;canvas.height=960;
+  canvas.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,56.25vh);height:auto;pointer-events:none;mask-image:linear-gradient(transparent,black 12%,black 73%,transparent 94%);-webkit-mask-image:linear-gradient(transparent,black 12%,black 73%,transparent 94%)';
+  const still=FX.opts.reduce||FX.opts.flashSafe, {duration,key:at}=api.timing(key);
+  let frame=0;
+  const start=performance.now();
+  function paint(){
+    const dt=(performance.now()-start)/ms;
+    // Keep the callout duration, including short 650ms tells. Do not trigger an extra result.
+    const instant=Math.min(duration,dt*Math.min(duration,at+.82));
+    api.draw(canvas,key,still?duration-.03:instant,{still,sub});
+    if(!still&&dt<1)frame=requestAnimationFrame(paint);
+  }
+  paint();
+  $('#stp').appendChild(canvas);
+  return wait(ms).finally(()=>{cancelAnimationFrame(frame);canvas.remove()});
+}
+async function stamp(t,c,ms,sub){if(skipping)return;const extra=extraStamp(t,c,ms,sub);if(extra)return extra;const e=document.createElement("div");e.className="stamp "+(c||"");if(t[0]==="@"){e.classList.add("logo");e.innerHTML=LG(t.slice(1))}else{e.textContent=t;const L=[...t].length;if(L>6)e.style.fontSize=`min(${(86/L).toFixed(1)}vw,60px)`}if(sub){const i=document.createElement("i");i.textContent=sub;e.appendChild(i)}$("#stp").appendChild(e);await wait(ms);e.remove()}
 function cleanup(){cutHide();clearInterval(clockT);clearInterval(allT);$("#reach").className="";$("#push").className="push";$("#stepb").className="";$("#coach").className="";$("#bk").className="";$("#gim").setAttribute("class","");$("#sh").className="sh";document.querySelectorAll(".swb").forEach(e=>e.remove());$("#board").classList.remove("sus");document.querySelectorAll(".tile").forEach(t=>{t.classList.remove("wait","w1","w2","w3","w4","w5");if(t.querySelector(".strip"))t.querySelector(".reel").innerHTML='<span class="num">--</span>'});$("#ov").classList.remove("lo")}
 async function run(fn){if(busy)return;busy=true;skipping=false;setBtn();try{await fn()}catch(e){console.error(e)}finally{busy=false;skipping=false;cleanup();setBtn();render()}}
 
@@ -1423,7 +1477,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.12";
+const APP_VER="v1.6.13";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1586,11 +1640,16 @@ async function freezeFx(){
   bk.className="";flash("white",700);SFX.kick();SFX.cym(1.5);
   await cut("chance","@freeze","虹確定",1400)
 }
-async function blackRevive(i,x){
+function extraScene(api, key, params){
+  if(!fxOn() || skipping || !api?.ready?.(key) || typeof api.attach!=='function')return null;
+  FX.scenes.hoopExtra ||= { build(sc,p){return p.api.attach(sc,p.key,p.args)} };
+  return fx('hoopExtra',{api,key,args:params});
+}
+async function blackRevive(i,x,all){
   await wait(650);
   /* the result may be gold (a hit) or rainbow: the line and the light follow it (v1.6.5, Codex's review) */
   const rb=x.r===6;
-  if(fxOn()){hold();buzz([90,40,90,40,200]);await fx("revive",Object.assign(trect(i),{gold:!rb,sub:(rb?"虹  ":"金  ")+AB[i][1]+" +"+x.g,onKey:()=>{fxQuiet=true;stopTile(i,x);fxQuiet=false}}));return}
+  if(fxOn()){hold();buzz([90,40,90,40,200]);await fx("revive",Object.assign(trect(i),{upgrades:[i,...AB.map((_,k)=>k).filter(k=>k!==i)].filter(k=>all?.[k]?.r>=5).map(k=>[AB[k][1],all[k].g,all[k].r===6?'虹':'金']),gold:!rb,sub:(rb?"虹  ":"金  ")+AB[i][1]+" +"+x.g,onKey:()=>{fxQuiet=true;stopTile(i,x);fxQuiet=false}}));return}
   const bk=$("#bk");bk.className="on";SFX.low();await wait(1000);
   bk.className="on slit";tone(2400,.5,"sine",.08,0,.5);await wait(450);
   bk.className="";flash(rb?"rain":"gold",800);if(rb)SFX.rainbow();else SFX.hit();buzz([90,40,90,40,200]);shake(true);
@@ -1739,7 +1798,7 @@ async function playYear(p,fast){
       if(black)showTile(p.ri,fakeOf(p.res[p.ri]));else stopTile(p.ri,p.res[p.ri]);
       if(!win){SFX.low();await stamp("外れ","dim",700)}}
   }
-  unskip();if(black){await blackRevive(p.ri,p.res[p.ri])}
+  unskip();if(black){await blackRevive(p.ri,p.res[p.ri],p.res)}
   else if(win){if(fxOn()&&!fast)await wait(450);await bigWin(p.ri,p.res[p.ri],fast,p.res)}
   sh.className="sh";
   return finishYear(p,fast)
@@ -1752,7 +1811,7 @@ async function finishYear(p,fast){
   if(lastBadge>=0&&b>lastBadge&&!fast){const bd=$("#badge");bd.classList.add("pop");SFX.hint();await stamp(({"ベンチ入り":"@../ui/bd1","スタメン":"@starter","エース":"@ace","全国区":"@../ui/bd4"})[BADGE[b][0]]||BADGE[b][0]+"に昇格","hot",900)}
   lastBadge=b
 }
-async function tallFx(inc){SFX.swish();$("#ht").classList.add("pop");await wait(400);SFX.riser(.5);await wait(450);SFX.hit();buzz([40,30,60]);shake();await cut("tall","+"+inc+"cm","身長が一気に伸びた",1400);$("#ht").classList.remove("pop")}
+async function tallFx(inc){SFX.swish();$("#ht").classList.add("pop");await wait(400);SFX.riser(.5);await wait(450);SFX.hit();buzz([40,30,60]);shake();await (extraScene(window.Spotlight,'height',{inc,sub:'身長が一気に伸びた'})??cut("tall","+"+inc+"cm","身長が一気に伸びた",1400));$("#ht").classList.remove("pop")}
 async function heightStep(fast){const nh=Math.max(S.h,Math.round(S.adult*hfrac(ageOf()))),inc=nh-S.h;S.h=nh;render();if(inc>=8&&!fast)await tallFx(inc);else await wait(fast?60:300)}
 async function banner(t,sub){render();SFX.dribble();await stamp(t,"",1100,sub)}
 
@@ -1769,7 +1828,7 @@ async function rosterEvent(made,name){
     if(i===me){$("#ppr").classList.add("zoom");flash("gold",500);SFX.gold();buzz([60,40,60]);const [px,py]=at(ls[i]);burst(px,py,70,["#fff35c","#ffc928","#e8641c","#fff"],8)}
   }
   if(made){$("#rr").textContent="2年生から1軍でプレーする";if(!fxOn()){shake();waves(2,100,GOLD)}await cut("gold","@varsity","2年生で1軍入り",1700)}
-  else{await wait(500);$("#ppr").classList.add("sad");SFX.low();$("#rr").textContent="名前はなかった。2軍で試合に出て経験を積む";await cut("dim","2軍から","悔しさをバネにもう1年",1100)}
+  else{await wait(500);$("#ppr").classList.add("sad");SFX.low();$("#rr").textContent="名前はなかった。2軍で試合に出て経験を積む";await (extraScene(window.Encore,'second',{sub:'悔しさをバネにもう1年'})??cut("dim","2軍から","悔しさをバネにもう1年",1100))}
   await waitTap();ovHide()
 }
 async function starsEvent(n,rank){
@@ -1789,7 +1848,7 @@ async function starsEvent(n,rank){
   $("#rp").textContent=(n?"":"大学からのオファーは届かなかった ")+"同学年 "+rank.toLocaleString()+"位 / "+GRADE_N.toLocaleString()+"人";
   if(n===5){ss.forEach(e=>e.classList.add("rb"));if(!fxOn()){SFX.gold();shake(true);waves(4,140,GOLD.concat(RAINBOW))}await cut("gold","@five","全米トップクラスの逸材",2000)}
   else if(n===4){if(!fxOn()){SFX.hit();waves(1,90,GOLD)}await cut("blue","@nat_watch","4-STAR  強豪大学が狙う有力選手",1400)}
-  else if(n){SFX.stop(3);await stamp(n+"-STAR","",900)}
+  else if(n){SFX.stop(3);await (extraScene(window.Encore,'stars',{title:n+'-STAR'})??stamp(n+"-STAR","",900))}
   await waitTap();ovHide()
 }
 async function draftEvent(p,name){
@@ -1804,8 +1863,8 @@ async function draftEvent(p,name){
     await wait(near?800:p&&p-i<8?220:70);
     if(near){SFX.heart();buzz(20)}
   }
-  if(p){$("#ov").classList.remove("lo");$("#lr").classList.add("on");const dp=$("#dpic");dp.src=faceUrl(S&&S.face);dp.hidden=false;const w=$("#dw");w.textContent=name;w.className="who me";buzz([90,40,90,40,200]);if(!fxOn()){flash("white",700);SFX.gold();SFX.crowd(3.5);shake(true);waves(4,150,GOLD.concat(RAINBOW))}$("#dr").textContent=team(p)+"が指名";await cut(p===1?"rain":"gold","@"+(p===1?"pick1":p<=30?"round1":"draft_conf"),(p===1?"":p+"位  ")+name+"\n"+team(p),2300)}
-  else{$("#dw").textContent="";$("#dr").textContent="最後まで名前は呼ばれなかった";SFX.low();await cut("dim","@nopick","それでも道は終わらない",1100)}
+  if(p){$("#ov").classList.remove("lo");$("#lr").classList.add("on");const dp=$("#dpic");dp.src=faceUrl(S&&S.face);dp.hidden=false;const w=$("#dw");w.textContent=name;w.className="who me";buzz([90,40,90,40,200]);if(!fxOn()){flash("white",700);SFX.gold();SFX.crowd(3.5);shake(true);waves(4,150,GOLD.concat(RAINBOW))}$("#dr").textContent=team(p)+"が指名";await (extraScene(window.Spotlight,'draft',{pick:p,name,team:team(p)})??cut(p===1?"rain":"gold","@"+(p===1?"pick1":p<=30?"round1":"draft_conf"),(p===1?"":p+"位  ")+name+"\n"+team(p),2300))}
+  else{$("#dw").textContent="";$("#dr").textContent="最後まで名前は呼ばれなかった";SFX.low();await (extraScene(window.Encore,'nopick',{sub:'それでも道は終わらない'})??cut("dim","@nopick","それでも道は終わらない",1100))}
   await waitTap();ovHide()
 }
 /* names are free text: shrink the type until the whole name fits its plate or field */
@@ -2504,19 +2563,59 @@ ${tabBar("rank")}</div>`,"bg_final");tabWire();
 function oppChoices(sc,my){const R=srng((TEAM.rec.w+TEAM.rec.l)*104729+my*31+7),j=()=>.8+R()*.4,seen=new Set([my]);
   return[my/2.6,my,my*2.4].map(x=>{let r=Math.max(1,Math.min(120000,Math.round(x*j())));while(seen.has(r))r=r<120000?r+1:r-1;seen.add(r);return leagueTeam(r,my)}).sort((a,b)=>a.rank-b.rank)}
 /* what one win gives, by how strong the opponent is (percent; the rest of 100 is nothing). The battle page shows this table as it is */
-/* item icons: a badge is the crest drawn in #bdgdefs plus its value; the ticket is a CSS stub */
-const BMET={b:["#ffe3c8","#d98b4e","#6e3410","#f6b17c","#a65a26","#4a2108"],s:["#ffffff","#c3ccda","#556074","#eef2f8","#8d98ab","#2c3444"],g:["#fff6c2","#f5bd1f","#7a4c00","#ffe06a","#c88a00","#4a2e00"],
-  r:["#ff3b3b","#ffb000","#30d158","#2fa8ff","#7a5cff","#ff3bd2"]};
-{const hex=(r,c=50)=>{const p=[];for(let i=0;i<6;i++){const a=Math.PI/180*(60*i-90);p.push((c+r*Math.cos(a)).toFixed(1)+" "+(c+r*Math.sin(a)).toFixed(1))}return "M"+p.join("L")+"Z"},O=hex(48),I=hex(38),G=`M${(50-38*.866).toFixed(1)} 31L50 12L${(50+38*.866).toFixed(1)} 31V47Q50 57 ${(50-38*.866).toFixed(1)} 47Z`;
-  const grad=k=>{const m=BMET[k];if(k==="r")return `<linearGradient id="bgm_r" x1="0" y1="0" x2="1" y2="1">${m.map((c,i)=>`<stop offset="${(i/(m.length-1)).toFixed(2)}" stop-color="${c}"/>`).join("")}</linearGradient><radialGradient id="bgi_r" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#8f5bff"/><stop offset=".55" stop-color="#3a1490"/><stop offset="1" stop-color="#14063a"/></radialGradient>`;
-    return `<linearGradient id="bgm_${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".42" stop-color="${m[1]}"/><stop offset=".58" stop-color="${m[2]}"/><stop offset="1" stop-color="${m[3]}"/></linearGradient><linearGradient id="bgi_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m[4]}"/><stop offset="1" stop-color="${m[5]}"/></linearGradient>`};
-  const star=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff"/>`;
-  const sym=k=>`<symbol id="bdg_${k}" viewBox="0 0 100 100"><path d="${O}" fill="url(#bgm_${k})"/><path d="${O}" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="2"/><path d="${hex(44)}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
-<path d="${I}" fill="url(#bgi_${k})"/><g fill="none" stroke="${k==="r"?"rgba(255,255,255,.2)":"rgba(0,0,0,.25)"}" stroke-width="2.2"><circle cx="50" cy="50" r="26"/><path d="M24 50H76M50 24V76M32 32c7 8 7 28 0 36M68 32c-7 8-7 28 0 36"/></g>
-<path d="${I}" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/><path d="${G}" fill="#fff" opacity=".2"/>${star(50,6.5,4.2)}${k==="r"?star(22,30,5)+star(80,66,4)+star(72,24,3):""}</symbol>`;
-  document.body.insertAdjacentHTML("beforeend",`<svg id="bdgdefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${BDG.map(grad).join("")}</defs>${BDG.map(sym).join("")}</svg>`)}
-function icon(k,c){c=c?" "+c:"";if(k==="t")return `<i class="itm t${c}" aria-hidden="true">4+</i>`;
-  return `<i class="itm bd ${k}${c}" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#bdg_${k}"/><text x="50" y="51" dy=".36em" text-anchor="middle" font-family="Anton,sans-serif" font-size="37" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${ITEM[k][1]}</text></svg></i>`}
+/* Inline, resolution-independent awards. The printed values come from ITEM. */
+{
+ const alloy={
+ b:['#fff2da','#ed9851','#813510','#ffc388','#6a2811','#32171a'],
+ s:['#ffffff','#c4e2ff','#587394','#eef7ff','#384e6a','#101d34'],
+ g:['#ffffed','#ffda3c','#ae5200','#fffb96','#8e4005','#37120a'],
+ r:['#fff8b5','#ff7283','#cc29fe','#50dbff','#45ffc6','#fff877','#ff8c4e']
+ };
+ function foil(id,cs,x=0,y=1){
+  return '<linearGradient id="hlf-'+id+'" x2="'+x+'" y2="'+y+'">'+cs.map((v,i)=>'<stop offset="'+i/(cs.length-1)+'" stop-color="'+v+'"/>').join('')+'</linearGradient>'
+ }
+ const metal=k=>'url(#hlf-'+k+')';
+ const spark=(x,y,r)=>'<path transform="translate('+x+' '+y+') scale('+r+')" fill="#fff" d="M0 -1Q.05 -.06 .88 0Q.06 .05 0 1Q-.04 .05 -.88 0Q-.04 -.05 0 -1"/>';
+ const badge=k=>{
+  const col=alloy[k],dark=k==='r'?'#130c45':col[5],mid=k==='r'?'#6c25c1':col[4],h=metal(k),b=metal(k+'b');
+  const ring='M50 2L92 26V74L50 98L8 74V26Z';
+  const points=[[50,2],[92,26],[92,74],[50,98],[8,74],[8,26],[50,2]];
+  const sides=points.slice(0,6).map(([x,y],i)=>'<path d="M50 50L'+x+' '+y+'L'+points[i+1].join(' ')+'Z" fill="'+[b,h,b,h,b,h][i]+'"/>').join('');
+  const glints=k==='r'?spark(12,35,10)+spark(84,74,9):k==='g'?spark(81,23,8):'';
+  const chevrons=Array.from({length:['b','s','g','r'].indexOf(k)+1},(_,i)=>'<path transform="translate('+(50+(i-['b','s','g','r'].indexOf(k)/2)*9)+' 74)" d="M-3 0L0 -4L3 0L0 4Z" fill="'+h+'"/>').join('');
+  return '<symbol id="bdg_'+k+'" viewBox="0 0 100 100">'+
+    '<path d="'+ring+'" fill="'+dark+'" stroke="#030513" stroke-width="3"/>'+sides+
+    '<path d="'+ring+'" fill="none" stroke="'+col[0]+'" stroke-width="1.2"/>'+
+    '<path d="M50 10L85 30V70L50 90L15 70V30Z" fill="'+dark+'" stroke="'+dark+'" stroke-width="2"/>'+
+    '<path d="M50 14L81 32V68L50 86L19 68V32Z" fill="url(#hlf-'+k+'core)" stroke="'+b+'" stroke-width="2"/>'+
+    '<g stroke="'+col[0]+'" stroke-width="1.6" opacity=".26" fill="none" transform="rotate(-24 50 50)"><circle cx="50" cy="50" r="27"/><path d="M50 23V77M23 50H77M32 30Q52 50 32 70M68 30Q48 50 68 70"/></g>'+
+    '<path d="M19 32L50 14L81 32V37L19 57Z" fill="#fff" opacity=".12"/>'+
+    '<path d="M35 19L50 10L65 19L62 24H38Z" fill="'+dark+'"/><path d="M40 16L46 19L50 13L54 19L60 16L58 22H42Z" fill="'+h+'"/>'+
+    chevrons+spark(23,19,6)+glints+'</symbol>'
+ };
+ const ticket=(small)=>{
+  const body='M11 3H149Q157 3 157 11V39A11 11 0 0 0 157 61V89Q157 97 149 97H11Q3 97 3 89V61A11 11 0 0 0 3 39V11Q3 3 11 3Z';
+  const inside='M12 10H148V34Q129 50 148 66V90H12V66Q31 50 12 34Z';
+  const stub=small?'':'<path d="M112 10V90" stroke="#ffe7a8" stroke-width="2" stroke-dasharray="4 4"/><g fill="#201430">'+[0,4,8,13,19,22,26,33,38,43,46,49,54,60].map((i,n)=>'<rect x="118" y="'+(18+i)+'" width="18" height="'+(n%3===0?3:1.6)+'"/>').join('')+'</g>';
+  return '<symbol id="bdg_t'+(small?'s':'')+'" viewBox="0 0 160 100">'+
+   '<path d="'+body+'" fill="url(#hlf-r)" stroke="#050818" stroke-width="3"/>'+
+   '<path d="'+inside+'" fill="url(#hlf-pass)" stroke="#ffefbc" stroke-width="2"/>'+
+   '<path d="M13 11H147V20L13 80V66Q31 50 13 34Z" fill="#fff" opacity=".13"/>'+
+   (small?'':'<path d="M114 11H147V34Q128 50 147 66V89H114Z" fill="url(#hlf-r)"/><path d="M28 15H102M28 85H102" stroke="#f3c79a" opacity=".65" stroke-width="2"/>')+
+   stub+spark(15,10,10)+spark(104,83,7)+'</symbol>'
+ };
+ let defs=foil('pass',['#111749','#462288','#101426','#103846'],.7,1)+foil('face',['#fff','#fff5c1','#ffb623','#fff5a6']);
+ for(const k of BDG){
+  const m=alloy[k];
+  defs+=foil(k,m,k==='r'?.85:.24,1)+foil(k+'b',[...m].reverse(),.7,1)+foil(k+'core',k==='r'?['#502eb6','#281358','#141347']: [m[4],m[5],m[4]],.23,1)
+ }
+ document.body.insertAdjacentHTML('beforeend','<svg id="bdgdefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'+defs+'</defs>'+BDG.map(badge).join('')+ticket(false)+ticket(true)+'</svg>')
+}
+function icon(k,c){
+ const ticket=k==='t',small=c==='sm',compact=ticket&&c!=='lg',x=ticket?compact?80:66:50;
+ const size=ticket?(compact?80:61):(small||c==='tq'?50:41);
+ return '<i class="itm '+(ticket?'':'bd ')+k+(c?' '+c:'')+'" aria-hidden="true"><svg viewBox="0 0 '+(ticket?160:100)+' 100"><use href="#bdg_'+k+(compact?'s':'')+'"/><text x="'+x+'" y="51" dy=".36em" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="'+size+'" fill="'+(ticket?'url(#hlf-face)':'white')+'" stroke="#0c0a1b" stroke-width="'+(ticket?8:6)+'" stroke-linejoin="round" paint-order="stroke">'+ITEM[k][1]+'</text></svg></i>'
+}
 const DROP={dn:[["b",52],["s",12],["t",.5]],eq:[["b",38],["s",30],["g",8],["t",4]],up:[["b",20],["s",35],["g",30],["r",5],["t",10]]};
 function dropTable(tier){return DROP[tier].map(x=>x.slice())}
 function tierOf(p){return p<.4?"up":p<=.6?"eq":"dn"}

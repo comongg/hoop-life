@@ -425,6 +425,26 @@
         sc.tl.set(blk, { alpha: 0 }, 1.7); if (FX.camEl) sc.domCam(1.7, { filter: 'none', d: .1 }); sc.camera(1.7, { zoom: 1, rot: 0, d: .4, ease: 'expo.out' });
       }
       const T = 1.75;
+      if((function reviveOverlay(sc,p,T){
+  const api=window.Encore, items=p.upgrades;
+  if(!api||!Array.isArray(items)||items.length<2||items.length>8)return false;
+  const kind=items.some(row=>row[2]==='虹')?'rain':'gold';
+  if(!api.ready(kind))return false;
+  const c=document.createElement('canvas'),args={items},clock={t:0};
+  c.width=540;c.height=960;
+  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#030614;visibility:hidden;pointer-events:none';
+  const {key,duration}=api.timing(kind,args);
+  const still=FX.opts.reduce||FX.opts.flashSafe;
+  const paint=()=>api.draw(c,kind,clock.t,args);
+  clock.t=key;
+  if(still)api.draw(c,kind,duration-.01,{items,still:true});else paint();
+  sc.dom.appendChild(c);
+  // Keep the original rewind intro, 1.7s key, stopTile and single onKey. Only replace the outcome.
+  sc.tl.set(c,{visibility:'visible'},T);
+  if(!still)for(const [pos,name,opt] of api.cues(kind,args))if(pos>=key)sc.sfx(T+pos-key,name,opt||{});
+  sc.tl.to(clock,{t:duration,duration:still?1.8:duration-key,ease:'none',onUpdate:still?undefined:paint},T);
+  return true;
+})(sc,p,T))return;
       sc.tl.to(r, { alpha: .75, duration: .15 }, T).to(vg, { alpha: .75, duration: .2 }, T);
       sc.sfx(T, 'boom', { v: 1.1 }); sc.sfx(T + .02, 'chord', { kind: gd ? 'gold' : 'rainbow', d: 2 }); sc.flash(T, 0xffffff, 1, .55); sc.at(T, () => sc.shake(1));
       sc.ring(T, x, y, { r: 300, d: .7, color: 0xffffff, amp: 34 }); sc.pillar(T, x, { y, w: 160, color: 0xffffff, d: .9 });

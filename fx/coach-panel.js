@@ -7,7 +7,7 @@
   const S = FX.scenes;
   const IDS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26', 'c27', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c47', 'c48', 'c49', 'c50', 'c51', 'c52', 'c53', 'c54', 'c55', 'c56', 'c57', 'c58', 'c59', 'c60', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'sa2', 'sa3', 'sa4', 'sa5', 'sa6', 'sa7', 'sa8', 'sa9', 'sa10'];
   /* the same words as the line pictures of img/logo/ that the band used: a short lead and the main words */
-  const LINES = { c_notbad: ['悪く', 'ないな'], c_keep: ['その', '調子だ'], c_good: ['いい', '動きだ'], c_changed: ['少し', '変わったな'],
+  const LINES = { s_contact:['すぐに','連絡を取れ！'],s_scholar:['奨学金を','用意しろ'],s_rival:['他の大学に','取られるな'],s_real:['この才能は','本物だ'],s_interest:['興味深い','選手だ'],s_raise:['評価を','引き上げろ'],s_watch:['もう少し','見てみよう'],s_list:['リストに','加えておけ'],c_notbad: ['悪く', 'ないな'], c_keep: ['その', '調子だ'], c_good: ['いい', '動きだ'], c_changed: ['少し', '変わったな'],
     c_grab: ['何か', '掴んだか？'], c_more: ['もっと', 'いけるぞ'], c_now: ['ここからが', '勝負だ'], c_believe: ['自分を', '信じろ'],
     legend_begin: ['伝説の', '始まり'] };
   const INK = ['', '#55afff', '#46e59b', '#ff5945', '#ffd271', '#ffffff'];

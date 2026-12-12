@@ -1,0 +1,22 @@
+﻿/* Load after spotlight.js. In a scene builder: if(Spotlight.attach(sc,k,p))return; */
+(function(S){
+ S.titleKeys=Object.freeze({'全米制覇':'national','UBA優勝':'uba','新人王':'rookie','MVP':'mvp','ファイナルMVP':'finals','限界突破':'limit'});
+ S.attach=function(sc,k,p={}){
+  if(!Object.hasOwn(S.scenes,k)||!S.ready(k))return false;
+  if(k==='step'&&!(Number.isInteger(p.n)&&p.n>=1&&p.n<=5))return false;
+  if(k==='height'&&!(Number.isFinite(p.inc)&&p.inc>0))return false;
+  if(k==='draft'&&!(Number.isInteger(p.pick)&&p.pick>=1&&p.pick<=60))return false;
+  const c=document.createElement('canvas'),{key,duration}=S.timing(k,p),clock={t:0};
+  c.width=540;c.height=960;
+  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#050611';
+  const quiet=window.FX?.opts?.reduce||window.FX?.opts?.flashSafe||p.still;
+  const paint=()=>S.draw(c,k,clock.t,p);
+  if(quiet)S.draw(c,k,Math.min(duration-.01,key+.97),{...p,still:true});
+  else paint();
+  sc.dom.appendChild(c);
+  sc.key(quiet?0:key);
+  if(!quiet)for(const [t,name,o] of S.cues(k,p))sc.sfx(t,name,o||{});
+  sc.tl.to(clock,{t:duration,duration:quiet?Math.min(1.65,duration):duration,ease:'none',onUpdate:quiet?undefined:paint},0);
+  return true
+ }
+})(globalThis.Spotlight)
