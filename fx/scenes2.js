@@ -403,6 +403,14 @@
         sc.tl.set(line, { alpha: 1 }, 1.35).fromTo(line.scale, { x: 0 }, { x: 1, duration: .18, ease: 'expo.out' }, 1.35); sc.sfx(1.35, 'glint', { f: 2400 });
         sc.key(1.7);
         sc.tl.to(line.scale, { y: sc.h / 3, duration: .12, ease: 'power2.in' }, 1.7).to(line, { alpha: 0, duration: .25 }, 1.82).set(blk, { alpha: 0 }, 1.8);
+      } else if (S.clip && S.clip.use(sc, S.clip.clips.rewind, { until: 1.75, fail: t => sc.speedlines(t, Math.max(.2, 1.6 - t), { color: 0xffffff, alpha: .4, n: 50, inner: .05 }) })) {
+        /* v1.6.10: Codex's rewind-intro (演出改善提案/rewind, 1.75 s, silent) covers the start: the shot hits the rim at 0.267 s, the clock
+           and the ball run back from 0.88 s and the ball drops in at 1.56 s. The sounds up to the drop are Codex's cues (rewind.js); the key
+           at 1.7 s and the light, logo and line from 1.75 s stay the scene's own. Short effects, less motion, a clip not loaded or refused
+           at load keep the drawn rewind below; a play() refused in the scene puts the speed lines back. */
+        sc.tl.set(blk, { alpha: 1 }, 0);
+        for (const [t, n, o] of [[0, 'whoosh', { d: .21, v: .28 }], [.267, 'metal', { f: 526, v: .85 }], [.88, 'whoosh', { d: .45, up: false }], [.91, 'tick'], [1.05, 'tick'], [1.16, 'tick'], [1.24, 'tick'], [1.3, 'tick'], [1.33, 'glint'], [1.56, 'swish']]) sc.sfx(t, n, o || {});
+        sc.key(1.7); sc.tl.set(blk, { alpha: 0 }, 1.7);
       } else {
         // the picture glitches and runs backwards (RGB split + reverse speed lines), then snaps to rainbow
         sc.tl.to(blk, { alpha: .7, duration: .2 }, 0); sc.sfx(0, 'drop');

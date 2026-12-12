@@ -28,7 +28,8 @@
     };
     return c;
   }
-  const clips = { rush: clip('media/rush-intro.mp4', 'rush'), rain: clip('media/rain-mobile.mp4', 'rain'), bloom: clip('media/full-bloom.mp4', 'bloom') };
+  /* rewind: Codex's rewind-intro.mp4 (1.75 s) for the rewind comeback (fx/scenes2.js S.revive), v1.6.10 */
+  const clips = { rush: clip('media/rush-intro.mp4', 'rush'), rain: clip('media/rain-mobile.mp4', 'rain'), bloom: clip('media/full-bloom.mp4', 'bloom'), rewind: clip('media/rewind-intro.mp4', 'rewind') };
   /* o.from: when the clip starts (its time is the timeline's minus this); o.until: when it leaves; o.under: below the canvas
      (a background) rather than over everything; o.parent / o.before: where to put it otherwise (default: the scene's DOM layer);
      o.fadeAt: fade out from then; o.fail: called once if play() is refused during the scene */
@@ -73,7 +74,7 @@
     /* for other scenes' own clips (fx/gold-drive.js): make(src, name) gives a clip to load(), use(sc, clip, o) plays it in a scene */
     make: clip, use,
     /* loading starts once the home screen is idle, after the engine's own warm-up */
-    load() { clips.rush.load(); setTimeout(() => clips.rain.load(), 1500); setTimeout(() => clips.bloom.load(), 3000); }
+    load() { clips.rush.load(); setTimeout(() => clips.rain.load(), 1500); setTimeout(() => clips.bloom.load(), 3000); setTimeout(() => clips.rewind.load(), 4500); }
   };
   setTimeout(() => S.clip.load(), 4000);
 })();
