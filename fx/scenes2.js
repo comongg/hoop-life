@@ -393,7 +393,9 @@
     variants: ['slit', 'rewind'],
     build(sc, p) {
       const v = p.v || pick(this.variants), x = p.x ?? sc.w / 2, y = p.y ?? sc.h / 2, cx = sc.w / 2, cy = sc.h * .4;
-      const blk = sc.rect(0x000000, 0, sc.top); const r = rays(sc, 'raysRb', { y: cy, spin: .9, k: 2.4 }); const vg = vig(sc, 0);
+      /* p.gold: the tile comes back gold (a hit), so the light after the key is gold, not rainbow (Codex's review, v1.6.5) */
+      const gd = !!p.gold, C = gd ? GOLD : RB;
+      const blk = sc.rect(0x000000, 0, sc.top); const r = rays(sc, gd ? 'raysGold' : 'raysRb', { y: cy, spin: .9, k: 2.4 }); const vg = vig(sc, 0);
       if (v === 'slit') {
         // blackout, a heartbeat, then the picture switches back on like an old TV: a thin line opens up
         sc.tl.to(blk, { alpha: 1, duration: .25 }, 0); sc.sfx(0, 'drop'); sc.sfx(.5, 'heart'); sc.sfx(.95, 'heart');
@@ -414,11 +416,11 @@
       }
       const T = 1.75;
       sc.tl.to(r, { alpha: .75, duration: .15 }, T).to(vg, { alpha: .75, duration: .2 }, T);
-      sc.sfx(T, 'boom', { v: 1.1 }); sc.sfx(T + .02, 'chord', { kind: 'rainbow', d: 2 }); sc.flash(T, 0xffffff, 1, .55); sc.at(T, () => sc.shake(1));
+      sc.sfx(T, 'boom', { v: 1.1 }); sc.sfx(T + .02, 'chord', { kind: gd ? 'gold' : 'rainbow', d: 2 }); sc.flash(T, 0xffffff, 1, .55); sc.at(T, () => sc.shake(1));
       sc.ring(T, x, y, { r: 300, d: .7, color: 0xffffff, amp: 34 }); sc.pillar(T, x, { y, w: 160, color: 0xffffff, d: .9 });
-      sc.pburst(T, x, y, { n: 130, colors: RB, speed: 1100, life: 1.2, size: .28, gravity: 260 });
+      sc.pburst(T, x, y, { n: 130, colors: C, speed: 1100, life: 1.2, size: .28, gravity: 260 });
       sc.logoAssemble(T + .1, p.logo || 'comeback', { y: cy, mode: 'merge', glint: .5, hold: 1.6 });
-      sc.emit(T + .1, 1.8, 50, ember(sc, RB, { top: true, sp: 220, tex: 'conf', g: 120, wob: 80, life: 2.2 }));
+      sc.emit(T + .1, 1.8, 50, ember(sc, C, { top: true, sp: 220, tex: 'conf', g: 120, wob: 80, life: 2.2 }));
       subText(sc, T + .45, p.sub); sc.tl.to({}, { duration: T + 2.5 }, 0);
     }
   };

@@ -1293,13 +1293,13 @@ const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
 const fxOn=()=>!!(window.FX&&FX.ok&&FX.ready);
 function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flash);document.body.classList.toggle("calm",!!FXO.calm);if(!window.FX)return;FX.opts.flashSafe=!!FXO.flash;FX.opts.reduce=!!FXO.calm||RM;FX.opts.short=!!FXO.short;FX.opts.mute=muted;if(muted&&FX.A&&FX.A.stopBgm)FX.A.stopBgm(.2)}
-function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=8"],["fx/scenes2.js?v=14"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=2"],["fx/coach-panel.js?v=4"],["fx/clip.js?v=3"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
+function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=8"],["fx/scenes2.js?v=15"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=2"],["fx/coach-panel.js?v=4"],["fx/clip.js?v=3"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
 async function fxBoot(){try{FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
 async function fx(name,p){fxAudio();fxApply();await FX.play(name,p||{})}
 function fxFire(name,p){if(!fxOn())return false;fxAudio();fxApply();FX.fire(name,p||{});return true}
-/* the play picture of a gold cut-in when its text names one skill (owner's choice, 2026-12-12): 3P = シュート, board layup = 決定力, dunk = 身体能力 */
+/* the play picture of a gold cut-in (the old scene shows p.cut) when its text names one skill (owner's choice, 2026-12-12): 3P = シュート, board layup = 決定力, dunk = 身体能力 */
 const SKILL_PLAY={シュート:"pl_shot",決定力:"pl_layup",身体能力:"pl_dunk",ドリブル:"pl_drib"};
 function skillPlay(sub){const m=/金\s+(\S+)\s+\+\d/.exec(sub||"");return m&&SKILL_PLAY[m[1]]||null}
 /* which WebGL scene replaces a CSS cut-in (null: keep the CSS one) */
@@ -1308,7 +1308,7 @@ function fxCut(kind,lg,sub){const s=(sub||"").split("\n")[0].replace(/\s+/g," ")
   if(lg==="goat")return["goat",{sub:s}];if(lg==="legend")return["legend",{sub:s}];if(lg==="gp_enter")return["rush",{sub:s}];if(lg==="freeze")return["freeze",{sub:s}];
   if(/^(pick1|round1|draft_conf)$/.test(lg)){const [a,b]=(sub||"").split("\n");return["draft",{pick:lg==="pick1"?1:2,logo:lg,name:(a||"").trim(),team:b||""}]}
   if(kind==="rain")return["rainbow",{logo:lg,sub:ml}];if(kind==="red")return["red",{logo:lg,sub:s}];if(kind==="blue")return["blue",{logo:lg,sub:s}];
-  if(kind==="gold"){const P=["pl_dunk","pl_drib","pl_shot","pl_layup"],pl=skillPlay(sub)||pick(P.slice(0,3));return["gold",{logo:lg,sub:ml,pl,cut:pick(P.filter(x=>x!==pl))}]}
+  if(kind==="gold"){const P=["pl_dunk","pl_drib","pl_shot"],sp=skillPlay(sub),pl=sp||pick(P);return["gold",{logo:lg,sub:ml,pl,cut:sp||pick(P.filter(x=>x!==pl))}]}
   return null}
 fxLoad();
 setTimeout(()=>{"rapid big_growth amazing awaken super_awaken true_awaken full_bloom comeback gp_enter five nat_watch pick1 round1 draft_conf goat legend superstar allstar starter ace miracle buzzer state_champ growth_sign something talent_glimpse awaken_sign c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe legend_begin notyet freeze allspin varsity nopick gm s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list".split(" ").forEach(n=>{new Image().src=`img/logo/${n}.webp`});"hold0 hold1 hold2 hold3 hold4 hold5 push3 push4 push5 pl_shot pl_dunk pl_drib pl_layup star0 star1 star2 trophy fire cf0 cf1 cf2 cf3 cf4 cback bd0 bd1 bd2 bd3 bd4 dr0 dr1 dr2 dr3 dr4 dr5 dr6 dr7 dr8 dr9".split(" ").forEach(n=>{new Image().src=`img/ui/${n}.webp`})},1200);
@@ -1327,7 +1327,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.4";
+const APP_VER="v1.6.5";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1491,10 +1491,12 @@ async function freezeFx(){
 }
 async function blackRevive(i,x){
   await wait(650);
-  if(fxOn()){hold();buzz([90,40,90,40,200]);await fx("revive",Object.assign(trect(i),{sub:"虹  "+AB[i][1]+" +"+x.g,onKey:()=>{fxQuiet=true;stopTile(i,x);fxQuiet=false}}));return}
+  /* the result may be gold (a hit) or rainbow: the line and the light follow it (v1.6.5, Codex's review) */
+  const rb=x.r===6;
+  if(fxOn()){hold();buzz([90,40,90,40,200]);await fx("revive",Object.assign(trect(i),{gold:!rb,sub:(rb?"虹  ":"金  ")+AB[i][1]+" +"+x.g,onKey:()=>{fxQuiet=true;stopTile(i,x);fxQuiet=false}}));return}
   const bk=$("#bk");bk.className="on";SFX.low();await wait(1000);
   bk.className="on slit";tone(2400,.5,"sine",.08,0,.5);await wait(450);
-  bk.className="";flash("rain",800);SFX.rainbow();buzz([90,40,90,40,200]);shake(true);
+  bk.className="";flash(rb?"rain":"gold",800);if(rb)SFX.rainbow();else SFX.hit();buzz([90,40,90,40,200]);shake(true);
   stopTile(i,x);waves(3,120);
   await stamp("@comeback","rev",1600,AB[i][1]+"  +"+x.g)
 }
