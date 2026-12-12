@@ -23,6 +23,7 @@
   };
   A.bus = () => dry; // current one-shot bus (stopAll swaps it)
   A.resume = () => { if (C && C.state !== 'running') C.resume(); };
+  A.setVol = v => { A.vol = v; if (master) master.gain.setTargetAtTime(v, C.currentTime, .03); };
   function impulse(sec, decay) { const n = C.sampleRate * sec, b = C.createBuffer(2, n, C.sampleRate); for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decay); } return b; }
   function out(node, wet = .3, pan = 0) { let n = node; if (pan && C.createStereoPanner) { const p = C.createStereoPanner(); p.pan.value = pan; n.connect(p); n = p; } n.connect(dry); if (wet) { const g = C.createGain(); g.gain.value = wet; n.connect(g); g.connect(revIn); } }
   function env(g, t, a, peak, hold, rel) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + a + hold); g.gain.exponentialRampToValueAtTime(0.0001, t + a + hold + rel); }
@@ -61,9 +62,30 @@
     swish(t) { noise(t, .35, .35, { f: 5000, to: 1500, q: 1, wet: .2 }); },
     stamp(t) { S.impact(t, { v: .55 }); noise(t, .05, .4, { f: 2500, q: 1, wet: .1 }); },
     card(t) { noise(t, .18, .3, { f: 2000, to: 5000, q: 1.2, wet: .2 }); },
+    /* card reveal (fx/reveal.js) */
+    rumble(t, o) { const d = o.d || 1.5; noise(t, d, .55, { type: 'lowpass', f: 140, to: 260, a: d * .6, wet: .45 }); osc('sine', 46, t, d, .32, { a: d * .5, wet: .2 }); },
+    doors(t) { S.metal(t, { f: 98, v: .45 }); noise(t + .04, .9, .4, { type: 'lowpass', f: 700, to: 180, a: .25, wet: .45 }); S.whoosh(t + .12, { d: .7, v: .3 }); },
+    lightsOff(t) { osc('sine', 72, t, .55, .7, { to: 34, wet: .45 }); noise(t, .14, .55, { type: 'lowpass', f: 1400, to: 180, wet: .55 }); },
+    lights(t, o) { const p = o.p || 1; noise(t, .05, .75, { f: 1900 * p, q: 1.4, wet: .55 }); osc('sine', 95 * p, t, .38, .62, { to: 48, wet: .5 }); osc('sawtooth', 118, t + .02, .7, .028, { lp: 650, wet: .35, a: .05 }); },
+    bounce(t, o) { const v = o.v || 1; osc('sine', 160, t, .14, .75 * v, { to: 62, glide: .1, wet: .45 }); noise(t, .035, .35 * v, { f: 1300, q: 1.2, wet: .45 }); },
+    statTick(t, o) { const p = o.p || 1; osc('triangle', 1250 * p, t, .05, .085, { wet: .05 }); noise(t, .02, .14, { f: 6200, q: 2, wet: 0 }); },
+    hintUp(t, o) { const lv = o.lv || 1, base = [0, 72, 74, 76, 79][lv] || 72;
+      [0, 4, 7, 12].forEach((n, i) => osc('sine', NOTE(base + n), t + i * .045, .55, .085, { wet: .5, pan: (i - 1.5) * .3 }));
+      osc('sawtooth', NOTE(base - 24), t, .5, .08, { lp: 900, lpTo: 2600, wet: .3 });
+      noise(t, .28, .28, { f: 800, to: 5200, q: 1, a: .2, wet: .3 });
+      if (lv >= 2) S.impact(t, { v: .3 + lv * .12 });
+      if (lv >= 3) S.glint(t + .08, { f: 2600 });
+      if (lv >= 4) { S.shimmer(t + .1, { n: 14 }); S.chord(t, { kind: 'rainbow', d: 1.2 }); } },
   };
+  /* the same sound with the same settings started again within 35 ms (two tiles of the same colour stopping together,
+     two scenes on the same beat) only doubles the loudness, so the second one is dropped */
+  const recent = new Map(); A.stats = { played: 0, dropped: 0 };
   A.play = function (name, o = {}) {
     if (!C || A.muted || FX.opts?.mute) return; A.resume(); const t = C.currentTime + (o.at || 0) + .005;
+    const key = name + JSON.stringify(o), prev = recent.get(key);
+    if (prev !== undefined && Math.abs(t - prev) < .035) { A.stats.dropped++; return; }
+    A.stats.played++;
+    recent.set(key, t); if (recent.size > 200) recent.clear();
     try { if (A.sample && A.sample(name, t, o)) return; } catch (e) { console.warn(e); }
     const f = S[name]; if (f) try { f(t, o); } catch (e) { console.warn(e); }
   };

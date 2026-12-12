@@ -257,7 +257,10 @@
     key(label) { this.tl.addLabel('key', label ?? '>'); }
     end() { this.tl.call(() => { }, null, '>'); }
     destroy() {
-      FX.app.ticker.remove(this.ticker); this.tl.kill(); this.root.destroy({ children: true }); this.dom.remove(); this.kill.length = 0;
+      FX.app.ticker.remove(this.ticker); this.tl.kill();
+      // context: true matters. In PixiJS 8 a Graphics given an options object keeps its own GraphicsContext alive, and every scene
+      // then left its shapes' GPU batches behind (about 0.7 MB per big effect, found with qa/leak.mjs)
+      this.root.destroy({ children: true, context: true }); this.dom.remove(); this.kill.length = 0;
       for (let i = parts.length - 1; i >= 0; i--) if (parts[i].s.destroyed) parts.splice(i, 1);
       if (FX.camEl) { FX.camEl.style.translate = ''; G.set(FX.camEl, { clearProps: 'scale,rotation,filter,transform' }); }
     }
@@ -294,6 +297,26 @@
   FX.stop = function () { if (FX.cur) { FX.cur.tl.progress(1); } };
 
   /* ---------- init ---------- */
+  /* first-use costs (texture upload to the GPU, filter shader compile) are paid here, a few at a time while the home screen is idle,
+     instead of as a 200-400 ms freeze in the middle of the first big effect. Draws into a tiny off-screen target, so nothing shows. */
+  FX.warm = async function () {
+    if (!FX.app || FX.warmed) return; FX.warmed = true;
+    const r = FX.app.renderer, rt = P.RenderTexture.create({ width: 16, height: 16 });
+    const frame = () => new Promise(res => requestAnimationFrame(res));
+    const draw = (objs) => { const c = new P.Container(); objs.forEach(o => c.addChild(o)); r.render({ container: c, target: rt, clear: true }); c.destroy({ children: true }); };
+    const texs = [...new Set([...Object.values(FX.img), ...Object.values(FX.tex)])].filter(t => t && t.source);
+    for (let i = 0; i < texs.length; i += 4) {
+      if (FX.cur) await new Promise(res => { const w = () => FX.cur ? setTimeout(w, 300) : res(); w(); });
+      try { draw(texs.slice(i, i + 4).map(t => { const s = new P.Sprite(t); s.width = s.height = 8; s.blendMode = 'add'; return s; })); } catch (e) { }
+      await frame();
+    }
+    const F = FX.filters;
+    if (F) for (const mk of [() => new F.ShockwaveFilter({ center: { x: 8, y: 8 }, time: .1 }), () => new F.ZoomBlurFilter({ strength: .1, center: { x: 8, y: 8 } }), () => new F.OutlineFilter({ thickness: 2 }), () => new F.RGBSplitFilter()]) {
+      try { const f = mk(), s = new P.Sprite(P.Texture.WHITE); s.width = s.height = 8; s.filters = [f]; draw([s]); f.destroy(); } catch (e) { }
+      await frame();
+    }
+    rt.destroy(true);
+  };
   FX.loadImages = async function (list) { await Promise.all(list.map(async ([k, url]) => { if (FX.img[k]) return; try { FX.img[k] = await P.Assets.load(FX.opts.base + url); } catch (e) { console.warn('img', url); } })); };
   FX.init = async function (opts = {}) {
     Object.assign(FX.opts, opts);
@@ -311,7 +334,9 @@
     if (!P || !G) { console.warn('FX: libs missing'); return false; }
     try {
       FX.app = new P.Application();
-      await FX.app.init({ backgroundAlpha: 0, resizeTo: window, antialias: false, resolution: Math.min(window.devicePixelRatio || 1, opts.maxDpr || 2), autoDensity: true, preference: 'webgl', powerPreference: 'high-performance' });
+      await FX.app.init({ backgroundAlpha: 0, resizeTo: window, antialias: false, resolution: Math.min(window.devicePixelRatio || 1, opts.maxDpr || 2), autoDensity: true, preference: 'webgl', powerPreference: 'high-performance',
+        // keep effect textures on the GPU for the whole session (about 42 MB). With the 60 s default every big effect re-uploaded its images and froze for 200-400 ms
+        gcActive: true, gcMaxUnusedTime: 1200000, gcFrequency: 120000 });
       FX.layer.appendChild(FX.app.canvas); makeTextures(); FX.filters = P.filters || null;
       FX.app.ticker.add(t => stepParts(t.deltaMS / 1000 * G.globalTimeline.timeScale() * (FX.cur ? (FX.timeK || 1) : 1)));
       FX.ok = true;
