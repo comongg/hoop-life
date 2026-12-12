@@ -1070,6 +1070,25 @@ body.calm .tile.sp,body.calm .tile.hit,body.calm .tile.hit .num,body.calm #sO.bu
 body.calm .tile.hit::before{display:none}
 body.calm .tile.hit::after{display:none}
 @media (prefers-reduced-motion:reduce){.tile.sp,.tile.hit,.tile.hit .num,#sO.bump{animation:none}.tile.hit::before{display:none}.tile.hit::after{display:none}}
+/* v1.6.7: Codex's card frames (card-kit): the lower six and the new MVP and MYTHIC (upper-v2) have their own frame picture,
+   picked by data-frame (TITLES[t][2]); ALL-STAR, SUPERSTAR, LEGEND and GOAT keep cf3 to cf0 (owner's choice) */
+.cw[data-frame="high-school"],.slot .mc[data-frame="high-school"]{--fr:url("img/ui/frame/high-school.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
+.cw[data-frame="college"],.slot .mc[data-frame="college"]{--fr:url("img/ui/frame/college.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
+.cw[data-frame="semi-pro"],.slot .mc[data-frame="semi-pro"]{--fr:url("img/ui/frame/semi-pro.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
+.cw[data-frame="pro"],.slot .mc[data-frame="pro"]{--fr:url("img/ui/frame/pro.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
+.cw[data-frame="uba"],.slot .mc[data-frame="uba"]{--fr:url("img/ui/frame/uba.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
+.cw[data-frame="starter"],.slot .mc[data-frame="starter"]{--fr:url("img/ui/frame/starter.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
+.cw[data-frame] .front .fr,.slot .mc[data-frame]::after{filter:none}
+.cw[data-frame] .front .tt{display:none}
+.cw[data-frame] .front .nkr{top:65%}
+.cw[data-frame] .front .ovr{top:53%;right:14.5%;font-size:clamp(20px,6vw,25px);font-family:Impact,sans-serif;font-weight:400;color:#fff;background:#090d1fea;padding:2px 5px;line-height:1}
+.cw[data-frame="mvp"],.slot .mc[data-frame="mvp"]{--fr:url(img/ui/frame/mvp.webp);--ar:.8;--wx:17%;--wy:24%;--ww:66%;--wh:43%;--pz:0;--px:15%;--py:70%;--pw:70%;--ph:9%;--nc:#ffebbc;--ns:0 2px 3px #000}
+.cw[data-frame="mythic"],.slot .mc[data-frame="mythic"]{--fr:url(img/ui/frame/mythic.webp);--ar:.8;--wx:20%;--wy:21%;--ww:60%;--wh:45%;--pz:0;--px:19%;--py:68%;--pw:62%;--ph:8.5%;--nc:#e0faff;--ns:0 2px 3px #000}
+.cw:is([data-frame="mythic"],[data-frame="mvp"]) .front .tt{display:none}
+.cw:is([data-frame="mythic"],[data-frame="mvp"]) .front .fr,.slot .mc:is([data-frame="mythic"],[data-frame="mvp"])::after{filter:none}
+.cw:is([data-frame="mythic"],[data-frame="mvp"]) .front .ovr{top:46%;right:calc(var(--wx) + 2%);font:400 clamp(17px,5vw,21px)/1 Impact,sans-serif;background:#06091dde;border-radius:5px;padding:2px 4px;color:white}
+.cw:is([data-frame="mythic"],[data-frame="mvp"]) .front .nkr{top:57%}
+.cw[data-frame="mythic"]{--au:#bfefff}.cw[data-frame="mvp"]{--au:#c46bff}
 </style>
 </head>
 <body>
@@ -1154,7 +1173,10 @@ const MASC=["ハーバーズ","コヨーテズ","フォージ","ストーム","�
 const TYPES=["早熟","普通","晩成"];
 const WIN={"早熟":[9,13],"普通":[11,15],"晩成":[13,17]};
 const FRAC=[.66,.69,.72,.745,.77,.8,.83,.87,.92,.955,.98,.99,1];
-const TITLES={"GOAT":["史上最高クラス","t0"],"LEGEND":["殿堂入り級","t1"],"SUPERSTAR":["MVP級のトップ選手","t2"],"ALL-STAR":["オールスター級","t3"],"UBA PLAYER":["UBAでプレーした選手","t4"],"PRO PLAYER":["プロとしてプレーした選手","t5"],"COLLEGE PLAYER":["大学でプレーした選手","t6"],"HIGH SCHOOL PLAYER":["高校で競技を終えた選手","t7"]};
+/* [caption, tier class (t0 to t7, the strength of the card effects), frame (v1.6.7, Codex's card-kit)]; the order is the rank, highest first.
+   MYTHIC, MVP, UBA STARTER and SEMI-PRO are new in v1.6.7 (owner's choice); saved cards keep their title */
+const TITLES={"GOAT":["史上最高クラス","t0"],"MYTHIC":["神話になった選手","t1","mythic"],"LEGEND":["殿堂入り級","t1"],"MVP":["シーズンMVPの選手","t2","mvp"],"SUPERSTAR":["MVP級のトップ選手","t2"],"ALL-STAR":["オールスター級","t3"],"UBA STARTER":["UBAで先発を張った選手","t4","starter"],"UBA PLAYER":["UBAでプレーした選手","t4","uba"],"PRO PLAYER":["プロとしてプレーした選手","t5","pro"],"SEMI-PRO":["セミプロでプレーした選手","t6","semi-pro"],"COLLEGE PLAYER":["大学でプレーした選手","t6","college"],"HIGH SCHOOL PLAYER":["高校で競技を終えた選手","t7","high-school"]};
+const frameAt=t=>{const f=(TITLES[t]||[])[2];return f?` data-frame="${f}"`:""};
 const BADGE=[["見習い",""],["ベンチ入り","b1"],["スタメン","b2"],["エース","b3"],["全国区","b4"]];
 const rname=()=>pick(FIRST)+"・"+pick(LAST);
 const team=i=>CITY[(i*7)%10]+"・"+MASC[(i*3)%10];
@@ -1327,7 +1349,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.6";
+const APP_VER="v1.6.7";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1670,7 +1692,7 @@ function fitText(root){(root||document).querySelectorAll(".nmc,.fit,.tnm input,#
   /* a very long typed name: narrow the letters rather than cut the name */
   if(t&&over())t.style.transform=`scaleX(${((e.clientWidth-2)/w()).toFixed(3)})`})}
 const fitSoon=r=>{requestAnimationFrame(()=>fitText(r));if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(()=>fitText(r))};
-function cardBody(c){const [cap,tc]=TITLES[c.title]||["","t7"],tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}" id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:url(${faceUrl(c.face)})"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${c.title}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}">${c.h}cm・${esc(c.note||cap)}</div>${nickList(c)}<div class="sts">${AB.map(([k,n])=>`<span>${n}</span><b>${c.st[k]??"-"}</b>`).join("")}</div>${c.tour&&c.tour.length?`<div class="car">${c.tour.map(t=>`<div><i>${esc(t.k)}</i><span class="c${t.tier}">${esc(t.r)}</span><em>${esc(t.role)}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.rank?`<div class="frk">最終 全米<b>${c.rank.toLocaleString()}</b>位<small>同学年 ${GRADE_N.toLocaleString()}人中</small></div>`:""}<div class="pth">${c.path.map(esc).join("<br>")}</div><div class="hid"><span>素質<b id="hT">?</b></span><span>成長<b id="hY">?</b></span></div></div>`}
+function cardBody(c){const [cap,tc]=TITLES[c.title]||["","t7"],tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frameAt(c.title)} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:url(${faceUrl(c.face)})"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${c.title}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}">${c.h}cm・${esc(c.note||cap)}</div>${nickList(c)}<div class="sts">${AB.map(([k,n])=>`<span>${n}</span><b>${c.st[k]??"-"}</b>`).join("")}</div>${c.tour&&c.tour.length?`<div class="car">${c.tour.map(t=>`<div><i>${esc(t.k)}</i><span class="c${t.tier}">${esc(t.r)}</span><em>${esc(t.role)}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.rank?`<div class="frk">最終 全米<b>${c.rank.toLocaleString()}</b>位<small>同学年 ${GRADE_N.toLocaleString()}人中</small></div>`:""}<div class="pth">${c.path.map(esc).join("<br>")}</div><div class="hid"><span>素質<b id="hT">?</b></span><span>成長<b id="hY">?</b></span></div></div>`}
 /* long-press on a team slot: look at the card again */
 function viewCard(c){if(!c)return;c=Object.assign({st:{},path:[],tour:[],talent:"?",type:"?"},c);const v=document.createElement("div");v.className="cv";v.innerHTML=`<div>${cardBody(c)}<div class="pres">下までスクロールできる。タップで閉じる</div></div><button type="button" class="cvx" aria-label="カードを閉じる">閉じる</button>`;document.body.appendChild(v);fitSoon(v);v.querySelector(".card").classList.add("flip");v.querySelector(".cinfo").classList.add("on");v.querySelector("#hT").textContent=c.talent;v.querySelector("#hY").textContent=c.type;SFX.swish();buzz(30);if(c.no1){setTimeout(()=>{if(!v.isConnected)return;SFX.rainbow();const [x,y]=at(v.querySelector(".card"));burst(x,y,56,RAINBOW,7)},180)}const t0=performance.now();v.onclick=()=>{if(performance.now()-t0>350)v.remove()}}
 /* the light colour shown before PUSH: usually the real rarity, sometimes one or two steps lower (the rest comes after PUSH); a plain card shows CHANCE now and then */
@@ -1948,7 +1970,7 @@ function lifeNote(t,o){if(!NOTE_AFTER[t])return"";const tr=k=>(S.tour||[]).find(
   if(rv&&rv.w+rv.l)A.push(rv.w>rv.l?"ライバルに勝ち越した":rv.w<rv.l?"宿敵に勝てなかった":"ライバルと五分の勝負");
   if(t==="HIGH SCHOOL PLAYER"){if(o>=42)A.push("奨学金まであと一歩");if(has("2年生で1軍入り"))A.push("2年で1軍入り");else if(has("2軍"))A.push("2軍から這い上がった");if(S.env==="elite")A.push("強豪校で揉まれた3年間")}
   const B=A.filter(Boolean);return B.length&&Math.random()<.7?pick(B):pick(NOTE_AFTER[t])}
-function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk<=2?"LEGEND":rk<=5||aw.includes("シーズンMVP")?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy)t="COLLEGE PLAYER";else t="HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,path:S.path.concat(S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
+function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){/* v1.6.7 (owner's choice): MYTHIC = 1st without the season MVP, MVP = the season MVP below 2nd, UBA STARTER = OVR 76 (the starter line of NBAROLE) */t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk===1?"MYTHIC":rk<=2?"LEGEND":aw.includes("シーズンMVP")?"MVP":rk<=5?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":o>=76?"UBA STARTER":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy&&o>=55)t="SEMI-PRO";else if(S.cy)t="COLLEGE PLAYER";else t="HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,path:S.path.concat(S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
 
 /* teams, tournaments, scouting, route */
 const ENVN={ms:{elite:"強豪クラブ",local:"中学の部活"},hs:{elite:"名門プレップスクール",local:"地元の高校"}};
@@ -2177,7 +2199,7 @@ const TNICK=["コメッツ","アイアンクラッズ","フォクシーズ","タ
 const gradeOf=sc=>GRADES[Math.max(0,GRADES.findIndex(g=>sc>=g[1]))];
 /* the smallest team score that reaches a national rank (teamRank turned around) */
 function rankScore(r){let lo=0,hi=495;for(let i=0;i<34;i++){const m=(lo+hi)/2;if(teamRank(m)>r)lo=m;else hi=m}return hi}
-const ovrTitle=o=>o>=93?"LEGEND":o>=87?"SUPERSTAR":o>=81?"ALL-STAR":o>=72?"UBA PLAYER":o>=62?"PRO PLAYER":o>=50?"COLLEGE PLAYER":"HIGH SCHOOL PLAYER";
+const ovrTitle=o=>o>=96?"MYTHIC":o>=93?"LEGEND":o>=90?"MVP":o>=87?"SUPERSTAR":o>=81?"ALL-STAR":o>=76?"UBA STARTER":o>=72?"UBA PLAYER":o>=62?"PRO PLAYER":o>=55?"SEMI-PRO":o>=50?"COLLEGE PLAYER":"HIGH SCHOOL PLAYER";
 /* every other team is made up from its rank alone, so the same rank always shows the same team */
 /* v1.6: the first team of the league has its own five players, named by the game's author, each with a title of its own (固有).
    Their OVRs add up to 475, the first place's team power */
@@ -2233,7 +2255,7 @@ function oppCard(o,k){const p=o&&o.P&&o.P[k];if(!p)return null;
   return{face:p.face,name:p.name,pos:k,ovr:o2,title:p.title||ovrTitle(o2),h:rn(H[0],H[1]),st,path,tour,awards:aw,
     talent:o2>=90?6:o2>=80?5:o2>=70?4:o2>=58?3:o2>=45?2:1,type:pk(TYPES),note:o.boss?`ボス ${o.boss}/${BOSS.length}・${o.name}`:`全国${o.rank.toLocaleString()}位・${o.name}`}}
 /* another team's starters on the same court as the home screen; a tap opens the card */
-function oppCourt(o){const g=gradeOf(o.sc),tk=(k,i)=>{const c=o.P[k],[x,y,z]=SPOT[k];return c?`<button type="button" class="slot tok has ${(TITLES[c.title]||["","t7"])[1]}${c.no1?" no1":""}" data-k="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${esc(c.name)} OVR ${c.ovr}のカードを見る"><span class="mc"><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b>${c.ovr}</b></button>`:""};
+function oppCourt(o){const g=gradeOf(o.sc),tk=(k,i)=>{const c=o.P[k],[x,y,z]=SPOT[k];return c?`<button type="button" class="slot tok has ${(TITLES[c.title]||["","t7"])[1]}${c.no1?" no1":""}" data-k="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${esc(c.name)} OVR ${c.ovr}のカードを見る"><span class="mc"${frameAt(c.title)}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b>${c.ovr}</b></button>`:""};
   return `<div class="tpw2 opw" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${o.sc}</b></div><div class="trk2"><small>${o.boss?"ボス":"全国順位"}</small><b>${o.boss?o.boss+"/"+BOSS.length:o.rank.toLocaleString()}</b><em>${o.boss?"":"位"}</em></div><div class="tmeta"><span class="opn">${esc(o.name)}</span></div></div>
 <div class="court2 opc"><div class="flr">${COURT_SVG}</div><div class="lgt"></div><span class="ctag">STARTING 5</span><span class="ctag2">タップでカード</span>${["C","PF","SF","SG","PG"].map(tk).join("")}</div>`}
 /* v1.6: the fictional league is fixed. Team i always has the same name, players and team power; once the player's team has passed it,
@@ -2277,7 +2299,7 @@ const SPOT={PG:[50,93,1],SG:[83,68,.92],SF:[17,68,.92],PF:[31,41,.84],C:[69,41,.
 /* a ticket whose life was left before the end comes back to the bag */
 function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv.t=Math.min(99,TEAM.inv.t+1);saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
-  const tok=(k,i)=>{const c=TEAM.slots[k],[x,y,z]=SPOT[k];return `<button type="button" class="slot tok${c?" has "+(TITLES[c.title]||["","t7"])[1]:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（バッジ"+ITEM[BDG[eqLv(c)-1]][1]+"込み）":""):"空き"}">${c?`<span class="mc"><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${BDG[eqLv(c)-1]}"`:""}>${c.ovr+eqOf(c)}</b>${eqLv(c)?icon(BDG[eqLv(c)-1],"tq"):""}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
+  const tok=(k,i)=>{const c=TEAM.slots[k],[x,y,z]=SPOT[k];return `<button type="button" class="slot tok${c?" has "+(TITLES[c.title]||["","t7"])[1]:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（バッジ"+ITEM[BDG[eqLv(c)-1]][1]+"込み）":""):"空き"}">${c?`<span class="mc"${frameAt(c.title)}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${BDG[eqLv(c)-1]}"`:""}>${c.ovr+eqOf(c)}</b>${eqLv(c)?icon(BDG[eqLv(c)-1],"tq"):""}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}" aria-label="チーム名"><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>設定</button></div>
 <div class="tpw2" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${sc}</b></div><div class="trk2"><small>全国順位</small><b>${teamRank(sc).toLocaleString()}</b><em>位</em></div>
 <div class="tbar"><i style="--pc:${pc}%"></i>${nx?`<span><b>${nx[0]}</b> まであと ${nx[1]-sc}</span>`:"<span>最高ランク</span>"}</div>
