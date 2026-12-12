@@ -97,12 +97,14 @@
         sc.logoAssemble(.95, logo, { y: cy, mode: 'merge', glint: .5, hold: 1.4 });
       } else {
         sc.fade(0, dk, .92, .1); sc.sfx(0, 'silence', { d: .4 });
-        // a fireball streaks diagonally across the dark screen and hits the centre
+        // a fireball streaks diagonally across the dark screen and hits the centre: the clip media/rush-intro.mp4 (fx/clip.js) when it is ready, else drawn here
+        if (!S.clip?.rush(sc)) {
         const path = (u) => { const t = Math.min(1, u); return [sc.w * (1.15 - 1.15 * .565 * t * 1.0), sc.h * (-.08 + .5 * t)]; };
         sc.trail(.35, path, { color: 0xff5a10, d: .55, len: .5, ease: 'power2.in', head: 1.6, w: 70 }); sc.trail(.35, path, { color: 0xffe27a, d: .55, len: .3, ease: 'power2.in', w: 26 });
         const ball = sc.sprite('ball', { w: 70 }, sc.fg); ball.alpha = 0; const bt = { t: 0 };
         sc.tl.set(ball, { alpha: 1 }, .35).to(bt, { t: 1, duration: .55, ease: 'power2.in', onUpdate: () => { const [x, y] = path(bt.t); ball.position.set(x, y); ball.rotation += .3; } }, .35).set(ball, { alpha: 0 }, .9);
         sc.emit(.35, .55, 160, () => { const [x, y] = path(bt.t); fire(sc, x + rnd(-10, 10), y + rnd(-10, 10), { speed: rnd(60, 160), dir: -2.2, spread: .5, life: rnd(.3, .55), size: rnd(.4, .8) }); });
+        }
         sc.sfx(.35, 'whoosh', { d: .55 }); sc.sfx(.35, 'fire', { d: .6 });
         sc.key(.9);
         sc.sfx(.9, 'boom', { v: 1.1 }); sc.sfx(.92, 'chord', { kind: 'red' }); sc.flash(.9, 0xffffff, .9, .45); sc.at(.9, () => sc.shake(1));
@@ -153,16 +155,19 @@
     build(sc, p) {
       const lv = p.lv || 1, img = p.img || ['', 'k6', 'k4', 'k2', 'k1', 'k3'][lv], line = p.line, cx = sc.w / 2, cy = sc.h * .45;
       const bandY = sc.h * .46, lw = Math.min(sc.w * .62, 300);
-      const lineAt = (t, mode) => { if (!line) return; const lg = sc.logoAssemble(t, line, { x: sc.w * .63, y: bandY + sc.h * .02, mode, glint: .3, w: lw, n: 4 }); return lg; };
+      /* levels 1..4: the arena picture of fx/coach-panel.js with the line as text, when that coach has one; otherwise the portrait band and the line picture */
+      const pn = lv <= 4 && S.coachPanel?.accepts(p) ? S.coachPanel : null;
+      const band = (t, o) => pn ? pn.show(sc, t, o.hold, p) : sc.cutin(t, img, o);
+      const lineAt = (t, mode) => { if (!line || pn) return; const lg = sc.logoAssemble(t, line, { x: sc.w * .63, y: bandY + sc.h * .02, mode, glint: .3, w: lw, n: 4 }); return lg; };
       if (lv <= 2) { // calm: a band slides in, short
         const dk = sc.rect(0x000000, 0, sc.bg); sc.fade(0, dk, .35, .12);
-        sc.cutin(0, img, { color: lv === 1 ? 0x0a2a7a : 0x0a4a22, edge: lv === 1 ? 0x2f7bff : 0x22b455, y: bandY, hold: 1.05, zoom: 1.25, cx: .22, rot: -.06 });
+        band(0, { color: lv === 1 ? 0x0a2a7a : 0x0a4a22, edge: lv === 1 ? 0x2f7bff : 0x22b455, y: bandY, hold: 1.05, zoom: 1.25, cx: .22, rot: -.06 });
         sc.sfx(0, 'whoosh', { d: .22, v: .5 }); sc.sfx(.2, 'stop', { p: 1 + lv * .15 });
         lineAt(.15, 'side'); sc.tl.to(dk, { alpha: 0, duration: .2 }, 1.1); sc.tl.to({}, { duration: 1.35 }, 0); return;
       }
       if (lv === 3) { // red: band crashes in from the right, lightning runs along the edges
         const dk = sc.rect(0x200000, 0, sc.bg); sc.fade(0, dk, .6, .1);
-        sc.cutin(0, img, { color: 0x3a0505, edge: 0xff3030, y: bandY, hold: 1.15, zoom: 1.3, cx: .22, rot: .08, from: 'right' });
+        band(0, { color: 0x3a0505, edge: 0xff3030, y: bandY, hold: 1.15, zoom: 1.3, cx: .22, rot: .08, from: 'right' });
         sc.speedlines(0, 1.2, { color: 0xff8070, alpha: .5, layer: sc.mid });
         sc.sfx(0, 'whoosh', { d: .2 }); sc.sfx(.2, 'impact', { v: .7 }); sc.sfx(.22, 'zap'); sc.at(.2, () => sc.shake(.5));
         sc.lightning(.22, -10, bandY - sc.h * .17, sc.w + 10, bandY - sc.h * .14, { color: 0xff4040, w: 2.5, d: .3, flicker: 4 });
@@ -176,7 +181,7 @@
         sc.tl.to(cr, { alpha: 0, duration: .05 }, .5); sc.shatter(.5, pane('#060504', 'rgba(255,210,58,.7)'), { w: sc.w, h: sc.h, ix: cx, iy: bandY, force: 1100, cols: 5, rows: 9, layer: sc.top, fadeAt: .7 });
         sc.tl.set(dk, { alpha: .55 }, .5); sc.sfx(.5, 'glass'); sc.sfx(.52, 'chord', { kind: 'gold', d: 1.2 }); sc.flash(.5, 0xffe070, .7, .35); sc.at(.5, () => sc.shake(.8));
         const r = rays(sc, 'raysGold', { y: bandY, spin: .3 }); sc.tl.to(r, { alpha: .7, duration: .2 }, .5);
-        sc.cutin(.5, img, { color: 0x2a1800, edge: 0xffc928, y: bandY, hold: 1.25, zoom: 1.3, cx: .22, rot: -.1 });
+        band(.5, { color: 0x2a1800, edge: 0xffc928, y: bandY, hold: 1.25, zoom: 1.3, cx: .22, rot: -.1 });
         sc.ring(.55, cx, bandY, { r: 320, d: .6, color: 0xffd23a, amp: 22 });
         lineAt(.65, 'merge'); sc.tl.to([dk, r], { alpha: 0, duration: .25 }, 1.75); sc.tl.to({}, { duration: 2.05 }, 0); return;
       }
@@ -202,17 +207,20 @@
   /* ---------- REACH: the decisive tile is singled out. colour 1..5 changes the staging ---------- */
   S.reach = {
     build(sc, p) {
-      const rc = p.rc || 1, x = p.x ?? sc.w / 2, y = p.y ?? sc.h / 2, cx = sc.w / 2, cy = sc.h * .3;
-      const dk = sc.rect(0x000000, 0, sc.bg); sc.fade(0, dk, .5, .15);
+      const rc = p.rc || 1, x = p.x ?? sc.w / 2, y = p.y ?? sc.h / 2;
       const col = [0, 0x2f7bff, 0x22b455, 0xff3030, 0xffc928, 0xffffff][rc];
-      sc.domCam(0, { zoom: 1.05, origin: `${x}px ${y}px`, d: .25 }); sc.domCam(.8, { zoom: 1, d: .3 });
-      sc.speedlines(0, .8, { x, y, color: col, alpha: .55, inner: .12 });
-      sc.sfx(0, 'riser', { d: .45, v: .6 }); sc.sfx(.35, 'impact', { v: .7 }); sc.at(.35, () => sc.shake(.35));
-      if (rc >= 3) { sc.lightning(.3, x + rnd(-60, 60), -20, x, y, { color: rc === 3 ? 0xff3b3b : rc === 4 ? 0xffd23a : 0xd9b3ff, w: 3, d: .3, flicker: 4 }); sc.sfx(.3, 'zap'); }
-      if (rc === 5) { const r = rays(sc, 'raysRb', { x, y, k: 1.6, spin: 1 }); sc.tl.to(r, { alpha: .6, duration: .2 }, .35).to(r, { alpha: 0, duration: .3 }, .75); }
-      sc.ring(.35, x, y, { r: 160, d: .45, color: rc === 5 ? 0xffffff : col, distort: false });
-      sc.logoAssemble(.3, 'reach', { y: cy, mode: rc >= 4 ? 'depth' : 'side', glint: .3, w: Math.min(sc.w * .7, 360) });
-      sc.tl.to(dk, { alpha: 0, duration: .25 }, .75); sc.tl.to({}, { duration: 1.05 }, 0);
+      const dk = sc.rect(0x000000, 0, sc.bg);
+      sc.fade(0, dk, .36, .15);
+      sc.sfx(0, 'heart');
+      if (!FX.opts.reduce) {
+        sc.domCam(0, { zoom: 1.035, origin: `${x}px ${y}px`, d: .25 });
+        sc.domCam(.78, { zoom: 1, d: .27 });
+        sc.ring(.24, x, y, { r: Math.min(145, (p.w || 85)*1.5), d: .5, color: col, distort: false });
+      }
+      if (rc >= 3) sc.sfx(.24, 'impact', { v: .42 });
+      if (window.courtCall) window.courtCall(sc.dom, {rc,y,opposite:p.opposite,ability:p.ability,reduce:FX.opts.reduce,tl:sc.tl,ms:1050});
+      else sc.text(.1, 'リーチ', {y:y<sc.h*.5?68:31});
+      sc.tl.to(dk, { alpha: 0, duration: .25 }, .8);
     }
   };
 

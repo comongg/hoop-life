@@ -87,6 +87,8 @@
     variants: ['crack', 'charge', 'cutin'],
     build(sc, p) {
       const v = p.v || pick(this.variants), cx = sc.w / 2, cy = sc.h * .42, logo = p.logo || 'big_growth';
+      // the cut-in for one skill is the 2.5D play scene of fx/gold-drive.js when its picture is ready (otherwise the cut-in below)
+      if (v === 'cutin' && S.goldDrive?.accepts(p)) return S.goldDrive.build(sc, p);
       const bg = sc.sprite(p.bg || 'bg_final', { cover: 1.15 }, sc.bg); bg.alpha = 0; bg.tint = 0x8a6a30;
       const r = rays(sc, 'raysGold', { y: cy, spin: .25 }); const vg = vig(sc, 0);
       const blk = sc.rect(0x000000, 0, sc.top);
@@ -160,23 +162,27 @@
       const vg = vig(sc, 0);
       if (v === 'prism') {
         // 1) time slows, colour drains (grey veil), single heartbeat; 2) beam from sky; 3) prism explosion, tunnel, logo from depth
-        if (FX.camEl) sc.domCam(0, { filter: 'grayscale(1) brightness(.55)', zoom: 1.03, d: .5, ease: 'power2.out' });
+        // with the clip media/rain-mobile.mp4 (fx/clip.js) under the canvas, the clip carries the ball, the burst, the flash and the light: only the sounds, the shake, the logo, the confetti and the skill line are added here
+        const vid = !!S.clip?.rain(sc);
+        if (FX.camEl && !vid) sc.domCam(0, { filter: 'grayscale(1) brightness(.55)', zoom: 1.03, d: .5, ease: 'power2.out' });
         sc.sfx(0, 'drop'); sc.sfx(.45, 'heart'); sc.sfx(.9, 'silence', { d: .35 });
+        sc.sfx(1.0, 'whoosh', { d: .25, v: .6 });
+        sc.key(1.25);
+        sc.sfx(1.25, 'boom', { v: 1.2 }); sc.sfx(1.27, 'chord', { kind: 'rainbow', d: 2.4 }); sc.at(1.25, () => sc.shake(1.1));
+        if (!vid) {
         sc.tl.to(blk, { alpha: .55, duration: .5 }, 0);
         const beam = sc.sprite('beam', { x: cx, y: -sc.h * .1, blend: 'add', tint: 0xffffff }, sc.fg); beam.scale.set(.2, sc.h * 1.6 / 512); beam.alpha = 0;
         sc.tl.to(beam, { alpha: 1, duration: .1 }, 1.0).to(beam, { y: cy, duration: .25, ease: 'power3.in' }, 1.0).to(beam.scale, { x: 5, duration: .25, ease: 'power2.in' }, 1.0);
-        sc.sfx(1.0, 'whoosh', { d: .25, v: .6 });
-        sc.key(1.25);
         sc.tl.to(beam, { alpha: 0, duration: .5 }, 1.3);
         sc.tl.to(blk, { alpha: 1, duration: .05 }, 1.25); if (FX.camEl) sc.domCam(1.25, { filter: 'none', zoom: 1, d: .3 });
-        sc.sfx(1.25, 'boom', { v: 1.2 }); sc.sfx(1.27, 'chord', { kind: 'rainbow', d: 2.4 });
-        sc.flash(1.25, 0xffffff, 1, .7); sc.at(1.25, () => sc.shake(1.1));
+        sc.flash(1.25, 0xffffff, 1, .7);
         sc.tl.to(tun, { alpha: .8, duration: .2 }, 1.25).to(tun2, { alpha: .35, duration: .2 }, 1.25).to(vg, { alpha: .7, duration: .2 }, 1.25);
         sc.tl.fromTo(tun.scale, { x: .2, y: .2 }, { x: tun.scale.x, y: tun.scale.y, duration: .7, ease: 'expo.out' }, 1.25);
         [0, .09, .18, .27].forEach((d, i) => sc.ring(1.25 + d, cx, cy, { r: 260 + i * 110, d: .9, color: RB[(i * 2) % 7], distort: i === 0, amp: 44, wl: 220 }));
         sc.zoomBlur(1.25, cx, cy, .45, .9);
         sc.pburst(1.25, cx, cy, { n: 160, colors: RB, speed: 1300, life: 1.4, size: .3, gravity: 200 });
         sc.tl.call(() => sc.burst(cx, cy, { n: 40, colors: RB, speed: 600, life: 1.6, tex: 'star', size: .4, gravity: 260 }), null, 1.3);
+        }
         const lg = sc.logoAssemble(1.35, logo, { y: cy, mode: 'depth', glint: .6, hold: 2.5 }); sc.camera(2.0, { zoom: 1.06, rot: .02, d: 2, ease: 'sine.inOut' }); sc.sfx(1.95, 'shimmer');
         sc.emit(1.4, 2.4, 70, ember(sc, RB, { top: true, sp: 240, tex: 'conf', g: 140, wob: 90, life: 2.4 }));
         if (p.sub) sc.text(1.75, p.sub, { cls: 'sub', y: 64, mode: 'type', stagger: .03 });
@@ -250,6 +256,6 @@
     ['pl_dunk', 'img/ui/pl_dunk.webp'], ['pl_shot', 'img/ui/pl_shot.webp'], ['pl_drib', 'img/ui/pl_drib.webp'],
     ['hoop', 'img/hoop.webp'], ['bg_col', 'img/bg_col.jpg'], ['bg_high', 'img/bg_high.jpg'], ['fire', 'img/ui/fire.webp'], ['trophy', 'img/ui/trophy.webp'], ['ball', 'img/ball.webp'], ['star2', 'img/ui/star2.webp'],
     ...'k1 k2 k3 k4 k5 k6'.split(' ').map(n => [n, `img/${n}.jpg`]),
-    ...'rapid big_growth amazing awaken super_awaken true_awaken full_bloom freeze allspin gp_enter comeback reach superstar allstar nat_watch five varsity legend goat pick1 round1 draft_conf miracle buzzer state_champ notyet legend_begin c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list gm'.split(' ').map(n => [n, `img/logo/${n}.webp`]),
+    ...'rapid big_growth amazing awaken super_awaken true_awaken full_bloom freeze allspin gp_enter comeback superstar allstar nat_watch five varsity legend goat pick1 round1 draft_conf miracle buzzer state_champ notyet legend_begin c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list gm'.split(' ').map(n => [n, `img/logo/${n}.webp`]),
   ];
 })();
