@@ -1158,7 +1158,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.5";
+const APP_VER="v1.5.1";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1517,7 +1517,7 @@ const NOTE_AFTER={
 function lifeNote(t,o){if(!NOTE_AFTER[t])return"";const tr=k=>(S.tour||[]).find(x=>x.k===k),hs=tr("高4"),col=tr("大学"),aw=S.awards||[],rv=S.rival,A=[];
   const has=w=>S.path.some(x=>x.includes(w));
   if(t==="PRO PLAYER"&&o>=64)A.push("UBAまであと一歩の選手");
-  if(col){if(/全米制覇/.test(col.r))A.push("大学全米制覇のメンバー");else if(/ファイナルフォー|UCAA 決勝|準優勝/.test(col.r))A.push("ファイナルフォーを経験");else if(/UCAA/.test(col.r))A.push("UCAAの舞台に立った")}
+  if(col){if(/全米制覇/.test(col.r))A.push("大学全米制覇のメンバー");else if(/UCAA 準決勝|UCAA 決勝|準優勝/.test(col.r))A.push("全米ベスト4を経験");else if(/UCAA/.test(col.r))A.push("UCAAの舞台に立った")}
   if(aw.includes("ファイナル4最優秀選手"))A.push("ファイナル4の最優秀選手");
   if(hs){if(/全米制覇/.test(hs.r))A.push("高校全米制覇のメンバー");else if(/全米招待/.test(hs.r))A.push("全米の舞台に立った");else if(/州大会 決勝|州大会 準優勝/.test(hs.r))A.push(t==="HIGH SCHOOL PLAYER"?"州大会決勝まで戦った":"");if(hs.role&&hs.role.includes("強豪")&&hs.role.includes("控え")&&t==="HIGH SCHOOL PLAYER")A.push("強豪校で戦い抜いた控え")}
   if(aw.some(x=>/大会MVP/.test(x)))A.push(aw.includes("高校大会MVP")?"高校大会MVPの実力者":"少年時代の大会MVP");
@@ -1538,7 +1538,7 @@ const TOURS={
   ms:{k:"中3",tag:"中学3年・春",t:"中学最後の大会",R:YOUTH_R,ms:6,mt:"全米大会",msub:"出場決定",ct:"全米制覇",bg:"bg_mid",fb:"bg_final"},
   hs:{k:"高4",tag:"高校4年・3月",t:"最後のシーズン",R:[["地区予選 1回戦",2],["地区予選 決勝",2],["州大会 1回戦",3],["州大会 2回戦",3],["州大会 準々決勝",4],["州大会 準決勝",4],["州大会 決勝",5],["全米招待 準々決勝",5],["全米招待 準決勝",6],["全米招待 決勝",6]],ms:6,mt:"州大会",msub:"制覇",ct:"全米制覇",bg:"bg_high",fb:"bg_high"},
   nba:{k:"UBA",tag:"UBA・プレーオフ",t:"シーズンの結末",R:[["プレーオフ進出",2,"プレーオフ進出ならず"],["プレーオフ 1回戦",3],["カンファレンス準決勝",4],["カンファレンス決勝",5],["UBAファイナル",6,"UBAファイナル 準優勝"]],ms:3,mt:"UBAファイナル",msub:"進出",ct:"UBA優勝",bg:"bg_draft",fb:"bg_final",nba:1},
-  col:{k:"大学",tag:"大学4年・3月",t:"最後の3月",R:[["カンファレンス 準々決勝",2],["カンファレンス 準決勝",2],["カンファレンス 決勝",3],["UCAA 1回戦",3],["UCAA 2回戦",4],["UCAA スウィート16",4],["UCAA エリート8",5],["UCAA ファイナルフォー",6],["UCAA 決勝",6]],ms:6,mt:"ファイナルフォー",msub:"進出",ct:"全米制覇",bg:"bg_col",fb:"bg_col"}};
+  col:{k:"大学",tag:"大学4年・3月",t:"最後の3月",R:[["カンファレンス 準々決勝",2],["カンファレンス 準決勝",2],["カンファレンス 決勝",3],["UCAA 1回戦",3],["UCAA 2回戦",4],["UCAA ベスト16",4],["UCAA ベスト8",5],["UCAA 準決勝",6],["UCAA 決勝",6]],ms:6,mt:"全米ベスト4",msub:"進出",ct:"全米制覇",bg:"bg_col",fb:"bg_col"}};
 /* awards, best first: [label, colour] */
 const AWD=[["シーズンMVP","rb"],["ファイナルMVP","rb"],["UBA優勝","g"],["得点王","g"],["最優秀守備選手","g"],["オールUBA 1st","g"],["オールUBA 2nd","r"],["オールUBA 3rd","r"],["オールスター","r"],["新人王","r"],
   ["大学最優秀選手","g"],["ファイナル4最優秀選手","r"],["大学オールアメリカン","r"],["高校最優秀選手","g"],["高校オールアメリカン","b"],["高校大会MVP","b"],["中学大会MVP","b"],["小学大会MVP","b"]];
@@ -1694,9 +1694,10 @@ const ITEM={b:["ブロンズバッジ","+1",1],s:["シルバーバッジ","+2",2
 function normRec(R){R=R&&typeof R==="object"&&!Array.isArray(R)?R:{};const n=x=>Math.max(0,Math.floor(+x||0));
   return{w:n(R.w),l:n(R.l),st:n(R.st),bst:n(R.bst),top:n(R.top),h:(Array.isArray(R.h)?R.h:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,40),r:n(x.r),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0}))}}
 function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),bt:0,inv:{b:0,s:0,g:0,t:0},eq:{},tk:0};if(!T||typeof T!=="object"||Array.isArray(T))return D;
-  /* v1.4 renamed the leagues to fictional ones (the real NBA and NCAA names are trademarks). Cards saved before keep the old
-     names in their title, path, awards and tournament log, so every text inside a saved card is renamed on load. Nothing is dropped */
-  const LG=v=>typeof v==="string"?v.replace(/NCAA/g,"UCAA").replace(/NBA/g,"UBA"):Array.isArray(v)?v.map(LG):v&&typeof v==="object"?(Object.keys(v).forEach(k=>{v[k]=LG(v[k])}),v):v;
+  /* v1.4 renamed the leagues to fictional ones (the real NBA and NCAA names are trademarks), and v1.5.1 the college rounds
+     (the NCAA round names are marks too). Cards saved before keep the old names in their title, path, awards
+     and tournament log, so every text inside a saved card is renamed on load. Nothing is dropped */
+  const LG=v=>typeof v==="string"?v.replace(/NCAA/g,"UCAA").replace(/NBA/g,"UBA").replace(/ファイナルフォー/g,"準決勝").replace(/スウィート16/g,"ベスト16").replace(/エリート8/g,"ベスト8"):Array.isArray(v)?v.map(LG):v&&typeof v==="object"?(Object.keys(v).forEach(k=>{v[k]=LG(v[k])}),v):v;
   const ok=c=>c&&typeof c==="object"&&!Array.isArray(c)&&typeof c.name==="string"&&c.name!==""&&c.ovr!==""&&c.ovr!==null&&isFinite(+c.ovr);
   const fix=c=>{LG(c);c.ovr=Math.max(0,Math.min(99,Math.round(+c.ovr)));if(!POS[c.pos])c.pos="PG";if(!c.st||typeof c.st!=="object")c.st={};AB.forEach(([k])=>{if(c.st[k]===undefined||!isFinite(+c.st[k]))c.st[k]=c.ovr});
     ["path","tour","awards"].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[]});if(!isFinite(+c.face)||+c.face<1)c.face=1;if(!isFinite(+c.h))c.h=POS[c.pos].h;if(typeof c.title!=="string")c.title="HIGH SCHOOL PLAYER";return c};
