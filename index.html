@@ -411,6 +411,8 @@ body.calm .ov.show>#ovi.ovin{animation-name:ovIn}
 .rvs.gold .rvt{color:#ffe27a}
 .rvq{position:absolute;left:0;right:0;top:66%;text-align:center;font:700 16px "Noto Sans JP",sans-serif;color:#fff;text-shadow:0 2px 4px #000;animation:rvin .3s .75s both;z-index:2}
 .rvs2{position:absolute;left:0;right:0;top:2%;text-align:center;font:700 13px "Noto Sans JP",sans-serif;color:rgba(255,255,255,.75);z-index:2}
+/* v1.6.11: Codex's red-intro under the faces of the red match-up */
+.rvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;pointer-events:none}
 .trw.c2{--c:#4d95ff;--cb:rgba(61,139,255,.2);--cg:rgba(61,139,255,.55)}
 .trw.c3{--c:#34d06a;--cb:rgba(47,194,95,.18);--cg:rgba(47,194,95,.5)}
 .trw.c4{--c:#ff4f4f;--cb:rgba(255,64,64,.2);--cg:rgba(255,64,64,.55)}
@@ -1195,7 +1197,7 @@ window.HL_QA={/* tests: the tournaments */tn:{list:()=>TOURN,field:i=>tnField(i)
   ovrTo(v){if(!S)return 0;AB.forEach(([k])=>{S.st[k]=v});render();return ovr()},
   get audio(){return AC?AC.state:""},audioSleep(){return AC?AC.suspend():null},
   /* the iOS case: sound left "interrupted"; counts the resume() calls that a return to the page and one tap make */
-  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
+  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* reach scene (original drawing) */
@@ -1354,7 +1356,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.10";
+const APP_VER="v1.6.11";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1434,7 +1436,8 @@ function planYear(age,f){
   p.scene=f.sp||f.gase||f.tip||f.ft?true:f.noscene?false:Math.random()<T.scene[cls];
   p.rtype=f.sp?2:f.gase?1:f.ft?0:wpick(T.rtype[cls]);
   p.rcolor=f.gase?3:wpick(T.rcolor[cls]);
-  p.revive=(cls==="big"||cls==="hit")&&(!!f.revive||!!f.tip||Math.random()<(T.revive[cls]||0));
+  /* v1.6.11: the courtside demo (f.ft) picks its outcome: the comeback only when it asks for the tip-in */
+  p.revive=(cls==="big"||cls==="hit")&&(!!f.revive||!!f.tip||(!f.ft&&Math.random()<(T.revive[cls]||0)));
   if(f.revive){p.reach=false;p.scene=false}
   if(bloom){p.reach=false;p.step=0;p.pseudo=0;p.revive=false}
   if(p.freeze){p.step=0;p.pseudo=0;p.swarm=false;p.coach=0;p.panel=0;p.chain=false;p.rtell=-1}
@@ -2085,13 +2088,23 @@ async function rivalIntro(stage){if(!S||!S.rival)return;if(skipping){return}cons
   const d=document.createElement("div");d.className="rin";d.innerHTML=`<div class="rib"></div><i style="background-image:url(${faceUrl(R0.f)})"></i><div class="rit"><small>${esc(stage)}</small>ライバル出現</div><div class="rin2">${esc(R0.name)}</div><div class="riq">「お前が噂の${esc(S.name.split("・")[0])}か。<br>決勝で待ってる」</div>`;
   document.body.appendChild(d);SFX.whoosh();await wait(300);SFX.hit();shake();flash("red",250);buzz([60,40,60]);await wait(600);SFX.kyuin();
   await new Promise(r=>{let done=false;const go=()=>{if(done)return;done=true;r()};d.addEventListener("pointerdown",go);setTimeout(go,2600)});d.classList.add("out");await wait(260);d.remove()}
-async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R0=S.rival,first=!R0.w&&!R0.l,v=RIVV[wpick(win?[15,35,50]:[55,35,10])];
+/* v1.6.11: Codex's red-intro (演出改善提案/courtside/red-intro.mp4, 1.233 s; the ball meets the floor at 0.50 s) plays under the faces of
+   the red match-up (宿命の対決), and the hit moves to the floor contact; the screen keeps its length. Only the ball and the red rings are
+   used: from 0.67 s the clip shows a third player behind the rival and the player, so media/red-intro-ball.mp4 is its first 20 frames
+   (to 0.63 s; cut from the file, as Codex advised, so that a slow phone cannot show the player), and it fades when it ends. The clip is loaded once a rival
+   exists, when a tournament starts (rvPrep), and the RIVV draw is not made early for it. If it has not loaded, its first muted play
+   was refused, or the player asked for less motion or short effects, the old red screen plays. */
+let rvClip=null,qaRvv=null;
+function rvPrep(){if(rvClip||!S||!S.rival||!fxOn()||!FX.scenes?.clip?.make||FX.opts.reduce||FX.opts.short)return;rvClip=FX.scenes.clip.make("media/red-intro-ball.mp4","rvs");rvClip.load()}
+async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R0=S.rival,first=!R0.w&&!R0.l,v=RIVV[qaRvv??wpick(win?[15,35,50]:[55,35,10])];
+  const vid=v[0]==="red"&&rvClip&&rvClip.ok&&!rvClip.bad&&!FX.opts.reduce&&!FX.opts.short?rvClip.v:null;
   const d=document.createElement("div");d.className="rvs "+v[0];d.innerHTML=`<div class="rvl"><i style="background-image:url(${faceUrl(R0.f)})"></i><b>${esc(R0.name)}</b></div><div class="rvr"><i style="background-image:url(${faceUrl(S.face)})"></i><b>${esc(S.name)}</b></div><div class="rvx">VS</div><div class="rvt"><small>ライバル${first?"":"・通算"+R0.w+"勝"+R0.l+"敗"}</small>${v[1]}</div><div class="rvq">${first?`「お前が噂の${esc(S.name.split("・")[0])}か」`:pick(v[2])}</div><div class="rvs2">${esc(stage)}・${esc(round)}</div>`;
-  document.body.appendChild(d);SFX.whoosh();buzz([30,40,30]);await wait(380);SFX.hit();if(v[0]!=="blue")shake();if(v[0]==="gold"){SFX.kyuin();flash("gold",300)}else if(v[0]==="red")flash("red",200);
-  await wait(v[0]==="gold"?1900:1500);d.classList.add("out");await wait(260);d.remove()}
+  if(vid){vid.className="rvv";vid.style.transition="";vid.style.opacity="1";vid.pause();try{vid.currentTime=0}catch(e){}d.prepend(vid)}
+  document.body.appendChild(d);if(vid){const pr=vid.play();if(pr)pr.catch(()=>vid.remove());vid.onended=()=>{vid.style.transition="opacity .22s";vid.style.opacity="0"}}SFX.whoosh();buzz([30,40,30]);await wait(vid?500:380);SFX.hit();if(v[0]!=="blue")shake();if(v[0]==="gold"){SFX.kyuin();flash("gold",300)}else if(v[0]==="red")flash("red",200);
+  await wait(v[0]==="gold"?1900:vid?1380:1500);d.classList.add("out");await wait(260);if(vid)vid.pause();d.remove()}
 async function tourEvent(key,o){
   o=o||{};hold();if(S&&!S.rival&&!o.demo&&S.rivalAt===key){makeRival();await rivalIntro(TOURS[key].t)}
-  if(S&&!S.rival&&o.demo&&o.rival){makeRival();await rivalIntro(TOURS[key].t)}unskip();const T=TOURS[key],N=T.R.length,z=zOf(),elite=envOf()==="elite",nr=T.nba?NBAROLE(ovr()):null,st=nr?nr[1]>=15:roleOf();
+  if(S&&!S.rival&&o.demo&&o.rival){makeRival();await rivalIntro(TOURS[key].t)}unskip();rvPrep();const T=TOURS[key],N=T.R.length,z=zOf(),elite=envOf()==="elite",nr=T.nba?NBAROLE(ovr()):null,st=nr?nr[1]>=15:roleOf();
   let w=0;if(o.wins!=null)w=o.wins;else{const team=nr?(ovr()-NBA_TEAM0)/5+gauss()*.8:1.15*2.6*Math.tanh(z/2.6)+(elite?.5:0)+gauss()*.55;/* one player alone cannot carry a team: the strength levels off at the top */for(let i=0;i<N;i++){if(Math.random()<1/(1+Math.exp(-(team+1-.42*i))))w++;else break}}
   const meet=!S.rival?-1:w>=N?N-1:(w>=Math.min(T.ms,N-2)||Math.random()<.35)?w:-1;
   const champ=w>=N,games=w+(champ?0:1),ppg=nr?Math.max(1.5,nr[1]+(ovr()-74)*.35+gauss()*1.5):Math.max(1.5,(7+4.2*z)*(st?1:.42)+gauss()*1.5),pr=POSR[S.pos];
