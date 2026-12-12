@@ -54,6 +54,8 @@
     ids: IDS,
     load,
     kept: () => pics.size,
+    /* the decoded picture of id, or null (fx/coach-chain.js draws it on its canvas) */
+    pic: id => { const e = pics.get(id); return e && e.ok ? e.im : null; },
     /* the game calls this when it has picked the coach of a tell: the picture is decoded then, for at most ms */
     ready(id, ms, line) { if (!cq || !LINES[line] || !IDS.includes(id)) return Promise.resolve(false); return Promise.race([load(id), new Promise(r => setTimeout(() => r(false), ms))]); },
     /* the panel is used when the level is 1..5, the coach has a picture that is already decoded and the line is one of the 9 */

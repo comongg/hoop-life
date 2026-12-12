@@ -1315,7 +1315,7 @@ const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
 const fxOn=()=>!!(window.FX&&FX.ok&&FX.ready);
 function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flash);document.body.classList.toggle("calm",!!FXO.calm);if(!window.FX)return;FX.opts.flashSafe=!!FXO.flash;FX.opts.reduce=!!FXO.calm||RM;FX.opts.short=!!FXO.short;FX.opts.mute=muted;if(muted&&FX.A&&FX.A.stopBgm)FX.A.stopBgm(.2)}
-function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=8"],["fx/scenes2.js?v=15"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=3"],["fx/coach-panel.js?v=4"],["fx/clip.js?v=4"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
+function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=8"],["fx/scenes2.js?v=15"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=3"],["fx/coach-panel.js?v=5"],["fx/coach-chain.js?v=1"],["fx/clip.js?v=4"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
 async function fxBoot(){try{FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
@@ -1349,7 +1349,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.7";
+const APP_VER="v1.6.8";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1596,7 +1596,13 @@ async function playYear(p,fast){
     unskip();if(p.swarm)await swarmFx();
     unskip();if(p.rtell>=0)await rivalTell(p.rtell);
     unskip();if(p.panel)await panelFx(p.panel,p.top);
-    unskip();    if(p.chain&&p.coach>=2){const ls=[];for(let l=Math.max(1,p.coach-2);l<=p.coach;l++)ls.push(l);await stamp("連続予告","hot",650);const used=[];for(const l of ls){let id,g=0;do id=pickStaff(l);while((used.includes(id)||(used.length&&STAFF[id]<=STAFF[used[used.length-1]]))&&g++<40);used.push(id);unskip();await coachFx(l,id)}}
+    unskip();    if(p.chain&&p.coach>=2){const ls=[];for(let l=Math.max(1,p.coach-2);l<=p.coach;l++)ls.push(l);const used=[];for(const l of ls){let id,g=0;do id=pickStaff(l);while((used.includes(id)||(used.length&&STAFF[id]<=STAFF[used[used.length-1]]))&&g++<40);used.push(id)}
+      /* v1.6.8 (owner's choice): a chain shows 2 coaches in 7 and 3 in 3 (the last of the people picked as above, so the final colour stays p.coach);
+         Codex's chain-count cut-in (fx/coach-chain.js) when every picture is decoded, else the old stamp and one coach after another */
+      const n=ls.length>=3&&crypto.getRandomValues(new Uint32Array(1))[0]<.3*2**32?3:2,sl=ls.slice(-n),si=used.slice(-n);unskip();
+      /* the count draws from crypto, not the game's Math.random; the lines are picked for all the people in order as before (Codex's README) */
+      if(!skipping){const lns=ls.map(l=>pick(LLOGO[l])).slice(-n),staff=sl.map((l,k)=>({id:si[k],lv:l,line:lns[k]}));if(fxOn()&&!fast&&FX.scenes.chain&&FX.scenes.coachPanel?.load&&(await Promise.race([Promise.all(si.map(id=>FX.scenes.coachPanel.load(id))),wait(350).then(()=>[])])).length===n&&FX.scenes.chain.accepts({staff})){buzz(sl[n-1]>=3?40:0);await fx("chain",{staff})}
+      else{await stamp("連続予告","hot",650);for(let k=0;k<n;k++){unskip();await coachFx(sl[k],si[k],"@"+staff[k].line)}}}}
     else await coachFx(p.coach);
     unskip();if(p.step)await stepUp(p.step);
     for(let k=0;k<p.pseudo;k++){unskip();await pseudoFx(k+2)}
