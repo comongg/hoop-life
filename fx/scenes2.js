@@ -142,10 +142,14 @@
       const tiles = p.tiles || Array.from({ length: 8 }, (_, i) => ({ x: sc.w * (.14 + .24 * (i % 4)), y: sc.h * (i < 4 ? .42 : .62) }));
       tiles.forEach((t, i) => { const tt = .08 * i; sc.pillar(tt, t.x, { y: t.y, w: 90, color: RB[i % 7], d: .9 }); sc.sfx(tt, 'tick'); sc.pburst(tt, t.x, t.y, { n: 16, colors: [RB[i % 7], 0xffffff], speed: 360, life: .7, tex: 'star', size: .2, gravity: 250 }); });
       sc.key(.75);
-      const r = rays(sc, 'raysRb', { y: cy, spin: .4, k: 2.3 }); sc.tl.to(r, { alpha: .6, duration: .3 }, .75).to(vg, { alpha: .7, duration: .3 }, .75);
+      // from the flash, the clip media/full-bloom.mp4 (fx/clip.js, by Codex) lies under the canvas when it is ready: it carries the light rays and
+      // the confetti, so they are not drawn here, and the dark cover lifts so the clip shows; the pillars, the flash, the logo and the line stay
+      const vid = !!S.clip?.bloom(sc);
+      if (vid) sc.tl.to(dk, { alpha: 0, duration: .12 }, .75);
+      else { const r = rays(sc, 'raysRb', { y: cy, spin: .4, k: 2.3 }); sc.tl.to(r, { alpha: .6, duration: .3 }, .75).to(vg, { alpha: .7, duration: .3 }, .75); }
       sc.sfx(.75, 'boom'); sc.sfx(.78, 'chord', { kind: 'gold', d: 2 }); sc.flash(.75, 0xfff2c0, .7, .4); sc.at(.75, () => sc.shake(.6));
       sc.logoAssemble(.8, p.logo || 'full_bloom', { y: cy, mode: 'merge', glint: .5, hold: 1.6 });
-      sc.emit(.8, 2.2, 90, ember(sc, RB, { top: true, sp: 200, tex: 'conf', g: 110, wob: 110, life: 2.6 }));
+      if (!vid) sc.emit(.8, 2.2, 90, ember(sc, RB, { top: true, sp: 200, tex: 'conf', g: 110, wob: 110, life: 2.6 }));
       subText(sc, 1.2, p.sub, { y: 52 }); sc.tl.to({}, { duration: 3.1 }, 0);
     }
   };
@@ -186,6 +190,15 @@
         lineAt(.65, 'merge'); sc.tl.to([dk, r], { alpha: 0, duration: .25 }, 1.75); sc.tl.to({}, { duration: 2.05 }, 0); return;
       }
       // lv5 rainbow: time stops (grey), a tall portrait band opens vertically, rainbow rim, "legend begins"
+      if (S.coachPanel?.accepts(p)) { // with the arena picture (fx/coach-panel.js): the same time stop, then the picture opens; the rainbow only on its rim
+        if (FX.camEl) sc.domCam(0, { filter: 'grayscale(1) brightness(.5)', d: .2 });
+        const dk = sc.rect(0x000000, 0, sc.bg); sc.fade(0, dk, .6, .2); sc.sfx(0, 'silence', { d: .5 }); sc.sfx(.05, 'tick'); sc.sfx(.45, 'heart');
+        sc.key(.7);
+        S.coachPanel.legend(sc, .7, 1.6, p);
+        if (FX.camEl) sc.domCam(.7, { filter: 'none', d: .3 });
+        sc.sfx(.7, 'boom'); sc.sfx(.72, 'chord', { kind: 'rainbow', d: 1.8 }); sc.flash(.7, 0xffffff, .9, .45); sc.at(.7, () => sc.shake(.8));
+        sc.tl.to(dk, { alpha: 0, duration: .3 }, 2.35); sc.tl.to({}, { duration: 2.65 }, 0); return;
+      }
       if (FX.camEl) sc.domCam(0, { filter: 'grayscale(1) brightness(.5)', d: .2 });
       const dk = sc.rect(0x000000, 0, sc.bg); sc.fade(0, dk, .6, .2); sc.sfx(0, 'silence', { d: .5 }); sc.sfx(.05, 'tick'); sc.sfx(.45, 'heart');
       const col = new P.Container(); sc.mid.addChild(col); col.position.set(cx, cy);
