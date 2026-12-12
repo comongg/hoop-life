@@ -29,7 +29,8 @@
 `;
   document.head.append(style);
   const labels = {rapid:'急成長',big_growth:'大成長',amazing:'驚異の成長'};
-  const plays = {ドリブル:'pl_drib',シュート:'pl_shot',決定力:'pl_dunk',パス:'pl_pas',守備:'pl_def',リバウンド:'pl_reb',身体能力:'pl_ath',IQ:'pl_iq'};
+  /* the play matches the skill (owner's choice, 2026-12-12): 3P = シュート, board layup = 決定力, dunk = 身体能力 */
+  const plays = {ドリブル:'pl_drib',シュート:'pl_shot',決定力:'pl_layup',パス:'pl_pas',守備:'pl_def',リバウンド:'pl_reb',身体能力:'pl_dunk',IQ:'pl_iq'};
   function parse(p) {
     const m = /^金\s+([^\s]+) \+(\d{1,2})$/.exec((p.sub || '').trim());
     return m && Object.hasOwn(plays,m[1]) && Object.hasOwn(labels,p.logo)

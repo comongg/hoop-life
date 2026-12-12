@@ -163,7 +163,11 @@
       if (v === 'prism') {
         // 1) time slows, colour drains (grey veil), single heartbeat; 2) beam from sky; 3) prism explosion, tunnel, logo from depth
         // with the clip media/rain-mobile.mp4 (fx/clip.js) under the canvas, the clip carries the ball, the burst, the flash and the light: only the sounds, the shake, the logo, the confetti and the skill line are added here
-        const vid = !!S.clip?.rain(sc);
+        /* if play() is refused after all, a dark cover and the rainbow tunnel come back so the logo and the line stay readable */
+        const vid = !!S.clip?.rain(sc, t => {
+          t += .02; sc.tl.to(blk, { alpha: .85, duration: .15 }, t);
+          sc.tl.to(tun, { alpha: .8, duration: .2 }, t).to(tun2, { alpha: .35, duration: .2 }, t).to(vg, { alpha: .7, duration: .2 }, t);
+        });
         if (FX.camEl && !vid) sc.domCam(0, { filter: 'grayscale(1) brightness(.55)', zoom: 1.03, d: .5, ease: 'power2.out' });
         sc.sfx(0, 'drop'); sc.sfx(.45, 'heart'); sc.sfx(.9, 'silence', { d: .35 });
         sc.sfx(1.0, 'whoosh', { d: .25, v: .6 });
@@ -253,7 +257,7 @@
   /* image list needed by these scenes (keys -> paths relative to page) */
   FX.sceneImages = [
     ['bg_final', 'img/bg_final.jpg'], ['bg_zone', 'img/bg_zone.jpg'], ['bg_card', 'img/bg_card.jpg'], ['bg_draft', 'img/bg_draft.jpg'],
-    ['pl_dunk', 'img/ui/pl_dunk.webp'], ['pl_shot', 'img/ui/pl_shot.webp'], ['pl_drib', 'img/ui/pl_drib.webp'],
+    ['pl_dunk', 'img/ui/pl_dunk.webp'], ['pl_shot', 'img/ui/pl_shot.webp'], ['pl_drib', 'img/ui/pl_drib.webp'], ['pl_layup', 'img/ui/pl_layup.webp'],
     ['hoop', 'img/hoop.webp'], ['bg_col', 'img/bg_col.jpg'], ['bg_high', 'img/bg_high.jpg'], ['fire', 'img/ui/fire.webp'], ['trophy', 'img/ui/trophy.webp'], ['ball', 'img/ball.webp'], ['star2', 'img/ui/star2.webp'],
     ...'k1 k2 k3 k4 k5 k6'.split(' ').map(n => [n, `img/${n}.jpg`]),
     ...'rapid big_growth amazing awaken super_awaken true_awaken full_bloom freeze allspin gp_enter comeback superstar allstar nat_watch five varsity legend goat pick1 round1 draft_conf miracle buzzer state_champ notyet legend_begin c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list gm'.split(' ').map(n => [n, `img/logo/${n}.webp`]),

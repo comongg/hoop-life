@@ -144,7 +144,12 @@
       sc.key(.75);
       // from the flash, the clip media/full-bloom.mp4 (fx/clip.js, by Codex) lies under the canvas when it is ready: it carries the light rays and
       // the confetti, so they are not drawn here, and the dark cover lifts so the clip shows; the pillars, the flash, the logo and the line stay
-      const vid = !!S.clip?.bloom(sc);
+      /* if play() is refused after all, the dark cover comes back and the rays and the confetti start from then */
+      const vid = !!S.clip?.bloom(sc, t => {
+        t += .02; sc.tl.to(dk, { alpha: .55, duration: .15 }, t);
+        const r = rays(sc, 'raysRb', { y: cy, spin: .4, k: 2.3 }); sc.tl.to(r, { alpha: .6, duration: .3 }, t).to(vg, { alpha: .7, duration: .3 }, t);
+        sc.emit(t, Math.max(.3, 3 - t), 90, ember(sc, RB, { top: true, sp: 200, tex: 'conf', g: 110, wob: 110, life: 2.6 }));
+      });
       if (vid) sc.tl.to(dk, { alpha: 0, duration: .12 }, .75);
       else { const r = rays(sc, 'raysRb', { y: cy, spin: .4, k: 2.3 }); sc.tl.to(r, { alpha: .6, duration: .3 }, .75).to(vg, { alpha: .7, duration: .3 }, .75); }
       sc.sfx(.75, 'boom'); sc.sfx(.78, 'chord', { kind: 'gold', d: 2 }); sc.flash(.75, 0xfff2c0, .7, .4); sc.at(.75, () => sc.shake(.6));
