@@ -4,7 +4,7 @@
    Register after scenes2.js. */
 (() => {
   const S = FX.scenes;
-  const IDS = ['c1', 'c2', 'c3', 'c6', 'c13', 'c15', 'c18', 'c20', 'c25', 'c26', 'c28', 'c30', 'c38', 'c39', 'c49', 'c50', 'c53', 'c54', 'c55', 'c57', 'c60', 'k2', 'k3', 'k4', 'k5', 'k6'];
+  const IDS = ['c1', 'c2', 'c3', 'c6', 'c13', 'c14', 'c15', 'c18', 'c20', 'c25', 'c26', 'c28', 'c30', 'c38', 'c39', 'c49', 'c50', 'c53', 'c54', 'c55', 'c57', 'c60', 'k2', 'k3', 'k4', 'k5', 'k6'];
   /* the same words as the line pictures of img/logo/ that the band used: a short lead and the main words */
   const LINES = { c_notbad: ['悪く', 'ないな'], c_keep: ['その', '調子だ'], c_good: ['いい', '動きだ'], c_changed: ['少し', '変わったな'],
     c_grab: ['何か', '掴んだか？'], c_more: ['もっと', 'いけるぞ'], c_now: ['ここからが', '勝負だ'], c_believe: ['自分を', '信じろ'] };
