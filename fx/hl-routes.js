@@ -1,7 +1,7 @@
 ﻿window.HOOPRoutes=function(FX){
  if(FX.__routes||!window.Encore||!window.Spotlight)return;
  const titles={'UBA優勝':'uba','全米大会':'qualify','州大会':'state_champ','全米ベスト4':'four','UBAファイナル':'ubaFinal'};
- const direct=['goat','legend','freeze','gekiatsu'];
+ const direct=['goat','legend','freeze','gekiatsu','allspin']; /* v1.6.14: allspin (全開花確定) too */
 
  const routes=[...direct,...Object.values(titles),'superstar','allstar'];
  FX.__routes=Promise.all([Spotlight.load('mvp','img/spotlight/'),...routes.map(k=>Encore.load(k,'img/encore/'))]);

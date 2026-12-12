@@ -1221,7 +1221,7 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/hl-multi.js?v=1"></script>
 <script src="fx/hl-encore.js?v=1"></script>
 <script src="fx/hl-live.js?v=1"></script>
-<script src="fx/hl-routes.js?v=1"></script>
+<script src="fx/hl-routes.js?v=2"></script>
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
@@ -1294,7 +1294,7 @@ window.HL_QA={/* tests: the tournaments */tn:{list:()=>TOURN,field:i=>tnField(i)
   ovrTo(v){if(!S)return 0;AB.forEach(([k])=>{S.st[k]=v});render();return ovr()},
   get audio(){return AC?AC.state:""},audioSleep(){return AC?AC.suspend():null},
   /* the iOS case: sound left "interrupted"; counts the resume() calls that a return to the page and one tap make */
-  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),stamp:(t,c,ms,sub)=>stamp(t,c,ms,sub),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
+  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),stamp:(t,c,ms,sub)=>stamp(t,c,ms,sub),swarm:()=>swarmFx(),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* reach scene (original drawing) */
@@ -1477,7 +1477,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.13";
+const APP_VER="v1.6.14";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1611,6 +1611,8 @@ function stopTile(i,x){showTile(i,x);apply(i,x)}
 /* pachinko-style effects */
 async function holdChange(to){const sh=$("#sh");await wait(250);SFX.kyuin();flash("white",220);buzz(30);sh.className="sh";void sh.offsetWidth;sh.style.background=HB(to);sh.className="sh on";const tz=[,,"growth_sign","something","talent_glimpse","awaken_sign"][to];if(tz)await stamp("@"+tz,"",700);else await wait(650)}
 async function swarmFx(){if(skipping)return;
+  /* v1.6.14: Codex's encore 速攻 picture in place of the running players, whenever it is loaded */
+  {const e=extraScene(window.Encore,'fast',{sub:'チャンスの合図'});if(e){await e;return}}
   const box=document.createElement("div");box.className="swr";box.innerHTML=`<div class="swl"></div><div class="swt">速攻！<small>チャンスの合図</small></div>`;document.body.appendChild(box);
   const rows=[20,36,52,68];let k=rnd(0,9);
   for(let w=0;w<3;w++)rows.forEach((y,ri)=>{const e=document.createElement("div");e.className="swb";const sz=104+ri*16;e.style.top=(y+Math.random()*4)+"vh";e.style.height=sz+"px";e.style.width=(sz*.75)+"px";e.style.zIndex=34+ri;e.style.animationDelay=(w*.2+ri*.05+Math.random()*.06).toFixed(2)+"s";e.style.setProperty("--x",`calc(${([16,50,84][w]+(ri%2?7:-7)+Math.random()*4).toFixed(1)}vw - ${Math.round(sz*.375)}px)`);e.style.backgroundImage=`url(img/ui/dr${(k++)%10}.webp)`;box.appendChild(e)});
