@@ -36,7 +36,7 @@ button:focus-visible{outline:2px solid #6cf}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" integrity="sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js" integrity="sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js" integrity="sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="fx/fxengine.js?v=7"></script>
+<script src="fx/fxengine.js?v=9"></script>
 <script src="fx/fxaudio.js?v=8"></script>
 <script src="fx/scenes.js?v=4"></script>
 <script src="fx/scenes2.js?v=9"></script>
@@ -60,7 +60,7 @@ const CAT=[
  ["激アツ役物",[["落下","gekiatsu",{v:"drop"}],["炎","gekiatsu",{v:"burn"}]]],
  ["リーチ・PUSH",[["リーチ青","reach",{rc:1,tile:5}],["リーチ赤","reach",{rc:3,tile:5}],["リーチ金","reach",{rc:4,tile:5}],["リーチ虹","reach",{rc:5,tile:5}],["PUSH 3","push",{lv:3}],["PUSH 4","push",{lv:4}],["PUSH 5","push",{lv:5}]]],
  ["復活",[["黒画面から点灯","revive",{v:"slit",tile:6,sub:"虹 身体能力 +18"}],["巻き戻し","revive",{v:"rewind",tile:6,sub:"虹 身体能力 +18"}]]],
- ["高校・大学・ドラフト",[["Varsity","gold",{v:"cutin",logo:"varsity",sub:"2年生から代表チーム入り",cut:"pl_shot"}],["5-STAR","gold",{v:"charge",logo:"five",sub:"全米トップクラスの逸材"}],["ドラフト1位","draft",{pick:1,name:"アイザイア・ブルックス",team:"ニューヨーク・ナイツ"}],["ドラフト1巡目","draft",{pick:14,logo:"round1",name:"アイザイア・ブルックス",team:"14位 シアトル・レインズ"}]]],
+ ["高校・大学・ドラフト",[["1軍入り","gold",{v:"cutin",logo:"varsity",sub:"2年生で1軍入り",cut:"pl_shot"}],["5-STAR","gold",{v:"charge",logo:"five",sub:"全米トップクラスの逸材"}],["ドラフト1位","draft",{pick:1,name:"アイザイア・ブルックス",team:"ニューヨーク・ナイツ"}],["ドラフト1巡目","draft",{pick:14,logo:"round1",name:"アイザイア・ブルックス",team:"14位 シアトル・レインズ"}]]],
  ["選手カード",[["公開・通常","reveal",{hint:0,pos:"PG",posName:"ポイントガード",posDesc:"ゲームを作る司令塔",ovr:68,st:[["決定力",72],["シュート",81],["ドリブル",88],["パス",90],["守備",64],["リバウンド",52],["身体能力",77],["IQ",86]]}],["公開・青","reveal",{hint:1,pos:"SG",posName:"シューティングガード",posDesc:"外から決める点取り屋",ovr:79,st:[["決定力",72],["シュート",81],["ドリブル",88],["パス",90],["守備",64],["リバウンド",52],["身体能力",77],["IQ",86]]}],["公開・金","reveal",{hint:3,pos:"C",posName:"センター",posDesc:"ゴール下の主",ovr:88,st:[["決定力",72],["シュート",81],["ドリブル",88],["パス",90],["守備",64],["リバウンド",52],["身体能力",77],["IQ",86]]}],["公開・虹","reveal",{hint:4,pos:"SF",posName:"スモールフォワード",posDesc:"攻守に万能なウイング",ovr:96,st:[["決定力",72],["シュート",81],["ドリブル",88],["パス",90],["守備",64],["リバウンド",52],["身体能力",77],["IQ",86]]}],["LEGEND","legend",{sub:"殿堂入り級のキャリア"}],["GOAT","goat",{sub:"史上最高クラスの選手が誕生"}]]],
 ];
 let last=null,loop=false;

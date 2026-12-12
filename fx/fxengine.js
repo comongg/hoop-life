@@ -274,7 +274,7 @@
     const def = FX.scenes[name]; if (!def) { console.warn('no scene', name); return; }
     if (!FX.ok) { if (def.fallback) await def.fallback(params); return; }
     if (main && FX.cur) FX.cur.tl.progress(1);
-    const sc = new Scene(params); if (main) FX.cur = sc; layerOn(1);
+    layerOn(1); FX.fit(); const sc = new Scene(params); if (main) FX.cur = sc;
     try { await def.build(sc, params); } catch (e) { console.error(e); }
     { const D = sc.tl.duration(); if (D > 1.2 && !params.noOutro) { const od = Math.min(.35, D * .12); sc.tl.to(sc.root, { alpha: 0, duration: od, ease: 'power1.in' }, D - od).to(sc.dom, { opacity: 0, duration: od, ease: 'power1.in' }, D - od); } }
     let keyDone = false; const onKey = () => { if (!keyDone) { keyDone = true; params.onKey && params.onKey(); } };
@@ -317,11 +317,20 @@
     }
     rt.destroy(true);
   };
+  /* the stage must be as large as the page. resizeTo: window measures innerWidth and innerHeight, and on an iPhone those shrink while the page
+     is zoomed; a stage measured then stayed small (an effect filled only the top-left two thirds of the screen). So every scene first
+     fits the stage to the effect layer, which always covers the page */
+  FX.fit = function () {
+    if (!FX.app || !FX.app.renderer || !FX.layer) return false; const w = FX.layer.clientWidth, h = FX.layer.clientHeight, s = FX.app.screen;
+    if (!w || !h || (Math.abs(s.width - w) < 1 && Math.abs(s.height - h) < 1)) return false; FX.app.renderer.resize(w, h); return true;
+  };
   FX.loadImages = async function (list) { await Promise.all(list.map(async ([k, url]) => { if (FX.img[k]) return; try { FX.img[k] = await P.Assets.load(FX.opts.base + url); } catch (e) { console.warn('img', url); } })); };
   FX.init = async function (opts = {}) {
     Object.assign(FX.opts, opts);
     FX.layer = document.createElement('div'); FX.layer.id = 'fxlayer'; document.body.appendChild(FX.layer);
-    const st = document.createElement('style'); st.textContent = `#fxlayer{position:fixed;inset:0;z-index:${opts.z || 80};pointer-events:none;display:none}#fxlayer.on{display:block}#fxlayer canvas{position:absolute;inset:0;width:100%;height:100%}
+    // PixiJS puts touch-action: none on its canvas; the layer takes no taps (pointer-events: none), and the page asks every element for
+    // manipulation (no zoom on a fast second tap), so the canvas says the same
+    const st = document.createElement('style'); st.textContent = `#fxlayer{position:fixed;inset:0;z-index:${opts.z || 80};pointer-events:none;display:none}#fxlayer.on{display:block}#fxlayer canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation!important}
 .fxdom{position:absolute;inset:0;overflow:hidden}.fxt{position:absolute;white-space:nowrap;font:900 1em/1 "Noto Sans JP",sans-serif;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:.06em #1a0b00;paint-order:stroke fill;text-shadow:0 .06em 0 #000,0 0 .25em rgba(0,0,0,.6)}.fxt i{display:inline-block;font-style:normal}
 .fxt.gold{background:linear-gradient(180deg,#fffbe0 0,#ffe27a 30%,#e0a000 55%,#fff1a8 70%,#b97a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.05em #3a2200;filter:drop-shadow(0 .05em 0 #000) drop-shadow(0 0 .2em rgba(255,190,40,.7))}
 .fxt.gold i{background:inherit;-webkit-background-clip:text;background-clip:text}
@@ -337,6 +346,9 @@
       await FX.app.init({ backgroundAlpha: 0, resizeTo: window, antialias: false, resolution: Math.min(window.devicePixelRatio || 1, opts.maxDpr || 2), autoDensity: true, preference: 'webgl', powerPreference: 'high-performance',
         // keep effect textures on the GPU for the whole session (about 42 MB). With the 60 s default every big effect re-uploaded its images and froze for 200-400 ms
         gcActive: true, gcMaxUnusedTime: 1200000, gcFrequency: 120000 });
+      /* PixiJS measures the stage again on every window resize, from innerWidth and innerHeight, which a zoomed iPhone gives small: a resize
+         in the middle of an effect shrank it again. After each of its measurements the stage is fitted to the effect layer once more */
+      { const pixiResize = FX.app.resize; FX.app.resize = function () { pixiResize.call(this); FX.fit(); }; }
       FX.layer.appendChild(FX.app.canvas); makeTextures(); FX.filters = P.filters || null;
       FX.app.ticker.add(t => stepParts(t.deltaMS / 1000 * G.globalTimeline.timeScale() * (FX.cur ? (FX.timeK || 1) : 1)));
       FX.ok = true;
