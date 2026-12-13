@@ -177,10 +177,11 @@ function attach(sc,k,p={}){
  if(!Object.hasOwn(scenes,k)||!imgs[file(k)])return false;
  if(scenes[k][3]==='multi'&&(!p.items?.length||p.items.length>8))return false;
  const c=document.createElement('canvas'),{key,duration}=timing(k,p),x={t:0};
- c.width=540;c.height=960;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#030614';
+ c.width=540;c.height=960;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:'+(root.HLBackdrop?'transparent':'#030614');
+ const bd=root.HLBackdrop?.(sc.dom,c); /* v1.6.22: the bars of an iPad or iPhone screen show this picture blurred */
  const still=p.still||root.FX?.opts?.calm||root.FX?.opts?.flashSafe; /* v1.6.20: the game's own settings, not the device's reduce motion */
- const paint=()=>draw(c,k,x.t,p);
- if(still)draw(c,k,duration-.05,{...p,still:true});else paint();
+ const paint=()=>{draw(c,k,x.t,p);bd?.()};
+ if(still){draw(c,k,duration-.05,{...p,still:true});bd?.(true)}else paint();
  sc.dom.appendChild(c);sc.key(still?0:key);
  for(const [t,a,o] of cues(k,p)){if(still&&(a==='riser'||a==='silence'||a==='heart'))continue;sc.sfx(still?Math.max(0,t-key):t,a,o||{})} /* v1.6.20: a still keeps the sound, from its impact */
  sc.tl.to(x,{t:duration,duration:still?min(1.8,duration):duration,ease:'none',onUpdate:still?undefined:paint},0);return true

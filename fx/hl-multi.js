@@ -26,7 +26,8 @@
     return q.sort((a, b) => a[0] - b[0]);
   }
   const pair = typeof Image==='function' && typeof document!=='undefined' ? new Image() : null;
-  if(pair) pair.src = 'img/encore/gold-pair.webp';
+  /* v1.6.22 (Codex's advice): 768 px in place of 1254 px (it is drawn at most 659 px wide), fetched at low priority so the start of the game comes first */
+  if(pair){ pair.fetchPriority='low'; pair.src = 'img/encore/gold-pair.webp?v=2'; }
   function pairReveal(g,items,d,still){
     const t=still?2:d, kick=t<0?0:Math.exp(-8*t);
     const grad=(y,h,colors)=>{

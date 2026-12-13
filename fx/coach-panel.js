@@ -9,7 +9,10 @@
   /* the same words as the line pictures of img/logo/ that the band used: a short lead and the main words */
   const LINES = { s_contact:['すぐに','連絡を取れ！'],s_scholar:['奨学金を','用意しろ'],s_rival:['他の大学に','取られるな'],s_real:['この才能は','本物だ'],s_interest:['興味深い','選手だ'],s_raise:['評価を','引き上げろ'],s_watch:['もう少し','見てみよう'],s_list:['リストに','加えておけ'],c_notbad: ['悪く', 'ないな'], c_keep: ['その', '調子だ'], c_good: ['いい', '動きだ'], c_changed: ['少し', '変わったな'],
     c_grab: ['何か', '掴んだか？'], c_more: ['もっと', 'いけるぞ'], c_now: ['ここからが', '勝負だ'], c_believe: ['自分を', '信じろ'],
-    legend_begin: ['伝説の', '始まり'] };
+    legend_begin: ['伝説の', '始まり'],
+    /* v1.6.22: the owner's other line pictures */
+    c_basics: ['基礎を', '忘れるな'], c_focus: ['集中', 'しろ！'], c_notyet: ['まだ', 'まだだ'], c_endured: ['よく', '耐えたな'],
+    s_who: ['あの選手は', '誰だ？'], s_name: ['名前を', '調べてくれ'], s_data: ['データを', '見せてくれ'], s_rank: ['全米ランキングを', '更新しろ'] };
   const INK = ['', '#55afff', '#46e59b', '#ff5945', '#ffd271', '#ffffff'];
   /* where the text starts, for a picture whose coach reaches further right */
   const LEFT = { c28: 58 };

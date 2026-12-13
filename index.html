@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+<!-- v1.6.22: added to the home screen of an iPhone or iPad, the game opens full screen without the Safari bars -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05080f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HOOP LIFE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
 <title>HOOP LIFE 演出デモ</title>
 <meta name="claude:search" content="アメリカのバスケ選手の人生を1年ずつ回す育成スロットゲームの演出デモ。8つの能力を大きなタイルのリールで回し、保留の色、監督のセリフ予告、ステップアップ、擬似連、役物、リーチ、PUSHボタン、黒画面からの復活、フリーズ、全回転で期待をあおる。同学年の中の順位と立場を表示するスマホ向けの画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,6 +73,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .seg i.r6{background:linear-gradient(90deg,#ff3b3b,#ffe600,#30d158,#2fa8ff,#ff3bd2)}
 .yl{display:grid;font-size:13px;color:#aab4c6;text-shadow:0 1px 2px #000}
 .cap{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;font-size:14px;font-weight:700;color:#9fb0cc}
+/* v1.6.22: 成長期RUSH is a mode you can see (like a pachinko 確変): a red glow round the board, a red sky behind it, the caption as a banner */
+body.rushm #stage{border-color:#ff5a2e;box-shadow:0 0 0 1px rgba(255,90,46,.6),0 0 26px rgba(255,60,20,.45),inset 0 0 36px rgba(255,60,20,.18);animation:rushGlow 1.5s ease-in-out infinite}
+body.rushm #bgv::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,rgba(255,80,20,.22),rgba(110,0,0,.62) 70%);animation:rushSky 2.6s ease-in-out infinite alternate}
+body.rushm .cap{background:linear-gradient(90deg,transparent,rgba(255,60,20,.55) 20%,rgba(255,150,40,.6) 50%,rgba(255,60,20,.55) 80%,transparent);color:#fff;border-radius:6px;text-shadow:0 1px 3px #000}
+body.rushm .cap b{color:#ffe08a}
+body.rushm .gow{box-shadow:0 0 0 3px rgba(255,90,40,.85),0 0 24px rgba(255,80,30,.75)}
+@keyframes rushGlow{50%{box-shadow:0 0 0 1px rgba(255,150,60,.85),0 0 40px rgba(255,90,30,.7),inset 0 0 48px rgba(255,80,20,.28)}}
+@keyframes rushSky{to{opacity:.7}}
+body.calm.rushm #stage,body.calm.rushm #bgv::after{animation:none}
+@media (prefers-reduced-motion:reduce){body.rushm #stage,body.rushm #bgv::after{animation:none}}
 .cap.rush{color:#ffb35c}
 .cap b{color:#ff6a1f}
 .sh{width:30px;height:30px;flex:none;display:none;background-size:contain!important}
@@ -106,6 +124,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .ov1 em{font:400 16px Anton,sans-serif;font-style:normal;color:#ffd23a;margin-left:6px;opacity:0;transition:opacity .2s}
 .ov1 em.on{opacity:1}
 .rk{text-align:right}
+/* v1.6.22: in a RUSH the fire ball of the spin button spread over the rank on an iPhone; the rank and the OVR stay above it */
+.zone .rk,.zone .ov1{position:relative;z-index:1}.zone .rk b,.zone .ov1 b{text-shadow:0 0 6px #000,0 1px 2px #000}
 .rk b{font:400 26px/1.1 Anton,sans-serif;color:#ffb35c;white-space:nowrap}
 .rk b span{font:700 14px "Noto Sans JP",sans-serif;margin-left:2px}
 .rk b i{font:400 22px Anton,sans-serif;font-style:normal;color:#8b97ad;margin-left:4px}
@@ -1218,10 +1238,10 @@ body.calm .tile.hit::after{display:none}
 <div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="gase">ハズレ</button><button type="button" data-v="4">赤</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button><button type="button" data-v="freeze">フリーズ</button><button type="button" data-v="bloom">全回転</button></div><small>次に「回す」を押した1年だけ、結果を固定します。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="gold">リーチ当たり</button><button type="button" data-d="sp">決勝リーチ</button><button type="button" data-d="gase">ガセリーチ</button><button type="button" data-d="revive">黒画面復活</button><button type="button" data-d="tip">リーチ復活</button><button type="button" data-d="ft">コート動画リーチ</button><button type="button" data-d="coach">セリフ予告</button><button type="button" data-d="panel">視察団</button><button type="button" data-d="chain">連続カット</button><button type="button" data-d="rtell">ライバル予告</button><button type="button" data-d="step">STEP</button><button type="button" data-d="gim">役物・群・STEP5</button><button type="button" data-d="rain">虹</button><button type="button" data-d="freeze">フリーズ</button><button type="button" data-d="bloom">全回転</button><button type="button" data-d="zone">ゾーン</button><button type="button" data-d="rush3">RUSH・Three.js</button><button type="button" data-d="rush2">RUSH・2D</button><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><small id="admRs">2回押すと消えます。元に戻せません。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=1"></script>
-<script src="fx/hl-adapter.js?v=2"></script>
-<script src="fx/hl-multi.js?v=3"></script>
-<script src="fx/hl-encore.js?v=2"></script>
-<script src="fx/hl-live.js?v=2"></script>
+<script src="fx/hl-adapter.js?v=3"></script>
+<script src="fx/hl-multi.js?v=4"></script>
+<script src="fx/hl-encore.js?v=3"></script>
+<script src="fx/hl-live.js?v=3"></script>
 <script src="fx/hl-routes.js?v=4"></script>
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
@@ -1267,7 +1287,7 @@ const T={
   rtell:{big:.35,hit:.3,small:.2,none:.12},rtellC:{big:[0,5,15,30,35,15],hit:[5,15,25,35,18,2],small:[35,35,20,9,1,0],none:[55,30,12,3,0,0]}
 };
 const LINES=["","悪くない","数字が\n伸びてる","何か\n起きるぞ!","化けるぞ\nこいつ","伝説の\n始まりだ"];
-const LLOGO=[[],["c_notbad","c_keep"],["c_good","c_changed"],["c_grab","c_more"],["c_now","c_believe"],["legend_begin"]];
+const LLOGO=[[],["c_notbad","c_keep","c_basics","c_notyet"],["c_good","c_changed","c_focus","c_endured"],["c_grab","c_more"],["c_now","c_believe"],["legend_begin"]];
 const CIMG=["","k6","k4","k2","k1","k3"];
 const RN=["フリースローリーチ","ブザービーターリーチ","州大会決勝リーチ"];
 const POS={PG:{h:186,d:"ゲームを作る司令塔",apt:{hdl:1.25,pas:1.25,iq:1.1,reb:.75,fin:.9}},SG:{h:193,d:"外から決める点取り屋",apt:{sht:1.3,hdl:1.1,reb:.8}},SF:{h:200,d:"攻守に万能なウイング",apt:{def:1.15,ath:1.1}},PF:{h:205,d:"インサイドの仕事人",apt:{reb:1.2,fin:1.15,hdl:.85,pas:.9}},C:{h:211,d:"ゴール下の主",apt:{reb:1.3,fin:1.2,def:1.1,hdl:.7,sht:.75}}};
@@ -1372,6 +1392,12 @@ const SFX={
 /* the effect engine asks here first; a name it maps to a file plays that file on the engine's own bus */
 function fxSample(name,t,o){const k=o.kind;const n=name==="chord"?({red:"fan_red",gold:"fan_gold",rainbow:"fan_rb",premium:"fan_rb"})[k||"gold"]:name==="stop"?"stop"+Math.max(1,Math.min(6,Math.round(((o.p||1)-1)*10)||3)):name==="swish"?pick(["swish1","swish2","swish3"]):name==="bounce"?pick(["bounce1","bounce2"]):({boom:"boom",impact:"impact",coin:"coin",crowd:"crowd",kakutei:"kakutei",kyuin:"kyuin",hint:"hint"})[name];
   return !!n&&!!SB.buf[n]&&SB.play(n,{t,v:o.v??1,d:name==="crowd"?o.d||2.5:0,dest:FX.A.bus()})}
+/* v1.6.22: Codex's pictures are 540×960. On a screen of another shape (an iPad above all, an iPhone above and below) the bars show the same picture,
+   blurred and dark, in place of a flat colour. It copies the picture at most five times a second, into a small canvas */
+globalThis.HLBackdrop=(dom,c)=>{const b=document.createElement('canvas');b.width=72;b.height=128;b.setAttribute('aria-hidden','true');b.className='hlbd';
+  b.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.15);filter:blur(16px) brightness(.4) saturate(1.15);background:#050611';
+  dom.appendChild(b);const g=b.getContext('2d');let last=-1e9;return force=>{const n=performance.now();if(!force&&n-last<200)return;last=n;try{g.drawImage(c,0,0,72,128)}catch(e){}}};
+HL_QA.logo={team:()=>TEAM,rush:n=>{if(S){S.rush=n;render()}return document.body.classList.contains("rushm")},best:c=>bestFx(c),award:l=>awardFx(l),lines:()=>LLOGO}; /* tests: the owner's logo pictures (v1.6.22) */
 HL_QA.snd={sb:SB,ac:()=>{const a=ac();fxAudio();return a},extra:(k,p)=>extraScene(window.Encore,k,p)}; /* tests: the sound files played, the encore extras (v1.6.20) */
 const buzz=p=>{if(skipping)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
@@ -1421,7 +1447,7 @@ const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
 const fxOn=()=>!!(window.FX&&FX.ok&&FX.ready);
 function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flash);document.body.classList.toggle("calm",!!FXO.calm);if(!window.FX)return;FX.opts.flashSafe=!!FXO.flash;FX.opts.reduce=!!FXO.calm||RM;FX.opts.calm=!!FXO.calm; /* v1.6.17: neither setting nor the device's reduce motion turns Codex's clips into the old scenes (calm cuts shake, distortion and particles, as its line says) */FX.opts.short=!!FXO.short;FX.opts.mute=muted;if(muted&&FX.A&&FX.A.stopBgm)FX.A.stopBgm(.2)}
-function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=10"],["fx/scenes2.js?v=hl03b"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=6"],["fx/coach-panel.js?v=hl01"],["fx/coach-chain.js?v=2"],["fx/clip.js?v=13"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
+function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=13"],["fx/scenes2.js?v=hl03c"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=6"],["fx/coach-panel.js?v=hl02"],["fx/coach-chain.js?v=2"],["fx/clip.js?v=13"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
 async function fxBoot(){try{window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);encoreMore();FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
@@ -1439,7 +1465,7 @@ function fxCut(kind,lg,sub){const s=(sub||"").split("\n")[0].replace(/\s+/g," ")
   if(kind==="gold"){const P=["pl_dunk","pl_drib","pl_shot"],sp=skillPlay(sub),pl=sp||pick(P);return["gold",{logo:lg,sub:ml,pl,cut:sp||pick(P.filter(x=>x!==pl)),noDrive:!!(csSkill&&s.includes(csSkill))}]}
   return null}
 fxLoad();
-setTimeout(()=>{"rapid big_growth amazing awaken super_awaken true_awaken full_bloom comeback gp_enter five nat_watch pick1 round1 draft_conf goat legend superstar allstar starter ace miracle buzzer state_champ growth_sign something talent_glimpse awaken_sign c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe legend_begin notyet freeze allspin varsity nopick gm s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list".split(" ").forEach(n=>{new Image().src=`img/logo/${n}.webp`});"hold0 hold1 hold2 hold3 hold4 hold5 push3 push4 push5 pl_shot pl_dunk pl_drib pl_layup star0 star1 star2 trophy fire cf0 cf1 cf2 cf3 cf4 cback bd0 bd1 bd2 bd3 bd4 dr0 dr1 dr2 dr3 dr4 dr5 dr6 dr7 dr8 dr9".split(" ").forEach(n=>{new Image().src=`img/ui/${n}.webp`})},1200);
+setTimeout(()=>{"rapid big_growth amazing awaken super_awaken true_awaken full_bloom comeback gp_enter five nat_watch pick1 round1 draft_conf goat legend superstar allstar starter ace miracle buzzer state_champ growth_sign something talent_glimpse awaken_sign c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe legend_begin notyet freeze allspin varsity nopick gm s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list limit_break nat_champ final_mvp innate career_high hof nat_rank gp_rush genius otherdim offscale monster c_basics c_focus c_notyet c_endured s_who s_name s_data s_rank".split(" ").forEach(n=>{new Image().src=`img/logo/${n}.webp`});"hold0 hold1 hold2 hold3 hold4 hold5 push3 push4 push5 pl_shot pl_dunk pl_drib pl_layup star0 star1 star2 trophy fire cf0 cf1 cf2 cf3 cf4 cback bd0 bd1 bd2 bd3 bd4 dr0 dr1 dr2 dr3 dr4 dr5 dr6 dr7 dr8 dr9".split(" ").forEach(n=>{new Image().src=`img/ui/${n}.webp`})},1200);
 function extraStamp(t,c,ms,sub) {
   const key=({'@growth_sign':'growth_sign','@something':'something','@talent_glimpse':'talent_glimpse','@awaken_sign':'awaken_sign',
     'RUSH終了':'rush_end','@gm':'gm','@notyet':'notyet',
@@ -1479,7 +1505,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.21";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.22";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1526,7 +1552,8 @@ function zOf(){return invNorm(1-(rankOf()-.5)/GRADE_N)}
 function planYear(age,f){
   f=f||{};
   let rush=S.rush,rs=null;
-  if(rush>0){if(rush<4&&Math.random()<.6){rush++;rs="cont"}else{rush=0;rs="end"}}
+  /* v1.6.22 (Codex pointed it out): after the 4th year a RUSH ends without a draw, so it is told as 完走 ("done"), not as a miss. The draw is unchanged */
+  if(rush>0){if(rush<4&&Math.random()<.6){rush++;rs="cont"}else{rs=rush>=4?"done":"end";rush=0}}
   else{const [a,b]=WIN[S.type];if(f.rush||Math.random()<(age>=a&&age<=b?.15:.02)){rush=1;rs="start"}}
   /* strong team: a starter grows faster, a bench player stalls */
   const eg=envOf()==="elite"?(roleOf()?.05:-.05):0;
@@ -1576,7 +1603,7 @@ function sceneCls(){if(S.pick)return"s-pro";if(S.cy)return"s-col";return S.grade
 /* render */
 function build(){$("#tiles").innerHTML=AB.map(([k,n],i)=>`<div class="tile" id="t${i}"><div class="tl">${n}</div><div class="reel"><span class="num">--</span></div><div class="tv"><b class="gl">G</b><span class="v">0</span></div><i class="tb"><i></i></i></div>`).join("")}
 function setVal(i){const k=AB[i][0],t=$("#t"+i),v=S.st[k],L=letter(v);t.querySelector(".gl").textContent=L;t.querySelector(".gl").className="gl g"+L;t.querySelector(".v").textContent=v;t.querySelector(".tb i").style.width=v+"%"}
-function render(){homeVis();
+function render(){homeVis();document.body.classList.toggle("rushm",!!(S&&S.rush>0&&S.phase!=="done"));
   if(!S)return;
   const av=$("#av");av.src=faceUrl(S.face);av.hidden=false;$("#gr").textContent=label();$("#sub").textContent=ageOf()+"歳・"+S.pos+"・"+S.name;$("#ht").textContent=S.h+"cm";
   AB.forEach((_,i)=>setVal(i));
@@ -1772,6 +1799,8 @@ const fakeOf=x=>{const r=x.r===6?rnd(4,5):rnd(3,4);return{r,g:gainOf(r)}};
 async function playYear(p,fast){
   yearOn=true;S.rush=p.rush;S.gain=0;$("#sG").classList.remove("on");
   if(p.rs==="start"){render();if(fxOn())buzz([40,30,80]);else{SFX.riser(.7);await wait(650);SFX.hit();buzz([40,30,80]);shake();flash("red",400)}await cut("zone","@gp_enter","継続率60%  金と虹が出やすくなる",1500)}
+  else if(p.rs==="cont"){render();buzz([40,30,60]);if(fxOn())await cut("red","@gp_rush",S.rush+"年目  継続率60%",1100);else await stamp(S.rush+"年目 RUSH継続","hot",800)}
+  else if(p.rs==="done"){render();SFX.star&&SFX.star(4);buzz([40,30,60]);await stamp("RUSH 4年完走","hot",1000)}
   else if(p.rs==="end"){render();await stamp("RUSH終了","dim",700)}
   else render();
   unskip();const sh=$("#sh");if(!fast){sh.style.background=HB(p.hold);sh.className="sh on"}
@@ -1826,7 +1855,12 @@ async function finishYear(p,fast){
   await heightStep(fast);recYear();
   yearOn=false;const b=badgeNow();render();$("#rk").classList.remove("pop");void $("#rk").offsetWidth;$("#rk").classList.add("pop");
   if(lastBadge>=0&&b>lastBadge&&!fast){const bd=$("#badge");bd.classList.add("pop");SFX.hint();await stamp(({"ベンチ入り":"@../ui/bd1","スタメン":"@starter","エース":"@ace","全国区":"@../ui/bd4"})[BADGE[b][0]]||BADGE[b][0]+"に昇格","hot",900)}
-  lastBadge=b
+  lastBadge=b;
+  /* v1.6.22: the first time a life reaches the top 100 of its year, the owner's 全米ランキング入り logo */
+  /* v1.6.22: the first time a life is 1st of its year, the owner's 怪物誕生 logo (小学) or 異次元の才能 (later); the first skill at 99, 規格外 */
+  if(!fast&&!ubaNow()&&!S.no1&&rankOf()===1){S.no1=S.top100=1;const kid=S.grade<=6;await bigTitle(kid?"怪物誕生":"異次元の才能","同学年 1位 / "+GRADE_N.toLocaleString()+"人","rb","bg_final",kid?"monster":"otherdim")}
+  if(!fast&&!S.s99&&!S.lb){const i=AB.findIndex(([k])=>S.st[k]>=99);if(i>=0){S.s99=1;await bigTitle("規格外",AB[i][1]+" 99","gold","bg_final","offscale")}}
+  if(!fast&&!ubaNow()&&!S.top100&&rankOf()<=100){S.top100=1;await bigTitle("全米ランキング入り","同学年 "+rankOf().toLocaleString()+"位 / "+GRADE_N.toLocaleString()+"人","gold","bg_final","nat_rank")}
 }
 async function tallFx(inc){SFX.swish();$("#ht").classList.add("pop");await wait(400);SFX.riser(.5);await wait(450);SFX.hit();buzz([40,30,60]);shake();await (extraScene(window.Spotlight,'height',{inc,sub:'身長が一気に伸びた'})??cut("tall","+"+inc+"cm","身長が一気に伸びた",1400));$("#ht").classList.remove("pop")}
 async function heightStep(fast){const nh=Math.max(S.h,Math.round(S.adult*hfrac(ageOf()))),inc=nh-S.h;S.h=nh;render();if(inc>=8&&!fast)await tallFx(inc);else await wait(fast?60:300)}
@@ -1854,7 +1888,7 @@ async function starsEvent(n,rank){
   const ss=[...document.querySelectorAll(".st")],lim=n>=3?5:n;
   await wait(700);
   for(let i=0;i<lim;i++){
-    if(i===3){$("#lr").classList.add("on");SFX.riser(1);await wait(500);await coachFx(n===5?4:n===4?3:1,pickStaff(n===5?4:n===4?3:1,true),"@"+(n===5?pick(["s_contact","s_scholar","s_rival"]):n===4?pick(["s_real","s_interest","s_raise"]):pick(["s_watch","s_list"])));await pushWait(n===5?5:n===4?4:(Math.random()<.5?3:1))}
+    if(i===3){$("#lr").classList.add("on");SFX.riser(1);await wait(500);await coachFx(n===5?4:n===4?3:1,pickStaff(n===5?4:n===4?3:1,true),"@"+(n===5?pick(["s_contact","s_scholar","s_rival","s_rank"]):n===4?pick(["s_real","s_interest","s_raise","s_data"]):pick(["s_watch","s_list","s_who","s_name"])));await pushWait(n===5?5:n===4?4:(Math.random()<.5?3:1))}
     else if(i===4&&n>=4){$("#ov").classList.add("lo");for(let k=0;k<3;k++){SFX.heart();buzz(25);await wait(520)}await wait(300)}
     else await wait(420);
     if(i<n){ss[i].classList.add("on");SFX.star(i);buzz(i>=3?60:20);shake();flash(i>=4?"gold":"white",i>=4?700:250);if(i>=3){const [px,py]=at(ss[i]);burst(px,py,i>=4?90:40,GOLD,i>=4?10:6)}}
@@ -1923,7 +1957,11 @@ async function cardEvent(c){
   else if(tier===2){flash("red",500);SFX.gold();shake();waves(2,100);await cut("red","@superstar","MVP級のトップ選手",1600)}
   else if(tier===3){SFX.hit();waves(1,90);await cut("blue","@allstar","オールスターに選ばれた",1300)}
   else{SFX.stop(2);SFX.kick()}
+  /* v1.6.22: a GOAT, MYTHIC or LEGEND career ends in the hall of fame (the owner's HALL OF FAME logo) */
+  if(["GOAT","MYTHIC","LEGEND"].includes(c.title)&&fxOn()&&!skipping)await bigTitle("殿堂入り","殿堂入りが決まった","gold","bg_final","hof");
   showNickAura($("#ovi .cw"),c);await nickMoment(c);await wait(500);const hT=$("#hT");hT.textContent=c.talent;hT.classList.add("slam");SFX.stamp();if(c.talent>=5){SFX.hit();flash("gold",400);const [px,py]=at(hT);burst(px,py,40,GOLD,6)}
+  /* v1.6.22: 素質6 (2% of lives) is told with the owner's 天才降臨 logo, like a pachinko 設定6確定 */
+  if(c.talent>=6&&fxOn()&&!skipping){await wait(350);await bigTitle("天才降臨","素質6　最高の素質で生まれていた","rb","bg_card","genius")}
   await wait(500);const hY=$("#hY");hY.textContent=c.type;hY.classList.add("slam");SFX.stamp();
   await waitTap();ovHide()
 }
@@ -2163,7 +2201,7 @@ function nickBook(){const C=TEAM.nkc||{},got=nickGot(),pc=(100*got/NICK.length).
   $("#nbB").onclick=()=>{ac();SFX.tick();collScreen()};tabWire()}
 /* 限界突破: all eight skills become 99 */
 async function limitBreak(demo){hold();if(!demo&&S){AB.forEach(([k])=>{S.st[k]=99});S.lb=1;recYear();render()}
-  flash("rain",700);SFX.rainbow();buzz([90,40,90,40,200]);shake(true);waves(5,160);await bigTitle("限界突破","8つの能力がすべて99になった","rb","bg_final")}
+  flash("rain",700);SFX.rainbow();buzz([90,40,90,40,200]);shake(true);waves(5,160);await bigTitle("限界突破","8つの能力がすべて99になった","rb","bg_final","limit_break")}
 /* the line under the name on a card for a life that ended before the UBA: something that happened in this life when there is one,
    otherwise a line about what came after. Picked once when the card is made and stored on it */
 const NOTE_AFTER={
@@ -2220,7 +2258,7 @@ const awdHtml=a=>{if(!a||!a.length)return"";const n={};a.forEach(x=>n[x]=(n[x]||
 const LIMIT={o:85,p:.02};
 const NBAROLE=o=>o>=80?["エース",24]:o>=76?["スタメン",15]:o>=68?["ローテーション",9]:["ベンチ",4];
 const POSR={PG:[.3,.55],SG:[.35,.3],SF:[.5,.25],PF:[.7,.15],C:[.8,.12]};
-async function bigTitle(text,sub,v,bg){if(skipping)hold();if(fxOn()){await fx("title",{v,text,sub,bg});return}flash(v==="rb"?"white":"gold",500);v==="rb"?SFX.rainbow():SFX.gold();shake(true);waves(v==="rb"?4:2,140,v==="rb"?undefined:GOLD);await cut(v==="rb"?"rain":"gold",text,sub,1900)}
+async function bigTitle(text,sub,v,bg,logo){if(skipping)hold();if(fxOn()){await fx("title",{v,text,sub,bg,logo});return}flash(v==="rb"?"white":"gold",500);v==="rb"?SFX.rainbow():SFX.gold();shake(true);waves(v==="rb"?4:2,140,v==="rb"?undefined:GOLD);await cut(v==="rb"?"rain":"gold",text,sub,1900)}
 /* the result is decided first, then the ladder lights up row by row. It changes no stat. */
 /* rival: a player from the same year who keeps turning up. The VS screen comes in three looks;
    the flashier the look, the more likely the game is won. */
@@ -2285,7 +2323,7 @@ async function tourEvent(key,o){
       if(i===T.ms&&!champ)await bigTitle(T.mt,T.msub,"gold",T.fb);await wait(i>=T.ms?300:140)}
     else{r.classList.add("l");r.querySelector("b").textContent="敗退";SFX.low();buzz(60);shake()}
   }
-  if(champ)await bigTitle(T.ct,T.t+" 優勝","rb",T.fb);
+  if(champ)await bigTitle(T.ct,T.t+" 優勝","rb",T.fb,T.ct==="全米制覇"?"nat_champ":null);
   unskip();await wait(300);const e=$("#tres");e.textContent=res;e.style.fontSize=[...res].length>8?`min(${(86/[...res].length).toFixed(1)}vw,${Math.round(380/[...res].length)}px)`:"";e.classList.add("on");SFX.stamp();if(tier>=5){const [px,py]=at(e);burst(px,py,tier>=6?80:40,tier>=6?RAINBOW:GOLD,7)}
   await wait(250);$("#tst").textContent=`${nr?"シーズン82試合":games+"試合"} 平均${ppg.toFixed(1)}点 ${(ppg*pr[0]).toFixed(1)}リバウンド ${(ppg*pr[1]).toFixed(1)}アシスト`+(meet>=0?`\nライバル ${S.rival.name}に${meet<w?"勝った":"敗れた"}`:"");$("#tnx").classList.add("on");
   if(!o.demo){const aw=giveAwards(key,champ,ppg,st);S.tour.push({k:T.nba?"UBA"+S.ny:T.k,r:res,role,tier,w,n:N,p:+ppg.toFixed(1),a:aw.slice()});if(aw.length){$("#tst").textContent+="\n受賞 "+aw.join("・");SFX.star&&SFX.star(4);if(!T.nba)await awardFx(aw)}}
@@ -2327,7 +2365,7 @@ async function yearTurn(){
   if(g===12){const o=ovr(),n=o>=58?5:o>=53?4:o>=49?3:o>=45?2:0,rank=rankOf();S.stars=n;
     await starsEvent(n,rank);
     if(n>=2){S.path.push(n+"-star"+(rank<=300?"・全米"+rank+"位":""));S.env=null;S.phase="college"}
-    else{S.path.push("大学オファーなし");const cd=makeCard();await cardEvent(cd);await teamAdd(cd);S.phase="done"}}
+    else{S.path.push("大学オファーなし");const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd);S.phase="done"}}
   if(S.phase==="youth")S.plan=planYear(S.grade+6);
 }
 async function collegeTurn(){
@@ -2339,12 +2377,17 @@ async function collegeTurn(){
   const o=ovr();S.phase="draft";render();
   if(o>=66){const p=Math.max(1,Math.min(60,Math.round((80-o)*4.2)+1));S.pick=p;S.nteam=team(p);await draftEvent(p,S.name);S.path.push("ドラフト"+(p<=30?"1巡目":"2巡目")+p+"位");S.phase="nba";S.ny=0;S.plan=planYear(23);lastBadge=badgeNow();render();return}
   else{await draftEvent(0,S.name);S.path.push(o>=60?"指名なし・海外リーグでプロへ":"大学で競技を終える")}
-  {const cd=makeCard();await cardEvent(cd);await teamAdd(cd)}S.phase="done"
+  {const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd)}S.phase="done"
 }
 /* UBA: three seasons, one tap each. Season ladder and awards change no stat. */
 /* v1.6.15: Codex's encore award screen for the awards actually won that have no screen of their own (得点王, オールUBA, the school
    and college awards...); one screen, the first award as its title and the others under it. Without the picture, nothing extra */
-async function awardFx(list){if(!list||!list.length||skipping)return;const e=extraScene(window.Encore,"award",{title:list[0],sub:list.slice(1).join("・")});if(e)await e}
+/* v1.6.22: a life that ends above every earlier one shows the owner's キャリアハイ logo (the 最高 OVR of the team screen) */
+async function bestFx(c){if(!fxOn()||skipping||!(TEAM.lives>0)||!(c.ovr>(TEAM.best||0)))return;await bigTitle("キャリアハイ","最高 OVR "+TEAM.best+" → "+c.ovr,"gold","bg_card","career_high")}
+async function awardFx(list){if(!list||!list.length||skipping)return;
+  /* v1.6.22: a tournament MVP gets the owner's 大会MVP logo first; the other awards follow in Codex's award picture */
+  const mv=list.find(x=>/大会MVP/.test(x));if(mv){await bigTitle("大会MVP",mv,"gold","bg_final","final_mvp");list=list.filter(x=>x!==mv);if(!list.length||skipping)return}
+  const e=extraScene(window.Encore,"award",{title:list[0],sub:list.slice(1).join("・")});if(e)await e}
 async function nbaTurn(){
   if(!S.ny)await banner("UBAへ",(S.nteam||"")+"でのルーキーシーズン");
   S.ny++;const p=admPlan(22+S.ny)||S.plan||planYear(22+S.ny);S.plan=null;
@@ -2359,7 +2402,7 @@ async function nbaTurn(){
   if(aw.includes("ファイナルMVP"))await bigTitle("ファイナルMVP","UBAファイナル最優秀選手","gold","bg_final");
   await awardFx(aw.filter(a=>!["新人王","シーズンMVP","オールスター","ファイナルMVP","UBA優勝"].includes(a)));
   if(S.ny<3){S.plan=planYear(23+S.ny);return}
-  {const cd=makeCard();await cardEvent(cd);await teamAdd(cd)}S.phase="done"
+  {const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd)}S.phase="done"
 }
 const TK="hooplife_team_v1",SLOTS=["PF","C","SF","SG","PG"],ITEMS=["b","s","g","r","t"],BDG=["b","s","g","r"];
 /* v1.5 battle rewards: a badge adds its OVR to the one starter wearing it; the ticket makes the next life's setting (talent) 4, 5 or 6 */
@@ -2551,7 +2594,7 @@ ${tabBar("home")}</div>`,null,"#0a0e18");
   $("#tgo").onclick=()=>{ac();SFX.dribble();const tk=tkOn&&TEAM.inv.t>0;
     /* the ticket leaves the bag before the life starts; it comes back only if the life is left unfinished (showPick) */
     if(tk){TEAM.inv.t--;TEAM.tk=1;saveTeam()}newLife(TEAM.sel,$("#nmIn").value.trim(),tk);ovHide();render();
-    if(tk)run(async()=>{SFX.rainbow();flash("rain",450);await stamp("素質4以上 確定","hot",1200)})};
+    if(tk)run(async()=>{SFX.rainbow();flash("rain",450);if(fxOn())await cut("blue","@innate","素質4以上 確定",1300);else await stamp("素質4以上 確定","hot",1200)})};
   tabWire();setBtn()}
 /* the badge of one starter: put one on (the old one goes back to the bag), or take it off */
 function eqSheet(k){const c=TEAM.slots[k];if(!c)return;const cur=eqLv(c),id=recId(c);

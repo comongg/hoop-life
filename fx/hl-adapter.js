@@ -8,10 +8,11 @@
   if(k==='draft'&&!(Number.isInteger(p.pick)&&p.pick>=1&&p.pick<=60))return false;
   const c=document.createElement('canvas'),{key,duration}=S.timing(k,p),clock={t:0};
   c.width=540;c.height=960;
-  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#050611';
+  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:'+(window.HLBackdrop?'transparent':'#050611');
+  const bd=window.HLBackdrop?.(sc.dom,c); /* v1.6.22: the bars of an iPad or iPhone screen show this picture blurred */
   const quiet=window.FX?.opts?.calm||window.FX?.opts?.flashSafe||p.still; /* v1.6.20: the game's own settings, not the device's reduce motion */
-  const paint=()=>S.draw(c,k,clock.t,p);
-  if(quiet)S.draw(c,k,Math.min(duration-.01,key+.97),{...p,still:true});
+  const paint=()=>{S.draw(c,k,clock.t,p);bd?.()};
+  if(quiet){S.draw(c,k,Math.min(duration-.01,key+.97),{...p,still:true});bd?.(true)}
   else paint();
   sc.dom.appendChild(c);
   sc.key(quiet?0:key);

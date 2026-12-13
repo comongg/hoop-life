@@ -325,6 +325,8 @@
       sc.key(.5);
       sc.flash(.5, 0xffffff, .8, .35); sc.sfx(.5, 'boom'); sc.sfx(.52, 'chord', { kind: rb ? 'rainbow' : 'gold' }); sc.at(.5, () => sc.shake(.8));
       sc.fade(.5, r, .5, .3); sc.fade(.5, dk, .45, .3);
+      /* v1.6.22: the owner's logo picture (img/logo/) in place of the drawn word, when one is given and loaded */
+      if (!(p.logo && FX.img[p.logo] && sc.logoAssemble(.5, p.logo, { y: cy, mode: 'merge', glint: .5, hold: 1.8 })))
       svgWord(sc, .5, p.text || '優勝', { grad: rb ? 'rb' : 'gold', y: 44, mode: 'slam', italic: false, glow: rb ? 'rgba(255,120,220,.8)' : 'rgba(255,190,40,.9)', glow2: rb ? 'rgba(120,80,255,.5)' : 'rgba(255,120,0,.5)' });
       subText(sc, 1.0, p.sub, { y: 57 });
       sc.ring(.5, cx, cy, { r: 440, d: .7, color: rb ? 0xffffff : 0xffc928, amp: 30 });

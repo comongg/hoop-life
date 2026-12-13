@@ -55,7 +55,8 @@
       const canvas = document.createElement('canvas');
       canvas.width = 540; canvas.height = 960;
       canvas.setAttribute('aria-hidden', 'true');
-      canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#080b18';
+      canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:' + (globalThis.HLBackdrop ? 'transparent' : '#080b18');
+      const bd = globalThis.HLBackdrop?.(sc.dom, canvas); /* v1.6.22: the bars of an iPad or iPhone screen show this picture blurred */
       const params = {
         items,
         title: kind === 'rain' ? (items.length === 1 ? '覚醒' : '同時覚醒') : (items.length === 1 ? (GOLD_TITLES[p.logo] || '急成長') : '同時成長'),
@@ -63,10 +64,10 @@
       };
       const timing = globalThis.MultiGrowth.timing(kind, params);
       const clock = { t: 0 };
-      const draw = () => globalThis.Encore.draw(canvas, kind, clock.t, params);
+      const draw = () => { globalThis.Encore.draw(canvas, kind, clock.t, params); bd?.(); };
       if (params.still) {
         clock.t = timing.key + 0.16 + (items.length - 1) * 0.14 + 0.2;
-        draw();
+        draw(); bd?.(true);
       } else draw();
       sc.dom.appendChild(canvas);
       sc.key(params.still ? 0 : timing.key);
