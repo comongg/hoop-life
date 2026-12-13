@@ -1222,7 +1222,7 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/hl-multi.js?v=3"></script>
 <script src="fx/hl-encore.js?v=2"></script>
 <script src="fx/hl-live.js?v=2"></script>
-<script src="fx/hl-routes.js?v=3"></script>
+<script src="fx/hl-routes.js?v=4"></script>
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
@@ -1479,7 +1479,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.20";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.21";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1649,7 +1649,7 @@ async function freezeFx(){
    picture's own clock), one still frame for less motion or fewer flashes; nothing is drawn while skipping or before the picture loaded.
    The game's own sounds stay: the encore cues are not played here. */
 const ENCR="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4;pointer-events:none";
-const ENC_MORE=["award","rivalTell","blue","versus","miracle","success"];
+const ENC_MORE=["award","rivalTell","blue","versus","miracle","success","bossIntro","lastBoss","buzzer","comeback","perfect_win"];
 function encoreMore(){if(window.Encore?.load)for(const k of ENC_MORE)Encore.load(k,"img/encore/").catch(()=>{})}
 function encoreLayer(key,p,mode,ms,host,css){const api=window.Encore;if(!fxOn()||skipping||!api?.ready?.(key)||!host)return null;
   const c=document.createElement("canvas");c.width=540;c.height=960;c.className="encl";c.setAttribute("aria-hidden","true");c.style.cssText=css||"";
@@ -2783,7 +2783,7 @@ function matchArtSwitch(){
 }
 async function showMatch(op,res,tn){const my=teamRank(teamScore());
   /* v1.6.12: the boss match opens with the siren (and a crash for the last boss); the low tone is kept for a loss or a miss */
-  hold();if(op.boss){SFX.siren();if(op.boss===BOSS.length)SFX.crash();await stamp(op.boss===BOSS.length?"最後のボス":"ボス戦","hot",1000)}else if(tn){/* a round of a tournament rises: the final gets the kyuin and a long cheer, the other rounds the hint and a cheer (the low tone made a final sound like a loss) */if(tn.rd==="決勝"){SFX.kyuin();SFX.crowd(1.6)}else{SFX.hint();SFX.crowd(1)}await stamp(tn.rd,"hot",1000)}
+  hold();if(op.boss){SFX.siren();if(op.boss===BOSS.length)SFX.crash();/* v1.6.21 (owner: use every material): Codex's ボス戦 / 最後のボス pictures */const be=extraScene(window.Encore,op.boss===BOSS.length?"lastBoss":"bossIntro",{sub:op.name});if(be)await be;else await stamp(op.boss===BOSS.length?"最後のボス":"ボス戦","hot",1000)}else if(tn){/* a round of a tournament rises: the final gets the kyuin and a long cheer, the other rounds the hint and a cheer (the low tone made a final sound like a loss) */if(tn.rd==="決勝"){SFX.kyuin();SFX.crowd(1.6)}else{SFX.hint();SFX.crowd(1)}await stamp(tn.rd,"hot",1000)}
   const vs=document.createElement("div");vs.className="mvs"+(op.boss?" boss":"");
   vs.innerHTML=`<div class="sd a"><small>${tn?esc(tn.t+"・"+tn.rd):"MY TEAM"}・全国${my.toLocaleString()}位</small><h3>${esc(TEAM.name)}</h3><div class="row5">${faceRow(TEAM.slots)}</div></div><div class="x">VS</div><div class="sd b"><div class="row5">${faceRow(op.P)}</div><h3>${esc(op.name)}</h3><small>${op.boss?`BOSS ${op.boss}/${BOSS.length}`:`全国${op.rank.toLocaleString()}位`}</small></div>`;
   document.body.appendChild(vs);SFX.whoosh();await wait(450);SFX.hit();shake();buzz([30,40,30]);await wait(1350);vs.classList.add("out");await wait(260);vs.remove();
@@ -2799,13 +2799,13 @@ async function showMatch(op,res,tn){const my=teamRank(teamScore());
       if(e&&e.clutch){const sb=$("#msb");sb.classList.add("clutch");$("#mQ").textContent="残り 5 秒";for(let k=0;k<3;k++){SFX.heart();buzz(25);await wait(420)}sb.classList.remove("clutch")}
       if(side)b+=p;else a+=p;score();
       if(e){put(`<div data-play="${e.clutch?'clutch':esc(e.t)}" class="ev ${side?"b":"a"}${e.big?" evb":""}"><i style="background-image:url(${faceUrl(e.p.face)})"></i><span><b class="playText">${esc(e.text)}</b><b class="playLabel">${esc(e.p.name)}<strong>${e.clutch?"ブザービーター":({"3pt":"3ポイント",dunk:"ダンク",drive:"ドライブ",block:"ブロック",steal:"スティールから速攻"})[e.t]}</strong></b><small>${esc(side?op.name:TEAM.name)}・${e.p.k}</small></span><em>${e.pts?"+"+e.pts:""}</em></div>`);SND[e.t]();
-        if(e.clutch){SFX.crowd(2.6);if(!side){flash("gold",300);await stamp("@buzzer","hot",1100)}}
+        if(e.clutch){SFX.crowd(2.6);if(!side){flash("gold",300);const bz=extraScene(window.Encore,"buzzer",{sub:e.p.name});if(bz)await bz;else await stamp("@buzzer","hot",1100)}}
         else if(!side&&e.t==="dunk"){shake();const [x,y]=at(L.firstElementChild);burst(x,y,22,GOLD,6)}
         await wait(e.big?700:560)}
       else{if(i%3===0)SFX.tick();await wait(65)}}
     SFX.buzzer();put(`<div class="qd">${q+1}Q 終了 ${a}-${b}</div>`);await wait(q===3?300:700)}
   $("#mQ").textContent="FINAL";SFX.crowd(3);hold();await wait(400);
-  if(res.win){if(res.comeback)await stamp("@comeback","hot",1300);else if(res.A-res.B>=20)await stamp("@perfect_win","hot",1300);
+  if(res.win){const ws=res.comeback?"comeback":res.A-res.B>=20?"perfect_win":"";if(ws){const we=extraScene(window.Encore,ws,{sub:`${res.A}-${res.B}`});if(we)await we;else await stamp("@"+ws,"hot",1300)}
     await bigTitle(tn?tn.win:res.bossFirst?(op.boss===BOSS.length?"全ボス制覇":"ボス撃破"):"WIN",`${res.A}-${res.B}　${op.name}に勝利`,tn?tn.v:res.upset||res.bossFirst&&op.boss===BOSS.length?"rb":"gold","bg_final")}
   else{SFX.low();await wait(500)}}
 /* ---- v1.6 トーナメント ---- */

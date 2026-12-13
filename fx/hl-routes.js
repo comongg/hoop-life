@@ -1,6 +1,8 @@
 ﻿window.HOOPRoutes=function(FX){
  if(FX.__routes||!window.Encore||!window.Spotlight)return;
- const titles={'UBA優勝':'uba','全米大会':'qualify','州大会':'state_champ','全米ベスト4':'four','UBAファイナル':'ubaFinal'};
+ const titles={'UBA優勝':'uba','全米大会':'qualify','州大会':'state_champ','全米ベスト4':'four','UBAファイナル':'ubaFinal',
+  /* v1.6.21 (owner: use every material): the match titles after a win, and the tournament rounds */
+  'WIN':'win','ボス撃破':'boss','全ボス制覇':'clear','準決勝進出':'semi','決勝進出':'final','優勝':'champ','3位':'third'};
  const direct=['goat','legend','freeze','gekiatsu','allspin']; /* v1.6.14: allspin (全開花確定) too */
 
  const routes=[...direct,...Object.values(titles),'superstar','allstar'];
