@@ -28,7 +28,10 @@
     v.addEventListener('error', () => { if (c.got) { c.bad = true; c.why = 'error ' + (v.error && v.error.code); } });
     c.load = () => {
       if (c.started) return; c.started = true;
-      blobOf((FX.opts.base || '') + src).then(url => {
+      /* ?cliphttp: play the file's own https URL instead of a blob; ?clipdom: keep the loading element in the page (1 px, nearly
+         transparent) instead of detached. Both are off by default; they let an iPhone test tell which loading works (v1.6.17). */
+      if (mode.dom && !v.isConnected) { if (!pen.isConnected) document.body.append(pen); pen.append(v); } /* a scene moves it out of the pen */
+      (mode.http ? Promise.resolve((FX.opts.base || '') + src) : blobOf((FX.opts.base || '') + src)).then(url => {
         c.got = true; v.src = url; v.load();
         /* a muted play, then a pause at the first frame, so that the first frame is decoded before the scene */
         const p = v.play(); if (p) p.then(() => { v.pause(); v.currentTime = 0; }, e => { if (e && e.name === 'NotAllowedError') { c.bad = true; c.why = 'refused'; } else c.why = e && e.name || 'play failed'; });
@@ -38,7 +41,9 @@
     return c;
   }
   /* the bytes of each clip file, fetched once; the oldest URLs are let go after 14 files (the year's clip is always among the newest) */
-  const blobs = new Map(), made = [], diag = /[?&]clipdiag/.test(location.search);
+  const blobs = new Map(), made = [], diag = /[?&]clipdiag/.test(location.search),
+    mode = { http: /[?&]cliphttp/.test(location.search), dom: /[?&]clipdom/.test(location.search) };
+  const pen = document.createElement('div'); pen.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1';
   function blobOf(u) {
     if (!blobs.has(u)) {
       const p = fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.blob(); }).then(b => URL.createObjectURL(b));
@@ -50,7 +55,7 @@
   /* ?clipdiag: a small list of the clips and their states at the bottom of the screen, to check on a phone */
   if (diag) {
     const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:2px;bottom:2px;z-index:99999;margin:0;padding:3px 5px;font:10px/1.25 monospace;color:#9f9;background:rgba(0,0,0,.72);pointer-events:none;max-width:98vw;white-space:pre-wrap';
-    const tick = () => { box.textContent = [(window.APP_VER_SHOWN || '') + (window.reachWhy ? ' last old reach: ' + window.reachWhy : '')].concat(made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`)).filter(Boolean).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
+    const tick = () => { box.textContent = [(window.APP_VER_SHOWN || '') + (mode.http ? ' http' : ' blob') + (mode.dom ? ' dom' : '') + ` rm:${+matchMedia('(prefers-reduced-motion: reduce)').matches} calm:${+!!FX.opts.calm} short:${+!!FX.opts.short}` + (window.reachWhy ? ' last old reach: ' + window.reachWhy : '')].concat(made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`)).filter(Boolean).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
     setInterval(tick, 500);
   }
   /* rewind: Codex's rewind-intro.mp4 (1.75 s) for the rewind comeback (fx/scenes2.js S.revive), v1.6.10 */
@@ -59,7 +64,7 @@
      (a background) rather than over everything; o.parent / o.before: where to put it otherwise (default: the scene's DOM layer);
      o.fadeAt: fade out from then; o.fail: called once if play() is refused during the scene */
   function use(sc, c, o) {
-    if (!c.ok || c.bad || FX.opts.reduce || FX.opts.short || !FX.layer) return false;
+    if (!c.ok || c.bad || FX.opts.short || !FX.layer) return false; /* less motion (the device's or the game's) no longer stops the clips (v1.6.17); short effects keep the scene's own short version */
     const v = c.v, tl = sc.tl, end = o.until, from = o.from || 0;
     v.pause(); v.style.opacity = '0';
     try { v.currentTime = 0; } catch (e) { }
@@ -97,7 +102,7 @@
     bloom: (sc, fail) => use(sc, clips.bloom, { from: .75, until: 3.1, under: true, fadeAt: 2.85, fail }),
     failed: null,
     /* v1.6.12: whether a scene's own clip can play now (the scene then picks the variant that uses it, not one in two) */
-    ready: name => { const c = clips[name]; return !!c && c.ok && !c.bad && !FX.opts.reduce && !FX.opts.short && !!FX.layer; },
+    ready: name => { const c = clips[name]; return !!c && c.ok && !c.bad && !FX.opts.short && !!FX.layer; },
     /* for other scenes' own clips (fx/gold-drive.js): make(src, name) gives a clip to load(), use(sc, clip, o) plays it in a scene */
     make: clip, use,
     /* loading starts once the home screen is idle, after the engine's own warm-up */

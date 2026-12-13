@@ -102,7 +102,7 @@ window.Chain={paint,sound,duration,lines,levels}
   const KEY = [0, .45, 1.68, 3.01]; /* the last coach's line, from the chain-count README */
   S.chain = {
     accepts(p) {
-      return !!(p && p.staff && (p.staff.length === 2 || p.staff.length === 3) && !FX.opts.short && !FX.opts.reduce && FX.layer
+      return !!(p && p.staff && (p.staff.length === 2 || p.staff.length === 3) && !FX.opts.short && FX.layer
         && p.staff.every(s => C.lines[s.line] && S.coachPanel?.pic?.(s.id)));
     },
     build(sc, p) {
