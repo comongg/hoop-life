@@ -34,6 +34,10 @@ function timing(k,p={}){
 function cues(k,p={}){
  const [,,lv,m]=scenes[k],{key:t}=timing(k,p);
  if(m==='multi')return MultiGrowth.cues(k,p);
+ /* v1.6.20 (owner: 速攻, 激アツ and the freeze had little sound): their own cues, with the sound files */
+ if(k==='freeze')return [[0,'silence',{d:.42}],[.42,'riser',{d:.3}],[t,'boom'],[t,'glass'],[t+.02,'kakutei'],[t+.08,'chord',{kind:'rainbow',d:1.8}],[t+.2,'shimmer'],[t+.25,'crowd',{d:1.6}]];
+ if(k==='gekiatsu')return [[0,'kyuin'],[0,'riser',{d:t}],[t,'boom'],[t,'fire',{d:.9}],[t+.04,'chord',{kind:'red',d:1}],[t+.1,'crowd',{d:.9}]];
+ if(k==='fast')return [[0,'whoosh'],[0,'riser',{d:t}],[t,'impact'],[t,'hint'],[t+.02,'swish'],[t+.05,'crowd',{d:1}]];
  if(m==='quiet')return [[0,'drop',{v:.4}]];
  if(m==='charge')return [[0,'swish'],[t,'stop',{p:1+.1*lv}]];
  const q=[[0,'riser',{d:t}],[t,'impact']];
@@ -41,6 +45,11 @@ function cues(k,p={}){
  if(m==='break')q.push([t,'glass']);
  if(m==='jackpot')q.push([.08,'stop'],[.29,'stop',{p:1.28}],[.5,'stop',{p:1.59}],[.58,'silence',{d:.2}],[t,'boom'],[t+.07,'chord',{kind:lv===5?'rainbow':'gold',d:1.9}],[t+.41,'shimmer'],[t+.5,'crowd',{d:1.9}]);
  else if(lv>=4)q.push([t+.15,'glint']);
+ /* v1.6.20: the wins, the boss and the 確定 pictures had only a riser and a thud; they get a fanfare file and the crowd */
+ if((m==='rush'||m==='cut')&&lv>=3)q.push([t+.05,'chord',{kind:lv>=5?'rainbow':'gold',d:1.3}],[t+.1,'crowd',{d:1.3}]);
+ if(m==='duel'&&lv>=3)q.push([t+.04,'chord',{kind:lv>=5?'rainbow':lv>=4?'gold':'red',d:1.1}]);
+ if(m==='break')q.push([t+.02,'kakutei'],[t+.06,'chord',{kind:lv>=5?'rainbow':'gold',d:1.6}],[t+.2,'crowd',{d:1.6}]);
+ if(m==='spin')q.push(...(lv>=5?[[t,'boom'],[t+.02,'kakutei'],[t+.06,'chord',{kind:'rainbow',d:1.8}],[t+.25,'crowd',{d:1.6}]]:[[t,'hint']]));
  return q
 }
 function draw(canvas,k,t,p={},mode='full'){
@@ -169,11 +178,11 @@ function attach(sc,k,p={}){
  if(scenes[k][3]==='multi'&&(!p.items?.length||p.items.length>8))return false;
  const c=document.createElement('canvas'),{key,duration}=timing(k,p),x={t:0};
  c.width=540;c.height=960;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#030614';
- const still=p.still||root.FX?.opts?.reduce||root.FX?.opts?.flashSafe;
+ const still=p.still||root.FX?.opts?.calm||root.FX?.opts?.flashSafe; /* v1.6.20: the game's own settings, not the device's reduce motion */
  const paint=()=>draw(c,k,x.t,p);
  if(still)draw(c,k,duration-.05,{...p,still:true});else paint();
  sc.dom.appendChild(c);sc.key(still?0:key);
- if(!still)for(const [t,a,o] of cues(k,p))sc.sfx(t,a,o||{});
+ for(const [t,a,o] of cues(k,p)){if(still&&(a==='riser'||a==='silence'||a==='heart'))continue;sc.sfx(still?Math.max(0,t-key):t,a,o||{})} /* v1.6.20: a still keeps the sound, from its impact */
  sc.tl.to(x,{t:duration,duration:still?min(1.8,duration):duration,ease:'none',onUpdate:still?undefined:paint},0);return true
 }
 root.Encore={load,scenes,draw,timing,cues,attach,ready:k=>!!imgs[file(k)]}

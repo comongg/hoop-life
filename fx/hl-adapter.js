@@ -9,13 +9,13 @@
   const c=document.createElement('canvas'),{key,duration}=S.timing(k,p),clock={t:0};
   c.width=540;c.height=960;
   c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:#050611';
-  const quiet=window.FX?.opts?.reduce||window.FX?.opts?.flashSafe||p.still;
+  const quiet=window.FX?.opts?.calm||window.FX?.opts?.flashSafe||p.still; /* v1.6.20: the game's own settings, not the device's reduce motion */
   const paint=()=>S.draw(c,k,clock.t,p);
   if(quiet)S.draw(c,k,Math.min(duration-.01,key+.97),{...p,still:true});
   else paint();
   sc.dom.appendChild(c);
   sc.key(quiet?0:key);
-  if(!quiet)for(const [t,name,o] of S.cues(k,p))sc.sfx(t,name,o||{});
+  for(const [t,name,o] of S.cues(k,p)){if(quiet&&(name==='riser'||name==='silence'||name==='heart'))continue;sc.sfx(quiet?Math.max(0,t-key):t,name,o||{})} /* v1.6.20: a still keeps the sound */
   sc.tl.to(clock,{t:duration,duration:quiet?Math.min(1.65,duration):duration,ease:'none',onUpdate:quiet?undefined:paint},0);
   return true
  }

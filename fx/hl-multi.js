@@ -25,6 +25,70 @@
     }
     return q.sort((a, b) => a[0] - b[0]);
   }
+  const pair = typeof Image==='function' && typeof document!=='undefined' ? new Image() : null;
+  if(pair) pair.src = 'img/encore/gold-pair.webp';
+  function pairReveal(g,items,d,still){
+    const t=still?2:d, kick=t<0?0:Math.exp(-8*t);
+    const grad=(y,h,colors)=>{
+      const paint=g.createLinearGradient(0,y,0,y+h);
+      colors.forEach(([u,c])=>paint.addColorStop(u,c));
+      return paint;
+    };
+    const metal=h=>grad(-h*.52,h,[[0,'#fff'],[.21,'#ffffcb'],[.48,'#ffda53'],[.5,'#ee8505'],[.8,'#ffcc32'],[1,'#fff5bc']]);
+    function shape(fill,...pts){
+      g.fillStyle=fill; g.beginPath();
+      for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);
+      g.closePath();g.fill();
+    }
+    g.fillStyle='#080812';g.fillRect(0,0,W,H);
+    const z=t<0?1.22-.16*ease(1+t/1.42):1+.12*kick;
+    g.drawImage(pair,270*(1-z),210*(1-z),540*z,540*z);
+    g.fillStyle=grad(365,595,[[0,'#11060500'],[.29,'#321409'],[.75,'#140b0d'],[1,'#080812']]);
+    g.fillRect(0,365,W,595);
+    for(let i=1;i<=54;i++){
+      const x=(i*157+80)%560-10,y=940-((i*73+(t+2)*(60+i%7*22))%780);
+      const a=i%5+1;
+      shape(i%2?'#ffbf3688':'#ffe581bb',x,y,x+a,y-a*2,x+a*1.6,y-a*2,x+a*.7,y);
+    }
+    if(t<0){
+      g.fillStyle='rgba(7,4,9,'+(.24+.65*ease(-t)+.62*ease(1+t/.14))+')';
+      g.fillRect(0,0,W,H);return;
+    }
+    g.save();g.translate(270,443);g.transform(1,-.075,-.14,1,0,0);
+    g.scale(1+.23*kick,1+.23*kick);
+    shape('#ed7506',-290,47,205,-76,300,-67,-174,79);
+    shape('#100805ed',-300,-29,-147,-64,-210,-44,298,-60,235,-27,320,42,-12,59,49,48,-300,67,-231,32);
+    shape('#fff193',-296,75,115,52,252,54);
+    g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+    g.font='1000 107px "Noto Sans JP","Yu Gothic","Hiragino Sans",sans-serif';
+    for(const [width,y,color] of [[21,6,'#080509'],[14,5,'#ad4b06'],[10,0,'#180901'],[3,0,'#fff4af']]){
+      g.strokeStyle=color;g.lineWidth=width;g.strokeText('同時成長',0,y,452);
+    }
+    g.fillStyle=metal(102);g.fillText('同時成長',0,0,452);
+    g.restore();
+    const h=Math.min(116,Math.floor(400/items.length)), y0=items.length<=3?558:532;
+    items.forEach((row,i)=>{
+      const u=ease((t-.16-.14*i)/.16);
+      if(!u)return;
+      const [name='',amount='',rank='金']=Array.isArray(row)?row:[];
+      const r=h*.435;
+      g.save();g.globalAlpha=u;g.translate((1-u)*(i%2?110:-110),y0+h*(i+.5));g.rotate(-.025);
+      shape(metal(h),16,r,40,-r,524,-r,500,r);
+      shape(grad(-r,h,[[0,'#4a2814'],[.45,'#211415'],[1,'#090912']]),28,r-2,51,-r+2,520,-r+2,497,r-2);
+      shape('#ffb720',7,r,31,-r,36,-r,12,r);
+      g.textBaseline='middle';g.textAlign='left';
+      g.font='900 '+Math.min(41,h*.57)+'px "Noto Sans JP","Yu Gothic","Hiragino Sans",sans-serif';
+      g.fillStyle='white';g.fillText(name,59,1,195);
+      g.textAlign='center';g.font='900 '+Math.min(26,h*.45)+'px sans-serif';
+      g.fillStyle=rank==='赤'?'#ff6666':rank==='虹'?'#91fffb':'#ffdc6e';g.fillText(rank,284,1,42);
+      g.textAlign='right';g.transform(1,0,-.09,1,0,0);
+      const size=Math.min(85,h*.88);
+      g.font='900 '+size+'px Impact,"Arial Black",sans-serif';
+      g.fillStyle=metal(size*.79);g.fillText('+'+amount,479,3,161);
+      g.restore();
+    });
+    g.fillStyle='rgba(255,239,157,'+(.74*kick)+')';g.fillRect(0,0,W,H);
+  }
   function draw(canvas, kind, t, p = {}, image) {
     if (!canvas || typeof canvas.getContext !== 'function') throw new TypeError('canvas is required');
     const k = validKind(kind), c = palette[k], { key } = timing(k), g = canvas.getContext('2d');
@@ -33,6 +97,9 @@
     const time = Math.max(0, Number(t) || 0), d = time - key, impact = still ? 0 : d < 0 ? 0 : Math.exp(-6 * d);
     const scaleX = canvas.width / W, scaleY = canvas.height / H;
     g.setTransform(scaleX, 0, 0, scaleY, 0, 0); g.clearRect(0, 0, W, H); g.save();
+    if(kind==='gold' && items.length>=2 && (!p.title || p.title==='同時成長') && pair?.complete && pair.naturalWidth){
+      pairReveal(g,items,d,still);g.restore();return;
+    }
     const rect = (x, y, w, h, fill, alpha = 1) => { g.globalAlpha = clamp(alpha); g.fillStyle = fill; g.fillRect(x, y, w, h); };
     const glow = (x, y, r, color, alpha) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, color); gr.addColorStop(1, color + '00'); rect(x-r, y-r, 2*r, 2*r, gr, alpha); };
     const line = (x1,y1,x2,y2,color,width,alpha=1) => { g.globalAlpha=clamp(alpha); g.strokeStyle=color; g.lineWidth=width; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); };

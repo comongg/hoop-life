@@ -59,7 +59,7 @@
       const params = {
         items,
         title: kind === 'rain' ? (items.length === 1 ? '覚醒' : '同時覚醒') : (items.length === 1 ? (GOLD_TITLES[p.logo] || '急成長') : '同時成長'),
-        still: !!(p.still || FX.opts?.reduce || FX.opts?.flashSafe)
+        still: !!(p.still || FX.opts?.calm || FX.opts?.flashSafe) /* v1.6.20: the game's own settings, not the device's reduce motion */
       };
       const timing = globalThis.MultiGrowth.timing(kind, params);
       const clock = { t: 0 };
@@ -70,7 +70,7 @@
       } else draw();
       sc.dom.appendChild(canvas);
       sc.key(params.still ? 0 : timing.key);
-      if (!params.still) for (const [at, sound, opts] of globalThis.MultiGrowth.cues(kind, params)) sc.sfx(at, sound, opts || {});
+      for (const [at, sound, opts] of globalThis.MultiGrowth.cues(kind, params)) { if (params.still && (sound === 'riser' || sound === 'silence' || sound === 'heart')) continue; sc.sfx(params.still ? Math.max(0, at - timing.key) : at, sound, opts || {}); } /* v1.6.20: a still keeps the sound */
       sc.tl.to(clock, { t: timing.duration, duration: params.still ? Math.min(1.8, timing.duration) : timing.duration, ease: 'none', onUpdate: params.still ? undefined : draw }, 0);
       return true;
     }

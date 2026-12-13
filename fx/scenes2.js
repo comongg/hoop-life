@@ -434,7 +434,7 @@
   c.width=540;c.height=960;
   c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#030614;visibility:hidden;pointer-events:none';
   const {key,duration}=api.timing(kind,args);
-  const still=FX.opts.reduce||FX.opts.flashSafe;
+  const still=FX.opts.calm||FX.opts.flashSafe; /* v1.6.20: the game's own setting, not the device's reduce motion */
   const paint=()=>api.draw(c,kind,clock.t,args);
   clock.t=key;
   if(still)api.draw(c,kind,duration-.01,{...args,still:true});else paint();
