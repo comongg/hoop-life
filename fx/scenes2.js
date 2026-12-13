@@ -277,8 +277,8 @@
   S.step = {
     build(sc, p) {
       const n = Math.max(1, Math.min(5, p.n || 1)), cx = sc.w / 2, gy = sc.h * .72, gap = Math.min(sc.h * .062, 52), cw = Math.min(sc.w * .42, 200), ty = 30, per = .52;
-      const dk = sc.rect(0x000000, 0, sc.bg); sc.fade(0, dk, .55, .15);
-      const vg = vig(sc, 0); sc.fade(0, vg, .7, .2);
+      const dk = sc.rect(0x000000, 0, sc.bg); sc.fade(0, dk, p.plate ? .3 : .55, .15); /* lighter over Codex's picture (fx/hl-routes.js) */
+      const vg = vig(sc, 0); sc.fade(0, vg, p.plate ? .45 : .7, .2);
       const r3 = rays(sc, 'raysRed', { y: sc.h * ty / 100, spin: .4 }), r5 = rays(sc, 'raysGold', { y: sc.h * .45, spin: .3, k: 1.6 });
       // chevrons: dim outlines first, lit one by one from the bottom
       const chev = (i, color, alpha) => { const g = new P.Graphics(), y = gy - i * gap, h = gap * .62, w = cw * (1 - i * .06);

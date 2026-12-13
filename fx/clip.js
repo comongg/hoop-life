@@ -3,8 +3,12 @@
    - RAINBOW prism: rain-mobile.mp4 (4.4 s) is the background under the canvas; the logo and the skill line stay on top.
    - FULL BLOOM: full-bloom.mp4 (2.35 s, by Codex) is the background from the flash at 0.75 s; the tiles and the 8 pillars before it,
      and the flash, the logo and the line stay the scene's own.
-   A clip is used only when it has loaded (canplaythrough), its first muted play() at load time was allowed (iOS refuses it in
+   A clip is used only when it has loaded, its first muted play() at load time was not refused (NotAllowedError: iOS refuses it in
    Low Power Mode), and the player has not asked for less motion or short effects; otherwise the scene draws its own version.
+   v1.6.15: the file is fetched whole and played from a blob URL. iOS Safari ignores preload="auto", loads a clip only as far as it
+   is played and often never fires canplaythrough, so on an iPhone no clip counted as loaded and every scene drew its old version.
+   A clip now counts as loaded when its bytes are in memory and the element has its first frame (loadeddata, canplay, or readyState 2),
+   and only NotAllowedError marks it refused (an AbortError from a pause by the browser does not). ?clipdiag shows the states.
    If play() is still refused in the scene, the clip hides and o.fail() lets the scene put back what the clip was to carry. A seek (skip) never fires timeline events, so the clip's
    visibility is set by tweens (they render on a seek) and its position follows the timeline on every frame.
    Register after scenes.js and scenes2.js. */
@@ -17,16 +21,37 @@
     const v = document.createElement('video');
     v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     v.preload = 'auto'; v.disablePictureInPicture = true; v.className = 'fxclip';
-    const c = { v, name, ok: false, bad: false };
-    v.addEventListener('canplaythrough', () => { c.ok = true; }, { once: true });
-    v.addEventListener('error', () => { c.bad = true; });
+    v.dataset.src = src; /* the file's own name (the element plays a blob URL) */
+    const c = { v, name, src, got: false, seen: false, bad: false, why: '' };
+    Object.defineProperty(c, 'ok', { get: () => c.got && (c.seen || v.readyState >= 2), set: x => { c.seen = !!x; }, enumerable: true });
+    for (const e of ['loadeddata', 'canplay', 'canplaythrough']) v.addEventListener(e, () => { if (c.got) c.seen = true; });
+    v.addEventListener('error', () => { if (c.got) { c.bad = true; c.why = 'error ' + (v.error && v.error.code); } });
     c.load = () => {
       if (c.started) return; c.started = true;
-      v.src = (FX.opts.base || '') + src; v.load();
-      /* iOS Safari fetches a clip only once it is played: a muted play, then a pause at the first frame */
-      const p = v.play(); if (p) p.then(() => { v.pause(); v.currentTime = 0; }, () => { c.bad = true; });
+      blobOf((FX.opts.base || '') + src).then(url => {
+        c.got = true; v.src = url; v.load();
+        /* a muted play, then a pause at the first frame, so that the first frame is decoded before the scene */
+        const p = v.play(); if (p) p.then(() => { v.pause(); v.currentTime = 0; }, e => { if (e && e.name === 'NotAllowedError') { c.bad = true; c.why = 'refused'; } else c.why = e && e.name || 'play failed'; });
+      }, () => { c.bad = true; c.why = 'fetch failed'; });
+      if (diag) { made.push(c); if (made.length > 8) made.shift(); } /* kept only for ?clipdiag: a video element holds many nodes */
     };
     return c;
+  }
+  /* the bytes of each clip file, fetched once; the oldest URLs are let go after 14 files (the year's clip is always among the newest) */
+  const blobs = new Map(), made = [], diag = /[?&]clipdiag/.test(location.search);
+  function blobOf(u) {
+    if (!blobs.has(u)) {
+      const p = fetch(u).then(r => { if (!r.ok) throw Error(r.status); return r.blob(); }).then(b => URL.createObjectURL(b));
+      p.catch(() => blobs.delete(u)); blobs.set(u, p);
+      while (blobs.size > 14) { const [k, q] = blobs.entries().next().value; blobs.delete(k); q.then(x => setTimeout(() => URL.revokeObjectURL(x), 30000), () => { }); }
+    }
+    return blobs.get(u);
+  }
+  /* ?clipdiag: a small list of the clips and their states at the bottom of the screen, to check on a phone */
+  if (diag) {
+    const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:2px;bottom:2px;z-index:99999;margin:0;padding:3px 5px;font:10px/1.25 monospace;color:#9f9;background:rgba(0,0,0,.72);pointer-events:none;max-width:98vw;white-space:pre-wrap';
+    const tick = () => { box.textContent = made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
+    setInterval(tick, 500);
   }
   /* rewind: Codex's rewind-intro.mp4 (1.75 s) for the rewind comeback (fx/scenes2.js S.revive), v1.6.10 */
   const clips = { rush: clip('media/rush-intro.mp4', 'rush'), rain: clip('media/rain-mobile.mp4', 'rain'), bloom: clip('media/full-bloom.mp4', 'bloom'), rewind: clip('media/rewind-intro.mp4', 'rewind') };

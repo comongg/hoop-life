@@ -1221,7 +1221,7 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/hl-multi.js?v=1"></script>
 <script src="fx/hl-encore.js?v=1"></script>
 <script src="fx/hl-live.js?v=1"></script>
-<script src="fx/hl-routes.js?v=2"></script>
+<script src="fx/hl-routes.js?v=3"></script>
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
@@ -1294,7 +1294,7 @@ window.HL_QA={/* tests: the tournaments */tn:{list:()=>TOURN,field:i=>tnField(i)
   ovrTo(v){if(!S)return 0;AB.forEach(([k])=>{S.st[k]=v});render();return ovr()},
   get audio(){return AC?AC.state:""},audioSleep(){return AC?AC.suspend():null},
   /* the iOS case: sound left "interrupted"; counts the resume() calls that a return to the page and one tap make */
-  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),stamp:(t,c,ms,sub)=>stamp(t,c,ms,sub),swarm:()=>swarmFx(),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
+  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),stamp:(t,c,ms,sub)=>stamp(t,c,ms,sub),swarm:()=>swarmFx(),encoreLayer:(k,p,m,ms,h,c)=>encoreLayer(k,p,m,ms,h,c),award:l=>awardFx(l),rivalTell:c=>rivalTell(c),rivalVS:(w,r,s)=>rivalVS(w,r,s),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* reach scene (original drawing) */
@@ -1419,8 +1419,8 @@ const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
 const fxOn=()=>!!(window.FX&&FX.ok&&FX.ready);
 function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flash);document.body.classList.toggle("calm",!!FXO.calm);if(!window.FX)return;FX.opts.flashSafe=!!FXO.flash;FX.opts.reduce=!!FXO.calm||RM;FX.opts.short=!!FXO.short;FX.opts.mute=muted;if(muted&&FX.A&&FX.A.stopBgm)FX.A.stopBgm(.2)}
-function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=10"],["fx/scenes2.js?v=hl01"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=4"],["fx/coach-panel.js?v=hl01"],["fx/coach-chain.js?v=1"],["fx/clip.js?v=6"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
-async function fxBoot(){try{window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
+function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=10"],["fx/scenes2.js?v=hl02"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=4"],["fx/coach-panel.js?v=hl01"],["fx/coach-chain.js?v=1"],["fx/clip.js?v=8"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
+async function fxBoot(){try{window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);encoreMore();FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
 async function fx(name,p){fxAudio();fxApply();await FX.play(name,p||{})}
@@ -1477,7 +1477,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.14";
+const APP_VER="v1.6.15";
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1642,6 +1642,19 @@ async function freezeFx(){
   bk.className="";flash("white",700);SFX.kick();SFX.cym(1.5);
   await cut("chance","@freeze","虹確定",1400)
 }
+/* v1.6.15: Codex's encore pictures under (mode 'bg') or over (mode 'text') a screen the game draws itself: the rival tell and
+   match-up keep the faces, names and lines in front, the reach result keeps its timing. Drawn for ms (up to the key + 0.82 s of the
+   picture's own clock), one still frame for less motion or fewer flashes; nothing is drawn while skipping or before the picture loaded.
+   The game's own sounds stay: the encore cues are not played here. */
+const ENCR="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4;pointer-events:none";
+const ENC_MORE=["award","rivalTell","blue","versus","miracle","success"];
+function encoreMore(){if(window.Encore?.load)for(const k of ENC_MORE)Encore.load(k,"img/encore/").catch(()=>{})}
+function encoreLayer(key,p,mode,ms,host,css){const api=window.Encore;if(!fxOn()||skipping||!api?.ready?.(key)||!host)return null;
+  const c=document.createElement("canvas");c.width=540;c.height=960;c.className="encl";c.setAttribute("aria-hidden","true");c.style.cssText=css||"";
+  const still=!!(FX.opts.reduce||FX.opts.flashSafe),{duration,key:at}=api.timing(key,p),t0=performance.now(),from=mode==="text"?Math.max(0,at-.06):0,to=Math.min(duration,at+.82);let raf=0;
+  /* the words (mode 'text') start just before their impact, so they land with the game's own flash */
+  const paint=()=>{if(!c.isConnected&&raf)return;const dt=(performance.now()-t0)/ms;api.draw(c,key,still?duration-.03:Math.min(duration,from+dt*(to-from)),Object.assign({},p,{still}),mode);if(!still&&dt<1)raf=requestAnimationFrame(paint)};
+  paint();host.prepend(c);return c}
 function extraScene(api, key, params){
   if(!fxOn() || skipping || !api?.ready?.(key) || typeof api.attach!=='function')return null;
   FX.scenes.hoopExtra ||= { build(sc,p){return p.api.attach(sc,p.key,p.args)} };
@@ -1703,7 +1716,7 @@ async function csReach(p,c){
       if(c.e==="tip"){helped=true;await at(hit+.45);SFX.hint();await at(hit+1.08);SFX.swish();await at(hit+1.38)}
       else{await at(hit+.55);SFX.low();rr.className="rres ng";rr.textContent="外れ";await wait(1000)}}}
   }else if(c.e==="tip")helped=true;
-  if(win){hold();rr.className="rres ok";if(helped)rr.innerHTML=LG("miracle");else rr.textContent="成功!";flash("white",500);SFX.crowd(3);buzz([60,30,60]);await wait(800)}
+  if(win){hold();rr.className="rres ok";if(helped)rr.innerHTML=LG("miracle");else rr.textContent="成功!";const el=encoreLayer(helped?"miracle":"success",{},"text",800,R,ENCR);if(el)rr.style.visibility="hidden";flash("white",500);SFX.crowd(3);buzz([60,30,60]);await wait(800);if(el){el.remove();rr.style.visibility=""}}
   v.pause();box.className="rcs";box.replaceChildren();R.className="";
 }
 async function reachScene(p){
@@ -1735,7 +1748,7 @@ async function reachScene(p){
   else{await seg([179,92],[184,110],[194,240],ms-420,[30,19]);tick0();SFX.rim();shake();await seg([194,240],[228,186],[250,262],420,[19,20]);
     if(win){helped=true;SFX.low();rr.className="rres ng";rr.textContent="…";await wait(700);rr.textContent="";$("#mimg").setAttribute("href",faceUrl(((S&&S.face)||1)%FACE_N+1));$("#mate").setAttribute("opacity","1");SFX.hint();await stamp("@notyet","hot",700);await seg([250,262],[226,160],[179,245],520,[20,19]);await drop()}
     else{await seg([250,262],[292,420],[330,720],600,[20,46]);SFX.low();rr.className="rres ng";rr.textContent="外れ";await wait(1000)}}
-  if(win){hold();const rl=helped?"miracle":p.rtype===1?"buzzer":p.rtype===2?"state_champ":"";rr.className="rres ok";if(rl)rr.innerHTML=(rl==="state_champ"?'<img class="tro" src="img/ui/trophy.webp" alt="">':"")+LG(rl);else rr.textContent="成功!";flash("white",500);SFX.crowd(3);buzz([60,30,60]);await wait(800)}
+  if(win){hold();const rl=helped?"miracle":p.rtype===1?"buzzer":p.rtype===2?"state_champ":"";rr.className="rres ok";if(rl)rr.innerHTML=(rl==="state_champ"?'<img class="tro" src="img/ui/trophy.webp" alt="">':"")+LG(rl);else rr.textContent="成功!";const el=!rl||rl==="miracle"?encoreLayer(helped?"miracle":"success",{},"text",800,R,ENCR):null;if(el)rr.style.visibility="hidden";flash("white",500);SFX.crowd(3);buzz([60,30,60]);await wait(800);if(el){el.remove();rr.style.visibility=""}}
   clearInterval(clockT);R.className="";
 }
 /* every gold or rainbow tile of the year, the main one first */
@@ -2226,8 +2239,9 @@ async function panelFx(n,cls){if(skipping)return;
 const RTC=[["w","ライバル ${n} も練習している"],["b","ライバル ${n} が伸びているらしい"],["gn","ライバル ${n} がこっちを見ている"],["r","ライバル ${n} が本気になった"],["g","「お前には負けない」"],["rb","ライバル ${n} が覚醒した"]];
 async function rivalTell(c){if(skipping||!S||!S.rival)return;const t=RTC[c],R0=S.rival;
   const d=document.createElement("div");d.className="rtl "+t[0];d.innerHTML=`<i style="background-image:url(${faceUrl(R0.f)})"></i><div><small>ライバル</small><b>${esc(t[1].replace("${n}",R0.name))}</b></div>`;
-  document.body.appendChild(d);SFX.whoosh();if(c>=3){await wait(200);SFX.hit();shake();if(c===5){SFX.rainbow();flash("rain",350)}else if(c===4){SFX.gold();flash("gold",250)}else flash("red",200);buzz([40,30,40])}else{await wait(150);SFX.stop(c+1)}
-  await wait(c>=3?1500:1150);d.classList.add("out");await wait(250);d.remove()}
+  document.body.appendChild(d);const bgc=encoreLayer("rivalTell",{level:c},"bg",c>=3?1700:1350,document.body,"position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:43;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)");
+  SFX.whoosh();if(c>=3){await wait(200);SFX.hit();shake();if(c===5){SFX.rainbow();flash("rain",350)}else if(c===4){SFX.gold();flash("gold",250)}else flash("red",200);buzz([40,30,40])}else{await wait(150);SFX.stop(c+1)}
+  await wait(c>=3?1500:1150);d.classList.add("out");if(bgc){bgc.style.transition="opacity .25s";bgc.style.opacity="0"}await wait(250);d.remove();bgc?.remove()}
 function makeRival(){let f;do f=rnd(22,FACE_N);while(f===S.face);let n;do n=rname();while(n===S.name);S.rival={f,name:n,w:0,l:0}}
 /* the rival's first appearance, shown before the tournament where they turn up */
 async function rivalIntro(stage){if(!S||!S.rival)return;if(skipping){return}const R0=S.rival;
@@ -2245,6 +2259,7 @@ function rvPrep(){if(rvClip||!S||!S.rival||!fxOn()||!FX.scenes?.clip?.make||FX.o
 async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R0=S.rival,first=!R0.w&&!R0.l,v=RIVV[qaRvv??wpick(win?[15,35,50]:[55,35,10])];
   const vid=v[0]==="red"&&rvClip&&rvClip.ok&&!rvClip.bad&&!FX.opts.reduce&&!FX.opts.short?rvClip.v:null;
   const d=document.createElement("div");d.className="rvs "+v[0];d.innerHTML=`<div class="rvl"><i style="background-image:url(${faceUrl(R0.f)})"></i><b>${esc(R0.name)}</b></div><div class="rvr"><i style="background-image:url(${faceUrl(S.face)})"></i><b>${esc(S.name)}</b></div><div class="rvx">VS</div><div class="rvt"><small>ライバル${first?"":"・通算"+R0.w+"勝"+R0.l+"敗"}</small>${v[1]}</div><div class="rvq">${first?`「お前が噂の${esc(S.name.split("・")[0])}か」`:pick(v[2])}</div><div class="rvs2">${esc(stage)}・${esc(round)}</div>`;
+  if(!vid&&v[0]!=="red")encoreLayer(v[0]==="gold"?"versus":"blue",{},"bg",v[0]==="gold"?2280:1880,d,"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none");
   if(vid){vid.className="rvv";vid.style.transition="";vid.style.opacity="1";vid.pause();try{vid.currentTime=0}catch(e){}d.prepend(vid)}
   document.body.appendChild(d);if(vid){const pr=vid.play();if(pr)pr.catch(()=>vid.remove());vid.onended=()=>{vid.style.transition="opacity .22s";vid.style.opacity="0"}}SFX.whoosh();buzz([30,40,30]);await wait(vid?500:380);SFX.hit();if(v[0]!=="blue")shake();if(v[0]==="gold"){SFX.kyuin();flash("gold",300)}else if(v[0]==="red")flash("red",200);
   await wait(v[0]==="gold"?1900:vid?1380:1500);d.classList.add("out");await wait(260);if(vid)vid.pause();d.remove()}
@@ -2271,7 +2286,7 @@ async function tourEvent(key,o){
   if(champ)await bigTitle(T.ct,T.t+" 優勝","rb",T.fb);
   unskip();await wait(300);const e=$("#tres");e.textContent=res;e.style.fontSize=[...res].length>8?`min(${(86/[...res].length).toFixed(1)}vw,${Math.round(380/[...res].length)}px)`:"";e.classList.add("on");SFX.stamp();if(tier>=5){const [px,py]=at(e);burst(px,py,tier>=6?80:40,tier>=6?RAINBOW:GOLD,7)}
   await wait(250);$("#tst").textContent=`${nr?"シーズン82試合":games+"試合"} 平均${ppg.toFixed(1)}点 ${(ppg*pr[0]).toFixed(1)}リバウンド ${(ppg*pr[1]).toFixed(1)}アシスト`+(meet>=0?`\nライバル ${S.rival.name}に${meet<w?"勝った":"敗れた"}`:"");$("#tnx").classList.add("on");
-  if(!o.demo){const aw=giveAwards(key,champ,ppg,st);S.tour.push({k:T.nba?"UBA"+S.ny:T.k,r:res,role,tier,w,n:N,p:+ppg.toFixed(1),a:aw.slice()});if(aw.length){$("#tst").textContent+="\n受賞 "+aw.join("・");SFX.star&&SFX.star(4)}}
+  if(!o.demo){const aw=giveAwards(key,champ,ppg,st);S.tour.push({k:T.nba?"UBA"+S.ny:T.k,r:res,role,tier,w,n:N,p:+ppg.toFixed(1),a:aw.slice()});if(aw.length){$("#tst").textContent+="\n受賞 "+aw.join("・");SFX.star&&SFX.star(4);if(!T.nba)await awardFx(aw)}}
   await waitTap();ovHide()
 }
 const SCOUT={
@@ -2325,6 +2340,9 @@ async function collegeTurn(){
   {const cd=makeCard();await cardEvent(cd);await teamAdd(cd)}S.phase="done"
 }
 /* UBA: three seasons, one tap each. Season ladder and awards change no stat. */
+/* v1.6.15: Codex's encore award screen for the awards actually won that have no screen of their own (得点王, オールUBA, the school
+   and college awards...); one screen, the first award as its title and the others under it. Without the picture, nothing extra */
+async function awardFx(list){if(!list||!list.length||skipping)return;const e=extraScene(window.Encore,"award",{title:list[0],sub:list.slice(1).join("・")});if(e)await e}
 async function nbaTurn(){
   if(!S.ny)await banner("UBAへ",(S.nteam||"")+"でのルーキーシーズン");
   S.ny++;const p=admPlan(22+S.ny)||S.plan||planYear(22+S.ny);S.plan=null;
@@ -2337,6 +2355,7 @@ async function nbaTurn(){
   if(aw.includes("シーズンMVP"))await bigTitle("MVP","シーズン最優秀選手","rb","bg_final");
   else if(aw.includes("オールスター"))await cut("blue","@allstar","オールスターに選ばれた",1300);
   if(aw.includes("ファイナルMVP"))await bigTitle("ファイナルMVP","UBAファイナル最優秀選手","gold","bg_final");
+  await awardFx(aw.filter(a=>!["新人王","シーズンMVP","オールスター","ファイナルMVP","UBA優勝"].includes(a)));
   if(S.ny<3){S.plan=planYear(23+S.ny);return}
   {const cd=makeCard();await cardEvent(cd);await teamAdd(cd)}S.phase="done"
 }
