@@ -110,6 +110,24 @@
       const title=String(p.title||defaultTitle), titleGradient=g.createLinearGradient(100,420,440,456);
       if(k==='rain'){ titleGradient.addColorStop(0,'#ff709d'); titleGradient.addColorStop(.25,'#ffd15f'); titleGradient.addColorStop(.5,'#6cebd1'); titleGradient.addColorStop(.75,'#70aaff'); titleGradient.addColorStop(1,'#d287ff'); }
       else { titleGradient.addColorStop(0,'#fff5bd'); titleGradient.addColorStop(.5,'#ffc83e'); titleGradient.addColorStop(1,'#fff0a3'); }
+      if (title==='大逆転') {
+        g.save();
+        g.globalAlpha=1;
+        g.translate(270,416);
+        g.transform(1,-.065,-.18,1,0,0);
+        const scale=still?1:1+.18*impact;
+        g.scale(scale,scale);
+        g.font='900 115px "Noto Sans JP","Yu Gothic","Hiragino Sans",sans-serif';
+        g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+        const rim=g.createLinearGradient(0,-60,0,60);
+        const hues=k==='rain'?['#fff','#fff7a6','#ff95e1','#9056fc','#68faff','#efffff']:['#fff','#fffec7','#ffda59','#ee8918','#ffd243','#fff6bd'];
+        [0,.23,.47,.51,.77,1].forEach((at,i)=>rim.addColorStop(at,hues[i]));
+        for(const [width,dy,color] of [[20,6,'#090515'],[13,5,c.deep],[11,0,'#160c20'],[3,0,'#ffffdb']]){
+          g.lineWidth=width;g.strokeStyle=color;g.strokeText(title,0,dy,380);
+        }
+        g.fillStyle=rim;g.fillText(title,0,0,380);
+        g.restore();
+      } else
       text(title,270,440,still?70:70+Math.round(impact*38),titleGradient,'900','center',440);
     }
     g.restore();

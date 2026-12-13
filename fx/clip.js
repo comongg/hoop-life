@@ -50,7 +50,7 @@
   /* ?clipdiag: a small list of the clips and their states at the bottom of the screen, to check on a phone */
   if (diag) {
     const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:2px;bottom:2px;z-index:99999;margin:0;padding:3px 5px;font:10px/1.25 monospace;color:#9f9;background:rgba(0,0,0,.72);pointer-events:none;max-width:98vw;white-space:pre-wrap';
-    const tick = () => { box.textContent = made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
+    const tick = () => { box.textContent = [(window.APP_VER_SHOWN || '') + (window.reachWhy ? ' last old reach: ' + window.reachWhy : '')].concat(made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`)).filter(Boolean).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
     setInterval(tick, 500);
   }
   /* rewind: Codex's rewind-intro.mp4 (1.75 s) for the rewind comeback (fx/scenes2.js S.revive), v1.6.10 */

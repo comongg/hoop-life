@@ -427,17 +427,17 @@
       const T = 1.75;
       if((function reviveOverlay(sc,p,T){
   const api=window.Encore, items=p.upgrades;
-  if(!api||!Array.isArray(items)||items.length<2||items.length>8)return false;
+  if(!api||!Array.isArray(items)||items.length<1||items.length>8)return false;
   const kind=items.some(row=>row[2]==='虹')?'rain':'gold';
   if(!api.ready(kind))return false;
-  const c=document.createElement('canvas'),args={items},clock={t:0};
+  const c=document.createElement('canvas'),args={items,title:items.length===1?"大逆転":undefined},clock={t:0}; /* v1.6.16: Codex combined/revive.patch, one line too */
   c.width=540;c.height=960;
   c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#030614;visibility:hidden;pointer-events:none';
   const {key,duration}=api.timing(kind,args);
   const still=FX.opts.reduce||FX.opts.flashSafe;
   const paint=()=>api.draw(c,kind,clock.t,args);
   clock.t=key;
-  if(still)api.draw(c,kind,duration-.01,{items,still:true});else paint();
+  if(still)api.draw(c,kind,duration-.01,{...args,still:true});else paint();
   sc.dom.appendChild(c);
   // Keep the original rewind intro, 1.7s key, stopTile and single onKey. Only replace the outcome.
   sc.tl.set(c,{visibility:'visible'},T);
