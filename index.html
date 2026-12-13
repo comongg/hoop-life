@@ -164,6 +164,9 @@ body.calm .ov.show>#ovi.ovin{animation-name:ovIn}
 .ph{font:400 34px/1 Graduate,serif;color:#ffc928;text-align:center}
 .ps{font-size:14px;color:#ddd;text-align:center;margin-top:6px}
 .pres{margin-top:14px;font-size:15px;color:#eee;text-align:center;min-height:1.5em}
+.pres.near{color:#ffd76a;font-weight:800;letter-spacing:.02em;animation:nearIn .5s cubic-bezier(.2,1.4,.4,1) both}.pres.near b{font-size:22px;color:#fff;text-shadow:0 0 10px #ffb020;margin:0 2px}
+@keyframes nearIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres.near{animation:none}}
 .pick{width:min(420px,100%);background:#0b1220;border:1px solid #2a3650;border-radius:16px;padding:18px;color:#fff}
 .nmr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:16px 0 12px;font-size:14px}
 .nmr input{height:44px;font-size:16px;border-radius:10px;border:2px solid #2a3650;background:#05080f;color:#fff;padding:0 10px;width:100%}
@@ -1402,7 +1405,7 @@ function fxSample(name,t,o){const k=o.kind;const n=name==="chord"?({red:"fan_red
 globalThis.HLBackdrop=(dom,c)=>{const b=document.createElement('canvas');b.width=72;b.height=128;b.setAttribute('aria-hidden','true');b.className='hlbd';
   b.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.15);filter:blur(16px) brightness(.4) saturate(1.15);background:#050611';
   dom.appendChild(b);const g=b.getContext('2d');let last=-1e9;return force=>{const n=performance.now();if(!force&&n-last<200)return;last=n;try{g.drawImage(c,0,0,72,128)}catch(e){}}};
-HL_QA.logo={team:()=>TEAM,rush:n=>{if(S){S.rush=n;render()}return document.body.classList.contains("rushm")},best:c=>bestFx(c),award:l=>awardFx(l),lines:()=>LLOGO}; /* tests: the owner's logo pictures (v1.6.22) */
+HL_QA.logo={near:(c,p,y)=>nearTitle(c,p,y),path:(p,y)=>{if(S){S.pick=p?1:0;S.cy=y?1:0}return !!S},team:()=>TEAM,rush:n=>{if(S){S.rush=n;render()}return document.body.classList.contains("rushm")},best:c=>bestFx(c),award:l=>awardFx(l),lines:()=>LLOGO}; /* tests: the owner's logo pictures (v1.6.22) */
 HL_QA.snd={sb:SB,ac:()=>{const a=ac();fxAudio();return a},extra:(k,p)=>extraScene(window.Encore,k,p)}; /* tests: the sound files played, the encore extras (v1.6.20) */
 const buzz=p=>{if(skipping)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
@@ -1510,7 +1513,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.23";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.24";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1968,8 +1971,17 @@ async function cardEvent(c){
   /* v1.6.22: 素質6 (2% of lives) is told with the owner's 天才降臨 logo, like a pachinko 設定6確定 */
   if(c.talent>=6&&fxOn()&&!skipping){await wait(350);await bigTitle("天才降臨","素質6　最高の素質で生まれていた","rb","bg_card","genius")}
   await wait(500);const hY=$("#hY");hY.textContent=c.type;hY.classList.add("slam");SFX.stamp();
+  /* v1.6.24: the line under the card still said "PUSHでカードをめくる" after the flip. It now names a near miss when 1 to 3 more OVR would
+     have given a higher title by the card's own rule (nearTitle), and otherwise says タップで次へ */
+  {const pr=$("#ovi .pres");if(pr&&!c.demo&&S){const n=nearTitle(c,!!S.pick,!!S.cy);await wait(300);
+    if(n){pr.innerHTML=`惜しい！ あと OVR <b>${n[0]}</b> で ${esc(n[1])}`;pr.classList.add("near")}else pr.textContent="タップで次へ"}}
   await waitTap();ovHide()
 }
+/* the title the card would have had with 1 to 3 more OVR, by makeCard's rule: drafted, the higher of the career title and ovrTitle; college
+   only, SEMI-PRO at 55 and PRO PLAYER at 60; high school only, none. The 肩書き bonus (c.nb) is added after the title, so it is taken off */
+function nearTitle(c,pick,cy){const R=Object.keys(TITLES),me=R.indexOf(c.title),o=Math.min(99,c.ovr-(c.nb||0));if(me<0)return null;
+  const at=x=>pick?ovrTitle(x):cy?(x>=60?"PRO PLAYER":x>=55?"SEMI-PRO":"COLLEGE PLAYER"):null;
+  for(let k=1;k<=3&&o+k<=99;k++){const t=at(o+k),i=t?R.indexOf(t):-1;if(i>=0&&i<me)return[k,t]}return null}
 /*NICK>*/
 /* v1.6 肩書き: each card gets every title its life earned, and shows the rarest one. Conditions read only the card and its life record
    (card.lr), so the same code runs in the game and in the balance simulation (qa/lib/nicksim.mjs). rar: 0 普通, 1 珍しい, 2 レア (OVR+1),
