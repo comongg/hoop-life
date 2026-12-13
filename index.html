@@ -969,6 +969,11 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .eqv{font-style:normal;font-weight:700;margin-left:3px}
 .eqv.b{color:#f2b583}.eqv.s{color:#e6ebf3}.eqv.g{color:#ffd23a}.eqv.r{color:#ff9af0}
 .gorow{display:flex;gap:8px}
+/* v1.6.25: on a short screen (iPhone Safari with its bars, iPad landscape) はじめる fell below the tab bar and had to be scrolled to. The start
+   row now stays pinned just above the tab bar (61 px plus the safe area, and a gap); the rows above it scroll under it */
+.hub>.gorow{position:sticky;bottom:calc(69px + env(safe-area-inset-bottom,0px));z-index:4;padding-top:10px;margin-top:-10px}
+/* only while it is pinned (rows still below it, gorowStuck) a dark band keeps the rows under it from showing through */
+.hub>.gorow.stuck{background:linear-gradient(180deg,rgba(9,11,20,0),rgba(9,11,20,.94) 10px);box-shadow:0 9px 0 rgba(9,11,20,.94)}
 .gorow .go2{flex:1;min-width:0;flex-direction:column;gap:0;font-size:26px;line-height:1.1}
 .gorow .go2 small{padding-top:3px;font-size:13px}
 .tkb{flex:none;display:grid;justify-items:center;align-content:center;gap:6px;width:80px;height:64px;padding:0;border-radius:14px;border:1.5px solid rgba(200,160,255,.4);background:rgba(28,20,50,.92);color:#d9ccff;font:700 11px/1.1 "Noto Sans JP",sans-serif;white-space:nowrap}
@@ -1513,7 +1518,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.24";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.25";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2583,6 +2588,9 @@ const COURT_SVG=`<svg viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidd
 /* where each starter stands: x %, y % of the bottom of the card, and how near the camera (scale) */
 const SPOT={PG:[50,93,1],SG:[83,68,.92],SF:[17,68,.92],PF:[31,41,.84],C:[69,41,.84]};
 /* a ticket whose life was left before the end comes back to the bag */
+/* the start row is pinned above the tab bar while the home still scrolls further down */
+function gorowStuck(){const g=document.querySelector(".hub>.gorow");if(!g)return;const o=$("#ovi");g.classList.toggle("stuck",o.scrollHeight-o.clientHeight-o.scrollTop>4)}
+addEventListener("resize",gorowStuck);document.getElementById("ovi").addEventListener("scroll",gorowStuck,{passive:true});
 function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv.t=Math.min(99,TEAM.inv.t+1);saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
   const tok=(k,i)=>{const c=TEAM.slots[k],[x,y,z]=SPOT[k];return `<button type="button" class="slot tok${c?" has "+(TITLES[c.title]||["","t7"])[1]:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（バッジ"+ITEM[BDG[eqLv(c)-1]][1]+"込み）":""):"空き"}">${c?`<span class="mc"${frameAt(c.title)}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${BDG[eqLv(c)-1]}"`:""}>${c.ovr+eqOf(c)}</b>${eqLv(c)?icon(BDG[eqLv(c)-1],"tq"):""}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
@@ -2594,7 +2602,7 @@ function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv
 <div class="tsel2" id="tsel"></div>
 <div class="nmr"><label for="nmIn">名前</label><input id="nmIn" maxlength="16" value="${esc(rname())}"><button type="button" id="reroll">別の名前</button></div>
 <div class="gorow">${TEAM.inv.t?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質4以上確定チケットを使う（${TEAM.inv.t}枚）">${icon("t")}<span>使わない<b>×${TEAM.inv.t}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
-${tabBar("home")}</div>`,null,"#0a0e18");
+${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */requestAnimationFrame(gorowStuck);
   let tkOn=false;const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質4以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
     $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${BDG[eqLv(c)-1]}">（${c.ovr} ${ITEM[BDG[eqLv(c)-1]][1]}）</em>`:""}・${esc(c.title)}</small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
       :`<img src="img/ui/pos_${k}.webp" alt="${k}"><p>${k}は空き。${k}の選手を育てると、人生の最後にこの枠に入る</p>`;
