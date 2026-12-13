@@ -514,9 +514,9 @@ body.calm .ov.show>#ovi.ovin{animation-name:ovIn}
 #reach.show{display:block}
 /* v1.6.9: Codex's courtside reach (a still before PUSH, a clip after it) */
 #reach .rcs{position:absolute;inset:0;z-index:1;display:none;background:#000;overflow:hidden}#reach.cs .rcs{display:block}#reach.cs>svg{display:none}
-#reach .rcs img,#reach .rcs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#reach .rcs img,#reach .rcs video,#reach .rcs .fxclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 #reach .rcs img{animation:rcsz 1.6s cubic-bezier(.2,.7,.3,1) both}@keyframes rcsz{from{transform:scale(1.1)}to{transform:scale(1)}}
-#reach .rcs video{opacity:0}#reach .rcs.play video{opacity:1}#reach .rcs.play img{opacity:0;transition:opacity .1s}
+#reach .rcs video,#reach .rcs .fxclip{opacity:0}#reach .rcs.play video,#reach .rcs.play .fxclip{opacity:1}#reach .rcs.play img{opacity:0;transition:opacity .1s}
 #reach>svg{position:absolute;inset:0;width:100%;height:100%}
 #reach .wall{fill:#5e1a1a}
 #reach.rt1 .wall{fill:#0c0a16}
@@ -1419,7 +1419,7 @@ const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
 const fxOn=()=>!!(window.FX&&FX.ok&&FX.ready);
 function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flash);document.body.classList.toggle("calm",!!FXO.calm);if(!window.FX)return;FX.opts.flashSafe=!!FXO.flash;FX.opts.reduce=!!FXO.calm||RM;FX.opts.calm=!!FXO.calm; /* v1.6.17: neither setting nor the device's reduce motion turns Codex's clips into the old scenes (calm cuts shake, distortion and particles, as its line says) */FX.opts.short=!!FXO.short;FX.opts.mute=muted;if(muted&&FX.A&&FX.A.stopBgm)FX.A.stopBgm(.2)}
-function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=10"],["fx/scenes2.js?v=hl03"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=5"],["fx/coach-panel.js?v=hl01"],["fx/coach-chain.js?v=2"],["fx/clip.js?v=11"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
+function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=10"],["fx/scenes2.js?v=hl03"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=6"],["fx/coach-panel.js?v=hl01"],["fx/coach-chain.js?v=2"],["fx/clip.js?v=13"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
 async function fxBoot(){try{window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);encoreMore();FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
@@ -1477,7 +1477,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.17";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.18";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2255,9 +2255,9 @@ async function rivalIntro(stage){if(!S||!S.rival)return;if(skipping){return}cons
    exists, when a tournament starts (rvPrep), and the RIVV draw is not made early for it. If it has not loaded, its first muted play
    was refused, or the player asked for less motion or short effects, the old red screen plays. */
 let rvClip=null,qaRvv=null;
-function rvPrep(){if(rvClip||!S||!S.rival||!fxOn()||!FX.scenes?.clip?.make||FX.opts.short)return;rvClip=FX.scenes.clip.make("media/red-intro-ball.mp4","rvs");rvClip.load()}
+function rvPrep(){if(rvClip||!S||!S.rival||!fxOn()||!FX.scenes?.clip?.make)return;rvClip=FX.scenes.clip.make("media/red-intro-ball.mp4","rvs");rvClip.load()}
 async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R0=S.rival,first=!R0.w&&!R0.l,v=RIVV[qaRvv??wpick(win?[15,35,50]:[55,35,10])];
-  const vid=v[0]==="red"&&rvClip&&rvClip.ok&&!rvClip.bad&&!FX.opts.short?rvClip.v:null;
+  const vid=v[0]==="red"&&rvClip&&rvClip.ok&&!rvClip.bad?rvClip.v:null;
   const d=document.createElement("div");d.className="rvs "+v[0];d.innerHTML=`<div class="rvl"><i style="background-image:url(${faceUrl(R0.f)})"></i><b>${esc(R0.name)}</b></div><div class="rvr"><i style="background-image:url(${faceUrl(S.face)})"></i><b>${esc(S.name)}</b></div><div class="rvx">VS</div><div class="rvt"><small>ライバル${first?"":"・通算"+R0.w+"勝"+R0.l+"敗"}</small>${v[1]}</div><div class="rvq">${first?`「お前が噂の${esc(S.name.split("・")[0])}か」`:pick(v[2])}</div><div class="rvs2">${esc(stage)}・${esc(round)}</div>`;
   if(!vid&&v[0]!=="red")encoreLayer(v[0]==="gold"?"versus":"blue",{},"bg",v[0]==="gold"?2280:1880,d,"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none");
   if(vid){vid.className="rvv";vid.style.transition="";vid.style.opacity="1";vid.pause();try{vid.currentTime=0}catch(e){}d.prepend(vid)}

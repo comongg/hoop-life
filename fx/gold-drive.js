@@ -54,7 +54,7 @@
     while (clipOf.size > KEEP_CLIPS) { const [n, o] = clipOf.entries().next().value; clipOf.delete(n); o.c.v.removeAttribute('src'); o.c.v.load(); }
     return true;
   }
-  const clipReady = name => { const e = clipOf.get(name); return e && e.ready && e.c.ok && !e.c.bad && !FX.opts.short ? e : null; }; /* v1.6.17: less motion no longer stops the clip */
+  const clipReady = name => { const e = clipOf.get(name); return e && e.ready && e.c.ok && !e.c.bad ? e : null; }; /* less motion (v1.6.17) and short effects (v1.6.18) no longer stop the clip */
   function parse(p) {
     /* v1.6.12: the first line is the skill of the scene; the other gold or rainbow lines of the year are shown under the badge */
     const ls = (p.sub || '').trim().split('\n').map(l => l.trim()).filter(Boolean), m = /^金\s+([^\s]+) \+(\d{1,2})$/.exec(ls[0] || '');

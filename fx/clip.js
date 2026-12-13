@@ -1,23 +1,28 @@
-/* Short silent clips (media/*.mp4, H.264) played in step with a scene's timeline.
-   - RUSH meteor: rush-intro.mp4 (0.9 s) covers the screen until the impact; the scene's flash and logo follow.
-   - RAINBOW prism: rain-mobile.mp4 (4.4 s) is the background under the canvas; the logo and the skill line stay on top.
-   - FULL BLOOM: full-bloom.mp4 (2.35 s, by Codex) is the background from the flash at 0.75 s; the tiles and the 8 pillars before it,
+/* Short silent clips played in step with a scene's timeline.
+   - RUSH meteor: rush-intro (0.9 s) covers the screen until the impact; the scene's flash and logo follow.
+   - RAINBOW prism: rain-mobile (4.4 s) is the background under the canvas; the logo and the skill line stay on top.
+   - FULL BLOOM: full-bloom (2.35 s, by Codex) is the background from the flash at 0.75 s; the tiles and the 8 pillars before it,
      and the flash, the logo and the line stay the scene's own.
-   A clip is used only when it has loaded, its first muted play() at load time was not refused (NotAllowedError: iOS refuses it in
-   Low Power Mode), and the player has not asked for less motion or short effects; otherwise the scene draws its own version.
-   v1.6.15: the file is fetched whole and played from a blob URL. iOS Safari ignores preload="auto", loads a clip only as far as it
-   is played and often never fires canplaythrough, so on an iPhone no clip counted as loaded and every scene drew its old version.
-   A clip now counts as loaded when its bytes are in memory and the element has its first frame (loadeddata, canplay, or readyState 2),
-   and only NotAllowedError marks it refused (an AbortError from a pause by the browser does not). ?clipdiag shows the states.
-   If play() is still refused in the scene, the clip hides and o.fail() lets the scene put back what the clip was to carry. A seek (skip) never fires timeline events, so the clip's
-   visibility is set by tweens (they render on a seek) and its position follows the timeline on every frame.
+   v1.6.18: the clips are drawn by Codex's three-pack (three-pack/hoop-three.js on Three.js r149, MIT) instead of played from
+   media/*.mp4. An iPhone did not show the MP4 clips; the drawn ones need no video. One WebGL renderer draws the clip that plays,
+   off the page, and each clip copies the frame into its own 2D canvas, so a clip is still one element the scenes place, show and
+   remove as before. That canvas answers the few video calls the scenes make (play, pause, currentTime, playbackRate, onended).
+   A clip counts as loaded when its pictures are in memory. If Three.js cannot start (no WebGL, the script did not load, the
+   context was lost), the clip falls back to its MP4 file as in v1.6.17. ?clipmp4 keeps the MP4 clips (to compare).
+   MP4 clips (v1.6.15): the file is fetched whole and played from a blob URL; a clip counts as loaded when its bytes are in memory
+   and the element has its first frame, and only NotAllowedError marks it refused. If play() is still refused in the scene, the
+   clip hides and o.fail() lets the scene put back what the clip was to carry. A seek (skip) never fires timeline events, so the
+   clip's visibility is set by tweens (they render on a seek) and its position follows the timeline on every frame.
    Register after scenes.js and scenes2.js. */
 (() => {
   const S = FX.scenes;
   const st = document.createElement('style');
   st.textContent = `.fxclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;pointer-events:none;opacity:0}`;
   document.head.append(st);
-  function clip(src, name) {
+  const q = location.search, diag = /[?&]clipdiag/.test(q),
+    mode = { http: /[?&]cliphttp/.test(q), dom: /[?&]clipdom/.test(q), mp4: /[?&]clipmp4/.test(q) };
+  const made = [];
+  function videoClip(src, name) {
     const v = document.createElement('video');
     v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
     v.preload = 'auto'; v.disablePictureInPicture = true; v.className = 'fxclip';
@@ -29,20 +34,108 @@
     c.load = () => {
       if (c.started) return; c.started = true;
       /* ?cliphttp: play the file's own https URL instead of a blob; ?clipdom: keep the loading element in the page (1 px, nearly
-         transparent) instead of detached. Both are off by default; they let an iPhone test tell which loading works (v1.6.17). */
+         transparent) instead of detached (v1.6.17, to tell on an iPhone which loading works) */
       if (mode.dom && !v.isConnected) { if (!pen.isConnected) document.body.append(pen); pen.append(v); } /* a scene moves it out of the pen */
       (mode.http ? Promise.resolve((FX.opts.base || '') + src) : blobOf((FX.opts.base || '') + src)).then(url => {
         c.got = true; v.src = url; v.load();
         /* a muted play, then a pause at the first frame, so that the first frame is decoded before the scene */
         const p = v.play(); if (p) p.then(() => { v.pause(); v.currentTime = 0; }, e => { if (e && e.name === 'NotAllowedError') { c.bad = true; c.why = 'refused'; } else c.why = e && e.name || 'play failed'; });
       }, () => { c.bad = true; c.why = 'fetch failed'; });
-      if (diag) { made.push(c); if (made.length > 8) made.shift(); } /* kept only for ?clipdiag: a video element holds many nodes */
     };
     return c;
   }
+  /* ---------- the drawn clips (three-pack) ---------- */
+  const three = { e: null, p: null, lost: false, why: '' };
+  function addScript(src) {
+    return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(Error('load ' + src)); document.head.append(s); });
+  }
+  /* Three.js and the pack load once, on the first clip that loads (the home screen's idle load or a year's reach) */
+  function engine() {
+    if (!three.p) {
+      const base = FX.opts.base || '';
+      three.p = (window.THREE ? Promise.resolve() : addScript(base + 'three-pack/vendor/three-r149.min.js?v=1'))
+        .then(() => window.HoopThree ? 0 : addScript(base + 'three-pack/hoop-three.js?v=1'))
+        .then(() => {
+          const cv = document.createElement('canvas');
+          const player = HoopThree.create(cv, { base, pack: base + 'three-pack/', width: 540, onLost: () => { three.lost = true; three.why = 'context lost'; } });
+          three.e = { player, cv };
+          return three.e;
+        });
+      three.p.catch(e => { three.why = e && e.message || 'three failed'; });
+    }
+    return three.p;
+  }
+  function threeClip(src, name) {
+    const cv = document.createElement('canvas'); cv.width = 1; cv.height = 1; /* the full size is set on the first frame */
+    cv.className = 'fxclip'; cv.dataset.src = src; cv.dataset.three = '1';
+    const g = cv.getContext('2d');
+    let got = false, seen = false, bad = false, why = '', alt = null, prep = null, last = -1, want = 0;
+    let playing = false, driven = false, cur = 0, t0 = 0, rate = 1, raf = 0;
+    const key = src.split(/[?#]/)[0].split('/').pop().replace(/\.mp4$/i, '');
+    const c = { name, src, three: true };
+    /* the MP4 clip, when Three.js cannot draw */
+    const fallback = w => { if (alt) return; why = w; alt = videoClip(src, name); alt.load(); };
+    Object.defineProperties(c, {
+      v: { get: () => alt ? alt.v : cv, enumerable: true },
+      ok: { get: () => { if (alt) return alt.ok; if (three.lost) { fallback('context lost'); return false; } return got && !bad; }, set: x => { if (alt) alt.ok = x; }, enumerable: true },
+      bad: { get: () => alt ? alt.bad : bad, set: x => { if (alt) alt.bad = x; else bad = !!x; }, enumerable: true },
+      got: { get: () => alt ? alt.got : got, enumerable: true },
+      seen: { get: () => alt ? alt.seen : seen, enumerable: true },
+      why: { get: () => alt ? alt.why : why, set: x => { if (alt) alt.why = x; else why = x; }, enumerable: true },
+      drawn: { get: () => !alt, enumerable: true }
+    });
+    const dur = () => { const r = window.HoopThree && HoopThree.table[key]; return r ? r.duration : 0; };
+    /* put this clip's scene in the shared renderer (another clip may have it); the frame asked for meanwhile is drawn when it is ready */
+    function prime() {
+      const E = three.e; if (!E || prep || three.lost || alt) return;
+      if (E.player.key === key) return;
+      prep = E.player.prepare(src).then(r => { prep = null; if (r) { last = -1; draw(want); } }, e => { prep = null; bad = true; why = 'three ' + (e && e.message); });
+    }
+    function draw(t) {
+      want = t; const E = three.e; if (!E || three.lost || alt) return false;
+      if (E.player.key !== key) { prime(); return false; }
+      if (t === last) return true;
+      if (!E.player.seek(t)) return false;
+      if (cv.width !== E.cv.width) { cv.width = E.cv.width; cv.height = E.cv.height; }
+      g.drawImage(E.cv, 0, 0); last = t; seen = true; return true;
+    }
+    const at = () => playing ? Math.min(dur(), cur + (performance.now() - t0) / 1000 * rate) : cur;
+    function loop() {
+      raf = 0; if (!playing) return;
+      const t = at(); draw(t);
+      if (t >= dur()) { playing = false; cur = dur(); if (typeof cv.onended === 'function') cv.onended(); return; }
+      raf = requestAnimationFrame(loop);
+    }
+    /* the video calls the scenes make */
+    cv.play = () => { if (!playing) { if (cur >= dur()) cur = 0; playing = true; t0 = performance.now(); draw(cur); if (!raf) raf = requestAnimationFrame(loop); } return Promise.resolve(); };
+    cv.pause = () => { driven = false; if (playing) { cur = at(); playing = false; } };
+    cv.drive = () => { driven = true; }; /* use() moves it with the timeline: it counts as playing */
+    cv.load = () => { };
+    Object.defineProperties(cv, {
+      currentTime: { get: at, set: t => { cur = Math.max(0, Math.min(+t || 0, dur() || +t || 0)); if (playing) t0 = performance.now(); draw(cur); } },
+      paused: { get: () => !playing && !driven },
+      ended: { get: () => !playing && cur >= dur() && dur() > 0 },
+      duration: { get: dur },
+      playbackRate: { get: () => rate, set: x => { if (playing) { cur = at(); t0 = performance.now(); } rate = +x || 1; } },
+      readyState: { get: () => got ? 4 : 0 }
+    });
+    c.prime = () => { if (!alt) draw(at()); };
+    c.load = () => {
+      if (c.started) return; c.started = true;
+      engine().then(E => {
+        if (!HoopThree.table[key]) throw Error('no drawn clip ' + key);
+        return E.player.preload(src);
+      }).then(() => { got = true; }, e => fallback('three: ' + (e && e.message || e)));
+    };
+    return c;
+  }
+  const clip = (src, name) => {
+    const c = mode.mp4 ? videoClip(src, name) : threeClip(src, name);
+    if (diag) { made.push(c); if (made.length > 8) made.shift(); } /* kept only for ?clipdiag */
+    return c;
+  };
   /* the bytes of each clip file, fetched once; the oldest URLs are let go after 14 files (the year's clip is always among the newest) */
-  const blobs = new Map(), made = [], diag = /[?&]clipdiag/.test(location.search),
-    mode = { http: /[?&]cliphttp/.test(location.search), dom: /[?&]clipdom/.test(location.search) };
+  const blobs = new Map();
   const pen = document.createElement('div'); pen.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1';
   function blobOf(u) {
     if (!blobs.has(u)) {
@@ -55,19 +148,19 @@
   /* ?clipdiag: a small list of the clips and their states at the bottom of the screen, to check on a phone */
   if (diag) {
     const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:2px;bottom:2px;z-index:99999;margin:0;padding:3px 5px;font:10px/1.25 monospace;color:#9f9;background:rgba(0,0,0,.72);pointer-events:none;max-width:98vw;white-space:pre-wrap';
-    const tick = () => { box.textContent = [(window.APP_VER_SHOWN || '') + (mode.http ? ' http' : ' blob') + (mode.dom ? ' dom' : '') + ` rm:${+matchMedia('(prefers-reduced-motion: reduce)').matches} calm:${+!!FX.opts.calm} short:${+!!FX.opts.short}` + (window.reachWhy ? ' last old reach: ' + window.reachWhy : '')].concat(made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`)).filter(Boolean).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
+    const tick = () => { box.textContent = [(window.APP_VER_SHOWN || '') + (mode.mp4 ? ' mp4' : ' three' + (three.e ? ':on' : three.why ? ':' + three.why : ':wait')) + (mode.http ? ' http' : '') + (mode.dom ? ' dom' : '') + ` rm:${+matchMedia('(prefers-reduced-motion: reduce)').matches} calm:${+!!FX.opts.calm} short:${+!!FX.opts.short}` + (window.reachWhy ? ' last old reach: ' + window.reachWhy : '')].concat(made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} ${c.drawn ? 'drawn' : 'mp4'} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`)).filter(Boolean).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
     setInterval(tick, 500);
   }
-  /* rewind: Codex's rewind-intro.mp4 (1.75 s) for the rewind comeback (fx/scenes2.js S.revive), v1.6.10 */
+  /* rewind: Codex's rewind-intro (1.75 s) for the rewind comeback (fx/scenes2.js S.revive), v1.6.10 */
   const clips = { rush: clip('media/rush-intro.mp4', 'rush'), rain: clip('media/rain-mobile.mp4', 'rain'), bloom: clip('media/full-bloom.mp4', 'bloom'), rewind: clip('media/rewind-intro.mp4', 'rewind') };
   /* o.from: when the clip starts (its time is the timeline's minus this); o.until: when it leaves; o.under: below the canvas
      (a background) rather than over everything; o.parent / o.before: where to put it otherwise (default: the scene's DOM layer);
      o.fadeAt: fade out from then; o.fail: called once if play() is refused during the scene */
   function use(sc, c, o) {
-    if (!c.ok || c.bad || FX.opts.short || !FX.layer) return false; /* less motion (the device's or the game's) no longer stops the clips (v1.6.17); short effects keep the scene's own short version */
-    const v = c.v, tl = sc.tl, end = o.until, from = o.from || 0;
+    if (!c.ok || c.bad || !FX.layer) return false; /* less motion (v1.6.17) and short effects (v1.6.18) no longer stop the clips: short effects seek the timeline to the key, and the clip follows it */
+    const v = c.v, tl = sc.tl, end = o.until, from = o.from || 0, drawn = !!c.drawn;
     v.pause(); v.style.opacity = '0';
-    try { v.currentTime = 0; } catch (e) { }
+    try { v.currentTime = 0; } catch (e) { } /* a drawn clip puts its scene in the renderer now, before the timeline starts */
     if (o.under) FX.layer.insertBefore(v, FX.layer.firstChild); else (o.parent || sc.dom).insertBefore(v, o.before || null);
     tl.set(v, { opacity: 1 }, from);
     if (o.fadeAt != null) tl.to(v, { opacity: 0, duration: end - o.fadeAt, ease: 'power1.in' }, o.fadeAt);
@@ -77,6 +170,7 @@
       if (failed) return;
       const t = tl.time() - from;
       if (t < 0 || t + from >= end || !v.isConnected) { if (on) { on = false; v.pause(); } return; }
+      if (drawn) { if (!on) { on = true; v.drive(); } v.currentTime = t; return; } /* a drawn clip shows the timeline's own time on every frame */
       const ts = Math.min(4, Math.max(.25, tl.timeScale()));
       if (v.playbackRate !== ts) v.playbackRate = ts;
       if (!on || Math.abs(v.currentTime - t) > .2) { try { v.currentTime = t; } catch (e) { } }
@@ -96,17 +190,22 @@
     return true;
   }
   S.clip = {
-    clips,
+    clips, three,
     rush: sc => use(sc, clips.rush, { until: .9 }),
     rain: (sc, fail) => use(sc, clips.rain, { until: 4.4, under: true, fadeAt: 4.0, fail }),
     bloom: (sc, fail) => use(sc, clips.bloom, { from: .75, until: 3.1, under: true, fadeAt: 2.85, fail }),
     failed: null,
     /* v1.6.12: whether a scene's own clip can play now (the scene then picks the variant that uses it, not one in two) */
-    ready: name => { const c = clips[name]; return !!c && c.ok && !c.bad && !FX.opts.short && !!FX.layer; },
-    /* for other scenes' own clips (fx/gold-drive.js): make(src, name) gives a clip to load(), use(sc, clip, o) plays it in a scene */
+    ready: name => { const c = clips[name]; return !!c && c.ok && !c.bad && !!FX.layer; },
+    /* for other scenes' own clips (fx/gold-drive.js, the reach, the red match-up): make(src, name) gives a clip to load(),
+       use(sc, clip, o) plays it in a scene */
     make: clip, use,
-    /* loading starts once the home screen is idle, after the engine's own warm-up */
-    load() { clips.rush.load(); setTimeout(() => clips.rain.load(), 1500); setTimeout(() => clips.bloom.load(), 3000); setTimeout(() => clips.rewind.load(), 4500); }
+    /* loading starts once the home screen is idle, after the engine's own warm-up; the RUSH scene is put in the renderer first,
+       so that its shaders are built before the first RUSH */
+    load() {
+      clips.rush.load(); setTimeout(() => clips.rain.load(), 1500); setTimeout(() => clips.bloom.load(), 3000); setTimeout(() => clips.rewind.load(), 4500);
+      if (!mode.mp4) engine().then(E => E.player.preload('media/rush-intro.mp4')).then(() => { if (three.e && !three.e.player.key) three.e.player.prepare('media/rush-intro.mp4').catch(() => { }); }, () => { });
+    }
   };
   setTimeout(() => S.clip.load(), 4000);
 })();
