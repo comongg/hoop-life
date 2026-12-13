@@ -168,6 +168,33 @@ body.calm .ov.show>#ovi.ovin{animation-name:ovIn}
 .pres{margin-top:14px;font-size:15px;color:#eee;text-align:center;min-height:1.5em}
 .pres.near{color:#ffd76a;font-weight:800;letter-spacing:.02em;animation:nearIn .5s cubic-bezier(.2,1.4,.4,1) both}.pres.near b{font-size:22px;color:#fff;text-shadow:0 0 10px #ffb020;margin:0 2px}
 @keyframes nearIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* v1.6.27: a new chapter opens like a door (chapterDoor): the venue you leave splits down the middle and swings away, the next venue comes in behind it */
+#chap{position:fixed;inset:0;z-index:41;pointer-events:none;overflow:hidden;background:#05080f;perspective:1100px;transition:opacity .28s}
+#chap.out{opacity:0}
+#chap .cn{position:absolute;inset:0;background:#05080f center 30%/cover no-repeat;transform:scale(1.16);filter:brightness(.4);animation:chN 1.6s cubic-bezier(.2,.7,.2,1) .4s forwards}
+#chap .vg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 30% at 50% 47%,rgba(5,8,15,.66),rgba(5,8,15,0) 74%);opacity:0;animation:chF .5s ease-out .9s forwards}
+#chap .dl,#chap .dr{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;animation:chL .75s cubic-bezier(.55,0,.35,1) .42s forwards}
+#chap .dl{left:0;transform-origin:0 50%}#chap .dr{right:0;transform-origin:100% 50%;animation-name:chR}
+#chap .dl i,#chap .dr i{position:absolute;top:0;bottom:0;width:200%;background:#05080f center 30%/cover no-repeat}
+#chap .dl i{left:0}#chap .dr i{right:0}
+#chap .sm{position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;background:linear-gradient(90deg,rgba(255,248,224,0),#fff8e0 35%,#fff8e0 65%,rgba(255,248,224,0));box-shadow:0 0 18px 6px rgba(255,214,130,.9),0 0 70px 30px rgba(255,170,60,.45);mix-blend-mode:screen;opacity:0;animation:chS .75s ease-out .25s forwards}
+#chap .tx{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);text-align:center}
+#chap .k{font-weight:800;font-size:clamp(13px,1.8vh,17px);letter-spacing:.5em;padding-left:.5em;color:#ffd76a;text-shadow:0 1px 3px #000;opacity:0;animation:chU .45s ease-out .95s forwards}
+#chap .t{margin-top:8px;font-weight:900;font-size:min(16vw,11vh,96px);line-height:1.05;color:#fff;text-shadow:0 0 22px rgba(255,190,80,.65),0 3px 0 #000,0 0 3px #000;opacity:0;animation:chT .5s cubic-bezier(.2,1.4,.4,1) 1s forwards}
+#chap .s{position:absolute;left:12%;right:12%;top:54.6%;transform:translateY(-50%);text-align:center;font-weight:700;font-size:clamp(17px,2.4vh,22px);line-height:1.4;color:#eef3ff;text-shadow:0 1px 4px #000,0 0 2px #000;opacity:0;animation:chU .45s ease-out 1.2s forwards}
+#chap.q .cn{animation-duration:.9s;animation-delay:.22s}#chap.q .vg{animation-delay:.5s}#chap.q .dl,#chap.q .dr{animation-duration:.45s;animation-delay:.23s}
+#chap.q .sm{animation-duration:.45s;animation-delay:.1s}#chap.q .k{animation-delay:.52s}#chap.q .t{animation-duration:.35s;animation-delay:.55s}#chap.q .s{animation-delay:.66s}
+@keyframes chN{to{transform:none;filter:none}}
+@keyframes chL{75%{opacity:1}to{transform:rotateY(80deg);opacity:0}}
+@keyframes chR{75%{opacity:1}to{transform:rotateY(-80deg);opacity:0}}
+@keyframes chS{0%{opacity:0;transform:scaleX(.3)}30%{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(5)}}
+@keyframes chF{to{opacity:1}}
+@keyframes chO{to{opacity:0}}
+@keyframes chU{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes chT{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+/* 揺れと動きを抑える: the doors fade, nothing swings or zooms */
+body.calm #chap .dl,body.calm #chap .dr{animation:chO .5s ease .3s forwards}body.calm #chap .cn{transform:none;filter:none;animation:none}
+body.calm #chap .sm{display:none}body.calm #chap .t{animation-name:chF}
 body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres.near{animation:none}}
 .pick{width:min(420px,100%);background:#0b1220;border:1px solid #2a3650;border-radius:16px;padding:18px;color:#fff}
 .nmr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:16px 0 12px;font-size:14px}
@@ -1412,7 +1439,7 @@ function fxSample(name,t,o){const k=o.kind;const n=name==="chord"?({red:"fan_red
 globalThis.HLBackdrop=(dom,c)=>{const b=document.createElement('canvas');b.width=72;b.height=128;b.setAttribute('aria-hidden','true');b.className='hlbd';
   b.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:scale(1.15);filter:blur(16px) brightness(.4) saturate(1.15);background:#050611';
   dom.appendChild(b);const g=b.getContext('2d');let last=-1e9;return force=>{const n=performance.now();if(!force&&n-last<200)return;last=n;try{g.drawImage(c,0,0,72,128)}catch(e){}}};
-HL_QA.logo={near:(c,p,y)=>nearTitle(c,p,y),path:(p,y)=>{if(S){S.pick=p?1:0;S.cy=y?1:0}return !!S},team:()=>TEAM,rush:n=>{if(S){S.rush=n;render()}return document.body.classList.contains("rushm")},best:c=>bestFx(c),award:l=>awardFx(l),lines:()=>LLOGO}; /* tests: the owner's logo pictures (v1.6.22) */
+HL_QA.logo={near:(c,p,y)=>nearTitle(c,p,y),door:(t,s,f)=>chapterDoor(t,s,f),sfx:()=>SFX,path:(p,y)=>{if(S){S.pick=p?1:0;S.cy=y?1:0}return !!S},team:()=>TEAM,rush:n=>{if(S){S.rush=n;render()}return document.body.classList.contains("rushm")},best:c=>bestFx(c),award:l=>awardFx(l),lines:()=>LLOGO}; /* tests: the owner's logo pictures (v1.6.22) */
 HL_QA.snd={sb:SB,ac:()=>{const a=ac();fxAudio();return a},extra:(k,p)=>extraScene(window.Encore,k,p)}; /* tests: the sound files played, the encore extras (v1.6.20) */
 const buzz=p=>{if(skipping)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
@@ -1520,7 +1547,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.26";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.27";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1879,7 +1906,20 @@ async function finishYear(p,fast){
 }
 async function tallFx(inc){SFX.swish();$("#ht").classList.add("pop");await wait(400);SFX.riser(.5);await wait(450);SFX.hit();buzz([40,30,60]);shake();await (extraScene(window.Spotlight,'height',{inc,sub:'身長が一気に伸びた'})??cut("tall","+"+inc+"cm","身長が一気に伸びた",1400));$("#ht").classList.remove("pop")}
 async function heightStep(fast){const nh=Math.max(S.h,Math.round(S.adult*hfrac(ageOf()))),inc=nh-S.h;S.h=nh;render();if(inc>=8&&!fast)await tallFx(inc);else await wait(fast?60:300)}
-async function banner(t,sub){render();SFX.dribble();await stamp(t,"",1100,sub)}
+/* v1.6.27: 中学, 高校, 大学 and UBA open like a door, in the owner's venue pictures: the one you leave (what the board showed) splits and swings away,
+   the next one comes in behind it, then CHAPTER n, the title and the line below it. Without the picture in time it still plays; skipping skips it */
+const CHAP={"中学へ":[2,"bg_mid","bg_street"],"高校へ":[3,"bg_high","bg_mid"],"大学へ":[4,"bg_col","bg_high"],"UBAへ":[5,"bg_card","bg_col"]};
+setTimeout(()=>{for(const b of["bg_mid","bg_high","bg_col","bg_card"]){const i=new Image();i.src="img/"+b+".jpg"}},6000);
+async function chapterDoor(t,sub,from){
+  const c=CHAP[t];if(!c||skipping)return false;
+  const to="img/"+c[1]+".jpg";if(!from||from===to)from="img/"+c[2]+".jpg";
+  const im=new Image();im.src=to;await Promise.race([im.decode().catch(()=>{}),wait(700)]);if(skipping)return true;
+  const q=!!FXO.short,T=q?.55:1,e=document.createElement("div");e.id="chap";if(q)e.className="q";e.setAttribute("aria-hidden","true");
+  e.innerHTML=`<div class="cn" style="background-image:url(${to})"></div><div class="vg"></div><div class="dl"><i style="background-image:url(${from})"></i></div><div class="dr"><i style="background-image:url(${from})"></i></div><div class="sm"></div><div class="tx"><div class="k">CHAPTER ${c[0]}</div><div class="t">${esc(t)}</div></div>${sub?`<div class="s">${esc(sub)}</div>`:""}`;
+  document.body.appendChild(e);SFX.dribble();
+  const s1=setTimeout(()=>{if(!skipping)SFX.whoosh()},420*T),s2=setTimeout(()=>{if(!skipping){SFX.stamp();if(c[0]>=4)SFX.crowd(1.8)}},1000*T);
+  await wait(1900*T);clearTimeout(s1);clearTimeout(s2);e.classList.add("out");await wait(280);e.remove();return true}
+async function banner(t,sub){const from=render.bg;render();if(await chapterDoor(t,sub,from))return;SFX.dribble();await stamp(t,"",1100,sub)}
 
 /* events */
 async function rosterEvent(made,name){
