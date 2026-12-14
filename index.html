@@ -105,6 +105,8 @@ body.calm.rushm #stage,body.calm.rushm #bgv::after{animation:none}
 .tb i{display:block;height:100%;background:#ffb35c;transition:width .5s}
 .c0{color:#5d6780}.c1{color:#f2f4f8}.c2{color:#4c95ff}.c3{color:#34d06a}.c4{color:#ff5050}.c5{color:#ffd23a}.c6{color:#ff7ae0}
 .tile.r0 .num{color:#5d6780}
+/* v1.6.29: the tile of a 黒画面復活 goes dark with no number until it comes back */
+.tile.dark{background:#010204;border-color:#0d1018;box-shadow:inset 0 0 22px #000}.tile.dark .num{color:#262b36}
 .tile.r2{border-color:#2f7bff;box-shadow:inset 0 0 12px rgba(47,123,255,.35)}.tile.r2 .num{color:#5aa0ff}
 .tile.r3{border-color:#22b455;box-shadow:inset 0 0 12px rgba(34,180,85,.35)}.tile.r3 .num{color:#3ee07a}
 .tile.r4{border-color:#ff4040;background:linear-gradient(#7a1010,#3a0808);box-shadow:0 0 12px rgba(255,64,64,.6)}.tile.r4 .num{color:#ff6a6a}
@@ -568,6 +570,14 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 /* v1.6.9: Codex's courtside reach (a still before PUSH, a clip after it) */
 #reach .rcs{position:absolute;inset:0;z-index:1;display:none;background:#000;overflow:hidden}#reach.cs .rcs{display:block}#reach.cs>svg{display:none}
 #reach .rcs img,#reach .rcs video,#reach .rcs .fxclip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* v1.6.29: on a screen wider than 5:8 (an iPad, above all on its side) the courtside reach and the old drawn reach stand in a 9:16 column in the
+   middle, so the player's head and the ball stay in the picture (before, the 9:16 picture filled the width and lost its top and bottom);
+   the sides show a blurred copy of the picture */
+#reach .rcsbg{position:absolute;inset:-40px;z-index:1;display:none;background:#000 50% 40%/cover no-repeat;filter:blur(18px) brightness(.5)}
+@media (min-aspect-ratio:5/8){#reach.cs .rcsbg{display:block}#reach .rcs,#reach>svg{left:0;right:0;margin:0 auto;width:min(100%,56.25vh);width:min(100%,56.25dvh)}}
+/* v1.6.29: on a wide screen the card stands beside its data, which scrolls in its own box (before, the data ran off the bottom), and the VS
+   of a battle keeps to a 720 px band (before, the two teams sat at the two edges of the screen) */
+@media (min-aspect-ratio:1/1) and (min-width:720px){#ovi>div:has(>.cw){display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:clamp(16px,3vw,40px)}#ovi>div:has(>.cw)>.cw{grid-area:1/1}#ovi>div:has(>.cw)>.cinfo{grid-area:1/2;width:min(380px,38vw);max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow:auto}#ovi>div:has(>.cw)>:not(.cw):not(.cinfo){grid-column:1/-1}.mvs{padding-inline:calc((100% - 720px)/2)}}
 #reach .rcs img{animation:rcsz 1.6s cubic-bezier(.2,.7,.3,1) both}@keyframes rcsz{from{transform:scale(1.1)}to{transform:scale(1)}}
 #reach .rcs video,#reach .rcs .fxclip{opacity:0}#reach .rcs.play video,#reach .rcs.play .fxclip{opacity:1}#reach .rcs.play img{opacity:0;transition:opacity .1s}
 #reach>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1269,7 +1279,7 @@ body.calm .tile.hit::after{display:none}
   </section>
 </div>
 <div id="ov" class="ov"><div class="spot"></div><div id="ovi"></div></div>
-<div id="reach"><div class="rcs" id="rcs"></div><div class="rtt" id="rtt"></div><div class="rres" id="rres"></div></div>
+<div id="reach"><div class="rcsbg" id="rcsbg"></div><div class="rcs" id="rcs"></div><div class="rtt" id="rtt"></div><div class="rres" id="rres"></div></div>
 <div id="bk"></div>
 <div id="coach"><div class="dim"></div><div class="cband"><div class="cline" id="cline"></div><img class="cface" id="cimg" alt=""></div></div>
 <div id="stepb"></div>
@@ -1547,7 +1557,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.28";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.29";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1630,7 +1640,7 @@ function planYear(age,f){
   p.rcolor=f.gase?3:wpick(T.rcolor[cls]);
   /* v1.6.11: the courtside demo (f.ft) picks its outcome: the comeback only when it asks for the tip-in */
   p.revive=(cls==="big"||cls==="hit")&&(!!f.revive||!!f.tip||(!f.ft&&Math.random()<(T.revive[cls]||0)));
-  if(f.revive){p.reach=false;p.scene=false}
+  if(f.revive){p.reach=true;p.scene=false} /* v1.6.29: the demo as a year plays it, after a reach and PUSH */
   if(bloom){p.reach=false;p.step=0;p.pseudo=0;p.revive=false}
   if(p.freeze){p.step=0;p.pseudo=0;p.swarm=false;p.coach=0;p.panel=0;p.chain=false;p.rtell=-1}
   /* keep at most 3 kinds of build-up so a hot year stays readable */
@@ -1734,8 +1744,8 @@ function extraScene(api, key, params){
 async function blackRevive(i,x,all){
   await wait(650);
   /* the result may be gold (a hit) or rainbow: the line and the light follow it (v1.6.5, Codex's review) */
-  const rb=x.r===6;
-  if(fxOn()){hold();buzz([90,40,90,40,200]);await fx("revive",Object.assign(trect(i),{upgrades:[i,...AB.map((_,k)=>k).filter(k=>k!==i)].filter(k=>all?.[k]?.r>=5).map(k=>[AB[k][1],all[k].g,all[k].r===6?'虹':'金']),gold:!rb,sub:(rb?"虹  ":"金  ")+AB[i][1]+" +"+x.g,onKey:()=>{fxQuiet=true;stopTile(i,x);fxQuiet=false}}));return}
+  const rb=x.r===6;let shown=false;
+  if(fxOn()){hold();buzz([90,40,90,40,200]);await fx("revive",Object.assign(trect(i),{upgrades:[i,...AB.map((_,k)=>k).filter(k=>k!==i)].filter(k=>all?.[k]?.r>=5).map(k=>[AB[k][1],all[k].g,all[k].r===6?'虹':'金']),gold:!rb,sub:(rb?"虹  ":"金  ")+AB[i][1]+" +"+x.g,onKey:()=>{shown=true;fxQuiet=true;stopTile(i,x);fxQuiet=false}}));if(!shown)stopTile(i,x);return}
   const bk=$("#bk");bk.className="on";SFX.low();await wait(1000);
   bk.className="on slit";tone(2400,.5,"sine",.08,0,.5);await wait(450);
   bk.className="";flash(rb?"rain":"gold",800);if(rb)SFX.rainbow();else SFX.hit();buzz([90,40,90,40,200]);shake(true);
@@ -1768,7 +1778,7 @@ async function csReach(p,c){
   const i=p.ri,win=p.cls==="big"||p.cls==="hit",R=$("#reach"),box=$("#rcs"),v=c.v,[nm,hit,title]=c.k;csSkill=window.ReachFive&&Object.hasOwn(ReachFive.CS,AB[i][0])?null:AB[i][1];
   R.className="show rt"+p.rtype+" cs k"+p.rcolor;$("#rtt").innerHTML=esc(p.rtype?RN[p.rtype]:title)+"<small>"+esc(AB[i][1])+"が大きく伸びるチャンス</small>";
   hold();const rr=$("#rres");rr.className="rres";rr.textContent="";
-  box.className="rcs";box.replaceChildren(c.im,v);v.pause();try{v.currentTime=0}catch(e){}
+  box.className="rcs";box.replaceChildren(c.im,v);$("#rcsbg").style.backgroundImage=`url("${c.im.src}")`;v.pause();try{v.currentTime=0}catch(e){}
   clearInterval(clockT);SFX.crowd(2.2);if(p.rtype===2){flash("gold",500);SFX.riser(1.2);shake()}
   await wait(1100);
   await pushWait(p.rcolor>=4?p.rcolor:p.rcolor<=1?1:3);
@@ -1838,7 +1848,9 @@ async function allSpin(p){
   fxQuiet=fxOn();p.res.forEach((x,i)=>stopTile(i,x));fxQuiet=false;buzz([60,40,60,40,120]);if(!fxOn()){flash("rain",800);SFX.gold();shake(true);waves(3,140)}
   await cut("gold","@full_bloom","8つの能力がすべて大きく伸びた",2000)
 }
-const fakeOf=x=>{const r=x.r===6?rnd(4,5):rnd(3,4);return{r,g:gainOf(r)}};
+/* v1.6.29 (owner: a comeback after the value is on the board means nothing): the tile of a 黒画面復活 goes dark with no number, and the value
+   shows first when it comes back (before, it showed a fake lower value first) */
+function darkTile(i){const t=$("#t"+i);t.className="tile r0 dark";t.querySelector(".reel").innerHTML='<span class="num">‐</span>'}
 async function playYear(p,fast){
   yearOn=true;S.rush=p.rush;S.gain=0;$("#sG").classList.remove("on");
   if(p.rs==="start"){render();if(fxOn())buzz([40,30,80]);else{SFX.riser(.7);await wait(650);SFX.hit();buzz([40,30,80]);shake();flash("red",400)}await cut("zone","@gp_enter","継続率60%  金と虹が出やすくなる",1500)}
@@ -1877,7 +1889,7 @@ async function playYear(p,fast){
   for(let i=0;i<8;i++){
     if(reach&&i===p.ri)continue;
     await wait(fast?50:120);const x=p.res[i];
-    if(black&&i===p.ri){showTile(i,fakeOf(x));continue}
+    if(black&&i===p.ri){darkTile(i);continue}
     stopTile(i,x);
   }
   /* v1.6.28: a tap while the reels stop skips the stops only; the reach that follows plays in full (before, it played the old drawn reach in a flash in place of Codex's courtside clip) */
@@ -1885,7 +1897,7 @@ async function playYear(p,fast){
     await wait(350);unskip();await tileReach(p);
     if(p.scene){await reachScene(p);$("#board").classList.remove("sus");$("#t"+p.ri).classList.remove("wait");if(win)stopTile(p.ri,p.res[p.ri]);else stopTile(p.ri,p.res[p.ri])}
     else{await wait(500);await pushWait(p.rcolor>=4?p.rcolor:p.rcolor<=1?1:3);$("#board").classList.remove("sus");$("#t"+p.ri).classList.remove("wait");
-      if(black)showTile(p.ri,fakeOf(p.res[p.ri]));else stopTile(p.ri,p.res[p.ri]);
+      if(black)darkTile(p.ri);else stopTile(p.ri,p.res[p.ri]);
       if(!win){SFX.low();await stamp("外れ","dim",700)}}
   }
   unskip();if(black){await blackRevive(p.ri,p.res[p.ri],p.res)}
