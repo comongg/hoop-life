@@ -168,6 +168,8 @@ body.calm .ov.show>#ovi.ovin{animation-name:ovIn}
 .ph{font:400 34px/1 Graduate,serif;color:#ffc928;text-align:center}
 .ps{font-size:14px;color:#ddd;text-align:center;margin-top:6px}
 .pres{margin-top:14px;font-size:15px;color:#eee;text-align:center;min-height:1.5em}
+.quit{text-align:center;padding-top:9vh}.quit .qzw{font-size:13px;color:#9aa3b8;letter-spacing:.2em}.quit .qzt{font:900 64px/1.1 "Noto Sans JP",sans-serif;color:#cfd6e6;text-shadow:0 0 18px rgba(120,140,200,.5);margin:12px 0 16px;letter-spacing:.1em;animation:qin 1.2s ease-out both}.quit .qzy{font-size:16px;color:#e8ebf2;line-height:1.7}.quit .qzn{margin-top:16px;font:700 18px "Noto Sans JP",sans-serif;color:#fff}.quit .qzo{margin-top:10px;font-size:13px;color:#9aa3b8}
+@keyframes qin{from{opacity:0;letter-spacing:.6em;filter:blur(6px)}to{opacity:1;letter-spacing:.1em;filter:none}}
 .pres.near{color:#ffd76a;font-weight:800;letter-spacing:.02em;animation:nearIn .5s cubic-bezier(.2,1.4,.4,1) both}.pres.near b{font-size:22px;color:#fff;text-shadow:0 0 10px #ffb020;margin:0 2px}
 @keyframes nearIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 /* v1.6.27: a new chapter opens like a door (chapterDoor): the venue you leave splits down the middle and swings away, the next venue comes in behind it */
@@ -1154,6 +1156,7 @@ body.calm .tile.hit::after{display:none}
 @media (prefers-reduced-motion:reduce){.tile.sp,.tile.hit,.tile.hit .num,#sO.bump{animation:none}.tile.hit::before{display:none}.tile.hit::after{display:none}}
 /* v1.6.7: Codex's card frames (card-kit): the lower six and the new MVP and MYTHIC (upper-v2) have their own frame picture,
    picked by data-frame (TITLES[t][2]); ALL-STAR, SUPERSTAR, LEGEND and GOAT keep cf3 to cf0 (owner's choice) */
+.cw[data-frame="youth"],.slot .mc[data-frame="youth"]{--fr:url("img/ui/frame/youth.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
 .cw[data-frame="high-school"],.slot .mc[data-frame="high-school"]{--fr:url("img/ui/frame/high-school.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
 .cw[data-frame="college"],.slot .mc[data-frame="college"]{--fr:url("img/ui/frame/college.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
 .cw[data-frame="semi-pro"],.slot .mc[data-frame="semi-pro"]{--fr:url("img/ui/frame/semi-pro.webp");--ar:.8;--wx:12.75%;--wy:17.4%;--ww:74.5%;--wh:56.6%;--pz:0;--px:12%;--py:74%;--pw:76%;--ph:9%;--nc:#fff;--ns:0 2px 3px #000}
@@ -1287,7 +1290,7 @@ body.calm .tile.hit::after{display:none}
 <button id="push" class="push" type="button">PUSH</button>
 <div id="cut" class="cut"><div class="bg"></div><div class="rays"></div><canvas id="sl"></canvas><img id="cpl" class="cpl" alt="" hidden><div class="band" id="band"><div id="ct"></div><div id="cs"></div></div></div>
 <div id="quitp" role="dialog" aria-modal="true" aria-labelledby="quitH"><div class="box"><h2 id="quitH">ホームに戻る？</h2><p>この人生はここで終わり、選手もカードも残らない。チケットを使って始めた人生なら、チケットは持ち物に戻る。</p><div class="qbt"><button type="button" id="quitN">続ける</button><button type="button" class="y" id="quitY">ホームに戻る</button></div></div></div>
-<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari では、保存データが別々です。引き継ぐときは、元の画面でコードをコピーし、新しい画面で貼り付けてください。</small><button type="button" class="xb" id="xfOut">引き継ぎコードをコピー</button><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを貼り付け"></textarea><button type="button" class="xb" id="xfIn">貼り付けたコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="gase">ハズレ</button><button type="button" data-v="4">赤</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button><button type="button" data-v="freeze">フリーズ</button><button type="button" data-v="bloom">全回転</button></div><small>次に「回す」を押した1年だけ、結果を固定します。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="gold">リーチ当たり</button><button type="button" data-d="sp">決勝リーチ</button><button type="button" data-d="gase">ガセリーチ</button><button type="button" data-d="revive">黒画面復活</button><button type="button" data-d="tip">リーチ復活</button><button type="button" data-d="ft">コート動画リーチ</button><button type="button" data-d="coach">セリフ予告</button><button type="button" data-d="panel">視察団</button><button type="button" data-d="chain">連続カット</button><button type="button" data-d="rtell">ライバル予告</button><button type="button" data-d="step">STEP</button><button type="button" data-d="gim">役物・群・STEP5</button><button type="button" data-d="rain">虹</button><button type="button" data-d="freeze">フリーズ</button><button type="button" data-d="bloom">全回転</button><button type="button" data-d="zone">ゾーン</button><button type="button" data-d="rush3">RUSH・Three.js</button><button type="button" data-d="rush2">RUSH・2D</button><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><small id="admRs">2回押すと消えます。元に戻せません。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
+<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari では、保存データが別々です。引き継ぐときは、元の画面でコードをコピーし、新しい画面で貼り付けてください。</small><button type="button" class="xb" id="xfOut">引き継ぎコードをコピー</button><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを貼り付け"></textarea><button type="button" class="xb" id="xfIn">貼り付けたコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="gase">ハズレ</button><button type="button" data-v="4">赤</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button><button type="button" data-v="freeze">フリーズ</button><button type="button" data-v="bloom">全回転</button></div><small>次に「回す」を押した1年だけ、結果を固定します。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="gold">リーチ当たり</button><button type="button" data-d="sp">決勝リーチ</button><button type="button" data-d="gase">ガセリーチ</button><button type="button" data-d="revive">黒画面復活</button><button type="button" data-d="tip">リーチ復活</button><button type="button" data-d="ft">コート動画リーチ</button><button type="button" data-d="coach">セリフ予告</button><button type="button" data-d="panel">視察団</button><button type="button" data-d="chain">連続カット</button><button type="button" data-d="rtell">ライバル予告</button><button type="button" data-d="step">STEP</button><button type="button" data-d="gim">役物・群・STEP5</button><button type="button" data-d="rain">虹</button><button type="button" data-d="freeze">フリーズ</button><button type="button" data-d="bloom">全回転</button><button type="button" data-d="zone">ゾーン</button><button type="button" data-d="rush3">RUSH・Three.js</button><button type="button" data-d="rush2">RUSH・2D</button><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><small id="admRs">2回押すと消えます。元に戻せません。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=1"></script>
 <script src="fx/hl-adapter.js?v=3"></script>
@@ -1352,7 +1355,7 @@ const WIN={"早熟":[9,13],"普通":[11,15],"晩成":[13,17]};
 const FRAC=[.66,.69,.72,.745,.77,.8,.83,.87,.92,.955,.98,.99,1];
 /* [caption, tier class (t0 to t7, the strength of the card effects), frame (v1.6.7, Codex's card-kit)]; the order is the rank, highest first.
    MYTHIC, MVP, UBA STARTER and SEMI-PRO are new in v1.6.7 (owner's choice); saved cards keep their title */
-const TITLES={"GOAT":["史上最高クラス","t0"],"MYTHIC":["神話になった選手","t1","mythic"],"LEGEND":["殿堂入り級","t1"],"MVP":["シーズンMVPの選手","t2","mvp"],"SUPERSTAR":["MVP級のトップ選手","t2"],"ALL-STAR":["オールスター級","t3"],"UBA STARTER":["UBAで先発を張った選手","t4","starter"],"UBA PLAYER":["UBAでプレーした選手","t4","uba"],"PRO PLAYER":["プロとしてプレーした選手","t5","pro"],"SEMI-PRO":["セミプロでプレーした選手","t6","semi-pro"],"COLLEGE PLAYER":["大学でプレーした選手","t6","college"],"HIGH SCHOOL PLAYER":["高校で競技を終えた選手","t7","high-school"]};
+const TITLES={"GOAT":["史上最高クラス","t0"],"MYTHIC":["神話になった選手","t1","mythic"],"LEGEND":["殿堂入り級","t1"],"MVP":["シーズンMVPの選手","t2","mvp"],"SUPERSTAR":["MVP級のトップ選手","t2"],"ALL-STAR":["オールスター級","t3"],"UBA STARTER":["UBAで先発を張った選手","t4","starter"],"UBA PLAYER":["UBAでプレーした選手","t4","uba"],"PRO PLAYER":["プロとしてプレーした選手","t5","pro"],"SEMI-PRO":["セミプロでプレーした選手","t6","semi-pro"],"COLLEGE PLAYER":["大学でプレーした選手","t6","college"],"HIGH SCHOOL PLAYER":["高校で競技を終えた選手","t7","high-school"],"YOUTH PLAYER":["少年時代に競技を終えた選手","t7","youth"]};
 const frameAt=t=>{const f=(TITLES[t]||[])[2];return f?` data-frame="${f}"`:""};
 const BADGE=[["見習い",""],["ベンチ入り","b1"],["スタメン","b2"],["エース","b3"],["全国区","b4"]];
 const rname=()=>pick(FIRST)+"・"+pick(LAST);
@@ -1557,7 +1560,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.29";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.30";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1728,8 +1731,9 @@ async function freezeFx(){
    picture's own clock), one still frame for less motion or fewer flashes; nothing is drawn while skipping or before the picture loaded.
    The game's own sounds stay: the encore cues are not played here. */
 const ENCR="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:4;pointer-events:none";
-const ENC_MORE=["award","rivalTell","blue","versus","miracle","success","bossIntro","lastBoss","buzzer","comeback","perfect_win"];
-function encoreMore(){if(window.Encore?.load)for(const k of ENC_MORE)Encore.load(k,"img/encore/").catch(()=>{})}
+const ENC_MORE=["award","rivalTell","blue","versus","miracle","success","bossIntro","lastBoss","buzzer","comeback","perfect_win","quit"];
+/* v1.6.30: Codex's 挫折エンド picture (a boy leaving the gym at sunset, his ball left on the floor) is added to Encore's table here, in the quiet style of rush_end */
+function encoreMore(){if(!window.Encore?.load)return;if(Encore.scenes&&!Encore.scenes.quit)Encore.scenes.quit=["quit","挫折",0,"quiet"];for(const k of ENC_MORE)Encore.load(k,"img/encore/").catch(()=>{})}
 function encoreLayer(key,p,mode,ms,host,css){const api=window.Encore;if(!fxOn()||skipping||!api?.ready?.(key)||!host)return null;
   const c=document.createElement("canvas");c.width=540;c.height=960;c.className="encl";c.setAttribute("aria-hidden","true");c.style.cssText=css||"";
   const still=!!(FX.opts.calm||FX.opts.flashSafe),{duration,key:at}=api.timing(key,p),t0=performance.now(),from=mode==="text"?Math.max(0,at-.06):0,to=Math.min(duration,at+.82);let raf=0;
@@ -2053,7 +2057,7 @@ const NICK=[
 ["a01","消えた天才",0,3,435,"中学で全米1000位以内に入り、高校の最後にはその10倍より下の順位",X=>{const m=X.min(6,8);return m<=1000&&X.R(12)>=10*m}],
 ["a02","早すぎた全盛期",0,1,210,"小学生で全米1万位以内、高校の最後に3万位より下",X=>X.min(1,5)<=10000&&X.R(12)>30000],
 ["a03","未完の大器",0,0,149,"素質5で大学へ進み、UBAに届かない",X=>X.tal===5&&X.col&&!X.uba],
-["a04","眠れる獅子",0,0,137,"素質4以上で成長期が一度も来ないまま、高校で終わる",X=>X.tal>=4&&!X.L.rushN&&!X.col],
+["a04","眠れる獅子",0,0,137,"素質4以上で成長期が一度も来ないまま、高校で終わる",X=>X.tal>=4&&!X.L.rushN&&X.hs],
 ["a05","神に愛された男",0,1,165,"虹の出目が出た年が3年以上ある",X=>X.L.rb>=3],
 ["a06","生まれながらの怪物",0,2,306,"小学1年で全米3000位以内",X=>X.R(1)<=3000],
 ["a07","100年に一人の逸材",0,3,446,"素質6でドラフト全体1位",X=>X.tal===6&&X.L.pk===1],
@@ -2063,24 +2067,26 @@ const NICK=[
 ["a11","神童",0,2,299,"小学生の大会で全米制覇し、大会MVP",X=>X.ch("小5")&&X.aw("小学大会MVP")],
 ["a12","未来を約束された男",0,2,332,"中学の最後に全米50位以内、強豪を2回選び、5-star",X=>X.R(8)<=50&&X.L.em==="elite"&&X.L.eh==="elite"&&X.L.stars===5],
 ["a13","遅れてきた天才",0,1,252,"素質5以上の晩成型でUBAへ",X=>X.tal>=5&&X.typ==="晩成"&&X.uba],
-["a14","誰にも理解されなかった才能",0,1,193,"素質5で、大学のオファーがない",X=>X.tal===5&&!X.col],
+["a14","誰にも理解されなかった才能",0,1,193,"素質5で、大学のオファーがない",X=>X.tal===5&&X.hs],
 ["a15","底知れぬ潜在能力",0,1,170,"素質6で生まれる",X=>X.tal===6],
 ["a16","才能の突然変異",0,1,157,"素質2以下で、8つの能力がすべて伸びた年がある",X=>X.tal<=2&&X.L.fb>=1],
 ["b01","幻のスーパースター",1,3,425,"高校の最後に全米30位以内、UBAに届かない",X=>X.R(12)<=30&&!X.uba],
 ["b02","夢の途中",1,0,112,"ドラフトで指名されず、海外リーグでプロへ",X=>X.over],
-["b03","報われなかった努力",1,0,123,"成長期が2回以上来たが、大学のオファーがない",X=>X.L.rushN>=2&&!X.col],
+["b03","報われなかった努力",1,0,123,"成長期が2回以上来たが、大学のオファーがない",X=>X.L.rushN>=2&&X.hs],
 ["b04","運命に見放された男",1,1,262,"決勝で2回以上負ける",X=>X.finLost>=2],
 ["b05","永遠のプロ候補",1,1,181,"大学の最後にOVR64か65で、指名されない",X=>X.col&&!X.uba&&X.o>=64],
 ["b06","ドラフトに呼ばれなかった男",1,0,76,"大学で4年間戦い、指名されずに競技を終える",X=>X.col&&!X.uba&&X.o<60],
 ["b07","あまりにも短い全盛期",1,3,440,"UBAで5位以内に入ったあと、3年目に15位より下",X=>X.uba&&Math.min(X.R(17)||1e9,X.R(18)||1e9)<=5&&X.R(19)>15],
 ["b08","選ばれなかった逸材",1,3,425,"5-starで、UBAに届かない",X=>X.L.stars===5&&!X.uba],
 ["b09","一瞬の輝き",1,1,178,"小学から高校で、全米1000位以内に入ったのが1年だけ",X=>X.cnt(1,12,r=>r<=1000)===1],
-["b10","忘れられた神童",1,2,350,"小学生の大会で全米制覇したが、大学のオファーがない",X=>X.ch("小5")&&!X.col],
+["b10","忘れられた神童",1,2,350,"小学生の大会で全米制覇したが、大学のオファーがない",X=>X.ch("小5")&&X.hs],
 ["b11","届かなかった夢",1,1,180,"最後の大会の決勝で敗れる",X=>!!X.last&&X.last.w===X.last.n-1],
-["b12","あと一歩の男",1,0,89,"高校の最後にOVR43か44で、大学のオファーがない",X=>!X.col&&X.o>=43],
+["b12","あと一歩の男",1,0,89,"高校の最後にOVR43か44で、大学のオファーがない",X=>X.hs&&X.o>=43],
 ["b13","歴史に残らなかった天才",1,1,191,"素質6で大学へ進み、UBAに届かない",X=>X.tal===6&&X.col&&!X.uba],
 ["b14","時代に潰された才能",1,0,98,"ライバルに2回以上負け、一度も勝てない",X=>X.rv.l>=2&&!X.rv.w],
-["b15","最後まで咲かなかった花",1,0,108,"晩成型で成長期が来ないまま、高校で終わる",X=>X.typ==="晩成"&&!X.L.rushN&&!X.col],
+["b15","最後まで咲かなかった花",1,0,108,"晩成型で成長期が来ないまま、高校で終わる",X=>X.typ==="晩成"&&!X.L.rushN&&X.hs],
+  /* v1.6.30 挫折エンド: a life that ends at the 小学校 or 中学 tournament; the 高校 titles above ask X.hs (ended at 高校), so they skip it */
+  ["b16","挫折を知った少年",1,0,60,"小学校か中学でバスケをやめる",X=>X.quit>0],
 ["c01","雑草魂",2,1,186,"素質1で大学へ",X=>X.tal===1&&X.col],
 ["c02","無名からの成り上がり",2,1,228,"中学も高校もふつうの学校からUBAへ",X=>X.L.em==="local"&&X.L.eh==="local"&&X.uba],
 ["c03","努力の化身",2,3,441,"素質1でUBAへ",X=>X.tal===1&&X.uba],
@@ -2200,20 +2206,20 @@ const NICK=[
 ["i17","リーグ最後の希望",8,3,418,"ドラフト3位以内で、ルーキーの年からエース",X=>X.L.pk>=1&&X.L.pk<=3&&(X.T("UBA1")||{}).role==="エース"],
 ["i18","一時代を築いた男",8,3,410,"UBAで2年以上1位",X=>X.cnt(17,19,r=>r===1)>=2],
 ["j01","永遠のベンチウォーマー",9,0,34,"小学・中学・高校の最後の大会がすべて控えで、高校で終わる",X=>["小5","中3","高4"].every(k=>X.bench(k))&&!X.col],
-["j02","身長だけはUBA級",9,1,197,"身長210cm以上で、高校の最後にOVR35未満",X=>X.h>=210&&!X.col&&X.o<35],
+["j02","身長だけはUBA級",9,1,197,"身長210cm以上で、高校の最後にOVR35未満",X=>X.h>=210&&X.hs&&X.o<35],
 ["j03","練習では最強",9,2,353,"高校の最後に上位10%なのに、小学・中学・高校の大会はすべて初戦敗退",X=>X.R(12)<=13000&&["小5","中3","高4"].every(k=>X.T(k)&&!X.w(k))],
-["j04","才能の無駄遣い",9,2,279,"素質6で、大学のオファーがない",X=>X.tal===6&&!X.col],
-["j05","来年こそ本気出す",9,1,171,"晩成型で、高校の最後にOVR35未満",X=>X.typ==="晩成"&&!X.col&&X.o<35],
-["j06","期待値だけは高かった男",9,1,175,"素質4以上の早熟型で、大学のオファーがない",X=>X.tal>=4&&X.typ==="早熟"&&!X.col],
+["j04","才能の無駄遣い",9,2,279,"素質6で、大学のオファーがない",X=>X.tal===6&&X.hs],
+["j05","来年こそ本気出す",9,1,171,"晩成型で、高校の最後にOVR35未満",X=>X.typ==="晩成"&&X.hs&&X.o<35],
+["j06","期待値だけは高かった男",9,1,175,"素質4以上の早熟型で、大学のオファーがない",X=>X.tal>=4&&X.typ==="早熟"&&X.hs],
 ["j07","スカウトの見る目がなかった",9,1,258,"強豪の誘いが一度も来なかった選手がUBAへ",X=>!X.L.off.es&&!X.L.off.ms&&X.uba],
 ["j08","フィジカル全振り",9,1,153,"身体能力がOVRより10以上高く、IQが10以上低い",X=>X.sp("ath")>=10&&X.sp("iq")<=-10],
 ["j09","コーチ最大の誤算",9,2,318,"2年生で2軍だった選手が、高校の最後に全米1000位以内",X=>X.L.v1===0&&X.R(12)<=1000],
 ["j10","ボールを持たせるな",9,1,223,"ドリブルが一番低いPG",X=>X.pos==="PG"&&X.low==="hdl"],
-["j11","地元では有名人",9,0,45,"ふつうの高校で州大会に出て、高校で終わる",X=>X.L.eh==="local"&&X.w("高4")>=2&&X.w("高4")<7&&!X.col],
-["j12","バスケが好きな一般人",9,2,277,"高校の最後にOVR30未満",X=>!X.col&&X.o<30],
+["j11","地元では有名人",9,0,45,"ふつうの高校で州大会に出て、高校で終わる",X=>X.L.eh==="local"&&X.w("高4")>=2&&X.w("高4")<7&&X.hs],
+["j12","バスケが好きな一般人",9,2,277,"高校の最後にOVR30未満",X=>X.hs&&X.o<30],
 ["j13","ベンチの指定席",9,1,171,"強豪校で、高校最後の大会に控えで出る",X=>X.L.eh==="elite"&&X.bench("高4")],
-["j14","体育館の常連",9,0,14,"高校でバスケを終える",X=>!X.col],
-["j15","伸びしろのまま引退",9,0,90,"晩成型で、高校の最後にOVR38以上なのに大学のオファーがない",X=>X.typ==="晩成"&&!X.col&&X.o>=38],
+["j14","体育館の常連",9,0,14,"高校でバスケを終える",X=>X.hs],
+["j15","伸びしろのまま引退",9,0,90,"晩成型で、高校の最後にOVR38以上なのに大学のオファーがない",X=>X.typ==="晩成"&&X.hs&&X.o>=38],
 ["j16","なぜかプロになれた男",9,1,199,"ドラフト55位以下で指名される、UBAでベンチの年がある、または素質1で海外リーグへ",X=>X.L.pk>=55||X.ubaRole("ベンチ")>=1||(X.tal===1&&X.over)],
 ["k01","アメリカ最強の男",10,3,363,"高校の最後に全米1位",X=>X.R(12)===1],
 ["k02","バスケの神に選ばれし者",10,3,455,"素質6で、GOATのカード",X=>X.tal===6&&X.tier==="GOAT"],
@@ -2236,8 +2242,8 @@ function nickCtx(c){const L=c.lr,K=["fin","sht","hdl","pas","def","reb","ath","i
   const v=K.map(k=>s[k]),srt=K.slice().sort((a,b)=>s[b]-s[a]||K.indexOf(a)-K.indexOf(b)),tours=Array.isArray(c.tour)?c.tour.filter(t=>t&&typeof t==="object"):[],aw=Array.isArray(c.awards)?c.awards:[];
   const rkh=Array.isArray(L.rkh)?L.rkh:[],R=g=>{const r=rkh[g-1];return typeof r==="number"?r:undefined},rng=(a,b)=>{const r=[];for(let g=a;g<=b;g++)if(R(g)!==undefined)r.push(R(g));return r};
   const T=k=>tours.find(t=>t.k===k)||null,rv=c.lr.rq!=null?{q:String(L.rq||""),w:(String(L.rq||"").match(/W/g)||[]).length,l:(String(L.rq||"").match(/L/g)||[]).length}:{q:"",w:0,l:0};
-  const col=(+L.cy||0)>0,uba=(+L.pk||0)>0;
-  return{L,K,s,o,tal:+c.talent||0,typ:c.type,pos:c.pos,h:+c.h||0,rk:+c.rank||0,tier:c.title,awards:aw,tours,col,uba,ny:+L.ny||0,over:col&&!uba&&o>=60,
+  const col=(+L.cy||0)>0,uba=(+L.pk||0)>0,quit=+L.qt||0;
+  return{L,K,s,o,tal:+c.talent||0,typ:c.type,pos:c.pos,h:+c.h||0,rk:+c.rank||0,tier:c.title,awards:aw,tours,col,uba,quit,hs:!col&&!quit,ny:+L.ny||0,over:col&&!uba&&o>=60,
     mx:Math.max(...v),mn:Math.min(...v),top:srt[0],second:srt[1],low:srt[7],n99:v.filter(x=>x>=99).length,sp:k=>s[k]-o,
     R,min:(a,b)=>{const r=rng(a,b);return r.length?Math.min(...r):Infinity},max:(a,b)=>{const r=rng(a,b);return r.length?Math.max(...r):-Infinity},cnt:(a,b,f)=>rng(a,b).filter(f).length,
     T,w:k=>{const t=T(k);return t?+t.w||0:0},ch:k=>{const t=T(k);return!!t&&t.w>=t.n},p:k=>{const t=T(k);return t?+t.p||0:0},
@@ -2252,7 +2258,7 @@ const NICKBY=Object.fromEntries(NICK.map(n=>[n[0],n]));
 /*<NICK*/
 /* the life record a card keeps, so its titles can be judged again later */
 function recYear(){const gi=S.ny?16+S.ny:S.cy?12+S.cy:S.grade;if(gi>0){(S.rkh=S.rkh||[])[gi-1]=rankOf();(S.oh=S.oh||[])[gi-1]=ovr()}}
-function lifeRec(){const H=[...(S.hist||[]),...(S.chist||[]),...(S.nhist||[])];return{rkh:(S.rkh||[]).slice(),oh:(S.oh||[]).slice(),em:S.em||null,eh:S.eh||null,off:{es:S.off&&S.off.es?1:0,ms:S.off&&S.off.ms?1:0},v1:S.v1===undefined?null:S.v1,stars:S.stars===undefined?null:S.stars,rushN:S.rushN||0,rushMax:S.rushMax||0,fb:S.fb||0,rb:H.filter(x=>x===6).length,rq:S.rival?String(S.rival.q||""):null,rfw:S.rival?S.rival.fw||0:0,pk:S.pick||0,cy:S.cy||0,ny:S.ny||0,lb:S.lb||0}}
+function lifeRec(){const H=[...(S.hist||[]),...(S.chist||[]),...(S.nhist||[])];return{rkh:(S.rkh||[]).slice(),oh:(S.oh||[]).slice(),em:S.em||null,eh:S.eh||null,off:{es:S.off&&S.off.es?1:0,ms:S.off&&S.off.ms?1:0},v1:S.v1===undefined?null:S.v1,stars:S.stars===undefined?null:S.stars,rushN:S.rushN||0,rushMax:S.rushMax||0,fb:S.fb||0,rb:H.filter(x=>x===6).length,rq:S.rival?String(S.rival.q||""):null,rfw:S.rival?S.rival.fw||0:0,pk:S.pick||0,cy:S.cy||0,ny:S.ny||0,lb:S.lb||0,qt:S.quit==="es"?1:S.quit==="ms"?2:0}}
 /* the titles go on the card; the shown one's rarity adds to the OVR (レア +1, 伝説 +2, so 99 can become 101) */
 function nickApply(c){c.nks=nickJudge(c);c.nk=c.nks[0]||"";const r=c.nk?NICKBY[c.nk][3]:0;c.nb=r>=2?r-1:0;c.ovr=Math.min(99,c.ovr)+c.nb;if(!c.nk){delete c.nk;delete c.nks;delete c.nb}return c}
 /* a saved card: unknown titles are dropped and the bonus follows the shown title's rarity, so a save cannot claim more */
@@ -2283,6 +2289,7 @@ async function limitBreak(demo){hold();if(!demo&&S){AB.forEach(([k])=>{S.st[k]=9
 /* the line under the name on a card for a life that ended before the UBA: something that happened in this life when there is one,
    otherwise a line about what came after. Picked once when the card is made and stored on it */
 const NOTE_AFTER={
+  "YOUTH PLAYER":["今は別のスポーツに夢中","週末は友だちと3on3","テレビでUBAを応援している","大人になってまたボールを手にした","弟のチームを応援している","あの日の悔しさを今も覚えている","勉強で全米トップクラスに","地元の草バスケの常連"],
   "HIGH SCHOOL PLAYER":["卒業後は地元で就職","週末リーグの点取り屋","今は少年チームのコーチ","体育教師を目指して進学","勉強に専念して大学へ","家業を継いだ元キャプテン","ストリートで名を残した","軍のチームでエースに","消防士になった元キャプテン","地元ジムの主","高校最後の試合が宝物","社会人チームの大黒柱"],
   "COLLEGE PLAYER":["卒業後は会社員に","社会人リーグで活躍","母校のアシスタントコーチに","トレーナーの道へ","大学院で研究者に","4年間を戦い抜いた","実況アナウンサーに転身","スカウトとしてプロの世界へ","地元高校のヘッドコーチに","大学の英雄として語られる"],
   "PRO PLAYER":["スペインで10年プレー","トルコの名門で主将に","日本のリーグで得点王","オーストラリアで優勝","フランスで愛された選手","ギリシャの英雄","中国リーグの得点源","イタリアでプロ生活","ドイツで長く活躍","下部リーグから昇格を狙う"]};
@@ -2296,7 +2303,7 @@ function lifeNote(t,o){if(!NOTE_AFTER[t])return"";const tr=k=>(S.tour||[]).find(
   if(rv&&rv.w+rv.l)A.push(rv.w>rv.l?"ライバルに勝ち越した":rv.w<rv.l?"宿敵に勝てなかった":"ライバルと五分の勝負");
   if(t==="HIGH SCHOOL PLAYER"){if(o>=42)A.push("奨学金まであと一歩");if(has("2年生で1軍入り"))A.push("2年で1軍入り");else if(has("2軍"))A.push("2軍から這い上がった");if(S.env==="elite")A.push("強豪校で揉まれた3年間")}
   const B=A.filter(Boolean);return B.length&&Math.random()<.7?pick(B):pick(NOTE_AFTER[t])}
-function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){/* v1.6.7 (owner's choice): MYTHIC = 1st without the season MVP, MVP = the season MVP below 2nd, UBA STARTER = OVR 76 (the starter line of NBAROLE) */t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk===1?"MYTHIC":rk<=2?"LEGEND":aw.includes("シーズンMVP")?"MVP":rk<=5?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":o>=76?"UBA STARTER":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy&&o>=55)t="SEMI-PRO";else if(S.cy)t="COLLEGE PLAYER";else t="HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,path:S.path.concat(S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
+function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){/* v1.6.7 (owner's choice): MYTHIC = 1st without the season MVP, MVP = the season MVP below 2nd, UBA STARTER = OVR 76 (the starter line of NBAROLE) */t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk===1?"MYTHIC":rk<=2?"LEGEND":aw.includes("シーズンMVP")?"MVP":rk<=5?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":o>=76?"UBA STARTER":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy&&o>=55)t="SEMI-PRO";else if(S.cy)t="COLLEGE PLAYER";else t=S.quit?"YOUTH PLAYER":"HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,path:S.path.concat(S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
 
 /* teams, tournaments, scouting, route */
 const ENVN={ms:{elite:"強豪クラブ",local:"中学の部活"},hs:{elite:"名門プレップスクール",local:"地元の高校"}};
@@ -2334,6 +2341,23 @@ const awdHtml=a=>{if(!a||!a.length)return"";const n={};a.forEach(x=>n[x]=(n[x]||
   return`<div class="awd"><h5>実績</h5>${AWD.filter(([k])=>n[k]).map(([k,c])=>`<span class="${c}">${k}${n[k]>1?`<b>×${n[k]}</b>`:""}</span>`).join("")}</div>`};
 /* v1.6 限界突破: in a UBA season a player at OVR 85 or more can, very rarely, have all eight skills raised to 99 (about one life in 90,000) */
 const LIMIT={o:85,p:.02};
+/* v1.6.30 挫折エンド (the owner's idea, to make a life shorter; the lines are mine): right after the 小学校 and 中学 tournaments,
+   a life at or below the OVR line ends with this chance (es: 小5, ms: 中3). In 200,000 simulated lives about 15% end at 小5 and 13% at 中3,
+   the card of such a life is YOUTH PLAYER in Codex's youth frame, the scene before the 挫折 screen is Codex's quit picture,
+   the share that reaches college goes from 26.9% to 26.1% and the UBA share stays at 2.0% */
+const QUIT={es:[21,.5],ms:[29,.5]};
+const QUIT_WHY={es:["練習についていけなくなった","試合に出られない日が続いた","ほかに夢中になれることを見つけた","友だちとの差が開くばかりだった"],ms:["2軍のまま、ボールに触れない日が続いた","同級生との差が広がっていった","最後までレギュラーに届かなかった","部活よりも大事なものができた"]};
+async function quitEvent(stg,demo){
+  hold();const why=pick(QUIT_WHY[stg]),name=S?S.name:rname(),o=S?ovr():stg==="es"?19:27;
+  SFX.low();buzz([60,40,120]);
+  /* Codex's picture of a player leaving the gym at sunset (the RUSH終了 scene) with 挫折 over it; without it, a dim stamp */
+  if(window.Encore?.scenes?.quit)await Promise.race([Encore.load("quit","img/encore/"),wait(1500)]).catch(()=>{});
+    await (extraScene(window.Encore,"quit",{title:"挫折",sub:why})??stamp("挫折","dim",1000));
+  ovShow(`<div class="quit"><div class="qzw">${stg==="es"?"小学5年の終わり":"中学3年の終わり"}</div><div class="qzt">挫折</div><div class="qzy">${esc(why)}</div><div class="qzn">${esc(name)}はバスケをやめた</div><div class="qzo">最後の OVR ${o}</div></div>`,"bg_sunset");
+  await wait(600);await waitTap();ovHide()}
+async function quitCheck(stg){const q=QUIT[stg];if(!(S.forceQuit===stg||(ovr()<=q[0]&&Math.random()<q[1])))return false;
+  delete S.forceQuit;await quitEvent(stg);S.quit=stg;S.path.push(stg==="es"?"小学校でバスケをやめた":"中学でバスケをやめた");
+  {const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd)}S.phase="done";return true}
 const NBAROLE=o=>o>=80?["エース",24]:o>=76?["スタメン",15]:o>=68?["ローテーション",9]:["ベンチ",4];
 const POSR={PG:[.3,.55],SG:[.35,.3],SF:[.5,.25],PF:[.7,.15],C:[.8,.12]};
 async function bigTitle(text,sub,v,bg,logo){if(skipping)hold();if(fxOn()){await fx("title",{v,text,sub,bg,logo});return}flash(v==="rb"?"white":"gold",500);v==="rb"?SFX.rainbow():SFX.gold();shake(true);waves(v==="rb"?4:2,140,v==="rb"?undefined:GOLD);await cut(v==="rb"?"rain":"gold",text,sub,1900)}
@@ -2436,8 +2460,8 @@ async function yearTurn(){
   const p=admPlan(ageOf())||S.plan||planYear(ageOf());S.plan=null;
   if(g===6)await banner("中学へ",ENVN.ms[S.env||"local"]);else if(g===9)await banner("高校へ",ENVN.hs[S.env||"local"]);
   await playYear(p);
-  if(g===5){await tourEvent("es");await scoutEvent("es")}
-  if(g===8){await tourEvent("ms");await scoutEvent("ms")}
+  if(g===5){await tourEvent("es");if(await quitCheck("es"))return;await scoutEvent("es")}
+  if(g===8){await tourEvent("ms");if(await quitCheck("ms"))return;await scoutEvent("ms")}
   if(g===12)await tourEvent("hs");
   if(g===9){const v=ovr()>=36;await rosterEvent(v,S.name);S.v1=v?1:0;S.path.push(v?"2年生で1軍入り":"2年生は2軍から")}
   if(g===12){const o=ovr(),n=o>=58?5:o>=53?4:o>=49?3:o>=45?2:0,rank=rankOf();S.stars=n;
@@ -3050,6 +3074,8 @@ function ensureLife(){if(!S||S.phase!=="youth"){newLife(pick(Object.keys(POS)));
 let ADMNX="";
 function admPlan(age){if(!ADMNX)return null;const v=ADMNX;ADMNX="";if(typeof admSync==="function")admSync();
   return planYear(age,v==="gase"?{gase:1}:v==="freeze"?{freeze:1}:v==="bloom"?{bloom:1}:{rar:+v,cap:+v})}
+/* tests: make the next 小学校 (es) or 中学 (ms) tournament end the life */
+HL_QA.quit={next:k=>{if(S)S.forceQuit=k;return!!S},line:()=>QUIT};
 const forced=f=>async()=>{ensureLife();await playYear(planYear(ageOf(),f))};
 const DEMO={
   gold:forced({rar:5,noscene:1}),sp:forced({rar:5,sp:1}),gase:forced({gase:1}),revive:forced({rar:6,revive:1}),tip:forced({rar:5,tip:1}),
@@ -3067,6 +3093,7 @@ const DEMO={
   tourw:async()=>{ensureLife();const k=tourKey();await tourEvent(k,{demo:true,rival:true,wins:TOURS[k].R.length})},
   scout:async()=>{ensureLife();const e=S.env;await scoutEvent(S.grade<=5?"es":"ms",{force:true,demo:true});S.env=e;render()},
   draft:async()=>{await draftEvent(1,S?S.name:rname())},
+  quit:async()=>{ensureLife();await quitEvent(S.grade>5?"ms":"es",true)},
   cardn:async()=>{const st={};AB.forEach(([k])=>{st[k]=rnd(55,74)});await cardEvent({face:S?S.face:rnd(1,FACE_N),name:S?S.name:rname(),pos:S?S.pos:"PG",h:188,ovr:68,st,title:"UBA PLAYER",path:["3-star・全米288位","ドラフト2巡目41位"],awards:[],rank:812,talent:4,type:"普通",demo:true,hint:0})},
   cardl:async()=>{const st={};AB.forEach(([k])=>{st[k]=rnd(80,93)});await cardEvent({face:S?S.face:rnd(1,FACE_N),name:S?S.name:rname(),pos:S?S.pos:"C",h:213,ovr:88,st,title:"LEGEND",path:["5-star・全米3位","ドラフト1巡目2位"],awards:["新人王","オールスター","オールUBA 1st"],rank:2,talent:5,type:"早熟",demo:true,hint:2})},
   cardk:async()=>{const st={};AB.forEach(([k])=>{st[k]=rnd(84,95)});await cardEvent({face:S?S.face:rnd(1,FACE_N),name:S?S.name:rname(),pos:S?S.pos:"SF",h:203,ovr:93,st,title:"GOAT",path:["中学は強豪校へ","高校は強豪校へ","2年生で1軍入り","5-star・全米1位","大学に4年通って全米制覇","ドラフト1巡目1位","UBA1年目から先発","3年続けてUBA優勝"],tour:[{k:"小5",r:"全米制覇",role:"エース",tier:6},{k:"中3",r:"全米大会 準優勝",role:"エース",tier:6},{k:"高4",r:"全米制覇",role:"エース",tier:6},{k:"大学",r:"全米制覇",role:"エース",tier:6},{k:"UBA1",r:"UBA優勝",role:"スタメン",tier:6},{k:"UBA2",r:"UBA優勝",role:"エース",tier:6},{k:"UBA3",r:"UBA優勝",role:"エース",tier:6}],awards:["シーズンMVP","シーズンMVP","UBA優勝","UBA優勝","UBA優勝","ファイナルMVP","オールUBA 1st","オールスター","オールスター","新人王","大学最優秀選手","高校オールアメリカン","中学大会MVP","小学大会MVP"],rank:1,talent:6,type:"早熟",demo:true,hint:4,nk:"k12",nks:["k12","k01","i14","a15","f05"],nb:2})},
