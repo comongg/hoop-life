@@ -269,6 +269,14 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .crow b{font:900 26px/1 "Noto Sans JP",sans-serif}
 .crow span{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crow span small{display:block;font-size:11px;font-weight:400;color:#9aa6bd}
+.ppg{display:flex;align-items:baseline;justify-content:center;gap:8px;width:100%;padding:8px 12px;border-radius:12px;background:rgba(18,40,30,.9);border:1px solid rgba(120,230,170,.45);color:#c8f5dc;font:700 13px/1.3 "Noto Sans JP",sans-serif}.ppg b{font:400 22px/1 Anton,sans-serif;color:#7dffb5}.ppg small{font-size:11px;color:#9fd8b8}
+.ppb{display:inline-flex;align-items:center;gap:0;padding:2px 10px 2px 9px;margin:-3px 0;border-radius:999px;border:1px solid rgba(120,230,170,.5);background:rgba(12,30,24,.88);color:#c8f5dc;font:700 12px/1.2 "Noto Sans JP",sans-serif;white-space:nowrap;cursor:pointer}.ppb b{margin:0 0 0 5px;font:400 15px/1 Anton,sans-serif;color:#7dffb5}.ppb.on{border-color:#7dffb5;box-shadow:0 0 0 1px rgba(125,255,181,.35)}.ppb.on::after{content:"";width:6px;height:6px;margin-left:6px;border-radius:50%;background:#7dffb5}
+.ppi .ppc{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#123526;color:#7dffb5;font:400 18px/1 Anton,sans-serif}.ppi.on{border-color:#7dffb5;background:rgba(18,52,38,.95)}.ppi.on em{color:#7dffb5}
+.pvnw{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(14,30,52,.92);border:1px solid rgba(120,190,255,.45);color:#d6e9ff;font-size:12.5px;line-height:1.5;text-align:left}.pvnw b{font-size:14.5px;color:#9fd2ff}.pvnw.mo{border-color:#ffd23a;background:rgba(52,40,8,.92)}.pvnw.mo b{color:#ffd23a}.pvnw div{display:flex;flex-wrap:wrap;gap:5px}.pvnw i{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08)}.pvnw i.w{color:#7dffb5}.pvnw i.l{color:#ff9d8a}
+.pvtoast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:90;width:min(420px,calc(100% - 20px));animation:equp .3s ease-out}
+.pvrk{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(10,14,26,.88);border:1px solid #2d3754}.pvrk h3{margin:0 0 4px;font:900 14px/1.3 "Noto Sans JP",sans-serif;color:#ffd23a}.pvrk>div{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:13px}.pvrk>div.me{color:#ffd23a}.pvrk em{font-style:normal;font:400 16px/1 Anton,sans-serif;text-align:center}.pvrk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pvrk b{font:400 17px/1 Anton,sans-serif}.pvrk small{font-size:11px;color:#9aa3b5}.pvrk p{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#9aa3b5}
+.scb{display:grid;gap:2px;width:100%;padding:10px 14px;border-radius:14px;background:linear-gradient(160deg,rgba(70,48,6,.92),rgba(24,18,6,.92));border:1px solid #ffd23a;color:#fff3c4;text-align:left}.scb b{font:900 15px/1.3 "Noto Sans JP",sans-serif;color:#ffd23a}.scb span{font:700 12px/1.5 "Noto Sans JP",sans-serif}
+.sct .clist{margin-bottom:10px}.sct .btns{display:grid;gap:8px;width:100%}.sct .crow.on{border-color:#ffd23a;background:rgba(60,46,8,.92)}.sct .scs[aria-pressed=true]{background:#ffd23a;color:#231400}
 .crow em{font-style:normal;font-size:12px;font-weight:900;color:#231400;background:#ffd23a;border-radius:6px;padding:4px 8px}
 .cin{border:0;border-radius:8px;padding:8px 8px;font:900 12px "Noto Sans JP",sans-serif;color:#231400;background:linear-gradient(180deg,#ffb52e,#e07a00)}
 .cbk{font-size:20px;height:54px}
@@ -716,9 +724,9 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .front .nkr.n4 span{background:linear-gradient(180deg,#3a1554,#0d0518);color:#ffe9a8;border:1.5px solid #ffd23a;box-shadow:0 0 10px rgba(255,210,58,.55),0 2px 6px rgba(0,0,0,.6)}
 .nkl .n4{color:#ffe9a8;border-color:#ffd23a;background:rgba(80,30,110,.55)}
 /* v1.6 トーナメント */
-.tnb .btns button,.tnl .btns button,.nbk .btns button{height:54px;border-radius:12px;border:1px solid rgba(160,180,220,.35);background:rgba(24,30,50,.95);color:#fff;font:900 15px "Noto Sans JP",sans-serif}
-.tnb .btns .y{border:0;background:linear-gradient(180deg,#ffd23a,#d99a00);color:#2a1700;box-shadow:0 4px 0 #6e4a00}
-.tnb .btns .y[disabled]{background:#2a3146;box-shadow:none;color:#8b97ad}
+.tnb .btns button,.tnl .btns button,.nbk .btns button,.sct .btns button{height:54px;border-radius:12px;border:1px solid rgba(160,180,220,.35);background:rgba(24,30,50,.95);color:#fff;font:900 15px "Noto Sans JP",sans-serif}
+.tnb .btns .y,.sct .btns .y{border:0;background:linear-gradient(180deg,#ffd23a,#d99a00);color:#2a1700;box-shadow:0 4px 0 #6e4a00}
+.tnb .btns .y[disabled],.sct .btns .y[disabled]{background:#2a3146;box-shadow:none;color:#8b97ad}
 .tnb .btns small{display:block;font:700 11px/1.2 "Noto Sans JP",sans-serif;opacity:.85}
 .btns.one{grid-template-columns:1fr}
 .tnbtn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,214,90,.55);background:linear-gradient(160deg,rgba(70,50,8,.96),rgba(22,15,4,.96));color:#fff;text-align:left;box-shadow:0 0 16px rgba(255,190,40,.16)}
@@ -815,6 +823,12 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 #quitp .qbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #quitp .qbt button{height:48px;border-radius:12px;border:1px solid rgba(160,180,220,.35);background:rgba(24,30,50,.95);color:#fff;font:900 15px "Noto Sans JP",sans-serif}
 #quitp .qbt .y{border:0;background:linear-gradient(180deg,#ff6a3d,#c82e14);box-shadow:0 3px 0 #6e1608}
+/* v1.6.44: everyone names the team once (the 対人戦 board and other players' screens show it) */
+#tnmp{position:fixed;inset:0;z-index:96;display:none;place-items:center;background:rgba(4,6,12,.8);padding:16px}#tnmp.show{display:grid}
+#tnmp .box{width:min(100%,360px);border-radius:16px;background:#121b2e;border:1px solid #3a4866;padding:18px;display:grid;gap:12px}#tnmp h2{margin:0;font-size:19px}
+#tnmp p{margin:0;font-size:13.5px;line-height:1.6;color:#c3cad8}#tnmp small{font-size:12px;color:#ff9a9a;min-height:0}#tnmp small:empty{display:none}
+#tnmIn{height:50px;border-radius:12px;border:1px solid #4a5a80;background:#0b1222;color:#fff;font:900 20px "Noto Sans JP",sans-serif;padding:0 14px;width:100%;box-sizing:border-box}
+#tnmY{height:50px;border-radius:12px;border:0;background:linear-gradient(180deg,#ff6a3d,#c82e14);box-shadow:0 3px 0 #6e1608;color:#fff;font:900 16px "Noto Sans JP",sans-serif}#tnmY:disabled{opacity:.45;box-shadow:none}
 #setp{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(4,6,12,.72);padding:16px}
 #setp.show{display:grid}
 #setp .box{width:min(100%,380px);border-radius:16px;background:#121b2e;border:1px solid #2a3650;padding:16px;display:grid;gap:12px}
@@ -832,7 +846,8 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 #setp .xb{height:40px;border-radius:12px;border:1px solid #3a4866;background:#1a2540;color:#e8eefc;font-weight:700}
 #setp .xb.arm{background:#ffb020;border-color:#ffb020;color:#1a1200}
 #setp #xfTx{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #3a4866;background:#0b1222;color:#cfd8ea;font:12px/1.4 ui-monospace,Menlo,monospace;padding:8px;resize:vertical;word-break:break-all}
-#setp #xfMsg:empty{display:none}#setp #xfMsg.ok{color:#7ee0a0}#setp #xfMsg.ng{color:#ff9a9a}
+#setp .xfc{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px dashed #4a5a80;background:#0b1222}.xfc[hidden]{display:none}.xfc b{flex:1;min-width:0;font:400 clamp(20px,6.4vw,28px)/1.1 Anton,ui-monospace,monospace;letter-spacing:.06em;color:#ffd75a;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xfc.long b{font:12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:0;color:#cfd8ea;text-align:left}.xfc .xb{flex:none;padding:0 16px}
+#xfMsg:empty{display:none}#setp #xfMsg.ok{color:#7ee0a0}#setp #xfMsg.ng{color:#ff9a9a}
 #setp .seg{display:flex;flex-wrap:wrap;gap:6px}
 #setp .seg button{min-width:40px;height:36px;padding:0 10px;border-radius:18px;border:1px solid #3a4866;background:#0b1220;color:#e9eef7;font-weight:700;font-size:13px}
 #setp .seg button[aria-pressed="true"]{background:#ffc928;color:#1a1200;border-color:#ffc928}
@@ -956,6 +971,10 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .op .wp{text-align:right;align-self:center}
 .op .wp small{display:block;font-size:10.5px;color:#9aa3b5}
 .op .wp b{font:400 30px/1 Anton,sans-serif;color:var(--oc)}
+.op .tg .sty{white-space:nowrap}
+.op .wp .cm{margin-top:3px;font-size:10.5px;font-weight:700;color:#d8deea;white-space:nowrap}
+.cmy{display:flex;gap:14px;justify-content:center;font-size:12px;color:#aab2c4}.cmy b{margin-left:6px;font-size:14px;color:#fff}
+.cmb{display:grid;gap:3px;padding:9px 12px;border-radius:12px;background:rgba(10,14,26,.86);border:1px solid #2d3754;font-size:12px;line-height:1.5;color:#c9d1e0;text-align:left}.cmb b{font-size:14px;color:#ffd23a}
 .op .fc5{display:flex;gap:4px;align-self:center}
 .op .fc5 i{width:clamp(26px,8vw,32px);aspect-ratio:1;border-radius:7px;background:#223 center 18%/cover no-repeat;border:1.5px solid rgba(255,255,255,.2)}
 /* v1.5 items: the badges are drawn medals and the ticket a rainbow stub, all in CSS (no image files) */
@@ -1309,8 +1328,8 @@ body.calm .tile.hit::after{display:none}
 <svg id="gim" viewBox="0 0 300 220" aria-hidden="true"><rect x="138" y="0" width="24" height="40" fill="#555"/><rect x="20" y="36" width="260" height="150" rx="8" fill="#fff" stroke="#e8641c" stroke-width="8"/><rect x="100" y="80" width="100" height="70" fill="none" stroke="#e8641c" stroke-width="7"/><text x="150" y="70" text-anchor="middle" font-family="Noto Sans JP" font-weight="900" font-size="34" fill="#c40000">激アツ</text><ellipse cx="150" cy="186" rx="62" ry="12" fill="none" stroke="#e8641c" stroke-width="9"/><path d="M92 190 L110 220 M120 194 L128 220 M150 196 L150 220 M180 194 L172 220 M208 190 L190 220" stroke="#fff" stroke-width="4"/></svg>
 <button id="push" class="push" type="button">PUSH</button>
 <div id="cut" class="cut"><div class="bg"></div><div class="rays"></div><canvas id="sl"></canvas><img id="cpl" class="cpl" alt="" hidden><div class="band" id="band"><div id="ct"></div><div id="cs"></div></div></div>
-<div id="quitp" role="dialog" aria-modal="true" aria-labelledby="quitH"><div class="box"><h2 id="quitH">ホームに戻る？</h2><p>この人生はここで終わり、選手もカードも残らない。チケットを使って始めた人生なら、チケットは持ち物に戻る。</p><div class="qbt"><button type="button" id="quitN">続ける</button><button type="button" class="y" id="quitY">ホームに戻る</button></div></div></div>
-<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>爆速モード</span><button type="button" class="tg" data-k="turbo" aria-pressed="false">オフ</button><small>人生を止めずに最後まで進めます。演出は出さず、1年ごとのルーレットの結果を続けて出します。クラブの誘いなどの選択と、最後のカードでは止まります。進めている間に下のボタンを押すと、その年で止まります。</small></div><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari では、保存データが別々です。引き継ぐときは、元の画面でコードをコピーし、新しい画面で貼り付けてください。</small><button type="button" class="xb" id="xfOut">引き継ぎコードをコピー</button><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを貼り付け"></textarea><button type="button" class="xb" id="xfIn">貼り付けたコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><p>コーナー3P、リバウンド、ダンクのリーチの選手（背番号07）は、MakeHuman の人体の素材（<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>）をもとに作った3Dモデルです。</p><p>コーナー3Pとリバウンドのリーチの選手の動きは、次の映像の動きを参考に作りました。映像から体の動きのタイミングと一部の関節の位置を測り、時間、姿勢、距離、画角を変えて、別に作った3Dの選手に当てています。選手、顔、ユニフォーム、コートは創作で、映像そのものはゲームに入っていません。</p><ul><li>F. Erčulj, E. Štrumbelj (2015) “Basketball Shot Types and Shot Success in Different Levels of Competitive Basketball”, PLOS ONE, <a href="https://doi.org/10.1371/journal.pone.0128885" target="_blank" rel="noopener">S1・S4 Video</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）：コーナー3P、リバウンド</li>
+<div id="quitp" role="dialog" aria-modal="true" aria-labelledby="quitH"><div class="box"><h2 id="quitH">ホームに戻る？</h2><p>この人生はここで終わり、選手もカードも残らない。チケットを使って始めた人生なら、チケットは持ち物に戻る。</p><div class="qbt"><button type="button" id="quitN">続ける</button><button type="button" class="y" id="quitY">ホームに戻る</button></div></div></div><div id="tnmp" role="dialog" aria-modal="true" aria-labelledby="tnmH"><div class="box"><h2 id="tnmH">チーム名を決めよう</h2><p>対人戦のランキングや、ほかのプレイヤーの画面に出る名前です。あとからホームのいちばん上で変えられます。</p><input id="tnmIn" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="チーム名" placeholder="チーム名（14文字まで）"><small id="tnmM"></small><button type="button" class="y" id="tnmY" disabled>この名前にする</button></div></div>
+<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>爆速モード</span><button type="button" class="tg" data-k="turbo" aria-pressed="false">オフ</button><small>人生を止めずに最後まで進めます。演出は出さず、1年ごとのルーレットの結果を続けて出します。クラブの誘いなどの選択と、最後のカードでは止まります。進めている間に下のボタンを押すと、その年で止まります。</small></div><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari、別のスマホでは、保存データが別々です。元の画面で「引き継ぎコードを発行」を押し、新しい画面の下の欄にそのコードを入れてください。コードは24時間使えて、1回使うと消えます。</small><button type="button" class="xb" id="xfOut">引き継ぎコードを発行</button><div class="xfc" id="xfCode" hidden><b id="xfShow"></b><button type="button" class="xb" id="xfCp">コピー</button></div><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを入れる"></textarea><button type="button" class="xb" id="xfIn">このコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><p>コーナー3P、リバウンド、ダンクのリーチの選手（背番号07）は、MakeHuman の人体の素材（<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>）をもとに作った3Dモデルです。</p><p>コーナー3Pとリバウンドのリーチの選手の動きは、次の映像の動きを参考に作りました。映像から体の動きのタイミングと一部の関節の位置を測り、時間、姿勢、距離、画角を変えて、別に作った3Dの選手に当てています。選手、顔、ユニフォーム、コートは創作で、映像そのものはゲームに入っていません。</p><ul><li>F. Erčulj, E. Štrumbelj (2015) “Basketball Shot Types and Shot Success in Different Levels of Competitive Basketball”, PLOS ONE, <a href="https://doi.org/10.1371/journal.pone.0128885" target="_blank" rel="noopener">S1・S4 Video</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）：コーナー3P、リバウンド</li>
 <li>目で見て参考にした映像：Coentor, <a href="https://commons.wikimedia.org/wiki/File:VCB_FCB%285%29.webm" target="_blank" rel="noopener">VCB FCB(5).webm</a> (2014)（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）：リバウンド</li><li>ダンクの助走と着地の動き：Anderson Rohr, <a href="https://andersonrohr.gumroad.com/l/mocap_pack9" target="_blank" rel="noopener">Free Mocap Pack 09 Basketball</a>（20_Slam_Dunk_02）。モーションキャプチャのデータを、跳ぶ高さ、片手で決める形、ボールとリングの当たりに合わせて直して使っています。元のファイルはゲームに入っていません</li><li>描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r149（MIT License）</li></ul><p>映像の撮影者、出演者、団体がこのゲームを推薦しているわけではありません。</p></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="gase">ハズレ</button><button type="button" data-v="4">赤</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button><button type="button" data-v="freeze">フリーズ</button><button type="button" data-v="bloom">全回転</button></div><small>次に「回す」を押した1年だけ、結果を固定します。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="gold">リーチ当たり</button><button type="button" data-d="sp">決勝リーチ</button><button type="button" data-d="gase">ガセリーチ</button><button type="button" data-d="revive">黒画面復活</button><button type="button" data-d="tip">リーチ復活</button><button type="button" data-d="ft">コート動画リーチ</button><button type="button" data-d="coach">セリフ予告</button><button type="button" data-d="panel">視察団</button><button type="button" data-d="chain">連続カット</button><button type="button" data-d="rtell">ライバル予告</button><button type="button" data-d="step">STEP</button><button type="button" data-d="gim">役物・群・STEP5</button><button type="button" data-d="rain">虹</button><button type="button" data-d="freeze">フリーズ</button><button type="button" data-d="bloom">全回転</button><button type="button" data-d="zone">ゾーン</button><button type="button" data-d="rush3">RUSH・Three.js</button><button type="button" data-d="rush2">RUSH・2D</button><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><small id="admRs">2回押すと消えます。元に戻せません。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=1"></script>
@@ -1325,7 +1344,7 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/corner-cues.js?v=1"></script>
 <script src="fx/hl-fusion.js?v=6"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=1"></script>
+<script src="fx/hl-pvp.js?v=3"></script>
 <script src="fx/hl-fusion-ui.js?v=6"></script>
 <script>
 {
@@ -1401,7 +1420,7 @@ window.HL_QA={/* tests: the tournaments */tn:{list:()=>TOURN,field:i=>tnField(i)
   ovrTo(v){if(!S)return 0;AB.forEach(([k])=>{S.st[k]=v});render();return ovr()},
   get audio(){return AC?AC.state:""},audioSleep(){return AC?AC.suspend():null},
   /* the iOS case: sound left "interrupted"; counts the resume() calls that a return to the page and one tap make */
-  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),stamp:(t,c,ms,sub)=>stamp(t,c,ms,sub),swarm:()=>swarmFx(),encoreLayer:(k,p,m,ms,h,c)=>encoreLayer(k,p,m,ms,h,c),award:l=>awardFx(l),rivalTell:c=>rivalTell(c),rivalVS:(w,r,s)=>rivalVS(w,r,s),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent}:null}};
+  audioIOS(){const real=AC;let n=0;AC={state:"interrupted",resume(){n++;return Promise.resolve()}};try{document.dispatchEvent(new Event("visibilitychange"));document.body.dispatchEvent(new Event("touchend",{bubbles:true}))}finally{AC=real}return n},get busy(){return busy},set rvv(i){qaRvv=i},get rvClip(){return rvClip?{ok:rvClip.ok,bad:rvClip.bad}:null},cardEv:c=>cardEvent(c),stamp:(t,c,ms,sub)=>stamp(t,c,ms,sub),swarm:()=>swarmFx(),encoreLayer:(k,p,m,ms,h,c)=>encoreLayer(k,p,m,ms,h,c),award:l=>awardFx(l),rivalTell:c=>rivalTell(c),rivalVS:(w,r,s)=>rivalVS(w,r,s),viewCard:c=>viewCard(c),get waiting(){return!!tapRes},tap(){if(tapRes)tapRes()},get life(){return S?{grade:S.grade,cy:S.cy,ny:S.ny,phase:S.phase,talent:S.talent,pk:S.pk||null,rivalAt:S.rivalAt}:null}};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* reach scene (original drawing) */
@@ -1631,7 +1650,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.42";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.44";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2533,7 +2552,7 @@ const SCOUT={
 /* only a player in the top part of the year gets an offer; otherwise the local team, with no screen */
 async function scoutEvent(stg,o){
   if(TB)tbFlush();o=o||{};const D=SCOUT[stg],p=rankOf()/GRADE_N;
-  if(!o.force&&p>D.thr){if(!o.demo){S.env="local";S[stg==="es"?"em":"eh"]="local"}return}
+  if(!o.force&&!(S.pk&&S.pk.sc)&&p>D.thr){if(!o.demo){S.env="local";S[stg==="es"?"em":"eh"]="local"}return}
   const pct=p<.01?"上位1%以内":"上位"+Math.max(1,Math.round(p*100))+"%",eS=p<=.05,lS=p<=.35;
   const pip=(a,n)=>`<span class="pips">${a.map(c=>`<i class="${c}"></i>`).join("")}${"<i></i>".repeat(n-a.length)}</span>`;
   ovShow(`<div class="sco"><div class="shd"><h2>${D.h}</h2><span>OVR<b>${ovr()}</b></span></div>
@@ -2617,9 +2636,17 @@ function tnNorm(v){const o={n:0,b:{},w:{}};if(!v||typeof v!=="object"||Array.isA
 function normRec(R){R=R&&typeof R==="object"&&!Array.isArray(R)?R:{};const n=x=>Math.max(0,Math.floor(+x||0));
   return{w:n(R.w),l:n(R.l),st:n(R.st),bst:n(R.bst),top:n(R.top),h:(Array.isArray(R.h)?R.h:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,40),r:n(x.r),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0}))}}
 /* v1.6.32 対人戦: whether this team is registered, and the record against other players' teams */
-function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>Math.max(0,Math.floor(+x||0));
-  return{on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),h:(Array.isArray(V.h)?V.h:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,40),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0}))}}
-function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:{b:0,s:0,g:0,t:0},eq:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:""};if(!T||typeof T!=="object"||Array.isArray(T))return D;
+/* v1.6.43: the month (YYYY-MM) and the day (YYYY-MM-DD) on this device's clock */
+function ymKey(t){const d=t instanceof Date?t:new Date(t||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function ymdKey(){const d=new Date();return ymKey(d)+"-"+String(d.getDate()).padStart(2,"0")}
+function ymPrev(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ymKey(d)}
+function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>Math.max(0,Math.floor(+x||0)),rt=x=>isFinite(+x)&&x!==""&&x!==null?Math.max(0,Math.min(5000,Math.round(+x))):1000,ym=x=>typeof x==="string"&&/^\d{4}-\d{2}$/.test(x)?x:"",dy=x=>x&&typeof x==="object"&&typeof x.d==="string"?{d:x.d.slice(0,10),n:Math.min(99,n(x.n))}:{d:"",n:0};
+  return{on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),
+    /* v1.6.43: the month's rating and games, last month's, the month whose places were given, today's rewarded wins and
+       defenses, the last match read as a defense, the defense log and totals */
+    rt:rt(V.rt),rm:ym(V.rm),rg:n(V.rg),pr:rt(V.pr),pm:ym(V.pm),pg:n(V.pg),mc:ym(V.mc),wd:dy(V.wd),dd:dy(V.dd),dl:typeof V.dl==="string"?V.dl.slice(0,200):"",fw:n(V.fw),fl:n(V.fl),
+    dh:(Array.isArray(V.dh)?V.dh:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,24),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0})),h:(Array.isArray(V.h)?V.h:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,40),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0}))}}
+function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:{b:0,s:0,g:0,t:0},eq:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:"",scp:null,r1:0,pp:0,pq:{sc:0,rv:0},pku:null};if(!T||typeof T!=="object"||Array.isArray(T))return D;
   /* v1.4 renamed the leagues to fictional ones (the real NBA and NCAA names are trademarks), and v1.5.1 the college rounds
      (the NCAA round names are marks too). Cards saved before keep the old names in their title, path, awards
      and tournament log, so every text inside a saved card is renamed on load. Nothing is dropped */
@@ -2635,8 +2662,11 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
   ITEMS.forEach(k=>{inv[k]=n(I[k])});
   const ids=new Set(Object.values(slots).map(c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr)));
   if(T.eq&&typeof T.eq==="object"&&!Array.isArray(T.eq))for(const [id,v] of Object.entries(T.eq)){const L=Math.floor(+v);if(!(L>=1&&L<=4))continue;if(ids.has(id))eq[id]=L;else inv[BDG[L-1]]=Math.min(99,inv[BDG[L-1]]+1)}
-  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,tk:T.tk?1:0,boss:Math.max(0,Math.min(5,Math.floor(+T.boss||0))),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):""}}
+  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,tk:T.tk?1:0,boss:Math.max(0,Math.min(5,Math.floor(+T.boss||0))),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):"",nmd:T.nmd?1:0,
+    scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
 let teamSaved=null;
+/* v1.6.43 練習ポイント: the table (see ppSheet), before the save is read */
+const PP={win:{dn:1,eq:2,up:3},boss:5,place:[0,5,3,2,0,0],sc:10,rv:15,tk:25};
 let TEAM=(()=>{const raw=(()=>{try{return teamSaved=localStorage.getItem(TK)}catch(e){return null}})();if(!raw)return normTeam(null);let T=null;try{T=JSON.parse(raw)}catch(e){}
   const N=normTeam(T),lost=!T||typeof T!=="object"||(Array.isArray(T.coll)?T.coll.length:0)>N.coll.length||Object.keys(T.slots&&typeof T.slots==="object"?T.slots:{}).length>Object.keys(N.slots).length;
   if(lost)try{localStorage.setItem(TK+"_backup",raw)}catch(e){}return N})();
@@ -2718,6 +2748,7 @@ function oppCard(o,k){const p=o&&o.P&&o.P[k];if(!p)return null;
     H={PG:[180,192],SG:[186,198],SF:[195,206],PF:[200,209],C:[205,216]}[k],
     PR={PG:{hdl:6,pas:6,ath:2,reb:-8,fin:-3},SG:{sht:6,hdl:3,reb:-5},SF:{fin:2,sht:2,def:2,reb:-2},PF:{reb:5,fin:4,def:3,hdl:-5,pas:-3},C:{reb:7,def:6,fin:3,hdl:-8,sht:-6,pas:-4}}[k],st={},o2=p.ovr;
   AB.forEach(([a])=>{st[a]=Math.max(20,Math.min(99,o2+(PR[a]||0)+rn(-4,4)))});
+  {const [,x,y]=STY[opStyle(o)];AB.forEach(([a])=>{st[a]=Math.max(20,Math.min(99,st[a]+(a===x||a===y?5:-1)))})}
   /* the career follows the same rules as a life: every player has the three school tournaments, college from OVR 50, the UBA from OVR 72
      (62 to 71 played abroad); how far each tournament went grows with the OVR */
   const lv=Math.max(0,Math.min(1,(o2-35)/60)),tour=[],path=[],aw=[];
@@ -2771,6 +2802,29 @@ async function demoBoss(i){const keep=TEAM.slots,kb=TEAM.boss;TEAM.boss=i;
 const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),p=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 /* final margin = 1.6 x (difference in average OVR) + noise with sd 10; the shown chance uses the same numbers */
 const MK=1.6,MSD=10,winP=(a,b)=>Phi((a-b)/5*MK/MSD);
+/* v1.6.43 (owner: the team's make-up counts in a match, at most ±10 team power). Two parts, both shown before a match:
+   適性: how much each starter's skills lean toward what the position needs (POS.apt), in skill points, against a usual team
+     (the five starters average +9): (lean-9)/1.2, at most ±5. An NPC team counts as a usual team (0)
+   相性: the team's style from the five starters' average skills. インサイド (fin, reb) beats アウトサイド (sht, hdl), which beats
+     ディフェンス (def, ath), which beats インサイド; the edge is √(my style's strength × theirs), at most 5. NPC teams get a style
+     from their name or their seed (oppCard), so every style meets every other as often.
+   The same whole number goes into the shown win chance, the tier of the reward table and the match itself */
+const STY=[["インサイド","fin","reb"],["アウトサイド","sht","hdl"],["ディフェンス","def","ath"]];
+function styleOf(L){L=(L||[]).filter(s=>s&&typeof s==="object");if(L.length<5)return null;
+  const v=STY.map(([,a,b])=>L.reduce((t,s)=>t+(+s[a]||0)+(+s[b]||0),0)/(2*L.length)),m=(v[0]+v[1]+v[2])/3,i=v.indexOf(Math.max(...v));return{i,s:Math.max(0,v[i]-m)}}
+function fitPts(pos,st){const ap=(POS[pos]||{}).apt||{},m=AB.reduce((t,[k])=>t+(+st[k]||0),0)/8;let s=0,w=0;AB.forEach(([k])=>{const d=(ap[k]||1)-1;s+=d*((+st[k]||0)-m);w+=Math.abs(d)});return w?s/w:0}
+function fitBonus(P){const L=SLOTS.map(k=>[k,P&&P[k]]).filter(([,c])=>c&&c.st&&typeof c.st==="object");if(L.length<5)return 0;
+  return Math.max(-5,Math.min(5,(L.reduce((t,[k,c])=>t+fitPts(k,c.st),0)/5-9)/1.2))}
+/* an NPC team's style: the bosses by their names (鉄壁 defense, 疾風 outside, 双塔 inside), the others by their seed; the No.1 team has its own players */
+function opStyle(o){if(o.boss&&o.boss<=3)return[2,1,0][o.boss-1];return Math.floor(srng(((o.boss?900000+o.boss:o.id||o.rank)|0)*7+3)()*3)}
+function opSts(op){if(!op._st)Object.defineProperty(op,"_st",{value:SLOTS.map(k=>op.pvp?(op.P[k]&&op.P[k].st):(oppCard(op,k)||{}).st),enumerable:false});return op._st}
+function comp(op){if(!op||!op.P)return{e:0,fit:0,fo:0,m:0,a:null,b:null};const a=styleOf(SLOTS.map(k=>TEAM.slots[k]&&TEAM.slots[k].st)),b=styleOf(opSts(op));
+  const fit=fitBonus(TEAM.slots),fo=op.pvp?fitBonus(op.P):0;let m=0;if(a&&b&&a.i!==b.i){const g=Math.min(5,Math.sqrt(a.s*b.s));m=b.i===(a.i+1)%3?g:-g}
+  return{e:Math.max(-10,Math.min(10,Math.round(fit-fo+m))),fit:Math.round(fit),fo:Math.round(fo),m:Math.round(m),a,b}}
+const wpOf=op=>winP(teamScore()+comp(op).e,op.sc),sgn=n=>(n>0?"+":n<0?"−":"±")+Math.abs(n);
+function compText(op){const c=comp(op),A=c.a?STY[c.a.i][0]:"",B=c.b?STY[c.b.i][0]:"";
+  const rel=!c.a||!c.b?"相手の型が分からないので相性はなし":c.a.i===c.b.i?`どちらも${A}型なので相性はなし`:c.m>0?`自分は${A}型、相手は${B}型。${A}は${B}に強い`:c.m<0?`自分は${A}型、相手は${B}型。${B}は${A}に強い`:`自分は${A}型、相手は${B}型だが、型の差が小さい`;
+  return `<div class="cmb"><b>組み方 ${sgn(c.e)}</b><span>適性 ${sgn(c.fit-c.fo)}（${op.pvp?`自分 ${sgn(c.fit)}・相手 ${sgn(c.fo)}。`:""}スタメンがポジションに合った能力か）</span><span>相性 ${sgn(c.m)}（${rel}）</span></div>`}
 const TAB_IC={home:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3.2 3.4 3.2 9.6 0 13M18 5.5c-3.2 3.4-3.2 9.6 0 13"/>',bat:'<path d="M4 5l7 7-7 7M20 5l-7 7 7 7"/>',rank:'<path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/>',col:'<rect x="4" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h9.5A2.5 2.5 0 0 1 20 6v12"/>',fus:'<path d="M3 5h4l9 14h5m-3-3 3 3-3 3M3 19h4l9-14h5m-3-3 3 3-3 3"/>'};
 function tabBar(on){return `<nav class="tabs" aria-label="メニュー">${[["home","育成"],["bat","対戦"],["rank","ランキング"],["col","コレクション"],["fus","合成"]].map(([k,n])=>`<button type="button" data-t="${k}" id="tab_${k}"${k===on?' class="on" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_IC[k]}</svg>${n}${k==="col"&&TEAM.coll.length?`<em>${TEAM.coll.length}</em>`:k==="bat"&&TEAM.bt&&SLOTS.every(s=>TEAM.slots[s])?`<em>${TEAM.bt}</em>`:""}</button>`).join("")}</nav>`}
 function tabWire(){document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;ac();SFX.tick();({home:showPick,bat:battleScreen,rank:rankScreen,col:collScreen,fus:fusionScreen})[b.dataset.t]()})}
@@ -2781,13 +2835,13 @@ const SPOT={PG:[50,93,1],SG:[83,68,.92],SF:[17,68,.92],PF:[31,41,.84],C:[69,41,.
 /* the start row is pinned above the tab bar while the home still scrolls further down */
 function gorowStuck(){const g=document.querySelector(".hub>.gorow");if(!g)return;const o=$("#ovi");g.classList.toggle("stuck",o.scrollHeight-o.clientHeight-o.scrollTop>4)}
 addEventListener("resize",gorowStuck);document.getElementById("ovi").addEventListener("scroll",gorowStuck,{passive:true});
-function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv.t=Math.min(99,TEAM.inv.t+1);saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
+function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv.t=Math.min(99,TEAM.inv.t+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
   const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y,z]=SPOT[k];return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（バッジ"+ITEM[BDG[eqLv(c)-1]][1]+"込み）":""):"空き"}">${c?`<span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${BDG[eqLv(c)-1]}"`:""}>${c.ovr+eqOf(c)}</b>${eqLv(c)?icon(BDG[eqLv(c)-1],"tq"):""}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}" aria-label="チーム名"><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>設定</button></div>
 <div class="tpw2" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${sc}</b></div><div class="trk2"><small>全国順位</small><b>${teamRank(sc).toLocaleString()}</b><em>位</em></div>
 <div class="tbar"><i style="--pc:${pc}%"></i>${nx?`<span><b>${nx[0]}</b> まであと ${nx[1]-sc}</span>`:"<span>最高ランク</span>"}</div>
-<div class="tmeta"><span>対戦<b>${R.w}</b>勝<b>${R.l}</b>敗</span><span>最高 OVR<b>${TEAM.best||"-"}</b></span></div></div>
+<div class="tmeta"><span>対戦<b>${R.w}</b>勝<b>${R.l}</b>敗</span><button type="button" class="ppb${ppLabel(TEAM.pq)?" on":""}" id="ppb" aria-label="練習ポイント ${TEAM.pp}${ppLabel(TEAM.pq)?"・次の人生で "+ppLabel(TEAM.pq):"・使い道を見る"}">練習<b>${TEAM.pp}</b></button><span>最高 OVR<b>${TEAM.best||"-"}</b></span></div></div>
 <div class="court2"><div class="flr">${COURT_SVG}</div><div class="lgt"></div><span class="ctag">STARTING 5</span><span class="ctag2">${n}/5人</span>${["C","PF","SF","SG","PG"].map(tok).join("")}</div>
 <div class="tsel2" id="tsel"></div>
 <div class="nmr"><label for="nmIn">名前</label><input id="nmIn" maxlength="16" value="${esc(TEAM.pn||rname())}"><button type="button" id="reroll">別の名前</button></div>
@@ -2805,13 +2859,17 @@ ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands 
     SFX.tick();TEAM.sel=k;saveTeam();document.querySelectorAll(".tok").forEach(x=>x.classList.toggle("sel",x===b));tsel()}});
   $("#tmIn").addEventListener("input",()=>fitText($(".tnm")));fitSoon($("#ovi"));$("#nmIn").addEventListener("input",()=>fitText($("#ovi")));$("#tmIn").onchange=e=>{TEAM.name=e.target.value.trim()||"マイチーム";saveTeam()};
   $("#reroll").onclick=()=>{$("#nmIn").value=rname();fitText($("#ovi"))};
-  $("#hset").onclick=()=>{ac();SFX.tick();$("#setb").onclick()};
+  $("#hset").onclick=()=>{ac();SFX.tick();$("#setb").onclick()};$("#ppb").onclick=()=>{ac();SFX.tick();ppSheet()};
   $("#tgo").onclick=()=>{ac();SFX.dribble();const tk=tkOn&&TEAM.inv.t>0;
     /* the ticket leaves the bag before the life starts; it comes back only if the life is left unfinished (showPick) */
     /* v1.6.38 (owner: players want to replay one name to build the strongest one): the name of this life is kept and filled in next time; 別の名前 still draws a new one */
-    if(tk){TEAM.inv.t--;TEAM.tk=1}newLife(TEAM.sel,$("#nmIn").value.trim(),tk);TEAM.pn=S.name;saveTeam();ovHide();render();
+    if(tk){TEAM.inv.t--;TEAM.tk=1}newLife(TEAM.sel,$("#nmIn").value.trim(),tk);TEAM.pn=S.name;
+    /* the practice points bought for this life (taken now, given back by showPick if the life is left) */
+    {const q=TEAM.pq,c=ppCost(q);if(c&&TEAM.pp>=c){TEAM.pp-=c;TEAM.pku={sc:q.sc,rv:q.rv};S.pk={sc:q.sc,rv:q.rv};if(q.rv&&!S.rivalAt&&FXO.rv!==2)S.rivalAt=["es","ms","hs","col"][wpick([35,35,20,10])]}TEAM.pq={sc:0,rv:0}}
+    saveTeam();ovHide();render();const pl=ppLabel(S.pk);
     if(FXO.turbo){turboLife(tk?"素質4以上 確定":"");return}
-    if(tk)run(async()=>{SFX.rainbow();flash("rain",450);if(fxOn())await cut("blue","@innate","素質4以上 確定",1300);else await stamp("素質4以上 確定","hot",1200)})};
+    if(tk||pl)run(async()=>{if(tk){SFX.rainbow();flash("rain",450);if(fxOn())await cut("blue","@innate","素質4以上 確定",1300);else await stamp("素質4以上 確定","hot",1200)}
+      if(pl){SFX.gold();await stamp("練習の成果","hot",1100,pl)}})};
   tabWire();setBtn()}
 /* the badge of one starter: put one on (the old one goes back to the bag), or take it off */
 function eqSheet(k){const c=TEAM.slots[k];if(!c)return;const cur=eqLv(c),id=recId(c);
@@ -2915,37 +2973,38 @@ const DROP={dn:[["b",52],["s",12],["t",.5]],eq:[["b",38],["s",30],["g",8],["t",4
 function dropTable(tier){return DROP[tier].map(x=>x.slice())}
 function tierOf(p){return p<.4?"up":p<=.6?"eq":"dn"}
 function rollDrop(tier){let x=Math.random()*100;for(const [k,p] of DROP[tier]){if(x<p)return k;x-=p}return ""}
-function battleScreen(){const sc=teamScore(),my=teamRank(sc),R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length,bt=TEAM.bt;
+function battleScreen(){if(TEAM.scp){scoutScreen(battleScreen);return}const sc=teamScore(),my=teamRank(sc),R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length,bt=TEAM.bt;
   const head=`<div class="pgh"><h2>対戦</h2><small>通算 ${R.w}勝${R.l}敗${R.st>1?`・${R.st}連勝中`:""}</small></div>
 <div class="bsx"><div class="btl"><small>対戦できる回数</small><span class="pips" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i${i<bt?' class="on"':""}></i>`).join("")}</span><b>${bt}<em>/9</em></b></div><div class="bag"><small>持ち物</small>${ITEMS.map(k=>`<span class="${TEAM.inv[k]?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${TEAM.inv[k]}個">${icon(k,"sm")}${TEAM.inv[k]}</span>`).join("")}<button type="button" class="bxb" id="bxO" aria-haspopup="dialog">交換</button></div></div>`;
-  const note=`<p class="nt">予想勝率は両チームのチーム力の差から計算している。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。余ったバッジは持ち物の「交換」で、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは5体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる（2回目からは格上の表）。ボスとの対戦も回数を1回使う。</p>`;
+  const note=`<p class="nt">予想勝率は、両チームのチーム力の差に組み方（最大 ±10）を足して計算している。組み方は、スタメンがポジションに合った能力か（適性）と、チームの型の相性で決まる。インサイド型はアウトサイド型に、アウトサイド型はディフェンス型に、ディフェンス型はインサイド型に強い。格上・互角・格下とアイテムの表も、組み方を足した予想勝率で決まる。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。余ったバッジは持ち物の「交換」で、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは5体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる（2回目からは格上の表）。ボスとの対戦も回数を1回使う。</p>`;
   /* a team plays with all five starters: one strong player alone cannot enter */
   if(n<5){ovShow(`<div class="pg">${head}<div class="pres">${n?`対戦はスタメンが5人そろってから。今は${n}人なので、空いているポジションの選手を育てる`:"スタメンがまだいない。人生を1回終えると、育てた選手がスタメンに入る。5人そろうと対戦できる"}</div>${note}${tabBar("bat")}</div>`,"bg_final");$("#bxO").onclick=()=>{ac();SFX.tick();xchSheet()};tabWire();return}
-  const ops=oppChoices(sc,my),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i];
+  const ops=oppChoices(sc,my),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
+  const myc=`<div class="cmy"><span>自分の型<b>${ms?STY[ms.i][0]:"-"}</b></span><span>適性<b>${sgn(mf)}</b></span></div>`;
   /* v1.6: the boss card (see BOSS): its sure item until it is beaten, then the stronger opponent's table */
-  const bcard=o=>{const p=winP(sc,o.sc),nb=TEAM.boss||0,first=o.boss>nb,last=o.boss===BOSS.length;
-    return `<div class="op boss" data-i="b"><div><div class="tg">BOSS ${o.boss}/${BOSS.length}${nb>=BOSS.length?"・全ボス制覇":""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">チーム力<b>${o.sc}</b>・撃破<b>${nb}</b>/${BOSS.length}</div></div><div class="wp"><small>予想勝率</small><b>${Math.round(p*100)}%</b></div><button type="button" class="fc5" data-i="b" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="b"${bt?"":" disabled"}>${bt?"挑戦する":"回数なし"}</button><div class="drw">${first?`<small>初めて倒すと</small><span class="dc" role="img" aria-label="${ITEM[o.gift][0]} 確定">${icon(o.gift,"sm")}確定</span><small>${last?"と「全ボス制覇」":"次のボスに進める"}</small>`:`<small>勝つと</small>${DROP.up.map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}`}</div></div>`};
-  const card=(o,i)=>{const p=winP(sc,o.sc),t=tierOf(p);
-    return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${{up:"格上",eq:"互角",dn:"格下"}[t]}</div><div class="nm">${esc(o.name)}</div><div class="mt2">全国<b>${o.rank.toLocaleString()}</b>位・チーム力<b>${o.sc}</b></div></div><div class="wp"><small>予想勝率</small><b>${Math.round(p*100)}%</b></div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${bt?"":" disabled"}>${bt?"対戦する":"回数なし"}</button><div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}</div></div>`};
+  const bcard=o=>{const p=wpOf(o),ce=comp(o),nb=TEAM.boss||0,first=o.boss>nb,last=o.boss===BOSS.length;
+    return `<div class="op boss" data-i="b"><div><div class="tg">BOSS ${o.boss}/${BOSS.length}${nb>=BOSS.length?"・全ボス制覇":""}${ce.b?`・<span class="sty">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">チーム力<b>${o.sc}</b>・撃破<b>${nb}</b>/${BOSS.length}</div></div><div class="wp"><small>予想勝率</small><b>${Math.round(p*100)}%</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="b" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="b"${bt?"":" disabled"}>${bt?"挑戦する":"回数なし"}</button><div class="drw">${first?`<small>初めて倒すと</small><span class="dc" role="img" aria-label="${ITEM[o.gift][0]} 確定">${icon(o.gift,"sm")}確定</span><small>${last?"と「全ボス制覇」":"次のボスに進める"}</small>`:`<small>勝つと</small>${DROP.up.map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}`}</div></div>`};
+  const card=(o,i)=>{const p=wpOf(o),t=tierOf(p),ce=comp(o);
+    return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${{up:"格上",eq:"互角",dn:"格下"}[t]}${ce.b?`・<span class="sty">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">全国<b>${o.rank.toLocaleString()}</b>位・チーム力<b>${o.sc}</b></div></div><div class="wp"><small>予想勝率</small><b>${Math.round(p*100)}%</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${bt?"":" disabled"}>${bt?"対戦する":"回数なし"}</button><div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}</div></div>`};
   ovShow(`<div class="pg">${head}
 ${bt?"":`<div class="bnr">対戦できる回数がない。人生を1回終えると3回ふえる</div>`}
 <button type="button" class="tnbtn" id="tnO"><span><b>トーナメント</b><small>8チームの勝ち抜き戦・回数を3回使う</small></span><em aria-hidden="true">›</em></button>
 ${window.HoopPvp&&HoopPvp.ready()?`<button type="button" class="tnbtn pvbtn" id="pvO"><span><b>対人戦</b><small>登録しているプレイヤーのチームと戦う・回数を使わない</small></span><em aria-hidden="true">›</em></button>`:""}
-<div class="opl">${bcard(bo)}${ops.map(card).join("")}</div>
+${myc}<div class="opl">${bcard(bo)}${ops.map(card).join("")}</div>
 ${R.h.length?`<div class="rec5">${R.h.slice(0,8).map(h=>`<span class="${h.w?"w":"l"}">${h.w?"勝":"負"} ${h.s[0]}-${h.s[1]}</span>`).join("")}</div>`:""}
 ${note}
 ${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".go3").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.disabled)return;startMatch(pickOp(b.dataset.i))});
   document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};if($("#bxO"))$("#bxO").onclick=()=>{ac();SFX.tick();xchSheet()};tabWire()}
 /* v1.5.2: one opponent's starters next to mine, position by position; the numbers are OVR, mine with the badge added */
-function oppView(o,from){const rk=from==="rank",sc=teamScore(),my=teamRank(sc),p=winP(sc,o.sc),t=tierOf(p),bt=o.pvp?1:TEAM.bt;
+function oppView(o,from){const rk=from==="rank",sc=teamScore(),my=teamRank(sc),p=sc?wpOf(o):winP(sc,o.sc),t=tierOf(p),bt=o.pvp?1:TEAM.bt;
   const pl=(x,side,v,e)=>x?`<div class="pp ${side}"><i style="background-image:url(${faceUrl(x.face)})"></i><div><em>${v}${e?`<small>+${e}</small>`:""}</em><b>${esc(x.name).replace(/・/g,"・<wbr>")}</b></div></div>`:`<div class="pp ${side} none">-</div>`;
   const rows=["PG","SG","SF","PF","C"].map(k=>{const a=TEAM.slots[k],b=o.P[k],e=a?eqOf(a):0,va=a?a.ovr+e:0,eb=b&&b.e||0,vb=b?b.ovr+eb:0;
     return `<div class="mur ${va>vb?"aw":va<vb?"bw":""}">${pl(a,"a",va,e)}<img src="img/ui/pos_${k}.webp" alt="${k}">${pl(b,"b",vb,eb)}</div>`}).join("");
   ovShow(`<div class="pg opv"><div class="pgh"><h2>${rk?"チームを見る":"相手チーム"}</h2><small>${o.boss?`ボス ${o.boss}/${BOSS.length}`:(o.pvp?"対人戦・":"")+{up:"格上",eq:"互角",dn:"格下"}[t]}・予想勝率 ${Math.round(p*100)}%</small></div>
 ${oppCourt(o)}
 <div class="ovt"><div><small>自分</small><b>${esc(TEAM.name)}</b><span>全国${my.toLocaleString()}位</span><span>チーム力 ${sc}</span></div><div><small>相手</small><b>${esc(o.name)}</b><span>${o.boss?`ボス ${o.boss}/${BOSS.length}`:o.pvp?`対人 ${o.rec.w}勝${o.rec.l}敗`:`全国${o.rank.toLocaleString()}位`}</span><span>チーム力 ${o.sc}</span></div></div>
-<div class="mul">${rows}</div>
+${sc?compText(o):""}<div class="mul">${rows}</div>
 <p class="nt">コートと右の列の選手をタップすると、その選手のカードを見られる。下はポジションごとに、左に自分のスタメン、右に相手のスタメンを並べている。数字はバッジ込みの OVR で、高いほうに色がつく。黄色の +の数字は、そのうちバッジの分。</p>
 ${o.boss||o.pvp?"":`<div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}</div>`}
 <div class="btns"><button type="button" id="opB">${rk?"ランキングへ戻る":"戻る"}</button><button type="button" class="y" id="opG"${bt&&sc?"":" disabled"}>${!sc?"スタメンがいない":o.pvp?"対戦する<small>回数を使わない</small>":bt?`${rk?"挑戦する":"対戦する"}<small>残り${bt}回</small>`:"回数なし"}</button></div></div>`,"bg_final");
@@ -2953,7 +3012,7 @@ ${o.boss||o.pvp?"":`<div class="drw"><small>勝つと</small>${DROP[t].map(([k,q
   const open=k=>{if(o.pvp)return;ac();SFX.tick();viewCard(oppCard(o,k))};document.querySelectorAll(".opc .tok").forEach(b=>b.onclick=()=>open(b.dataset.k));
   document.querySelectorAll(".mul .mur").forEach((m,i)=>{const k=["PG","SG","SF","PF","C"][i],e=m.querySelector(".pp.b:not(.none)");if(e){e.setAttribute("role","button");e.tabIndex=0;e.setAttribute("aria-label",esc(o.P[k].name)+"のカードを見る");e.onclick=()=>open(k);e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();open(k)}}}});$("#opG").onclick=e=>{e.stopPropagation();if((!o.pvp&&!TEAM.bt)||!teamScore())return;startMatch(o)}}
 const PLAYS={"3pt":[{SG:3,SF:2,PG:2.2,PF:.5,C:.25},3,n=>`${n}の3ポイント`],dunk:[{C:3,PF:3,SF:1.6,SG:.6,PG:.4},2,n=>`${n}がダンク`],drive:[{PG:3,SG:2,SF:1.4,PF:.5,C:.2},2,n=>`${n}がドライブで決めた`],block:[{C:3,PF:2,SF:1,SG:.4,PG:.3},0,n=>`${n}がブロック`],steal:[{PG:3,SG:2,SF:1.2,PF:.4,C:.2},2,n=>`${n}がスティールから速攻`]};
-function simMatch(op){const sc=teamScore(),mu=(sc-op.sc)/5*MK;let M=Math.round(mu+gauss()*MSD);if(!M)M=Math.random()<Phi(mu/MSD)?1:-1;
+function simMatch(op){const sc=teamScore(),ce=comp(op).e,mu=(sc+ce-op.sc)/5*MK;let M=Math.round(mu+gauss()*MSD);if(!M)M=Math.random()<Phi(mu/MSD)?1:-1;
   const base=Math.max(36,Math.round(58+((sc+op.sc)/10-55)*.5+gauss()*5)),A=base+Math.max(0,M),B=base+Math.max(0,-M);
   const split=T=>{const w=[0,1,2,3].map(()=>1+Math.random()*.7),t=w.reduce((x,y)=>x+y,0),q=w.map(x=>Math.floor(T*x/t));q[3]+=T-q.reduce((x,y)=>x+y,0);return q};
   const qa=split(A),qb=split(B),ro=P=>SLOTS.filter(k=>P[k]).map(k=>Object.assign({k},P[k])),mine=ro(TEAM.slots),theirs=ro(op.P);
@@ -2962,8 +3021,8 @@ function simMatch(op){const sc=teamScore(),mu=(sc-op.sc)/5*MK;let M=Math.round(m
   const evs=[0,1,2,3].map(q=>{const L=[];[0,1].forEach(side=>{const won=(side?qb[q]>qa[q]:qa[q]>qb[q]);for(let i=0;i<(won?2:1);i++)L.push(mkEv(side,["3pt","dunk","drive","block","steal"][wpick([3,2,2,1,1])]))});return L});
   const clutch=Math.abs(A-B)<=4;if(clutch){const side=A>B?0:1,e=mkEv(side,Math.abs(A-B)>=3?"3pt":"drive");e.big=e.clutch=1;e.text=`${e.p.name}のブザービーター`;evs[3].push(e)}
   const box=(team,T)=>{const w=team.map(p=>({PG:1,SG:1.25,SF:1.15,PF:1,C:.95})[p.k]*Math.pow(Math.max(5,p.ovr)/50,2)*(.75+Math.random()*.5)),t=w.reduce((x,y)=>x+y,0)||1;return team.map((p,i)=>({p,pts:Math.round(T*w[i]/t)}))};
-  const l3=qa[0]+qa[1]+qa[2]-qb[0]-qb[1]-qb[2],pv=winP(sc,op.sc);
-  return{A,B,qa,qb,win:A>B,evs,clutch,comeback:A>B&&l3<0,upset:A>B&&pv<.4,pv,boxA:box(mine,A),mine,theirs}}
+  const l3=qa[0]+qa[1]+qa[2]-qb[0]-qb[1]-qb[2],pv=winP(sc+ce,op.sc);
+  return{A,B,qa,qb,win:A>B,evs,clutch,comeback:A>B&&l3<0,upset:A>B&&pv<.4,pv,ce,boxA:box(mine,A),mine,theirs}}
 /* one quarter as a list of baskets: the highlighted plays first claim their points, plain 2s and 3s fill the rest */
 function qSteps(q,res){const out=[];[[res.qa[q],0],[res.qb[q],1]].forEach(([T,side])=>{let left=T;res.evs[q].filter(e=>e.side===side).forEach(e=>{if(e.pts<=left){left-=e.pts;out.push([side,e.pts,e])}});
     while(left>0){const p=Math.min(left,left===1?1:(left===2||left===4)?2:Math.random()<.32?3:2);left-=p;out.push([side,p,null])}});
@@ -2979,15 +3038,38 @@ async function demoMatch(mult,force){const keep=TEAM.slots;
 /* v1.6.32 対人戦 (fx/hl-pvp.js): the starters as they are sent, and a team read back from the server.
    Everything read back is checked again here: numbers are clamped, a title outside TITLES becomes the OVR title */
 function pvpDoc(){if(SLOTS.some(k=>!TEAM.slots[k]))return null;const P={};let sc=0;
-  SLOTS.forEach(k=>{const c=TEAM.slots[k],ovr=Math.max(1,Math.min(99,Math.round(+c.ovr||1))),e=Math.max(0,Math.min(5,eqOf(c)|0));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(ovr),e};sc+=ovr+e});
-  return{v:1,name:TEAM.name.slice(0,24),sc,P,rec:{w:TEAM.pvp.w,l:TEAM.pvp.l},at:Date.now()}}
+  SLOTS.forEach(k=>{const c=TEAM.slots[k],ovr=Math.max(1,Math.min(99,Math.round(+c.ovr||1))),e=Math.max(0,Math.min(5,eqOf(c)|0));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(ovr),e,st:Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(99,Math.round(+(c.st&&c.st[a])||ovr)))]))};sc+=ovr+e});
+  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
 function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return null;const P={},n=x=>Math.max(0,Math.floor(+x||0));let sc=0;
   for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;const ovr=Math.max(1,Math.min(99,n(p.ovr))),e=Math.min(5,n(p.e));
-    P[k]={pos:k,ovr,e,face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr)};sc+=ovr+e}
+    P[k]={pos:k,ovr,e,face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(99,n(p.st[a])||ovr))])):null};sc+=ovr+e}
   const id=String(d.id||""),h=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=d.rec&&typeof d.rec==="object"?d.rec:{};
-  return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)}}}
+  const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0}}
+/* v1.6.43 (owner: a ranking among friends, rewards and the defense record; the numbers are mine, owner-approved). The rating starts at
+   1000 every month and moves by Elo (K 32) on the challenger's device; the match goes to the server with the change, and the
+   defender takes the opposite change when they next open the game. Last month's top three get their prize once */
+function pvpRoll(V){const m=ymKey();if(V.rm!==m){if(V.rm){V.pm=V.rm;V.pr=V.rt;V.pg=V.rg}V.rm=m;V.rt=1000;V.rg=0}}
+function pvpDefend(L){const V=TEAM.pvp;if(!Array.isArray(L)||!L.length)return "";const dk=ymdKey();if(V.dd.d!==dk)V.dd={d:dk,n:0};let w=0,l=0,got=0;
+  for(const m of L){if(!m||typeof m.id!=="string"||m.id<=V.dl)continue;V.dl=m.id.slice(0,200);const won=!m.w,d=Math.max(-40,Math.min(40,Math.round(+m.d||0)));
+    if(m.m===ymKey())pvpRoll(V);if(m.m===V.rm){V.rt=Math.max(0,Math.min(5000,V.rt-d));V.rg++}
+    if(won){w++;V.fw++;if(V.dd.n<3){V.dd.n++;got++;TEAM.inv.b=Math.min(99,TEAM.inv.b+1)}}else{l++;V.fl++}
+    V.dh.unshift({o:String(m.an||"チーム").slice(0,24),w:won?1:0,s:Array.isArray(m.s)?[Math.max(0,m.s[1]|0),Math.max(0,m.s[0]|0)]:[0,0]})}
+  V.dh.length=Math.min(V.dh.length,10);if(!w&&!l)return "";saveTeam();
+  return `<div class="pvnw"><b>${w+l}回挑まれた</b><span>防衛 ${w}勝${l}敗${got?`・ブロンズバッジ +${got}`:""}・防衛の通算 ${V.fw}勝${V.fl}敗</span><div>${V.dh.slice(0,Math.min(w+l,5)).map(h=>`<i class="${h.w?"w":"l"}">${h.w?"守った":"負けた"}・${esc(h.o)} ${h.s[0]}-${h.s[1]}</i>`).join("")}</div></div>`}
+function pvpMonthly(docs,mine){const V=TEAM.pvp,pm=ymPrev();pvpRoll(V);if(V.mc===pm)return "";V.mc=pm;
+  if(!V.on||V.pm!==pm||!V.pg){saveTeam();return ""}
+  const rows=(docs||[]).filter(d=>d&&d.id!==mine).map(d=>d.rm===pm?[+d.rt,+d.rg]:d.pm===pm?[+d.pr,+d.pg]:null).filter(x=>x&&x[1]>0&&isFinite(x[0]));
+  const place=1+rows.filter(x=>x[0]>V.pr).length,prize=[[],["r","t"],["g","g"],["g"]][place]||[];prize.forEach(k=>{TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1)});saveTeam();
+  return `<div class="pvnw mo"><b>先月（${+pm.slice(5)}月）の対人戦 ${place}位</b><span>レート ${V.pr}・${V.pg}試合${prize.length?"・報酬 "+prize.map(k=>ITEM[k][0]).join("、"):""}</span></div>`}
+function pvpBoard(docs,mine){const cur=ymKey(),V=TEAM.pvp;
+  const rows=(docs||[]).filter(d=>d&&d.id!==mine&&d.rm===cur&&(+d.rg||0)>0).map(d=>({name:String(d.name||"チーム").slice(0,24),rt:Math.max(0,Math.min(5000,Math.round(+d.rt||1000))),g:Math.floor(+d.rg||0)}));
+  if(V.on&&V.rm===cur&&V.rg>0)rows.push({name:TEAM.name,rt:V.rt,g:V.rg,me:1});return rows.sort((a,b)=>b.rt-a.rt||b.g-a.g).slice(0,20)}
+/* a registered team looks for the matches against it a moment after the game opens, and shows them on top */
+function pvpWake(){if(!TEAM.pvp.on||!window.HoopPvp||!HoopPvp.ready())return;setTimeout(()=>{HoopPvp.defenses(TEAM.pvp.dl).then(L=>{const h=pvpDefend(L);if(!h)return;
+  const e=document.createElement("div");e.className="pvtoast";e.setAttribute("role","status");e.innerHTML=h;e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}).catch(()=>{})},2500)}
 function pvpScreen(){if(!window.HoopPvpUI){battleScreen();return}const V=TEAM.pvp;
   HoopPvpUI.open({esc,SFX,ac,winP,faceRow,opOf:pvpOp,doc:pvpDoc,back:battleScreen,start:startMatch,view:o=>oppView(o),
+    edge:o=>comp(o).e,defend:pvpDefend,lastDef:()=>TEAM.pvp.dl,monthly:pvpMonthly,board:pvpBoard,
     show:h=>{ovShow(h,"bg_final");$("#ovi").scrollTop=0},
     me:()=>({name:TEAM.name,sc:teamScore(),on:!!V.on,w:V.w,l:V.l,bst:V.bst,full:SLOTS.every(k=>TEAM.slots[k])}),
     setOn:on=>{if(!!V.on!==!!on){V.on=on?1:0;saveTeam()}}})}
@@ -2998,10 +3080,16 @@ async function playMatch(op,demo,force){let res=simMatch(op);if(force)for(let i=
   /* a boss beaten for the first time gives its own item and opens the next boss; beaten again, the stronger opponent's table */
   res.bossFirst=!!(op.boss&&res.win&&op.boss>(TEAM.boss||0));res.drop=res.win&&!op.pvp?(force&&force.drop||(res.bossFirst?op.gift:rollDrop(res.tier))):"";res.demo=!!demo;
   /* the result is saved before it is shown, so reloading the page cannot undo a loss (the developer demo saves nothing) */
-  if(demo)res.newTop=false;else if(op.pvp){const V=TEAM.pvp;res.newTop=false;if(res.win){V.w++;V.st++;V.bst=Math.max(V.bst,V.st)}else{V.l++;V.st=0}V.h.unshift({o:op.name,s:[res.A,res.B],w:res.win?1:0});V.h.length=Math.min(V.h.length,10);saveTeam()}else{if(res.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!op.boss&&(!R.top||op.rank<R.top))R.top=op.rank}else{R.l++;R.st=0}
+  if(demo)res.newTop=false;else if(op.pvp){const V=TEAM.pvp;res.newTop=false;if(res.win){V.w++;V.st++;V.bst=Math.max(V.bst,V.st)}else{V.l++;V.st=0}V.h.unshift({o:op.name,s:[res.A,res.B],w:res.win?1:0});V.h.length=Math.min(V.h.length,10);
+  /* v1.6.43: the rating (Elo, K 32, against the opponent's rating this month) and the first three wins of the day give an item */
+  pvpRoll(V);const ex=1/(1+Math.pow(10,((op.rt||1000)-V.rt)/400));res.rd=Math.round(32*((res.win?1:0)-ex));V.rt=Math.max(0,Math.min(5000,V.rt+res.rd));V.rg++;
+  const dk=ymdKey();if(V.wd.d!==dk)V.wd={d:dk,n:0};if(res.win&&V.wd.n<3){V.wd.n++;res.daily=V.wd.n;res.drop=rollDrop(res.tier);if(res.drop)TEAM.inv[res.drop]=Math.min(99,TEAM.inv[res.drop]+1)}else if(res.win)res.daily=-1;
+  if(window.HoopPvp&&HoopPvp.report)HoopPvp.report({an:TEAM.name.slice(0,24),df:String(op.pvp),w:res.win?1:0,s:[res.A,res.B],d:res.rd,m:V.rm}).catch(()=>{});saveTeam()}else{if(res.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!op.boss&&(!R.top||op.rank<R.top))R.top=op.rank}else{R.l++;R.st=0}
   res.newTop=res.win&&!op.boss&&(!top0||op.rank<top0);R.h.unshift({o:op.name,r:op.rank,s:[res.A,res.B],w:res.win?1:0});R.h.length=Math.min(R.h.length,10);
   /* the battle used and the item won are saved together with the result */
-  TEAM.bt=Math.max(0,TEAM.bt-1);if(res.drop)TEAM.inv[res.drop]=Math.min(99,TEAM.inv[res.drop]+1);if(res.bossFirst)TEAM.boss=op.boss;saveTeam()}
+  TEAM.bt=Math.max(0,TEAM.bt-1);if(res.drop)TEAM.inv[res.drop]=Math.min(99,TEAM.inv[res.drop]+1);if(res.bossFirst)TEAM.boss=op.boss;res.pp=res.win?(res.bossFirst?PP.boss:PP.win[res.tier]||0):0;TEAM.pp=Math.min(9999,(TEAM.pp||0)+res.pp);
+  /* v1.6.43 (owner: only the sure scenes give a scout): the first win over a boss and over the No.1 team */
+  const r1=res.win&&!op.boss&&op.rank===1&&!TEAM.r1;if(r1)TEAM.r1=1;if(res.bossFirst||r1)TEAM.scp=scoutPack(op,res.bossFirst?`ボス${op.boss}の${op.name}を初めて倒した`:`全米1位の${op.name}に初めて勝った`);saveTeam()}
   await showMatch(op,res);return res}
 /* one match on screen. tn: a tournament game, with its tournament, round and the title a win gets */
 /* The highlight reel is not a possession log. Reserve points actually shown
@@ -3181,8 +3269,8 @@ function tnOrder(f){const sc=teamScore(),me={me:1,name:TEAM.name,sc,rank:teamRan
 function pairScore(a,b){const mu=(a.sc-b.sc)/5*MK;let M=Math.round(mu+gauss()*MSD);if(!M)M=Math.random()<Phi(mu/MSD)?1:-1;
   const base=Math.max(36,Math.round(58+((a.sc+b.sc)/10-55)*.5+gauss()*5));return[base+Math.max(0,M),base+Math.max(0,-M)]}
 /* the chance to win the whole tournament, from the win chances of each game (fixed draws, so the number does not move between looks) */
-function tnOdds(f){const o=tnOrder(f),R=srng(424242);let w=0;const N=2000;
-  for(let n=0;n<N;n++){let c=o;while(c.length>1){const x=[];for(let k=0;k<c.length;k+=2)x.push(R()<winP(c[k].sc,c[k+1].sc)?c[k]:c[k+1]);c=x}if(c[0].me)w++}return w/N}
+function tnOdds(f){const o=tnOrder(f),R=srng(424242);let w=0;const N=2000,pw=(a,b)=>a.me?winP(a.sc+comp(b).e,b.sc):b.me?1-winP(b.sc+comp(a).e,a.sc):winP(a.sc,b.sc);
+  for(let n=0;n<N;n++){let c=o;while(c.length>1){const x=[];for(let k=0;k<c.length;k+=2)x.push(R()<pw(c[k],c[k+1])?c[k]:c[k+1]);c=x}if(c[0].me)w++}return w/N}
 function tnRun(i){const T=TOURN[i],ent=tnOrder(tnField(i)),G=[];
   const play=(a,b,rd)=>{let g;if(a.me||b.me){const op=a.me?b:a,res=simMatch(op);g={rd,a,b,op,res,sa:a.me?res.A:res.B,sb:a.me?res.B:res.A}}else{const x=pairScore(a,b);g={rd,a,b,sa:x[0],sb:x[1]}}
     g.w=g.sa>g.sb?a:b;g.l=g.sa>g.sb?b:a;G.push(g);return g};
@@ -3213,8 +3301,9 @@ function tnPreview(i){const T=TOURN[i],ent=tnOrder(tnField(i)),ok=TEAM.bt>=TN_CO
 function tnEnter(i){ac();if(TEAM.bt<TN_COST||SLOTS.some(k=>!TEAM.slots[k])){tnScreen();return}
   const C=tnRun(i),R=TEAM.rec;
   C.mine.forEach(g=>{const x=g.res,op=g.op;if(x.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!R.top||op.rank<R.top)R.top=op.rank}else{R.l++;R.st=0}R.h.unshift({o:op.name,r:op.rank,s:[x.A,x.B],w:x.win?1:0})});
-  R.h.length=Math.min(R.h.length,10);TEAM.bt=Math.max(0,TEAM.bt-TN_COST);C.prize.forEach(k=>{TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1)});
-  const N=TEAM.tn=TEAM.tn||tnNorm(null),id=C.T.id;N.n++;N.b[id]=Math.min(N.b[id]||9,C.place);if(C.place===1)N.w[id]=(N.w[id]||0)+1;saveTeam();
+  R.h.length=Math.min(R.h.length,10);TEAM.bt=Math.max(0,TEAM.bt-TN_COST);C.prize.forEach(k=>{TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1)});C.pp=C.mine.filter(g=>g.res.win).reduce((t,g)=>t+(PP.win[tierOf(g.res.pv)]||0),0)+(PP.place[C.place]||0);TEAM.pp=Math.min(9999,(TEAM.pp||0)+C.pp);
+  const N=TEAM.tn=TEAM.tn||tnNorm(null),id=C.T.id;N.n++;N.b[id]=Math.min(N.b[id]||9,C.place);if(C.place===1)N.w[id]=(N.w[id]||0)+1;
+  if(C.place===1){const f=C.mine.find(g=>g.rd===2);if(f)TEAM.scp=scoutPack(f.op,`${C.T.name}で優勝した（決勝の相手は${f.op.name}）`)}saveTeam();
   SFX.whoosh();tnBoard(C,0)}
 /* the bracket, one stage at a time (0 quarterfinals, 1 semifinals, 2 final and third place, 3 all played) */
 function tnBoard(C,s){const T=C.T,stg=g=>Math.min(g.rd,2),nx=C.G.find(g=>g.res&&stg(g)===s);
@@ -3231,33 +3320,74 @@ ${lost&&s<3?`<div class="bnr">${TN_RD[lost.rd]}で負けた</div>`:""}
 function tnEnd(C){const T=C.T,R=TEAM.rec,pl=C.place,N=TEAM.tn||tnNorm(null);
   ovShow(`<div class="mres tne ${pl<=3?"win":"lose"}"><div class="wl">${TN_PL[pl]}</div><div class="vs2">${T.name}・${esc(TEAM.name)}</div>
 ${C.prize.length?`<div class="tpr">${C.prize.map(k=>`<div class="drop ${k}">${icon(k,"lg")}<div><small>${TN_PL[pl]}の報酬</small><b>${ITEM[k][0]}</b><span>${k==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${ITEM[k][1]}`}</span></div></div>`).join("")}</div>`:`<div class="drop none">報酬は3位まで</div>`}
-<div class="tgl">${C.mine.map(g=>`<div class="${g.res.win?"w":"l"}"><small>${TN_RD[g.rd]}</small><span>${esc(g.op.name)}</span><b>${g.res.A}-${g.res.B}</b><em>${g.res.win?"勝ち":"負け"}</em></div>`).join("")}</div>
+${C.pp?`<div class="ppg">練習ポイント <b>+${C.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}<div class="tgl">${C.mine.map(g=>`<div class="${g.res.win?"w":"l"}"><small>${TN_RD[g.rd]}</small><span>${esc(g.op.name)}</span><b>${g.res.A}-${g.res.B}</b><em>${g.res.win?"勝ち":"負け"}</em></div>`).join("")}</div>
 <section class="boxscore" aria-label="個人成績"></section>
 <div class="vs2">${T.name}の優勝 ${N.w[T.id]||0}回・通算 ${R.w}勝${R.l}敗</div>
-<div class="btns"><button type="button" id="mHome">チームへ</button><button type="button" class="y" id="mNext">${TEAM.bt?`対戦の画面へ<small>残り${TEAM.bt}回</small>`:"対戦の画面へ"}</button></div></div>`,"bg_final");
+${TEAM.scp?scoutBanner():""}<div class="btns"><button type="button" id="mHome">チームへ</button><button type="button" class="y" id="mNext">${TEAM.scp?"スカウトへ":TEAM.bt?`対戦の画面へ<small>残り${TEAM.bt}回</small>`:"対戦の画面へ"}</button></div></div>`,"bg_final");
   fitSoon($("#ovi"));showBoxScores(C.mine);if(pl<=3){const e=$(".mres .wl");if(e){const [x,y]=at(e);burst(x,y,pl===1?70:36,pl===1?RAINBOW:GOLD,7)}}
   document.querySelectorAll(".tne .drop .itm").forEach((e,k)=>setTimeout(()=>{if(!e.isConnected)return;const d=C.prize[k],[x,y]=at(e);if(d==="t"||d==="r"){SFX.rainbow();burst(x,y,54,RAINBOW,8)}else if(d==="g"){SFX.gold();burst(x,y,40,GOLD,7)}else{SFX.star(d==="s"?3:1);burst(x,y,24,ICOL[d],5)}},250+k*380));
-  $("#mHome").onclick=()=>{ac();SFX.tick();showPick()};$("#mNext").onclick=()=>{ac();SFX.tick();battleScreen()}}
+  $("#mHome").onclick=()=>{ac();SFX.tick();scoutScreen(showPick)};$("#mNext").onclick=()=>{ac();SFX.tick();scoutScreen(battleScreen)}}
 /* the item a match gave, shown under the score */
 function dropHtml(res){const d=res.drop,I=d&&ITEM[d],dm=res.demo?`<em>（開発用のデモなので、持ち物には入らない）</em>`:"";
   if(!res.win)return `<div class="drop none">アイテムは勝ったときだけもらえる</div>`;
   if(!d)return `<div class="drop none">今回はアイテムなし</div>`;
   return `<div class="drop ${d}">${icon(d,"lg")}<div><small>${res.bossFirst?"ボスを初めて倒した報酬":d==="t"||d==="r"?"レアアイテム獲得":"アイテム獲得"}</small><b>${I[0]}</b><span>${d==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${I[1]}`}${dm}</span></div></div>`}
 function matchResult(op,res){const R=op.pvp?TEAM.pvp:TEAM.rec,top=rosterLines(res,0)[0],p=top.p,bd=[];
-  if(res.bossFirst)bd.push([op.boss===BOSS.length?"全ボス制覇":`ボス ${op.boss} 撃破`,"g"]);if(res.upset)bd.push(["格上に勝利","g"]);if(res.newTop)bd.push([`倒した最高順位 ${op.rank.toLocaleString()}位`,"g"]);if(res.comeback)bd.push(["逆転勝ち","g"]);if(res.win&&R.st>=3)bd.push([`${R.st}連勝`,"g"]);if(res.clutch)bd.push(["接戦",""]);
+  const sp=!!TEAM.scp&&!res.demo&&!op.pvp;if(res.bossFirst)bd.push([op.boss===BOSS.length?"全ボス制覇":`ボス ${op.boss} 撃破`,"g"]);if(sp)bd.push(["スカウト権","g"]);if(res.upset)bd.push(["格上に勝利","g"]);if(res.newTop)bd.push([`倒した最高順位 ${op.rank.toLocaleString()}位`,"g"]);if(res.comeback)bd.push(["逆転勝ち","g"]);if(res.win&&R.st>=3)bd.push([`${R.st}連勝`,"g"]);if(res.clutch)bd.push(["接戦",""]);
   const qr=(nm,cl,q,t)=>`<tr class="${cl}"><td>${nm}</td>${q.map(x=>`<td>${x}</td>`).join("")}<td class="t">${t}</td></tr>`;
   ovShow(`<div class="mres ${res.win?"win":"lose"}"><div class="resultLine"><div class="wl">${res.win?"WIN":"LOSE"}</div><div class="fs">${res.A} - ${res.B}</div></div><div class="vs2">${esc(TEAM.name)} 対 ${esc(op.name)}（${op.boss?`BOSS ${op.boss}/${BOSS.length}`:op.pvp?`対人戦・チーム力${op.sc}`:`全国${op.rank.toLocaleString()}位`}）</div>
-${op.pvp?`<div class="drop none">対人戦ではアイテムは出ない</div>`:dropHtml(res)}
+${op.pvp?(res.win&&res.daily===-1?`<div class="drop none">今日のアイテムは3勝分もらい終えた（1日3勝まで）</div>`:dropHtml(res))+(res.rd!==undefined?`<div class="ppg">レート <b>${TEAM.pvp.rt}</b><small>${sgn(res.rd)}</small></div>`:""):dropHtml(res)}${res.pp&&!res.demo?`<div class="ppg">練習ポイント <b>+${res.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}${sp?scoutBanner():""}
 <table class="qt"><tr><th></th><th>1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>計</th></tr>${qr("自分","a",res.qa,res.A)}${qr("相手","b",res.qb,res.B)}</table>
 <div class="mvp"><i style="background-image:url(${faceUrl(p.face)})"></i><div><small>${res.win?"この試合の MVP":"チーム最多得点"}</small><span class="fit"><span class="nmt">${esc(p.name)}</span></span><span class="mvst">${p.k}・${top.pts}点 ${top.reb}リバウンド ${top.ast}アシスト</span></div></div>
 <section class="boxscore" aria-label="個人成績"></section>
 ${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`).join("")}</div>`:""}
 <div class="vs2">${op.pvp?"対人戦 ":""}通算 ${R.w}勝${R.l}敗${R.bst>1?`・最高 ${R.bst}連勝`:""}${R.top?`・倒した最高順位 ${R.top.toLocaleString()}位`:""}</div>
-<div class="btns"><button type="button" id="mHome">チームへ</button><button type="button" class="y" id="mNext">${op.pvp?"対人戦の画面へ":TEAM.bt?`次の対戦へ<small>残り${TEAM.bt}回</small>`:"対戦の画面へ"}</button></div></div>`,"bg_final");
+<div class="btns"><button type="button" id="mHome">チームへ</button><button type="button" class="y" id="mNext">${op.pvp?"対人戦の画面へ":sp?"スカウトへ":TEAM.bt?`次の対戦へ<small>残り${TEAM.bt}回</small>`:"対戦の画面へ"}</button></div></div>`,"bg_final");
   fitSoon($("#ovi"));showBoxScores([{op,res}]);if(res.win){const e=$(".mres .wl");if(e){const [x,y]=at(e);burst(x,y,res.upset?70:36,res.upset?RAINBOW:GOLD,7)}}
   {const d=res.drop,e=d&&$(".mres .drop .itm");if(e){const [x,y]=at(e);
     if(d==="t"||d==="r"){SFX.rainbow();flash("rain",400);burst(x,y,64,RAINBOW,8)}else if(d==="g"){SFX.gold();burst(x,y,44,GOLD,7)}else{SFX.star(d==="s"?3:1);burst(x,y,24,ICOL[d],5)}}}
-  $("#mHome").onclick=()=>{ac();SFX.tick();showPick()};$("#mNext").onclick=()=>{ac();SFX.tick();op.pvp?pvpScreen():battleScreen()}}
+  $("#mHome").onclick=()=>{ac();SFX.tick();sp?scoutScreen(showPick):showPick()};$("#mNext").onclick=()=>{ac();SFX.tick();op.pvp?pvpScreen():sp?scoutScreen(battleScreen):battleScreen()}}
+/* v1.6.43 (owner: a beaten opponent's player can join, only in the sure scenes): the first win over a boss, a tournament won
+   (the final's opponent) and the first win over the No.1 team save five candidates before anything is shown, so a reload keeps
+   the choice. One of the five goes to the collection; an OVR of 72 or more counts as a UBA player in fusion */
+/* v1.6.43 練習ポイント (owner chose my numbers): a win over an NPC team gives 1 格下, 2 互角, 3 格上; a boss beaten for the first time 5;
+   a tournament its wins plus 5 for the title, 3 for second, 2 for third. Before a life they buy, for that life only, a sure offer from the
+   strong club and the prep school (10) or a sure rival (15, the rival's first match lifts the talent one step); 25 buys a 4+ ticket.
+   The points are taken when the life starts and come back if it is left unfinished, like the ticket */
+function ppNorm(q){return q&&typeof q==="object"&&!Array.isArray(q)?{sc:q.sc?1:0,rv:q.rv?1:0}:null}
+function ppCost(q){return q?(q.sc?PP.sc:0)+(q.rv?PP.rv:0):0}
+function ppLabel(q){return[q&&q.sc?"誘い確定":"",q&&q.rv?"ライバル確定":""].filter(Boolean).join("・")}
+function ppSheet(){const close=()=>{const e=$("#pps");if(e)e.remove();removeEventListener("keydown",esc1);showPick()},esc1=e=>{if(e.key==="Escape")close()};
+  const el=document.createElement("div");el.className="eqs";el.id="pps";
+  const draw=()=>{const q=TEAM.pq,left=TEAM.pp-ppCost(q);
+    const tg=(k,nm,d)=>{const on=!!q[k],ok=on||left>=PP[k];return `<button type="button" class="eqi ppi${on?" on":""}" data-k="${k}" aria-pressed="${on}"${ok?"":" disabled"}><b class="ppc">${PP[k]}</b><span>${nm}<small>${d}</small></span><em>${on?"使う":ok?"使わない":"足りない"}</em></button>`};
+    el.innerHTML=`<div class="eqp" role="dialog" aria-modal="true" aria-label="練習ポイント"><small class="eqk">練習ポイント</small><h3>持っている点 ${TEAM.pp}${ppCost(q)?`（次の人生で ${ppCost(q)} 使う）`:""}</h3><p>対戦で勝つとたまる（格下1・互角2・格上3、ボスを初めて倒すと5、トーナメントは勝った試合の分に加えて優勝5・準優勝3・3位2）。下の2つは次の人生だけに効き、人生を始めたときに点が減る。人生を途中でやめると点は戻る</p>
+${tg("sc","強豪クラブと名門校の誘いが必ず来る","中学と高校への進学のとき、順位に関係なく誘いが来る。進むかどうかは選べる")}
+${tg("rv","ライバルが必ず出る","ライバルが初めて出たとき、素質が1段階上がる")}
+<button type="button" class="eqi ppi" id="ppT"${left>=PP.tk&&TEAM.inv.t<99?"":" disabled"}><b class="ppc">${PP.tk}</b><span>素質4以上確定チケット1枚<small>今すぐ持ち物に入る。持っている数 ${TEAM.inv.t}枚</small></span><em>${left>=PP.tk?"交換":"足りない"}</em></button>
+<div class="eqb2"><span></span><button type="button" id="ppx">閉じる</button></div></div>`;
+    el.querySelector("#ppx").onclick=()=>{ac();SFX.tick();close()};
+    el.querySelectorAll(".ppi[data-k]").forEach(b=>b.onclick=()=>{ac();const k=b.dataset.k;if(!q[k]&&TEAM.pp-ppCost(q)<PP[k])return;q[k]=q[k]?0:1;saveTeam();q[k]?SFX.star(3):SFX.tick();draw();const nb=el.querySelector(`.ppi[data-k="${k}"]`);if(nb)nb.focus()});
+    el.querySelector("#ppT").onclick=()=>{ac();if(TEAM.pp-ppCost(TEAM.pq)<PP.tk||TEAM.inv.t>=99)return;TEAM.pp-=PP.tk;TEAM.inv.t=Math.min(99,TEAM.inv.t+1);saveTeam();
+      const [x,y]=at(el.querySelector("#ppT"));SFX.rainbow();burst(x,y,48,RAINBOW,6);draw();const nb=el.querySelector("#ppT:not([disabled])")||el.querySelector("#ppx");if(nb)nb.focus()}};
+  draw();document.body.appendChild(el);addEventListener("keydown",esc1);el.onclick=e=>{if(e.target===el)close()};
+  const f=el.querySelector(".ppi:not([disabled])")||el.querySelector("#ppx");if(f)f.focus()}
+function scoutPack(op,from){const t=Date.now().toString(36);
+  return{from,cards:SLOTS.map((k,i)=>{const c=oppCard(op,k);if(!c)return null;const x=JSON.parse(JSON.stringify(c));x.id="sc-"+t+"-"+i;x.scout=from;if(!x.no1)x.note="スカウト・"+x.note;return x}).filter(Boolean)}}
+const scoutBanner=()=>`<div class="scb"><b>スカウト権</b><span>相手の5人から1人を選んで、コレクションに入れられる</span></div>`;
+function scoutScreen(next){const P=TEAM.scp;if(!P||!P.cards||!P.cards.length){TEAM.scp=null;next();return}
+  const L=P.cards;let sel=-1;
+  const uba=c=>window.HoopFusion&&HoopFusion.pro(c);
+  const row=(c,i)=>`<div class="crow scr" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${esc(cardLook(c).title||"")}${uba(c)?"・合成で UBA の選手":""}</small></span><button type="button" class="cin scs" data-i="${i}" aria-pressed="false">選ぶ</button></div>`;
+  ovShow(`<div class="team coll pg sct"><div class="ph">スカウト</div><div class="ps">${esc(P.from)}。5人から1人を選んで、コレクションに入れる。行をタップするとカードを見られる</div><div class="clist">${L.map(row).join("")}</div>
+<div class="btns one"><button type="button" class="y" id="scGo" disabled>選手を選んでください</button></div></div>`,"bg_final");
+  const pick=i=>{sel=i;document.querySelectorAll(".sct .crow").forEach((r,j)=>{r.classList.toggle("on",j===i);r.querySelector(".scs").setAttribute("aria-pressed",j===i?"true":"false");r.querySelector(".scs").textContent=j===i?"選択中":"選ぶ"});
+    const b=$("#scGo");b.disabled=false;b.textContent=`${L[i].name} をスカウトする`};
+  document.querySelectorAll(".sct .crow").forEach(r=>r.onclick=e=>{if(e.target.closest(".scs"))return;ac();SFX.tick();viewCard(L[+r.dataset.i])});
+  document.querySelectorAll(".sct .scs").forEach(b=>b.onclick=e=>{e.stopPropagation();ac();SFX.tick();pick(+b.dataset.i)});
+  $("#scGo").onclick=()=>{if(sel<0||!TEAM.scp)return;ac();const c=L[sel];TEAM.coll.unshift(c);TEAM.scp=null;saveTeam();
+    SFX.gold();flash("gold",400);const e=document.querySelectorAll(".sct .crow")[sel];if(e){const [x,y]=at(e);burst(x,y,48,GOLD,7)}
+    Promise.resolve(run(async()=>{await stamp("スカウト成功","hot",1100,c.name)})).then(()=>next())}}
 function collScreen(focusId){
   const list=TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr);
   const row=(c,i)=>{const on=isStarter(c);return `<div class="crow${on?" on":""}" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${c.nk&&NICKBY[c.nk]?`<i class="nkc ${NICK_RAR[NICKBY[c.nk][3]][1]}">${esc(NICKBY[c.nk][1])}</i>`:""}${esc(cardLook(c).title||"")}</small></span>${on?`<em>スタメン</em>`:`<button type="button" class="cin" data-i="${i}">スタメンへ</button>`}</div>`};
@@ -3283,7 +3413,7 @@ function fusionScreen(){
   })}
 async function teamAdd(c){if(c.demo)return;
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,pos:c.pos,ovr:c.ovr,title:c.title,face:c.face,h:c.h,st:c.st,path:c.path,tour:c.tour,talent:c.talent,type:c.type,rank:c.rank,awards:c.awards,note:c.note,lr:c.lr};if(c.nk){rec.nk=c.nk;rec.nks=c.nks.slice();rec.nb=c.nb}
-  TEAM.coll.unshift(rec);TEAM.nkc=TEAM.nkc||{};(c.nks||[]).forEach(id=>{TEAM.nkc[id]=(TEAM.nkc[id]||0)+1});trimColl();TEAM.lives=(TEAM.lives||0)+1;TEAM.best=Math.max(TEAM.best||0,c.ovr);TEAM.bt=Math.min(9,(TEAM.bt||0)+3);TEAM.tk=0;
+  TEAM.coll.unshift(rec);TEAM.nkc=TEAM.nkc||{};(c.nks||[]).forEach(id=>{TEAM.nkc[id]=(TEAM.nkc[id]||0)+1});trimColl();TEAM.lives=(TEAM.lives||0)+1;TEAM.best=Math.max(TEAM.best||0,c.ovr);TEAM.bt=Math.min(9,(TEAM.bt||0)+3);TEAM.tk=0;TEAM.pku=null;
   const cur=TEAM.slots[c.pos];
   if(!cur){TEAM.slots[c.pos]=rec;saveTeam();hold();if(TB)tbLog(c.pos+" スタメン入り","hot");flash("gold",500);SFX.gold();waves(2,110,GOLD);await stamp(c.pos+" スタメン入り","hot",1300);return}
   saveTeam();
@@ -3356,17 +3486,43 @@ function admSync(){fpsMeter();$("#aver").textContent="バージョン "+APP_VER;
 document.querySelectorAll("#adm .seg button").forEach(b=>{b.onclick=()=>{const k=b.parentNode.dataset.g;if(k==="nx")ADMNX=b.dataset.v;else{FXO[k]=+b.dataset.v;try{localStorage.setItem(FXO_K,JSON.stringify(FXO))}catch(e){}}SFX.tick();admSync()}});
 {let armT=0;$("#admReset").onclick=()=>{const b=$("#admReset");if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="もう一度押すと消えます";clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove("arm");b.textContent="チームとコレクションを消す"},3000);return}
   try{localStorage.removeItem(TK)}catch(e){}location.reload()}}
-/* v1.6.22: a home-screen app on iPhone / iPad keeps its own storage, apart from Safari. The team moves between them as a code:
-   "HL1:" + base64 of the saved team. Taking one in runs it through normTeam like a normal load, keeps the old team in TK_backup, needs a
-   second tap, and reloads (a life in progress is not kept, the same as the house button) */
+/* v1.6.22: a home-screen app on iPhone / iPad keeps its own storage, apart from Safari. v1.6.44: the save went as a code of hundreds of
+   thousands of letters (HL1: base64 of the team), too long to copy or send whole. Now the save is left on the 対人戦 server under 8 letters
+   (gzip, 24 hours, removed once taken); with no server the code is the gzip of the save ("HL2:", about a tenth of HL1). HL1 still reads.
+   Taking one in runs it through normTeam like a normal load, keeps the old team in TK_backup, needs a second tap, and reloads (a life in
+   progress is not kept, the same as the house button) */
 {const msg=(t,ok)=>{const m=$("#xfMsg");m.textContent=t;m.className=ok?"ok":"ng"};
-  const enc=()=>{syncEq();const u=new TextEncoder().encode(JSON.stringify(TEAM));let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return"HL1:"+btoa(b)};
-  const dec=c=>{c=String(c||"").replace(/\s+/g,"");if(!c.startsWith("HL1:"))return null;try{const b=atob(c.slice(4)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const T=JSON.parse(new TextDecoder().decode(u));return T&&typeof T==="object"&&!Array.isArray(T)?T:null}catch(e){return null}};
-  $("#xfOut").onclick=async()=>{const c=enc(),x=$("#xfTx");let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(c);ok=true}}catch(e){}
-    x.value=c;if(ok)msg("コピーしました。新しい画面の、この欄に貼り付けてください。",true);else{x.focus();x.select();msg("自動でコピーできませんでした。欄のコードを長押ししてコピーしてください。",false)}};
-  let armT=0;$("#xfIn").onclick=()=>{const b=$("#xfIn"),T=dec($("#xfTx").value);if(!T){msg("引き継ぎコードとして読めませんでした。HL1: から最後まで貼り付けてください。",false);return}
-    const N=normTeam(T);if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="もう一度押すと上書きします";msg("コレクション "+N.coll.length+"枚、人生 "+N.lives+"回のデータです。今のデータは控えに残ります。",true);clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove("arm");b.textContent="貼り付けたコードで引き継ぐ"},5000);return}
-    try{const old=localStorage.getItem(TK);if(old)localStorage.setItem(TK+"_backup",old);localStorage.setItem(TK,JSON.stringify(N))}catch(e){msg("保存できませんでした。",false);return}location.reload()}}
+  const b64=u=>{let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b)};
+  const unb64=t=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+  const gz=async s=>{if(!window.CompressionStream)return null;try{return b64(new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()))}catch(e){return null}};
+  const ungz=async t=>new Response(new Blob([unb64(t)]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  const obj=T=>T&&typeof T==="object"&&!Array.isArray(T)?T:null;
+  const pack=async()=>{syncEq();const s=JSON.stringify(TEAM),g=await gz(s);return g?{d:g,z:"gz"}:{d:s,z:""}};
+  const unpack=async(d,z)=>{try{return obj(JSON.parse(z==="gz"?await ungz(d):d))}catch(e){return null}};
+  const longOf=pk=>pk.z==="gz"?"HL2:"+pk.d:"HL1:"+b64(new TextEncoder().encode(pk.d));
+  const decLong=async c=>{try{if(c.startsWith("HL2:"))return obj(JSON.parse(await ungz(c.slice(4))));return obj(JSON.parse(new TextDecoder().decode(unb64(c.slice(4)))))}catch(e){return null}};
+  const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){}const x=$("#xfTx");x.value=t;x.focus();try{x.setSelectionRange(0,t.length)}catch(e){}try{return document.execCommand("copy")}catch(e){return false}};
+  let issued="";
+  $("#xfOut").onclick=async()=>{const b=$("#xfOut");if(b.disabled)return;b.disabled=true;msg("コードを作っています…",true);
+    const pk=await pack();let code=null;
+    try{if(window.HoopPvp&&HoopPvp.ready()&&pk.d.length<=900000)code=await HoopPvp.xferPut(pk.d,pk.z)}catch(e){code=null}
+    if(code){issued=code;$("#xfShow").textContent=code.slice(0,4)+"-"+code.slice(4);$("#xfCode").classList.remove("long");msg("新しい画面の下の欄に、この8文字を入れてください。24時間使えて、1回使うと消えます。",true)}
+    else{issued=longOf(pk);$("#xfShow").textContent=issued.slice(0,10)+"…（"+issued.length.toLocaleString()+"文字）";$("#xfCode").classList.add("long");$("#xfTx").value=issued;msg("サーバーにつながらないので、長いコードを作りました。「コピー」を押して、新しい画面の下の欄に全部貼り付けてください。",false)}
+    $("#xfCode").hidden=false;b.disabled=false};
+  $("#xfCp").onclick=async()=>{if(!issued)return;const ok=await copy(issued);if(!ok)$("#xfTx").value=issued;msg(ok?"コピーしました。新しい画面の下の欄に入れてください。":"自動でコピーできませんでした。下の欄のコードを長押しして、すべて選択してコピーしてください。",ok)};
+  let pend=null,armT=0;const disarm=()=>{const b=$("#xfIn");b.classList.remove("arm");b.textContent="このコードで引き継ぐ";pend=null};
+  $("#xfIn").onclick=async()=>{const b=$("#xfIn"),raw=$("#xfTx").value;if(b.disabled)return;
+    if(pend&&b.classList.contains("arm")&&pend.raw===raw){try{const old=localStorage.getItem(TK);if(old)localStorage.setItem(TK+"_backup",old);localStorage.setItem(TK,JSON.stringify(pend.N))}catch(e){msg("保存できませんでした。",false);return}
+      b.disabled=true;if(pend.id&&window.HoopPvp)await HoopPvp.xferDone(pend.id);location.reload();return}
+    clearTimeout(armT);disarm();const c=raw.replace(/\s+/g,"");let T=null,id=null,why="";
+    b.disabled=true;
+    try{if(/^HL[12]:/.test(c)){T=await decLong(c);if(!T)why="bad"}
+      else if(!window.HoopPvp||!HoopPvp.ready()){why=c.toUpperCase().replace(/[^A-Z0-9]/g,"").length===8?"server":"form"}
+      else{const x=await HoopPvp.xferGet(c);id=x.id;T=await unpack(x.d,x.z);if(!T)why="bad"}}
+    catch(e){why=(e&&e.code)||"server"}
+    b.disabled=false;
+    if(why){msg(why==="form"?"8文字のコード、または HL から始まる長いコードを入れてください。":why==="none"?"このコードの引き継ぎデータが見つかりません。打ち間違いか、もう使われたコードです。":why==="old"?"このコードは24時間を過ぎたので使えません。元の画面でもう一度発行してください。":why==="bad"?"引き継ぎコードとして読めませんでした。HL から最後まで貼り付けてください。":"サーバーにつながりませんでした。通信を確かめてから、もう一度押してください。",false);return}
+    const N=normTeam(T);pend={raw,N,id};b.classList.add("arm");b.textContent="もう一度押すと上書きします";msg("コレクション "+N.coll.length+"枚、人生 "+N.lives+"回のデータです。今のデータは控えに残ります。",true);armT=setTimeout(disarm,8000)}}
 $("#admOff").onclick=()=>{FXO.admin=false;try{localStorage.setItem(FXO_K,JSON.stringify(FXO))}catch(e){}$("#adm").hidden=true;SFX.whoosh()};
 /* v1.6: the house leads home from inside a life, after a question (the life is not kept). When nothing is playing the hub opens at once;
    in the middle of an effect the page reloads, which ends the life the same way (a used ticket comes back to the bag) */
@@ -3383,7 +3539,14 @@ document.querySelectorAll("#setp .tg").forEach(b=>{b.onclick=()=>{FXO[b.dataset.
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#setp").classList.contains("show"))$("#setX").click()});
 $("#mute").onclick=()=>{muted=!muted;ac();updMute();};
 
-function start(d){d=d||{};muted=!!d.muted;build();updMute();if(d.S&&(d.S.phase==="youth"||d.S.phase==="college"||d.S.phase==="nba")){S=d.S;if(!S.hist)S.hist=[];if(!S.chist)S.chist=[];if(!S.tour)S.tour=[];if(S.phase==="youth"&&!S.plan)S.plan=planYear(S.grade+6);if(S.phase==="college"&&!S.plan)S.plan=planYear(19+S.cy);if(S.phase==="nba"&&!S.plan)S.plan=planYear(23+(S.ny||0));render()}else showPick()}
+/* v1.6.44: the team name is asked once, at the next start (and at the first start of a new player). The default "マイチーム" is not taken,
+   so the board does not fill with the same name. A name already chosen is offered as it is */
+function askTeamName(){if(TEAM.nmd)return;const p=$("#tnmp"),x=$("#tnmIn"),y=$("#tnmY"),DEF="マイチーム";
+  x.value=TEAM.name&&TEAM.name!==DEF?TEAM.name:"";const upd=()=>{const v=x.value.trim();y.disabled=!v||v===DEF;$("#tnmM").textContent=v===DEF?"ほかの名前にしてください":""};upd();
+  x.oninput=upd;x.onkeydown=e=>{if(e.key==="Enter"&&!y.disabled)y.click()};
+  y.onclick=()=>{const v=x.value.trim().slice(0,14);if(!v||v===DEF)return;TEAM.name=v;TEAM.nmd=1;saveTeam();p.classList.remove("show");const t=$("#tmIn");if(t){t.value=v;try{fitText($(".tnm"))}catch(e){}}try{SFX.tick()}catch(e){}};
+  p.classList.add("show");setTimeout(()=>{try{x.focus()}catch(e){}},250)}
+function start(d){d=d||{};muted=!!d.muted;build();updMute();if(d.S&&(d.S.phase==="youth"||d.S.phase==="college"||d.S.phase==="nba")){S=d.S;if(!S.hist)S.hist=[];if(!S.chist)S.chist=[];if(!S.tour)S.tour=[];if(S.phase==="youth"&&!S.plan)S.plan=planYear(S.grade+6);if(S.phase==="college"&&!S.plan)S.plan=planYear(19+S.cy);if(S.phase==="nba"&&!S.plan)S.plan=planYear(23+(S.ny||0));render()}else showPick();pvpWake();askTeamName()}
 try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({S:S&&!busy?S:null,muted}))}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

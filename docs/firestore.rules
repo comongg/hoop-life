@@ -3,27 +3,92 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // HOOP LIFE 対人戦: one team per anonymous sign-in. Everyone signed in can read the teams;
     // only the owner can write or delete their own, and only in the shape the game sends.
+    // v1.6.43: the team may also carry the starters' skills (st) and the month's rating (rt, rm, rg, pr, pm, pg).
+    // Teams written by older versions of the game (without those fields) are still accepted.
+    function okSt(s) {
+      return s is map
+        && s.keys().hasOnly(['fin', 'sht', 'hdl', 'pas', 'def', 'reb', 'ath', 'iq'])
+        && s.keys().hasAll(['fin', 'sht', 'hdl', 'pas', 'def', 'reb', 'ath', 'iq'])
+        && s.fin is int && s.fin >= 1 && s.fin <= 99
+        && s.sht is int && s.sht >= 1 && s.sht <= 99
+        && s.hdl is int && s.hdl >= 1 && s.hdl <= 99
+        && s.pas is int && s.pas >= 1 && s.pas <= 99
+        && s.def is int && s.def >= 1 && s.def <= 99
+        && s.reb is int && s.reb >= 1 && s.reb <= 99
+        && s.ath is int && s.ath >= 1 && s.ath <= 99
+        && s.iq is int && s.iq >= 1 && s.iq <= 99;
+    }
     function okP(p) {
-      return p is map && p.keys().hasOnly(['name', 'ovr', 'face', 'title', 'e'])
+      return p is map && p.keys().hasOnly(['name', 'ovr', 'face', 'title', 'e', 'st'])
         && p.name is string && p.name.size() <= 30
         && p.ovr is int && p.ovr >= 1 && p.ovr <= 99
         && p.face is int && p.face >= 1 && p.face <= 9999
         && p.title is string && p.title.size() <= 20
-        && p.e is int && p.e >= 0 && p.e <= 5;
+        && p.e is int && p.e >= 0 && p.e <= 5
+        && (!('st' in p) || okSt(p.st));
+    }
+    function okMonth(m) {
+      return m is string && m.size() <= 7;
+    }
+    function okRating(r) {
+      return r is int && r >= 0 && r <= 5000;
     }
     function okTeam(d) {
-      return d.keys().hasOnly(['v', 'name', 'sc', 'P', 'rec', 'at'])
+      return d.keys().hasOnly(['v', 'name', 'sc', 'P', 'rec', 'at', 'rt', 'rm', 'rg', 'pr', 'pm', 'pg'])
         && d.name is string && d.name.size() <= 24
         && d.P is map && d.P.keys().hasOnly(['PG', 'SG', 'SF', 'PF', 'C']) && d.P.keys().hasAll(['PG', 'SG', 'SF', 'PF', 'C'])
         && okP(d.P.PG) && okP(d.P.SG) && okP(d.P.SF) && okP(d.P.PF) && okP(d.P.C)
         && d.sc == d.P.PG.ovr + d.P.PG.e + d.P.SG.ovr + d.P.SG.e + d.P.SF.ovr + d.P.SF.e + d.P.PF.ovr + d.P.PF.e + d.P.C.ovr + d.P.C.e
         && d.rec is map && d.rec.w is int && d.rec.l is int
-        && d.at is int;
+        && d.at is int
+        && (!('rt' in d) || okRating(d.rt))
+        && (!('pr' in d) || okRating(d.pr))
+        && (!('rm' in d) || okMonth(d.rm))
+        && (!('pm' in d) || okMonth(d.pm))
+        && (!('rg' in d) || (d.rg is int && d.rg >= 0))
+        && (!('pg' in d) || (d.pg is int && d.pg >= 0));
     }
     match /teams/{uid} {
       allow read: if request.auth != null;
       allow delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid && okTeam(request.resource.data);
+    }
+
+    // v1.6.43: one document per 対人戦 match, written once by the challenger (a) and never changed.
+    // The id starts with the defender's uid ("<df>_<time>_<random>"), so the defender can read the matches
+    // against them by id, without an index. d is the challenger's rating change; the defender takes -d.
+    function okMatch(id, m) {
+      return m.keys().hasOnly(['a', 'an', 'df', 'w', 's', 'd', 'm', 'at'])
+        && m.keys().hasAll(['a', 'an', 'df', 'w', 's', 'd', 'm', 'at'])
+        && m.a == request.auth.uid
+        && m.df is string && m.df.size() > 0 && m.df.size() <= 128 && m.df != m.a
+        && id.matches(m.df + '_[0-9a-z]+_[0-9a-z]+')
+        && m.an is string && m.an.size() <= 24
+        && (m.w == 0 || m.w == 1)
+        && m.s is list && m.s.size() == 2 && m.s[0] is int && m.s[1] is int
+        && m.d is int && m.d >= -40 && m.d <= 40
+        && okMonth(m.m)
+        && m.at is int;
+    }
+    match /matches/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && okMatch(id, request.resource.data);
+    }
+
+    // v1.6.44 引き継ぎ: a save left under a short random code (8 letters, no I, O, 0 or 1). It is read by its code (get),
+    // never listed, and removed by whoever takes it. The game does not take a code older than 24 hours.
+    function okXfer(id, x) {
+      return id.matches('[A-HJ-NP-Z2-9]{8}')
+        && x.keys().hasOnly(['v', 'a', 'at', 'z', 'd'])
+        && x.keys().hasAll(['v', 'a', 'at', 'z', 'd'])
+        && x.a == request.auth.uid
+        && x.v is int && x.at is int
+        && (x.z == '' || x.z == 'gz')
+        && x.d is string && x.d.size() <= 1000000;
+    }
+    match /xfer/{id} {
+      allow get, delete: if request.auth != null;
+      allow create: if request.auth != null && okXfer(id, request.resource.data);
     }
   }
 }
