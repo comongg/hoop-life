@@ -1576,7 +1576,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.37";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.38";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2549,7 +2549,7 @@ function normRec(R){R=R&&typeof R==="object"&&!Array.isArray(R)?R:{};const n=x=>
 /* v1.6.32 対人戦: whether this team is registered, and the record against other players' teams */
 function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>Math.max(0,Math.floor(+x||0));
   return{on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),h:(Array.isArray(V.h)?V.h:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,40),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0}))}}
-function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:{b:0,s:0,g:0,t:0},eq:{},tk:0,boss:0,nkc:{},tn:tnNorm(null)};if(!T||typeof T!=="object"||Array.isArray(T))return D;
+function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:{b:0,s:0,g:0,t:0},eq:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:""};if(!T||typeof T!=="object"||Array.isArray(T))return D;
   /* v1.4 renamed the leagues to fictional ones (the real NBA and NCAA names are trademarks), and v1.5.1 the college rounds
      (the NCAA round names are marks too). Cards saved before keep the old names in their title, path, awards
      and tournament log, so every text inside a saved card is renamed on load. Nothing is dropped */
@@ -2565,7 +2565,7 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
   ITEMS.forEach(k=>{inv[k]=n(I[k])});
   const ids=new Set(Object.values(slots).map(c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr)));
   if(T.eq&&typeof T.eq==="object"&&!Array.isArray(T.eq))for(const [id,v] of Object.entries(T.eq)){const L=Math.floor(+v);if(!(L>=1&&L<=4))continue;if(ids.has(id))eq[id]=L;else inv[BDG[L-1]]=Math.min(99,inv[BDG[L-1]]+1)}
-  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,tk:T.tk?1:0,boss:Math.max(0,Math.min(5,Math.floor(+T.boss||0))),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn)}}
+  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,tk:T.tk?1:0,boss:Math.max(0,Math.min(5,Math.floor(+T.boss||0))),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):""}}
 let teamSaved=null;
 let TEAM=(()=>{const raw=(()=>{try{return teamSaved=localStorage.getItem(TK)}catch(e){return null}})();if(!raw)return normTeam(null);let T=null;try{T=JSON.parse(raw)}catch(e){}
   const N=normTeam(T),lost=!T||typeof T!=="object"||(Array.isArray(T.coll)?T.coll.length:0)>N.coll.length||Object.keys(T.slots&&typeof T.slots==="object"?T.slots:{}).length>Object.keys(N.slots).length;
@@ -2720,7 +2720,7 @@ function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv
 <div class="tmeta"><span>対戦<b>${R.w}</b>勝<b>${R.l}</b>敗</span><span>最高 OVR<b>${TEAM.best||"-"}</b></span></div></div>
 <div class="court2"><div class="flr">${COURT_SVG}</div><div class="lgt"></div><span class="ctag">STARTING 5</span><span class="ctag2">${n}/5人</span>${["C","PF","SF","SG","PG"].map(tok).join("")}</div>
 <div class="tsel2" id="tsel"></div>
-<div class="nmr"><label for="nmIn">名前</label><input id="nmIn" maxlength="16" value="${esc(rname())}"><button type="button" id="reroll">別の名前</button></div>
+<div class="nmr"><label for="nmIn">名前</label><input id="nmIn" maxlength="16" value="${esc(TEAM.pn||rname())}"><button type="button" id="reroll">別の名前</button></div>
 <div class="gorow">${TEAM.inv.t?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質4以上確定チケットを使う（${TEAM.inv.t}枚）">${icon("t")}<span>使わない<b>×${TEAM.inv.t}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
 ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */requestAnimationFrame(gorowStuck);
   let tkOn=false;const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質4以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
@@ -2738,7 +2738,8 @@ ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands 
   $("#hset").onclick=()=>{ac();SFX.tick();$("#setb").onclick()};
   $("#tgo").onclick=()=>{ac();SFX.dribble();const tk=tkOn&&TEAM.inv.t>0;
     /* the ticket leaves the bag before the life starts; it comes back only if the life is left unfinished (showPick) */
-    if(tk){TEAM.inv.t--;TEAM.tk=1;saveTeam()}newLife(TEAM.sel,$("#nmIn").value.trim(),tk);ovHide();render();
+    /* v1.6.38 (owner: players want to replay one name to build the strongest one): the name of this life is kept and filled in next time; 別の名前 still draws a new one */
+    if(tk){TEAM.inv.t--;TEAM.tk=1}newLife(TEAM.sel,$("#nmIn").value.trim(),tk);TEAM.pn=S.name;saveTeam();ovHide();render();
     if(tk)run(async()=>{SFX.rainbow();flash("rain",450);if(fxOn())await cut("blue","@innate","素質4以上 確定",1300);else await stamp("素質4以上 確定","hot",1200)})};
   tabWire();setBtn()}
 /* the badge of one starter: put one on (the old one goes back to the bag), or take it off */
