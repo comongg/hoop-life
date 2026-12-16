@@ -49,7 +49,28 @@
     n = Math.imul(n ^ n >>> 16, 2246822507);
     return (n ^ n >>> 13) >>> 0;
   }
-  function plan(team, ids, {first, last, faces}) {
+  // pair() has already put the two cards in a stable order, independent of tap order.
+  function inheritedName(a, b) {
+    const parts = name => name.trim().split(/[\s・･·]+/u).filter(Boolean);
+    const left = parts(a.name), right = parts(b.name);
+    const blocked = [left.join("・"), right.join("・"), a.name.trim(), b.name.trim()];
+    const short = (s, n) => [...s].slice(0, n).join("");
+    const first = left[0], last = right.at(-1);
+    // Shared first or last names can make both ordinary swaps identical to a donor.
+    for (const [x, y] of [[first, last], [right[0], left.at(-1)], [first, right[0]], [left.at(-1), last]]) {
+      if (!x || !y || x === y) continue;
+      const prefix = short(x, Math.max(8, 15 - [...y].length));
+      const name = prefix + "・" + short(y, 15 - [...prefix].length);
+      if (!blocked.includes(name)) return name;
+    }
+    // A full namesake gets a generational suffix, never an unrelated random name.
+    const base = left.join("・") || right.join("・") || "ルーキー";
+    for (const suffix of [" Jr.", " II", " III"]) {
+      const name = short(base, 16 - suffix.length) + suffix;
+      if (!blocked.includes(name)) return name;
+    }
+  }
+  function plan(team, ids, {faces}) {
     const [a, b] = pair(team, ids);
     const seed = JSON.stringify([id(a), id(b)]);
     let state = hash(seed, 2166136261);
@@ -96,7 +117,8 @@
       fail("pool");
     };
     const face = pick(Array.from({length:faces}, (_, i) => i + 1), [+a.face, +b.face]);
-    const name = pick(first.flatMap(f => last.map(s => f + "・" + s)), [a.name, b.name]);
+    random(1); // Preserve the old name draw so position and height stay unchanged.
+    const name = inheritedName(a, b);
     const center = (positions.indexOf(a.pos) + positions.indexOf(b.pos)) / 2;
     const index = Math.floor(center) + (center % 1 ? random(2) : 0);
     const height = c => clamp(+c.h || heights[positions.indexOf(c.pos)], 150, 240);

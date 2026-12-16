@@ -1262,7 +1262,7 @@ body.calm .tile.hit::after{display:none}
 .itm.t svg{display:block;width:100%;height:100%;overflow:visible}
 .mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
-<link rel="stylesheet" href="fx/hl-fusion.css?v=1">
+<link rel="stylesheet" href="fx/hl-fusion.css?v=2">
 </head>
 <body>
 <div id="bgv"></div>
@@ -1302,8 +1302,8 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
-<script src="fx/hl-fusion.js?v=1"></script>
-<script src="fx/hl-fusion-ui.js?v=1"></script>
+<script src="fx/hl-fusion.js?v=2"></script>
+<script src="fx/hl-fusion-ui.js?v=2"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1359,7 +1359,12 @@ const FRAC=[.66,.69,.72,.745,.77,.8,.83,.87,.92,.955,.98,.99,1];
 /* [caption, tier class (t0 to t7, the strength of the card effects), frame (v1.6.7, Codex's card-kit)]; the order is the rank, highest first.
    MYTHIC, MVP, UBA STARTER and SEMI-PRO are new in v1.6.7 (owner's choice); saved cards keep their title */
 const TITLES={"GOAT":["史上最高クラス","t0"],"MYTHIC":["神話になった選手","t1","mythic"],"LEGEND":["殿堂入り級","t1"],"MVP":["シーズンMVPの選手","t2","mvp"],"SUPERSTAR":["MVP級のトップ選手","t2"],"ALL-STAR":["オールスター級","t3"],"UBA STARTER":["UBAで先発を張った選手","t4","starter"],"UBA PLAYER":["UBAでプレーした選手","t4","uba"],"PRO PLAYER":["プロとしてプレーした選手","t5","pro"],"SEMI-PRO":["セミプロでプレーした選手","t6","semi-pro"],"COLLEGE PLAYER":["大学でプレーした選手","t6","college"],"HIGH SCHOOL PLAYER":["高校で競技を終えた選手","t7","high-school"],"YOUTH PLAYER":["少年時代に競技を終えた選手","t7","youth"]};
-const frameAt=t=>{const f=t==="FUSION"?"fusion":(TITLES[t]||[])[2];return f?` data-frame="${f}"`:""};
+// FUSION is provenance in the save, not a rarity. Use the same base OVR tiers as league cards.
+const cardLook=c=>{
+  const title=c.title==="FUSION"?ovrTitle(c.ovr):c.title;
+  const [cap,tc,f]=Object.hasOwn(TITLES,title)?TITLES[title]:["","t7"];
+  return {title,tc,cap:c.title==="FUSION"?"合成選手":cap,frame:f?` data-frame="${f}"`:""}
+};
 const BADGE=[["見習い",""],["ベンチ入り","b1"],["スタメン","b2"],["エース","b3"],["全国区","b4"]];
 const rname=()=>pick(FIRST)+"・"+pick(LAST);
 const team=i=>CITY[(i*7)%10]+"・"+MASC[(i*3)%10];
@@ -2001,7 +2006,7 @@ function fitText(root){(root||document).querySelectorAll(".nmc,.fit,.tnm input,#
   /* a very long typed name: narrow the letters rather than cut the name */
   if(t&&over())t.style.transform=`scaleX(${((e.clientWidth-2)/w()).toFixed(3)})`})}
 const fitSoon=r=>{requestAnimationFrame(()=>fitText(r));if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(()=>fitText(r))};
-function cardBody(c){const [cap,tc]=TITLES[c.title]||["","t7"],tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frameAt(c.title)} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:url(${faceUrl(c.face)})"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${c.title}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}">${c.h}cm・${esc(c.note||cap)}</div>${nickList(c)}<div class="sts">${AB.map(([k,n])=>`<span>${n}</span><b>${c.st[k]??"-"}</b>`).join("")}</div>${c.tour&&c.tour.length?`<div class="car">${c.tour.map(t=>`<div><i>${esc(t.k)}</i><span class="c${t.tier}">${esc(t.r)}</span><em>${esc(t.role)}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.rank?`<div class="frk">最終 全米<b>${c.rank.toLocaleString()}</b>位<small>同学年 ${GRADE_N.toLocaleString()}人中</small></div>`:""}<div class="pth">${c.path.map(esc).join("<br>")}</div><div class="hid"><span>素質<b id="hT">?</b></span><span>成長<b id="hY">?</b></span></div></div>`}
+function cardBody(c){const {cap,tc,frame,title}=cardLook(c),tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frame} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:url(${faceUrl(c.face)})"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${esc(title)}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}">${c.h}cm・${esc(c.note||cap)}</div>${nickList(c)}<div class="sts">${AB.map(([k,n])=>`<span>${n}</span><b>${c.st[k]??"-"}</b>`).join("")}</div>${c.tour&&c.tour.length?`<div class="car">${c.tour.map(t=>`<div><i>${esc(t.k)}</i><span class="c${t.tier}">${esc(t.r)}</span><em>${esc(t.role)}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.rank?`<div class="frk">最終 全米<b>${c.rank.toLocaleString()}</b>位<small>同学年 ${GRADE_N.toLocaleString()}人中</small></div>`:""}<div class="pth">${c.path.map(esc).join("<br>")}</div><div class="hid"><span>素質<b id="hT">?</b></span><span>成長<b id="hY">?</b></span></div></div>`}
 /* long-press on a team slot: look at the card again */
 function viewCard(c){if(!c)return;c=Object.assign({st:{},path:[],tour:[],talent:"?",type:"?"},c);const v=document.createElement("div");v.className="cv";v.innerHTML=`<div>${cardBody(c)}<div class="pres">下までスクロールできる。タップで閉じる</div></div><button type="button" class="cvx" aria-label="カードを閉じる">閉じる</button>`;document.body.appendChild(v);fitSoon(v);v.querySelector(".card").classList.add("flip");v.querySelector(".cinfo").classList.add("on");v.querySelector("#hT").textContent=c.talent;v.querySelector("#hY").textContent=c.type;showNickAura(v.querySelector(".cw"),c);SFX.swish();buzz(30);if(c.no1){setTimeout(()=>{if(!v.isConnected)return;SFX.rainbow();const [x,y]=at(v.querySelector(".card"));burst(x,y,56,RAINBOW,7)},180)}const t0=performance.now();v.onclick=()=>{if(performance.now()-t0>350)v.remove()}}
 /* the light colour shown before PUSH: usually the real rarity, sometimes one or two steps lower (the rest comes after PUSH); a plain card shows CHANCE now and then */
@@ -2640,7 +2645,7 @@ function oppCard(o,k){const p=o&&o.P&&o.P[k];if(!p)return null;
   return{face:p.face,name:p.name,pos:k,ovr:o2,title:p.title||ovrTitle(o2),h:rn(H[0],H[1]),st,path,tour,awards:aw,
     talent:o2>=90?6:o2>=80?5:o2>=70?4:o2>=58?3:o2>=45?2:1,type:pk(TYPES),note:o.boss?`ボス ${o.boss}/${BOSS.length}・${o.name}`:`全国${o.rank.toLocaleString()}位・${o.name}`}}
 /* another team's starters on the same court as the home screen; a tap opens the card */
-function oppCourt(o){const g=gradeOf(o.sc),tk=(k,i)=>{const c=o.P[k],[x,y,z]=SPOT[k];return c?`<button type="button" class="slot tok has ${(TITLES[c.title]||["","t7"])[1]}${c.no1?" no1":""}" data-k="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${esc(c.name)} OVR ${c.ovr}のカードを見る"><span class="mc"${frameAt(c.title)}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b>${c.ovr}</b></button>`:""};
+function oppCourt(o){const g=gradeOf(o.sc),tk=(k,i)=>{const c=o.P[k],look=c&&cardLook(c),[x,y,z]=SPOT[k];return c?`<button type="button" class="slot tok has ${look.tc}${c.no1?" no1":""}" data-k="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${esc(c.name)} OVR ${c.ovr}のカードを見る"><span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b>${c.ovr}</b></button>`:""};
   return `<div class="tpw2 opw" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${o.sc}</b></div><div class="trk2"><small>${o.boss?"ボス":"全国順位"}</small><b>${o.boss?o.boss+"/"+BOSS.length:o.rank.toLocaleString()}</b><em>${o.boss?"":"位"}</em></div><div class="tmeta"><span class="opn">${esc(o.name)}</span></div></div>
 <div class="court2 opc"><div class="flr">${COURT_SVG}</div><div class="lgt"></div><span class="ctag">STARTING 5</span><span class="ctag2">タップでカード</span>${["C","PF","SF","SG","PG"].map(tk).join("")}</div>`}
 /* v1.6: the fictional league is fixed. Team i always has the same name, players and team power; once the player's team has passed it,
@@ -2687,7 +2692,7 @@ function gorowStuck(){const g=document.querySelector(".hub>.gorow");if(!g)return
 addEventListener("resize",gorowStuck);document.getElementById("ovi").addEventListener("scroll",gorowStuck,{passive:true});
 function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv.t=Math.min(99,TEAM.inv.t+1);saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
-  const tok=(k,i)=>{const c=TEAM.slots[k],[x,y,z]=SPOT[k];return `<button type="button" class="slot tok${c?" has "+(TITLES[c.title]||["","t7"])[1]:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（バッジ"+ITEM[BDG[eqLv(c)-1]][1]+"込み）":""):"空き"}">${c?`<span class="mc"${frameAt(c.title)}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${BDG[eqLv(c)-1]}"`:""}>${c.ovr+eqOf(c)}</b>${eqLv(c)?icon(BDG[eqLv(c)-1],"tq"):""}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
+  const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y,z]=SPOT[k];return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（バッジ"+ITEM[BDG[eqLv(c)-1]][1]+"込み）":""):"空き"}">${c?`<span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${BDG[eqLv(c)-1]}"`:""}>${c.ovr+eqOf(c)}</b>${eqLv(c)?icon(BDG[eqLv(c)-1],"tq"):""}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}" aria-label="チーム名"><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>設定</button></div>
 <div class="tpw2" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${sc}</b></div><div class="trk2"><small>全国順位</small><b>${teamRank(sc).toLocaleString()}</b><em>位</em></div>
 <div class="tbar"><i style="--pc:${pc}%"></i>${nx?`<span><b>${nx[0]}</b> まであと ${nx[1]-sc}</span>`:"<span>最高ランク</span>"}</div>
@@ -2698,7 +2703,7 @@ function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){TEAM.tk=0;TEAM.inv
 <div class="gorow">${TEAM.inv.t?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質4以上確定チケットを使う（${TEAM.inv.t}枚）">${icon("t")}<span>使わない<b>×${TEAM.inv.t}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
 ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */requestAnimationFrame(gorowStuck);
   let tkOn=false;const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質4以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
-    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${BDG[eqLv(c)-1]}">（${c.ovr} ${ITEM[BDG[eqLv(c)-1]][1]}）</em>`:""}・${esc(c.title)}</small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
+    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${BDG[eqLv(c)-1]}">（${c.ovr} ${ITEM[BDG[eqLv(c)-1]][1]}）</em>`:""}・${esc(cardLook(c).title)}</small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
       :`<img src="img/ui/pos_${k}.webp" alt="${k}"><p>${k}は空き。${k}の選手を育てると、人生の最後にこの枠に入る</p>`;
     fitText($("#tsel"));
     const o=$("#tout");if(o)o.onclick=()=>{ac();keepInColl(c);delete TEAM.slots[k];saveTeam();SFX.whoosh();showPick()};
@@ -3064,14 +3069,14 @@ ${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`
   $("#mHome").onclick=()=>{ac();SFX.tick();showPick()};$("#mNext").onclick=()=>{ac();SFX.tick();battleScreen()}}
 function collScreen(focusId){
   const list=TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr);
-  const row=(c,i)=>{const on=isStarter(c);return `<div class="crow${on?" on":""}" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${c.nk&&NICKBY[c.nk]?`<i class="nkc ${NICK_RAR[NICKBY[c.nk][3]][1]}">${esc(NICKBY[c.nk][1])}</i>`:""}${esc(c.title||"")}</small></span>${on?`<em>スタメン</em>`:`<button type="button" class="cin" data-i="${i}">スタメンへ</button>`}</div>`};
+  const row=(c,i)=>{const on=isStarter(c);return `<div class="crow${on?" on":""}" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${c.nk&&NICKBY[c.nk]?`<i class="nkc ${NICK_RAR[NICKBY[c.nk][3]][1]}">${esc(NICKBY[c.nk][1])}</i>`:""}${esc(cardLook(c).title||"")}</small></span>${on?`<em>スタメン</em>`:`<button type="button" class="cin" data-i="${i}">スタメンへ</button>`}</div>`};
   ovShow(`<div class="team coll pg"><div class="ph">コレクション</div><div class="ps">所持選手 ${list.length}人。タップでカードを見る</div><div class="fusionTools"><button type="button" class="nbo" id="nbo">肩書き図鑑<b>${nickGot()} / ${NICK.length}</b></button><button type="button" id="fusionOpen"><svg viewBox="0 0 34 30" fill="none" aria-hidden="true"><path d="M3 6h6l10 16h8l-4-4m4 4-4 4" stroke="#8cf8ff" stroke-width="3"/><path d="M3 22h6L19 6h8l-4 4m4-4-4-4" stroke="#fcb7ff" stroke-width="3"/></svg>選手合成</button></div>${list.length?`<div class="clist">${list.map(row).join("")}</div>`:`<div class="pres">まだ選手がいない。人生を終えるとここに入る</div>`}${tabBar("col")}</div>`,"bg_street");
   document.querySelectorAll(".crow").forEach(r=>r.onclick=e=>{if(e.target.closest(".cin"))return;viewCard(list[+r.dataset.i])});
   document.querySelectorAll(".cin").forEach(b=>b.onclick=e=>{e.stopPropagation();ac();const c=list[+b.dataset.i],cur=TEAM.slots[c.pos];keepInColl(cur);passEq(cur,c);TEAM.slots[c.pos]=c;TEAM.sel=c.pos;saveTeam();SFX.gold();flash("gold",400);collScreen()});
   $("#nbo").onclick=()=>{ac();SFX.tick();nickBook()};
   $("#fusionOpen").onclick=()=>{ac();SFX.tick();HoopFusionUI.open({
     team:TEAM, expected:teamSaved, key:TK, normalize:normTeam,
-    options:{first:FIRST,last:LAST,faces:FACE_N}, esc, faceUrl, AB, SFX, back:collScreen, view:viewCard,
+    options:{faces:FACE_N}, cardLook, fitSoon, esc, faceUrl, AB, SFX, back:collScreen, view:viewCard,
     show:html=>{ovShow(html,"bg_card","#080c19");$("#ovi").scrollTop=0},
     reduced:RM||FXO.calm||FXO.flash, short:FXO.short,
     accept:out=>{TEAM.coll=out.coll;teamSaved=out.raw}, stale:outdatedTeam, burst:(e)=>{

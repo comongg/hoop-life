@@ -74,3 +74,40 @@ test("hundreds of repeated and mixed combinations stay in range and never compou
   a=c;b=player("p"+i,"def","C",66);
  }
 });
+test("the same two players pass on a given name and a surname without rerolling the card",()=>{
+ const t=team();t.coll[1].name="マーカス・リード";t.coll[2].name="レオン・カーター";
+ const p=plan(t,["a","b"],names);
+ assert.equal(p.name,"マーカス・カーター");
+ assert.deepEqual(plan(t,["b","a"],names),p);
+ // Exact pre-change seed, including random draws after the old name picker.
+ assert.deepEqual([p.id,p.face,p.h,p.pos,p.ovr],["f1-1qetylf-10na264",137,191,"SF",73]);
+ assert.deepEqual(p.st,{sht:95,def:95,fin:64,hdl:64,pas:66,reb:67,ath:67,iq:66});
+});
+test("namesakes, mononyms and custom names still give a distinct, stable name",()=>{
+ for(const [left,right,expected] of [
+  ["マーカス・リード","レオン・リード","マーカス・レオン"],
+  ["マーカス・リード","マーカス・カーター","リード・カーター"],
+  ["エース","レオン・カーター","エース・カーター"],
+  ["マーカス・リード","ライト","マーカス・ライト"],
+  ["アイス","エース","アイス・エース"],
+  ["  Mark  Reed  ","Leon　Carter","Mark・Carter"],
+  ["ノア・リード","ノア・リード","ノア・リード Jr."],
+  ["レン","レン","レン Jr."],
+  ["・","・"],["パーカー・Jr.","パーカー・Jr."],
+  ["A".repeat(16),"B".repeat(16)]
+ ]){
+  const t=team();t.coll[1].name=left;t.coll[2].name=right;
+  const c=plan(t,["a","b"],names);
+  assert.equal(c.name,plan(t,["b","a"],names).name);
+  assert(![left,right].includes(c.name)&&c.name.trim()&&[...c.name].length<=16,c.name);
+  if(expected)assert.equal(c.name,expected);
+ }
+});
+test("an older fused starter is never renamed or rewritten by a new fusion",()=>{
+ const t=team();const old=Object.assign(t.coll[0],{title:"FUSION",name:"アイザイア・コールマン",fusion:{generation:2,natural:80},ovr:84});
+ const storage=mem(t),snapshot=JSON.parse(storage.raw);
+ commit(storage,"TK",storage.raw,t,["a","b"],names);
+ const saved=JSON.parse(storage.raw);
+ assert.deepEqual(saved.slots.SG,snapshot.slots.SG);
+ assert.deepEqual(saved.coll.find(c=>c.id===old.id),snapshot.coll[0]);
+});

@@ -9,12 +9,6 @@
 #fusionOpen{border:1px solid #84cfee;background:linear-gradient(110deg,#104a66,#1c2146 45%,#512359);box-shadow:inset 0 1px 0 #c3f4ff66,0 3px 14px #080d21aa;color:#fff}
 #fusionOpen svg{width:27px;height:26px}
 .fusionFresh{border-color:#9aeefb!important;box-shadow:inset 0 0 24px #388edc45}
-.cw[data-frame=fusion],.slot .mc[data-frame=fusion]{--fr:url(../img/ui/frame/fusion.svg);--ar:.8;--wx:13%;--wy:13.4%;--ww:74%;--wh:56.6%;--px:14%;--py:74%;--pw:72%;--ph:13.2%;--nc:#f4fcff;--ns:0 2px 4px #000}
-.cw[data-frame=fusion] .front .tt{display:none}
-.cw[data-frame=fusion] .front .fr,.slot .mc[data-frame=fusion]::after{filter:drop-shadow(0 2px 7px #60e2ff53)}
-.cw[data-frame=fusion] .front .ovr{top:53%;right:14%;font:400 25px/1.15 Anton,Impact,sans-serif;color:white;border:1px solid #a4ebff;background:#090d26ed}
-.cw[data-frame=fusion] .front .ovr small{margin-right:3px;font:900 10px system-ui;color:#99efff}
-.cw[data-frame=fusion] + .cinfo .pth{overflow-wrap:anywhere;color:#c5ecff}
 #staleTeam{position:fixed;inset:0;background:#020718ef;display:grid;place-items:center;text-align:center;z-index:2000;padding:20px}
 #staleTeam>div{border:1px solid #6a7fab;background:#0c1626;border-radius:20px;padding:22px;max-width:370px}
 #staleTeam p{font-size:14px}
@@ -98,12 +92,8 @@
 #fusionResult{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .fuLead{text-align:center}
 .fuLead h2{font-size:29px;color:#fff2c2;letter-spacing:.07em}
-.fuWinner{position:relative;isolation:isolate;display:block;background:none;padding:0;border:0;aspect-ratio:.8;width:min(68vw,37dvh,264px);filter:drop-shadow(0 0 22px #659fee68)}
-.fuWinner img{position:absolute;left:13%;top:13.4%;width:74%;height:56.6%;object-fit:cover;object-position:50% 15%;z-index:-1}
-.fuFinishFrame{position:absolute;inset:0;background:url(../img/ui/frame/fusion.svg) center/100% 100% no-repeat}
-.fuWinner strong{position:absolute;left:13%;width:74%;top:74%;height:13.2%;display:grid;place-items:center;font:900 clamp(11px,3.3vw,15px)/1.2 "Noto Sans JP",system-ui;overflow-wrap:anywhere;text-shadow:0 2px 4px black}
-.fuBadge{position:absolute;top:52%;right:14%;display:flex;align-items:baseline;gap:4px;border-radius:6px;padding:3px 6px;font:400 25px/1.08 Anton,Impact,sans-serif;color:white;border:1px solid #a4ebff;background:#090d26ed}
-.fuBadge small{font:900 10px system-ui;color:#99efff}
+.fuWinner .front{transform:none}
+.fuWinner{position:relative;isolation:isolate;display:block;background:none;padding:0;border:0;aspect-ratio:var(--ar);width:min(68vw,37dvh,264px);filter:drop-shadow(0 0 22px #659fee68)}
 #fusionResult:not(.still) .fuWinner{animation:fuShow .55s cubic-bezier(.15,.94,.36,1.21) both}
 @keyframes fuShow{from{opacity:.2;transform:perspective(520px) rotateY(-70deg) scale(.72)}to{opacity:1;transform:none}}
 .fuStats{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
@@ -134,7 +124,7 @@
  .fuReview .fuNotes{grid-area:1 / 2 / 3 / 3}.fuReview .fuWarning{grid-area:3 / 2 / 4 / 3}
  .fuReview .fuActions{grid-area:4 / 2}.fuReview #fusionError{grid-area:4 / 1}.fuReview .fuNotes h3{font-size:14px}
  .fuReview .fuWarning,.fuReview .fuNotes p{font-size:11px}.fuReview .fuWarning strong{font-size:13px}
- .fuResult{justify-content:center}.fuResult .fuWinner strong{font-size:11px}.fuResult .fuWinner{width:min(32vw,50dvh);grid-area:1 / 1 / 4 / 2;justify-self:center}
+ .fuResult{justify-content:center}.fuResult .fuWinner{width:min(32vw,50dvh);grid-area:1 / 1 / 4 / 2;justify-self:center}
  #fusionResult{display:grid;grid-template-columns:38% 1fr;justify-content:center}.fuResult .fuActions{margin:0}
  .fuStats b{font-size:18px}.fuStats span{font-size:10px}
 }
