@@ -442,6 +442,7 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .rit small{display:block;font:700 13px "Noto Sans JP",sans-serif;-webkit-text-stroke:0;text-shadow:none;color:#ffb0b0;letter-spacing:.2em;margin-bottom:6px}
 .rin2{position:absolute;left:0;right:0;top:calc(12% + min(78vw,340px) + 100px);text-align:center;font:900 22px "Noto Sans JP",sans-serif;color:#fff;animation:rvin .3s .55s both}
 .riq{position:absolute;left:0;right:0;top:calc(12% + min(78vw,340px) + 138px);text-align:center;font:700 15px/1.5 "Noto Sans JP",sans-serif;color:#ffd6d6;animation:rvin .3s .8s both}
+.riup{position:absolute;left:0;right:0;top:calc(12% + min(78vw,340px) + 194px);text-align:center;font:900 17px/1.4 "Noto Sans JP",sans-serif;color:#ffe27a;text-shadow:0 0 10px rgba(255,190,40,.7),0 2px 3px #000;animation:rvin .3s 1.1s both}
 .rvs{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none;background:#05070d;animation:rvin .25s both}
 .rvs.out{animation:rvout .26s both}
 @keyframes rvin{from{opacity:0}to{opacity:1}}@keyframes rvout{to{opacity:0;transform:scale(1.06)}}
@@ -1571,7 +1572,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.32";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.33";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2045,7 +2046,7 @@ async function cardEvent(c){
   if(["GOAT","MYTHIC","LEGEND"].includes(c.title)&&fxOn()&&!skipping)await bigTitle("殿堂入り","殿堂入りが決まった","gold","bg_final","hof");
   showNickAura($("#ovi .cw"),c);await nickMoment(c);await wait(500);const hT=$("#hT");hT.textContent=c.talent;hT.classList.add("slam");SFX.stamp();if(c.talent>=5){SFX.hit();flash("gold",400);const [px,py]=at(hT);burst(px,py,40,GOLD,6)}
   /* v1.6.22: 素質6 (2% of lives) is told with the owner's 天才降臨 logo, like a pachinko 設定6確定 */
-  if(c.talent>=6&&fxOn()&&!skipping){await wait(350);await bigTitle("天才降臨","素質6　最高の素質で生まれていた","rb","bg_card","genius")}
+  if(c.talent>=6&&fxOn()&&!skipping){await wait(350);await bigTitle("天才降臨",c.t0===5?"素質6　ライバルとの出会いで最高の素質になった":"素質6　最高の素質で生まれていた","rb","bg_card","genius")}
   await wait(500);const hY=$("#hY");hY.textContent=c.type;hY.classList.add("slam");SFX.stamp();
   /* v1.6.24: the line under the card still said "PUSHでカードをめくる" after the flip. It now names a near miss when 1 to 3 more OVR would
      have given a higher title by the card's own rule (nearTitle), and otherwise says タップで次へ */
@@ -2314,7 +2315,7 @@ function lifeNote(t,o){if(!NOTE_AFTER[t])return"";const tr=k=>(S.tour||[]).find(
   if(rv&&rv.w+rv.l)A.push(rv.w>rv.l?"ライバルに勝ち越した":rv.w<rv.l?"宿敵に勝てなかった":"ライバルと五分の勝負");
   if(t==="HIGH SCHOOL PLAYER"){if(o>=42)A.push("奨学金まであと一歩");if(has("2年生で1軍入り"))A.push("2年で1軍入り");else if(has("2軍"))A.push("2軍から這い上がった");if(S.env==="elite")A.push("強豪校で揉まれた3年間")}
   const B=A.filter(Boolean);return B.length&&Math.random()<.7?pick(B):pick(NOTE_AFTER[t])}
-function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){/* v1.6.7 (owner's choice): MYTHIC = 1st without the season MVP, MVP = the season MVP below 2nd, UBA STARTER = OVR 76 (the starter line of NBAROLE) */t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk===1?"MYTHIC":rk<=2?"LEGEND":aw.includes("シーズンMVP")?"MVP":rk<=5?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":o>=76?"UBA STARTER":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy&&o>=55)t="SEMI-PRO";else if(S.cy)t="COLLEGE PLAYER";else t=S.quit?"YOUTH PLAYER":"HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,path:S.path.concat(S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
+function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){/* v1.6.7 (owner's choice): MYTHIC = 1st without the season MVP, MVP = the season MVP below 2nd, UBA STARTER = OVR 76 (the starter line of NBAROLE) */t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk===1?"MYTHIC":rk<=2?"LEGEND":aw.includes("シーズンMVP")?"MVP":rk<=5?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":o>=76?"UBA STARTER":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy&&o>=55)t="SEMI-PRO";else if(S.cy)t="COLLEGE PLAYER";else t=S.quit?"YOUTH PLAYER":"HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,path:S.path.concat(S.tup?["ライバルに刺激され、素質が"+S.t0+"から"+S.talent+"に上がった"]:[],S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,t0:S.t0,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
 
 /* teams, tournaments, scouting, route */
 const ENVN={ms:{elite:"強豪クラブ",local:"中学の部活"},hs:{elite:"名門プレップスクール",local:"地元の高校"}};
@@ -2397,8 +2398,12 @@ async function rivalTell(c){if(skipping||!S||!S.rival)return;const t=RTC[c],R0=S
   await wait(c>=3?1500:1150);d.classList.add("out");if(bgc){bgc.style.transition="opacity .25s";bgc.style.opacity="0"}await wait(250);d.remove();bgc?.remove()}
 function makeRival(){let f;do f=rnd(22,FACE_N);while(f===S.face);let n;do n=rname();while(n===S.name);S.rival={f,name:n,w:0,l:0}}
 /* the rival's first appearance, shown before the tournament where they turn up */
+/* v1.6.33 (owner's request): the rival's first appearance raises the setting (素質) one step from then on, up to 6.
+   It is drawn with the life (S.rivalAt), so it happens whether or not the intro is skipped; the developer demo rival does not raise it */
+const RIVAL_UP=1;
+function rivalUp(){if(!RIVAL_UP||!S||S.tup!=null)return;S.t0=S.talent;S.tup=S.talent<6?1:0;if(S.tup)S.talent++}
 async function rivalIntro(stage){if(!S||!S.rival)return;if(skipping){return}const R0=S.rival;
-  const d=document.createElement("div");d.className="rin";d.innerHTML=`<div class="rib"></div><i style="background-image:url(${faceUrl(R0.f)})"></i><div class="rit"><small>${esc(stage)}</small>ライバル出現</div><div class="rin2">${esc(R0.name)}</div><div class="riq">「お前が噂の${esc(S.name.split("・")[0])}か。<br>決勝で待ってる」</div>`;
+  const d=document.createElement("div");d.className="rin";d.innerHTML=`<div class="rib"></div><i style="background-image:url(${faceUrl(R0.f)})"></i><div class="rit"><small>${esc(stage)}</small>ライバル出現</div><div class="rin2">${esc(R0.name)}</div><div class="riq">「お前が噂の${esc(S.name.split("・")[0])}か。<br>決勝で待ってる」</div>${S.tup?`<div class="riup">ライバルに刺激され、素質が1段階上がった</div>`:S.tup===0?`<div class="riup">素質はすでに最高の6</div>`:""}`;
   document.body.appendChild(d);SFX.whoosh();await wait(300);SFX.hit();shake();flash("red",250);buzz([60,40,60]);await wait(600);SFX.kyuin();
   await new Promise(r=>{let done=false;const go=()=>{if(done)return;done=true;r()};d.addEventListener("pointerdown",go);setTimeout(go,2600)});d.classList.add("out");await wait(260);d.remove()}
 /* v1.6.11: Codex's red-intro (演出改善提案/courtside/red-intro.mp4, 1.233 s; the ball meets the floor at 0.50 s) plays under the faces of
@@ -2417,7 +2422,7 @@ async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R
   document.body.appendChild(d);if(vid){const pr=vid.play();if(pr)pr.catch(()=>vid.remove());vid.onended=()=>{vid.style.transition="opacity .22s";vid.style.opacity="0"}}SFX.whoosh();buzz([30,40,30]);await wait(vid?500:380);SFX.hit();if(v[0]!=="blue")shake();if(v[0]==="gold"){SFX.kyuin();flash("gold",300)}else if(v[0]==="red")flash("red",200);
   await wait(v[0]==="gold"?1900:vid?1380:1500);d.classList.add("out");await wait(260);if(vid)vid.pause();d.remove()}
 async function tourEvent(key,o){
-  o=o||{};hold();if(S&&!S.rival&&!o.demo&&S.rivalAt===key){makeRival();await rivalIntro(TOURS[key].t)}
+  o=o||{};hold();if(S&&!S.rival&&!o.demo&&S.rivalAt===key){makeRival();rivalUp();await rivalIntro(TOURS[key].t)}
   if(S&&!S.rival&&o.demo&&o.rival){makeRival();await rivalIntro(TOURS[key].t)}unskip();rvPrep();const T=TOURS[key],N=T.R.length,z=zOf(),elite=envOf()==="elite",nr=T.nba?NBAROLE(ovr()):null,st=nr?nr[1]>=15:roleOf();
   let w=0;if(o.wins!=null)w=o.wins;else{const team=nr?(ovr()-NBA_TEAM0)/5+gauss()*.8:1.15*2.6*Math.tanh(z/2.6)+(elite?.5:0)+gauss()*.55;/* one player alone cannot carry a team: the strength levels off at the top */for(let i=0;i<N;i++){if(Math.random()<1/(1+Math.exp(-(team+1-.42*i))))w++;else break}}
   const meet=!S.rival?-1:w>=N?N-1:(w>=Math.min(T.ms,N-2)||Math.random()<.35)?w:-1;
