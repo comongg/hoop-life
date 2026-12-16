@@ -32,7 +32,7 @@ try{
      target.protocol==='https:'&&/^[a-z0-9-]+\.[a-z0-9-]+\.ts\.net$/i.test(target.hostname)&&target.port==='10446'),'Unexpected test target');
   const origin=target.href;
   console.log(web?'WebKit':'Chrome',target.hostname==='127.0.0.1'?'local':'private',dir);
-  for(const [width,height,margin,mode] of [[320,568,1,'live'],[390,844,-3,'live'],[568,320,2,'live'],[320,568,4,'lead'],[390,844,7,'normal'],[320,568,-1,'short'],[390,844,2,'reduce'],[320,568,3,'flash'],[390,844,-1,'calm'],[320,568,-2,'skip']]){
+  if(!process.argv.includes("--demo"))for(const [width,height,margin,mode] of [[320,568,1,'live'],[390,844,-3,'live'],[568,320,2,'live'],[320,568,4,'lead'],[390,844,7,'normal'],[320,568,-1,'short'],[390,844,2,'reduce'],[320,568,3,'flash'],[390,844,-1,'calm'],[320,568,-2,'skip']]){
     const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ja-JP',reducedMotion:mode==='reduce'?'reduce':'no-preference'});
     const page=await ctx.newPage(),errors=[];
     await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
@@ -143,5 +143,44 @@ try{
     assert.equal(raw,await saved(),'single charge, no duplicate reward');
     assert.deepEqual(errors,[]);
     await ctx.close();console.log(width+'x'+height,margin,mode,'passed');
+  }
+  // Existing hidden settings menu; this runs only the highlight, never a match.
+  for(const width of [320,390]){
+    const ctx=await browser.newContext({viewport:{width,height:width===320?568:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,locale:'ja-JP'});
+    const page=await ctx.newPage(),errors=[];
+    await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+    page.setDefaultTimeout(7500);
+    page.on('pageerror',e=>errors.push(e.message));
+    await ctx.addInitScript(width=>{
+      localStorage.setItem('hooplife_fx_v1',JSON.stringify({vol:0,admin:width===390}));
+      if(width===390){
+        const p={id:'starting-sg',pos:'SG',name:'木村・ケント',ovr:88,face:8,h:193,title:'PRO PLAYER'};
+        localStorage.setItem('hooplife_team_v1',JSON.stringify({name:'月代バスケ部',slots:{SG:p},coll:[p],bt:0}));
+      }
+    },width);
+    await page.goto(origin);
+    const q=s=>page.locator(s).first(),read=()=>page.evaluate(()=>JSON.stringify({...localStorage}));
+    await q('#hset').tap();
+    if(width===320)for(let n=0;n<5;n++)await q('#setH').tap();
+    await q('#adm .demo summary').tap();
+    const demo=q('#adm .demo [data-d=clutch]');
+    assert.equal(await demo.count(),1,'the settings menu should have a deterministic last-shot preview');
+    const before=await read();
+    await demo.tap();
+    await q('.lastShot').waitFor();
+    assert.match(await q('.lsFlag').textContent(),/デモ/);
+    const points=async()=>(await page.locator('.lsScore').allTextContents()).map(Number);
+    const [a,b]=await points();
+    assert.equal(b-a,1);
+    await q('.lastShot.made').waitFor();
+    assert.deepEqual(await points(),[a+2,b]);
+    assert.equal(await q('.lsCall').textContent(),'逆転');
+    if(width===390)assert.match(await q('.lsCredit').textContent(),/木村・ケント/);
+    await page.screenshot({path:join(dir,width+'-demo.png')});
+    await q('.lastShot').waitFor({state:'detached'});
+    assert.equal(before,await read(),'demo must not consume a match, give rewards, or save any data');
+    assert.deepEqual(errors,[]);
+    await q('#hset').waitFor();
+    await ctx.close();console.log(width+' settings demo passed');
   }
 }finally{await browser.close();server.close()}
