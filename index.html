@@ -971,6 +971,7 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .bag{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
 .bag span{display:inline-flex;align-items:center;gap:5px;font:400 16px/1 Anton,sans-serif;color:#fff}
 .bag span.z{opacity:.38}
+.bag .bxb{margin-left:auto;height:32px;padding:0 14px;border-radius:16px;border:1px solid rgba(255,210,58,.55);background:rgba(58,44,8,.85);color:#ffd23a;font:900 13px/1 "Noto Sans JP",sans-serif}
 .op .drw{grid-column:1/-1;display:flex;align-items:center;gap:6px 11px;flex-wrap:wrap;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
 .op .drw small{font-size:11px;color:#9aa3b5;white-space:nowrap}
 .op .dc{display:inline-flex;align-items:center;gap:4px;font:400 14px/1 Anton,sans-serif;color:#fff;white-space:nowrap}
@@ -1575,7 +1576,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.34";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.35";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2754,6 +2755,18 @@ function eqSheet(k){const c=TEAM.slots[k];if(!c)return;const cur=eqLv(c),id=recI
   el.querySelectorAll(".eqi").forEach(b=>b.onclick=()=>{ac();const it=b.dataset.k,L=BDG.indexOf(it)+1;if(L===cur||!TEAM.inv[it])return;
     if(cur)TEAM.inv[BDG[cur-1]]=Math.min(99,TEAM.inv[BDG[cur-1]]+1);TEAM.inv[it]--;TEAM.eq[id]=L;done(L)});
   const f=el.querySelector(".eqi:not([disabled])")||$("#eqx");if(f)f.focus()}
+/* v1.6.35: spare badges trade up (3 of one for 1 of the next) and a rainbow trades for a 素質4以上 ticket, so badges keep a use after all five wear rainbows */
+const XCH=[["b","s",3],["s","g",3],["g","r",3],["r","t",1]];const XN=k=>k==="t"?"チケット":ITEM[k][0].replace("バッジ","");
+function xchSheet(){const close=()=>{const e=$("#xchs");if(e)e.remove();removeEventListener("keydown",esc1);battleScreen()},esc1=e=>{if(e.key==="Escape")close()};
+  const el=document.createElement("div");el.className="eqs";el.id="xchs";
+  const draw=()=>{el.innerHTML=`<div class="eqp" role="dialog" aria-modal="true" aria-label="持ち物の交換"><small class="eqk">持ち物の交換</small><h3>余ったバッジを交換する</h3><p>同じバッジ3個で1つ上のバッジ1個、レインボーバッジ1個で素質4以上確定チケット1枚になる。チケットは育成の画面で、人生を始めるときに使う</p>${XCH.map(([f,t,n],i)=>{const ok=TEAM.inv[f]>=n&&TEAM.inv[t]<99;return `<button type="button" class="eqi xch" data-x="${i}"${ok?"":" disabled"}>${icon(f)}<span>${XN(f)} ${n}個 → ${XN(t)} 1${t==="t"?"枚":"個"}<small>所持　${XN(f)} ${TEAM.inv[f]}個・${XN(t)} ${TEAM.inv[t]}${t==="t"?"枚":"個"}</small></span><em>${ok?"交換":TEAM.inv[t]>=99?"上限":"足りない"}</em></button>`}).join("")}<div class="eqb2"><span></span><button type="button" id="xchx">閉じる</button></div></div>`;
+    el.querySelector("#xchx").onclick=()=>{ac();SFX.tick();close()};
+    el.querySelectorAll(".xch").forEach(b=>b.onclick=()=>{ac();const [f,t,n]=XCH[+b.dataset.x];if(TEAM.inv[f]<n||TEAM.inv[t]>=99)return;
+      TEAM.inv[f]-=n;TEAM.inv[t]=Math.min(99,TEAM.inv[t]+1);saveTeam();const [x,y]=at(b);
+      if(t==="t"||t==="r"){SFX.rainbow();burst(x,y,48,RAINBOW,6)}else if(t==="g"){SFX.gold();burst(x,y,36,GOLD,5)}else{SFX.star(3);burst(x,y,24,ICOL.s,5)}
+      const i=b.dataset.x;draw();const nb=el.querySelector(`.xch[data-x="${i}"]:not([disabled])`)||el.querySelector(".xch:not([disabled])")||el.querySelector("#xchx");if(nb)nb.focus()});};
+  draw();document.body.appendChild(el);addEventListener("keydown",esc1);el.onclick=e=>{if(e.target===el)close()};
+  const f=el.querySelector(".xch:not([disabled])")||el.querySelector("#xchx");if(f)f.focus()}
 const faceRow=(P,n)=>SLOTS.map(k=>P[k]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr).slice(0,n||5).map(p=>`<i style="background-image:url(${faceUrl(p.face)})"></i>`).join("");
 function rankScreen(){const sc=teamScore(),my=sc?teamRank(sc):0,me={me:1,rank:my,sc,name:TEAM.name,P:TEAM.slots},T=r=>r===my?me:leagueTeam(r,my);
   const rows=[];if(my>8){const s0=Math.min(my-2,120000-4);for(let r=s0;r<s0+5;r++)rows.push(T(r))}else for(let r=4;r<=8;r++)rows.push(T(r));
@@ -2832,10 +2845,10 @@ function tierOf(p){return p<.4?"up":p<=.6?"eq":"dn"}
 function rollDrop(tier){let x=Math.random()*100;for(const [k,p] of DROP[tier]){if(x<p)return k;x-=p}return ""}
 function battleScreen(){const sc=teamScore(),my=teamRank(sc),R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length,bt=TEAM.bt;
   const head=`<div class="pgh"><h2>対戦</h2><small>通算 ${R.w}勝${R.l}敗${R.st>1?`・${R.st}連勝中`:""}</small></div>
-<div class="bsx"><div class="btl"><small>対戦できる回数</small><span class="pips" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i${i<bt?' class="on"':""}></i>`).join("")}</span><b>${bt}<em>/9</em></b></div><div class="bag"><small>持ち物</small>${ITEMS.map(k=>`<span class="${TEAM.inv[k]?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${TEAM.inv[k]}個">${icon(k,"sm")}${TEAM.inv[k]}</span>`).join("")}</div></div>`;
-  const note=`<p class="nt">予想勝率は両チームのチーム力の差から計算している。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは5体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる（2回目からは格上の表）。ボスとの対戦も回数を1回使う。</p>`;
+<div class="bsx"><div class="btl"><small>対戦できる回数</small><span class="pips" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i${i<bt?' class="on"':""}></i>`).join("")}</span><b>${bt}<em>/9</em></b></div><div class="bag"><small>持ち物</small>${ITEMS.map(k=>`<span class="${TEAM.inv[k]?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${TEAM.inv[k]}個">${icon(k,"sm")}${TEAM.inv[k]}</span>`).join("")}<button type="button" class="bxb" id="bxO" aria-haspopup="dialog">交換</button></div></div>`;
+  const note=`<p class="nt">予想勝率は両チームのチーム力の差から計算している。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。余ったバッジは持ち物の「交換」で、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは5体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる（2回目からは格上の表）。ボスとの対戦も回数を1回使う。</p>`;
   /* a team plays with all five starters: one strong player alone cannot enter */
-  if(n<5){ovShow(`<div class="pg">${head}<div class="pres">${n?`対戦はスタメンが5人そろってから。今は${n}人なので、空いているポジションの選手を育てる`:"スタメンがまだいない。人生を1回終えると、育てた選手がスタメンに入る。5人そろうと対戦できる"}</div>${note}${tabBar("bat")}</div>`,"bg_final");tabWire();return}
+  if(n<5){ovShow(`<div class="pg">${head}<div class="pres">${n?`対戦はスタメンが5人そろってから。今は${n}人なので、空いているポジションの選手を育てる`:"スタメンがまだいない。人生を1回終えると、育てた選手がスタメンに入る。5人そろうと対戦できる"}</div>${note}${tabBar("bat")}</div>`,"bg_final");$("#bxO").onclick=()=>{ac();SFX.tick();xchSheet()};tabWire();return}
   const ops=oppChoices(sc,my),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i];
   /* v1.6: the boss card (see BOSS): its sure item until it is beaten, then the stronger opponent's table */
   const bcard=o=>{const p=winP(sc,o.sc),nb=TEAM.boss||0,first=o.boss>nb,last=o.boss===BOSS.length;
@@ -2851,7 +2864,7 @@ ${R.h.length?`<div class="rec5">${R.h.slice(0,8).map(h=>`<span class="${h.w?"w":
 ${note}
 ${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".go3").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.disabled)return;startMatch(pickOp(b.dataset.i))});
-  document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};tabWire()}
+  document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};if($("#bxO"))$("#bxO").onclick=()=>{ac();SFX.tick();xchSheet()};tabWire()}
 /* v1.5.2: one opponent's starters next to mine, position by position; the numbers are OVR, mine with the badge added */
 function oppView(o,from){const rk=from==="rank",sc=teamScore(),my=teamRank(sc),p=winP(sc,o.sc),t=tierOf(p),bt=o.pvp?1:TEAM.bt;
   const pl=(x,side,v,e)=>x?`<div class="pp ${side}"><i style="background-image:url(${faceUrl(x.face)})"></i><div><em>${v}${e?`<small>+${e}</small>`:""}</em><b>${esc(x.name).replace(/・/g,"・<wbr>")}</b></div></div>`:`<div class="pp ${side} none">-</div>`;
