@@ -45,7 +45,7 @@
     return c;
   }
   /* ---------- the drawn clips (three-pack) ---------- */
-  const three = { e: null, p: null, lost: false, why: '' };
+  const three = { e: null, p: null, lost: false, why: '', real: null, got07: [], dunkLate: false };
   function addScript(src) {
     return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(Error('load ' + src)); document.head.append(s); });
   }
@@ -54,17 +54,48 @@
     if (!three.p) {
       const base = FX.opts.base || '';
       three.p = (window.THREE ? Promise.resolve() : addScript(base + 'three-pack/vendor/three-r149.min.js?v=1'))
-        .then(() => window.HoopThree ? 0 : addScript(base + 'three-pack/hoop-three.js?v=4'))
+        .then(() => window.HoopThree ? 0 : addScript(base + 'three-pack/hoop-three.js?v=5'))
         .then(() => {
           const cv = document.createElement('canvas');
           /* v1.6.37: the live corner three and rebound draw at 1080x1920 (the 540x960 picture was stretched about 2x on a phone) */
           const player = HoopThree.create(cv, { base, pack: base + 'three-pack/', width: 540, hiWidth: 1080, onLost: () => { three.lost = true; three.why = 'context lost'; } });
           three.e = { player, cv };
+          three.real = real07(base);
           return three.e;
         });
       three.p.catch(e => { three.why = e && e.message || 'three failed'; });
     }
     return three.p;
+  }
+  /* v1.6.40: Codex's realistic #07 (owner-adopted: 演出改善提案/three-pack-real07-corner-adopted, three-pack-real07-rebound-handoff,
+     dunk07-adopted). The corner three's shooter, the rebound's first rebounder and the made dunk (sky-in) use the same 52-bone model
+     (three-pack/HoopLife-07.glb, MakeHuman CC0 base); it is fetched once and handed to the three add-ons as one blob URL. Each add-on
+     is installed before the first prepare() of its keys; if the scripts or the model fail, those keys keep the earlier players. */
+  const REAL07 = /^(?:corner|rebound)-(?:in|out|tip)$|^sky-in$/;
+  function real07(base) {
+    const pack = base + 'three-pack/';
+    const p = Promise.all(['real07-corner-r149.js?v=1', 'real07-rebound-r149.js?v=1', 'dunk07.js?v=1'].map(f => addScript(pack + f).catch(() => null)))
+      .then(() => fetch(pack + 'HoopLife-07.glb?v=1'))
+      .then(r => { if (!r.ok) throw Error('07 HTTP ' + r.status); return r.blob(); })
+      .then(async blob => {
+        const url = URL.createObjectURL(blob);
+        const add = (name, loader) => loader ? Promise.resolve().then(() => loader.preload(url)).then(m => m ? name : null, () => null) : null;
+        try {
+          const ok = await Promise.all([add('corner', window.HLRealCorner07Loader), add('rebound', window.HLRealRebound07Loader), add('dunk', window.HLDunk07)]);
+          if (ok[0]) HLRealCorner07Loader.install();
+          if (ok[1]) HLRealRebound07Loader.install();
+          /* the dunk's add-on lengthens sky-in to 3.65 s: it is not switched on once a sky-in clip went ahead with the earlier dunk */
+          if (ok[2] && !three.dunkLate && HLDunk07.install()) window.HLReachHiKeys = Object.freeze(['sky-in']); else ok[2] = null;
+          three.got07 = ok.filter(Boolean);
+        } finally { URL.revokeObjectURL(url); }
+      });
+    return p.catch(e => { three.why07 = e && e.message || 'real07 failed'; });
+  }
+  /* a clip of those keys waits for the add-ons, at most 20 s (then it goes on with the earlier player) */
+  function real07Ready(key) {
+    if (!REAL07.test(key) || !three.real) return Promise.resolve();
+    let late;
+    return Promise.race([three.real, new Promise(r => { late = setTimeout(() => { if (key === 'sky-in') three.dunkLate = true; r(); }, 20000); })]).then(() => clearTimeout(late));
   }
   function threeClip(src, name) {
     const cv = document.createElement('canvas'); cv.width = 1; cv.height = 1; /* the full size is set on the first frame */
@@ -73,6 +104,7 @@
     let got = false, seen = false, bad = false, why = '', alt = null, prep = null, last = -1, want = 0;
     let playing = false, driven = false, cur = 0, t0 = 0, rate = 1, raf = 0;
     const key = src.split(/[?#]/)[0].split('/').pop().replace(/\.mp4$/i, '');
+    let ready = !REAL07.test(key); /* the #07 keys build their scene only after the add-ons are in */
     const c = { name, src, three: true };
     /* the MP4 clip, when Three.js cannot draw */
     const fallback = w => { if (alt) return; why = w; alt = videoClip(src, name); alt.load(); };
@@ -88,7 +120,7 @@
     const dur = () => { const r = window.HoopThree && HoopThree.table[key]; return r ? r.duration : 0; };
     /* put this clip's scene in the shared renderer (another clip may have it); the frame asked for meanwhile is drawn when it is ready */
     function prime() {
-      const E = three.e; if (!E || prep || three.lost || alt) return;
+      const E = three.e; if (!E || prep || three.lost || alt || !ready) return;
       if (E.player.key === key) return;
       prep = E.player.prepare(src).then(r => { prep = null; if (r) { last = -1; draw(want); } }, e => { prep = null; bad = true; why = 'three ' + (e && e.message); });
     }
@@ -125,7 +157,7 @@
       if (c.started) return; c.started = true;
       engine().then(E => {
         if (!HoopThree.table[key]) throw Error('no drawn clip ' + key);
-        return E.player.preload(src);
+        return real07Ready(key).then(() => { ready = true; return E.player.preload(src); });
       }).then(() => { got = true; }, e => fallback('three: ' + (e && e.message || e)));
     };
     return c;
@@ -149,7 +181,7 @@
   /* ?clipdiag: a small list of the clips and their states at the bottom of the screen, to check on a phone */
   if (diag) {
     const box = document.createElement('pre'); box.style.cssText = 'position:fixed;left:2px;bottom:2px;z-index:99999;margin:0;padding:3px 5px;font:10px/1.25 monospace;color:#9f9;background:rgba(0,0,0,.72);pointer-events:none;max-width:98vw;white-space:pre-wrap';
-    const tick = () => { box.textContent = [(window.APP_VER_SHOWN || '') + (mode.mp4 ? ' mp4' : ' three' + (three.e ? ':on' : three.why ? ':' + three.why : ':wait')) + (mode.http ? ' http' : '') + (mode.dom ? ' dom' : '') + ` rm:${+matchMedia('(prefers-reduced-motion: reduce)').matches} calm:${+!!FX.opts.calm} short:${+!!FX.opts.short}` + (window.reachWhy ? ' last old reach: ' + window.reachWhy : '')].concat(made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} ${c.drawn ? 'drawn' : 'mp4'} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`)).filter(Boolean).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
+    const tick = () => { box.textContent = [(window.APP_VER_SHOWN || '') + (mode.mp4 ? ' mp4' : ' three' + (three.e ? ':on' : three.why ? ':' + three.why : ':wait') + (three.e ? ' 07:' + (three.got07.join('+') || (three.why07 ? 'x ' + three.why07 : '-')) : '')) + (mode.http ? ' http' : '') + (mode.dom ? ' dom' : '') + ` rm:${+matchMedia('(prefers-reduced-motion: reduce)').matches} calm:${+!!FX.opts.calm} short:${+!!FX.opts.short}` + (window.reachWhy ? ' last old reach: ' + window.reachWhy : '')].concat(made.slice(-8).map(c => `${c.name} ${c.src.split('/').pop()} ${c.drawn ? 'drawn' : 'mp4'} got:${+c.got} rs:${c.v.readyState} ok:${+c.ok} bad:${+c.bad} ${c.why}`)).filter(Boolean).join(String.fromCharCode(10)) || 'no clips yet'; if (!box.isConnected) document.body.append(box); };
     setInterval(tick, 500);
   }
   /* rewind: Codex's rewind-intro (1.75 s) for the rewind comeback (fx/scenes2.js S.revive), v1.6.10 */
@@ -201,6 +233,9 @@
     /* for other scenes' own clips (fx/gold-drive.js, the reach, the red match-up): make(src, name) gives a clip to load(),
        use(sc, clip, o) plays it in a scene */
     make: clip, use,
+    /* v1.6.40: which #07 add-ons are in ('corner', 'rebound', 'dunk'), for ?clipdiag and the tests */
+    get real07() { return three.got07.slice(); },
+    real07Ready: () => three.real || Promise.resolve(),
     /* loading starts once the home screen is idle, after the engine's own warm-up; the RUSH scene is put in the renderer first,
        so that its shaders are built before the first RUSH */
     load() {

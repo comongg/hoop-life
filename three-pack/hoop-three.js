@@ -1371,7 +1371,8 @@ function create(canvas,{base='',pack='three-pack/',width=540,hiWidth=width,embed
    const assets=await preload(key);
    if(id!==version||dead||lost)return false;
    // v1.6.37 (owner: raise the picture of the corner three and the rebound): the live drawings get hiWidth, the others keep width
-   const w=root.HLReachRefreshKeys?.includes(key)?hiWidth:width;
+   // v1.6.40: Codex's #07 dunk (three-pack/dunk07.js) puts sky-in in HLReachHiKeys once it is installed
+   const w=(root.HLReachRefreshKeys?.includes(key)||root.HLReachHiKeys?.includes(key))?hiWidth:width;
    if(canvas.width!==w)renderer.setSize(w,Math.round(w*16/9),false);
    const duration=table[key].duration,scene=new T.Scene(),camera=new T.PerspectiveCamera(45,9/16,.05,200);
    const helpers={ball:r=>root.HLBall(T,r),plane:(img,w,h)=>{
@@ -1577,6 +1578,7 @@ function build({T,scene,camera,key,duration,assets,helpers}){
   return w.finish()
  }
  const jerseys=new Map();
+ const real07=rb?root.HLRealRebound07?.attach?.({T,scene,key}):null;
  function actor(role){
   const red=role===1||(!rb&&role===2),src=forms[+red],models=[];
   const alt=role===2,id=alt?(red?'31':'42'):(red?'12':'07');
@@ -1625,9 +1627,21 @@ function build({T,scene,camera,key,duration,assets,helpers}){
    w.tube(u(K,A,[.65,.68]),[.053,.052],shorts,12,false,lateral)
   }
   return (j,f)=>{
-   const visible=!(rb&&role===2&&f<46);
+   const replacing=role===0&&real07;
+   const visible=!replacing&&!(rb&&role===2&&f<46);
    for(let m of models)m.visible=visible;
    shoeL.visible=visible;if(w.mesh)w.mesh.visible=visible;
+   if(replacing){
+    pose(shirt,j);pose(head,j+7);pose(hips,j+14);
+    const limb=(d,s)=>{
+      const foot=XYZ(d),hand=XYZ(d+7);
+      const footQ=new T.Quaternion().fromArray(q,d+3).normalize(),handQ=new T.Quaternion().fromArray(q,d+10).normalize();
+      const H=V(-.008,-.108*s,-.006).applyQuaternion(hips.quaternion).add(hips.position);
+      return [XYZ(d+14),XYZ(d+17),hand,handQ,H,XYZ(d+20),XYZ(d+23),footQ,foot,cl(q[d+26])];
+    };
+    real07.pose({f,torso:shirt,skull:head,pelvis:hips,ball:orb,r:limb(j+21,1),l:limb(j+48,-1)});
+    real07.visible(true);return;
+   }
    if(!visible&&w.mesh)return;
    pose(shirt,j);pose(head,j+7);pose(hips,j+14);
    if(helper){helper.visible=f>=46.9999;shirt.visible=!helper.visible;pose(helper,j)}
@@ -1889,6 +1903,7 @@ function build({T,scene,camera,key,duration,assets,helpers}){
  const rand=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
  function group(parent,name){const g=new T.Group();parent.add(g);g.name=name;return g}
  const actor=group(scene,'07 / above head'), hoop=group(scene,'Breakaway 18'), tapper=group(scene,'Second effort');
+ const real07=root.HLRealCorner07?.attach?.({T,scene,key});
  const fUniform={value:0},cue={value:0},glassFade={value:1};
  const common={f:fUniform,accent:cue};
  const s3=`
@@ -2438,6 +2453,11 @@ function build({T,scene,camera,key,duration,assets,helpers}){
      shadow.value.set(.088,0,.012).applyQuaternion(b.foot.quaternion).add(b.foot.position);
    }
    leg(lead,64,rightSole);leg(trail,80,leftSole);
+   if(real07)real07.pose({
+     f, torso, skull, pelvis, ball:sphere,
+     r:[xyz(38),xyz(41),xyz(44),right.palm.quaternion,xyz(64),xyz(67),xyz(70),lead.foot.quaternion,lead.foot.position],
+     l:[xyz(51),xyz(54),xyz(57),left.palm.quaternion,xyz(80),xyz(83),xyz(86),trail.foot.quaternion,trail.foot.position]
+   });
  }
 // Rim plane lives at Z=3.048. The net is 24 interlaced three-dimensional
  // ropes whose cross-sections open for the ball, then spring past rest.
@@ -2694,7 +2714,8 @@ function build({T,scene,camera,key,duration,assets,helpers}){
    let f=max(0,min(tip?100:68,seconds*30));
    // At f18 the lens and sphere are already on the pursuit trajectory.
    fUniform.value=f;
-   actor.visible=f<17.75;
+   actor.visible=f<17.75&&!real07;
+   if(real07)real07.visible(f<17.75);
    tapper.visible=tip&&f>=47&&f<71;
    court.visible=true;hoop.visible=f>=17.75;
    if(f<18)pose(f);else {shot(f);track(f)}
