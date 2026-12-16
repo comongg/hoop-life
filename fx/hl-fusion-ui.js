@@ -192,9 +192,9 @@
         <div class="fuLead"><small>${esc(title)}　／　${card.pos}　·　${card.h} cm</small><h2>新選手誕生</h2></div>
         <button type="button" class="fuWinner cw ${tc}"${frame} id="fusionCard" aria-label="${name(card)}のカードを見る">
           <span class="face front"><span class="pic" style="background-image:url(${face(card)})"></span><span class="fr"></span>
-            <span class="ovr"><small>OVR</small>${card.ovr}</span>
+            <span class="ovr"><small>OVR</small>${card.ovr}</span>${ctx.nickTag ? ctx.nickTag(card) : ""}
             <span class="nmc"><span class="nmt">${name(card)}</span></span></span></button>
-        <div class="fuStats">${stats}</div>
+        <div class="fuStats">${stats}</div>${ctx.nickList ? ctx.nickList(card) : ""}
         <p class="fuThanks">控え選手に追加した。カードをタップで合成元を確認</p>
        </div><div class="fuActions">${button("fusionDone","コレクションへ","primary")}</div>`);
       const cardEl = get("#fusionCard");

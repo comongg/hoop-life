@@ -1279,7 +1279,7 @@ body.calm .tile.hit::after{display:none}
 .itm.t svg{display:block;width:100%;height:100%;overflow:visible}
 .mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
-<link rel="stylesheet" href="fx/hl-fusion.css?v=5">
+<link rel="stylesheet" href="fx/hl-fusion.css?v=6">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=1">
 </head>
@@ -1323,10 +1323,10 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
 <script src="fx/corner-cues.js?v=1"></script>
-<script src="fx/hl-fusion.js?v=5"></script>
+<script src="fx/hl-fusion.js?v=6"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=1"></script>
-<script src="fx/hl-fusion-ui.js?v=5"></script>
+<script src="fx/hl-fusion-ui.js?v=6"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1631,7 +1631,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.41";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.42";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2133,7 +2133,7 @@ function nearTitle(c,pick,cy){const R=Object.keys(TITLES),me=R.indexOf(c.title),
 /* v1.6 肩書き: each card gets every title its life earned, and shows the rarest one. Conditions read only the card and its life record
    (card.lr), so the same code runs in the game and in the balance simulation (qa/lib/nicksim.mjs). rar: 0 普通, 1 珍しい, 2 レア (OVR+1),
    3 伝説 (OVR+2); pri: higher shows first when two titles of the same rarity are earned (set from how rare each one was in the simulation) */
-const NICK_CAT=["天才・才能","挫折・悲劇","努力・逆転","高校・大学","シュート・得点","ドリブル・パス","守備・フィジカル","個性派","UBA・プロ","ネタ","最高位"];
+const NICK_CAT=["天才・才能","挫折・悲劇","努力・逆転","高校・大学","シュート・得点","ドリブル・パス","守備・フィジカル","個性派","UBA・プロ","ネタ","最高位","合成"];
 const NICK_RAR=[["普通","n0"],["珍しい","n1"],["レア","n2"],["伝説","n3"],["固有","n4"]];
 const NICK=[
 ["a01","消えた天才",0,3,435,"中学で全米1000位以内に入り、高校の最後にはその10倍より下の順位",X=>{const m=X.min(6,8);return m<=1000&&X.R(12)>=10*m}],
@@ -2318,7 +2318,17 @@ const NICK=[
 ["k13","絶対的存在",10,3,440,"UBAの3年間すべて1位",X=>X.cnt(17,19,r=>r===1)===3],
 ["k14","二度と現れない才能",10,3,284,"8つの能力がすべて伸びた年が2回ある",X=>X.L.fb>=2],
 ["k15","バスケという概念を変えた男",10,3,570,"身長205cm以上のPGでUBAへ",X=>X.pos==="PG"&&X.h>=205&&X.uba],
-["k16","THE G.O.A.T.",10,3,530,"GOATのカードで、UBA優勝とシーズンMVP2回",X=>X.tier==="GOAT"&&X.aw("UBA優勝")>=1&&X.aw("シーズンMVP")>=2]];
+["k16","THE G.O.A.T.",10,3,530,"GOATのカードで、UBA優勝とシーズンMVP2回",X=>X.tier==="GOAT"&&X.aw("UBA優勝")>=1&&X.aw("シーズンMVP")>=2],
+/* v1.6.42 (owner: fused cards looked plain, titles only fusion gives): fx/hl-fusion.js gives these when three players are fused, never at the end of a life.
+   普通 and 珍しい only, so no OVR bonus */
+["x01","三人分の魂",11,0,60,"合成で生まれる（合成した選手はすべて）",X=>false],
+["x02","三位一体",11,0,120,"3人ともポジションが違う組で合成する",X=>false],
+["x03","雑草の結束",11,0,110,"OVR 50未満の3人で合成する",X=>false],
+["x04","三代目",11,0,150,"合成を重ねて第3世代になる",X=>false],
+["x05","UBAの血統",11,1,240,"3人ともUBAの選手で合成する（UBAの選手を使った合成選手も含む）",X=>false],
+["x06","完全補完",11,1,260,"ほかの2人が引き継ぐ能力が、もとの選手のその能力より平均15以上高い組で合成する（1人分の差は20まで数える）",X=>false],
+["x07","化学反応",11,1,280,"1回の合成で OVR が4上がる",X=>false],
+["x08","十代目の継承者",11,1,300,"合成を重ねて第10世代になる",X=>false]];
 /* what a card's life looks like to the conditions above */
 function nickCtx(c){const L=c.lr,K=["fin","sht","hdl","pas","def","reb","ath","iq"],s={},o=Math.round(+c.ovr||0)-(+c.nb||0);K.forEach(k=>s[k]=Math.round(+((c.st||{})[k])||0));
   const v=K.map(k=>s[k]),srt=K.slice().sort((a,b)=>s[b]-s[a]||K.indexOf(a)-K.indexOf(b)),tours=Array.isArray(c.tour)?c.tour.filter(t=>t&&typeof t==="object"):[],aw=Array.isArray(c.awards)?c.awards:[];
@@ -2362,7 +2372,7 @@ function nickBook(){const C=TEAM.nkc||{},got=nickGot(),pc=(100*got/NICK.length).
   const sec=NICK_RAR.map((_,ri)=>ri).reverse().map(ri=>{const L=NICK.filter(n=>n[3]===ri).sort((x,y)=>x[2]-y[2]),g=L.filter(n=>C[n[0]]).length;if(!L.length)return"";
     return`<div class="nbs"><h3>${NICK_RAR[ri][0]}<small>${g} / ${L.length}</small></h3>${L.map(n=>{const k=C[n[0]]||0,hide=!k&&n[3]===3;return`<div class="nbr ${NICK_RAR[n[3]][1]}${k?" got":""}"><span class="rr">${NICK_RAR[n[3]][0]}</span><b>${esc(n[1])}</b><em>${k?k+"人":"未獲得"}</em><small><i class="nc">${NICK_CAT[n[2]]}</i>${hide?"条件は、手に入れると分かる":esc(n[5])}</small></div>`}).join("")}</div>`}).join("");
   ovShow(`<div class="pg nbk"><div class="pgh"><h2>肩書き図鑑</h2><small>${got} / ${NICK.length}（${pc}%）</small></div><div class="nbar"><i style="width:${pc}%"></i></div>
-<p class="nt">人生の終わりに、その人生にあった肩書きがすべて付く。カードには一番珍しいものが出る。レアは OVR +1、伝説は OVR +2。数字は、その肩書きを取った選手の人数。</p>
+<p class="nt">人生の終わりに、その人生にあった肩書きがすべて付く。「合成」の肩書きは、選手を合成したときに付く。カードには一番珍しいものが出る。レアは OVR +1、伝説は OVR +2。数字は、その肩書きを取った選手の人数。</p>
 <div class="nbl">${sec}</div><div class="btns one"><button type="button" id="nbB">コレクションへ戻る</button></div>${tabBar("col")}</div>`,"bg_street");
   $("#nbB").onclick=()=>{ac();SFX.tick();collScreen()};tabWire()}
 /* 限界突破: all eight skills become 99 */
@@ -3264,10 +3274,10 @@ function fusionScreen(){
   HoopFusionUI.open({
     team:TEAM, expected:teamSaved, key:TK, normalize:normTeam,
     options:{faces:FACE_N}, cardLook, fitSoon, esc, faceUrl, AB, SFX, back:fusionScreen, done:collScreen, view:viewCard,
-    tabs:()=>tabBar("fus"), wire:tabWire,
+    tabs:()=>tabBar("fus"), wire:tabWire, nickTag, nickList,
     show:html=>{ovShow(html,"bg_card","#080c19");$("#ovi").scrollTop=0},
     reduced:RM||FXO.calm||FXO.flash, short:FXO.short,
-    accept:out=>{TEAM.coll=out.coll;teamSaved=out.raw}, stale:outdatedTeam, burst:(e)=>{
+    accept:out=>{TEAM.coll=out.coll;TEAM.nkc=nickCounts(out.nkc);teamSaved=out.raw}, stale:outdatedTeam, burst:(e)=>{
       if(!e.isConnected)return;const [x,y]=at(e);burst(x,y,44,["#8cf8ff","#ffc8ff","#efe3ff","#a490ff"],6);buzz([30,25,55])
     }
   })}

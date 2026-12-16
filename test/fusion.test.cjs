@@ -1,6 +1,6 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {bench,plan,commit,reach,odds}=require("../fx/hl-fusion.js");
+const {bench,plan,commit,reach,odds,TITLE_IDS}=require("../fx/hl-fusion.js");
 const names={faces:141};
 const stats=["fin","sht","hdl","pas","def","reb","ath","iq"];
 const avg=st=>Math.round(Object.values(st).reduce((a,b)=>a+b,0)/8);
@@ -26,7 +26,9 @@ test("three donors become a new player that keeps each one's best skill; preview
  assert.equal(p.st.sht,95);assert.equal(p.st.def,95);assert.equal(p.st.reb,95);
  assert.equal(p.ovr,avg(p.st));
  assert(p.ovr>=t.coll[1].ovr);
- assert(!p.rank&&!p.nk&&!p.nb&&!p.lr);
+ // v1.6.42: no career title, rank, bonus or life record is carried over; only the fusion titles (x..) are given
+ assert(!p.rank&&!p.nb&&!p.lr);
+ assert(p.nks.length&&p.nks.every(k=>/^x0[1-8]$/.test(k))&&p.nk===p.nks[0]);
  assert.deepEqual(p.awards,[]);assert.deepEqual(p.tour,[]);
  assert(["選手 a","選手 b","選手 c"].every(n=>p.path.some(v=>v.includes(n))));
  assert.equal(p.fusion.pro,true);
@@ -48,7 +50,10 @@ test("one write consumes precisely three cards; no changes to starters, badges, 
  const saved=JSON.parse(storage.raw);
  assert.equal(storage.writes,1);
  assert.deepEqual(saved.coll,[out.card,t.coll[0],t.coll[4]]);
- assert.deepEqual({...saved,coll:t.coll},t);
+ // v1.6.42: the fusion titles are counted in the same write; nothing else changes
+ const nkc={...t.nkc};for(const k of out.card.nks)nkc[k]=(nkc[k]||0)+1;
+ assert.deepEqual(saved.nkc,nkc);assert.deepEqual(out.nkc,nkc);assert(out.card.nks.includes("x01"));
+ assert.deepEqual({...saved,coll:t.coll,nkc:t.nkc},t);
  assert.deepEqual(t,JSON.parse(expected));
  assert.throws(()=>commit(storage,"TK",expected,t,["a","b","c"],names));
  assert.equal(storage.writes,1);
@@ -190,4 +195,22 @@ test("donors that cover the base's weak skills raise it a little more (at most 4
  // the preview of the covering skill shows how much it adds there
  const r=reach(cover4()); assert(r.covers.some(v=>v.skill==="reb"&&v.gap===24));
  function cover4(){return [shaped("h1",76,"sht","reb","UBA PLAYER"),shaped("h2",76,"reb","iq","UBA PLAYER"),shaped("h3",70,"def","fin","UBA PLAYER")]}
+});
+test("fusion titles: every fused card gets 三人分の魂, the rest follow the trio; rarest first, never at the end of a life",()=>{
+ const shaped=(id,o,strong,weak,title,pos="SG",sw=12)=>{const st=Object.fromEntries(stats.map(k=>[k,o]));st[strong]+=sw;st[weak]-=12;return {id,name:"選手 "+id,pos,h:190,face:1+id.length%140,title,ovr:o,st}};
+ assert.deepEqual(TITLE_IDS,["x08","x07","x06","x05","x04","x02","x03","x01"]);
+ const order=ids=>ids.every((k,i)=>i===0||TITLE_IDS.indexOf(ids[i-1])<TITLE_IDS.indexOf(k));
+ // weak, same position, first generation: 雑草の結束 and 三人分の魂
+ const a=fuse([plain("w1",40,"HIGH SCHOOL PLAYER"),plain("w2",38,"HIGH SCHOOL PLAYER"),plain("w3",35,"YOUTH PLAYER")]);
+ assert.deepEqual(a.nks,["x03","x01"]);assert.equal(a.nk,"x03");
+ // three positions, three UBA players, the donors cover the base well: 完全補完, UBAの血統, 三位一体
+ const b=fuse([shaped("u1",76,"sht","reb","UBA STARTER","SF"),shaped("u2",74,"reb","sht","UBA PLAYER","PG"),shaped("u3",73,"def","fin","UBA PLAYER","C",20)]);
+ assert(["x06","x05","x02","x01"].every(k=>b.nks.includes(k)),b.nks.join());assert.equal(b.nk,b.nks[0]);assert(order(b.nks));
+ // generations: the third and the tenth
+ let g=plain("g0",50);for(let i=0;i<10;i++)g=fuse([g,plain("ga"+i,49),plain("gb"+i,49)]);
+ assert.equal(g.fusion.generation,10);assert(g.nks.includes("x08")&&g.nks.includes("x04"));assert.equal(g.nk,"x08");
+ // 化学反応 exactly when the OVR rose by 4
+ for(let i=0;i<300;i++){const c=fuse([shaped("p"+i,60,"sht","reb","COLLEGE PLAYER"),shaped("q"+i,60,"reb","sht","COLLEGE PLAYER"),shaped("r"+i,59,"def","fin","COLLEGE PLAYER")]);assert.equal(c.nks.includes("x07"),c.ovr-60>=4)}
+ // no OVR bonus field on fused cards
+ assert(!("nb" in a)&&!("nb" in b));
 });

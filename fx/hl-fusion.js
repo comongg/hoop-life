@@ -87,6 +87,18 @@
     }
     return {base: R.base, list};
   }
+  // v1.6.42 (owner: fused cards looked plain; titles only fusion gives): the ids match the 合成 rows of NICK in index.html,
+  // rarest first, so the first one is the title the card shows. All are 普通 or 珍しい (no OVR bonus).
+  const TITLES = [
+    ["x08", f => f.gen >= 10],                                   // 十代目の継承者
+    ["x07", f => f.up >= 4],                                     // 化学反応
+    ["x06", f => f.cover >= .75],                                // 完全補完
+    ["x05", f => f.pros === 3],                                  // UBAの血統
+    ["x04", f => f.gen >= 3],                                    // 三代目
+    ["x02", f => new Set(f.cards.map(c => c.pos)).size === 3],   // 三位一体
+    ["x03", f => f.cards.every(c => power(c) < 50)],             // 雑草の結束
+    ["x01", () => true]];                                        // 三人分の魂
+  const titles = f => TITLES.filter(([, test]) => test(f)).map(([key]) => key);
   function hash(str, seed) {
     let n = seed;
     for (let i = 0; i < str.length; i++) n = Math.imul(n ^ str.charCodeAt(i), 16777619);
@@ -169,7 +181,8 @@
     const talent = x => clamp(+x.talent || 3, 1, 6);
     const gen = Math.max(...cards.map(generation)) + 1;
     const path = parents.map(x => x.name + " から " + labels[skills.indexOf(x.skill)] + " " + x.value + " を継承");
-    return {id:key, name, face, h, pos:positions[index], st, ovr, title:"FUSION",
+    const nks = titles({gen, up:ovr - R.base, cover:R.cover, pros:R.pros, cards});
+    return {id:key, name, face, h, pos:positions[index], st, ovr, title:"FUSION", nk:nks[0], nks,
       talent:Math.round(cards.reduce((s, x) => s + talent(x), 0) / 3), type:"合成", path, awards:[], tour:[],
       note:"合成選手・第" + gen + "世代", fusion:{parents, generation:gen, natural:ovr, pro:R.pros > 0}};
   }
@@ -185,10 +198,13 @@
     if (JSON.stringify(card) !== JSON.stringify(plan(latest, ids, options))) fail("stale");
     const keep = c => !ids.includes(id(c));
     const coll = [card, ...team.coll.filter(keep)];
-    const raw = JSON.stringify({...before, coll:[card, ...before.coll.filter((_, i) => keep(latest.coll[i]))]});
+    // the fusion titles count in the title book in the same single write
+    const nkc = {...(before.nkc && typeof before.nkc === "object" && !Array.isArray(before.nkc) ? before.nkc : {})};
+    for (const k of card.nks) nkc[k] = Math.max(0, Math.floor(+nkc[k] || 0)) + 1;
+    const raw = JSON.stringify({...before, nkc, coll:[card, ...before.coll.filter((_, i) => keep(latest.coll[i]))]});
     if (storage.getItem(key) !== expected) fail("stale");
     storage.setItem(key, raw);
-    return {card, coll, raw};
+    return {card, coll, raw, nkc};
   }
-  return Object.freeze({bench, id, plan, commit, reach, odds, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL, COVER, COVER_UP});
+  return Object.freeze({bench, id, plan, commit, reach, odds, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL, COVER, COVER_UP, TITLE_IDS:TITLES.map(x => x[0])});
 });
