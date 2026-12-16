@@ -121,7 +121,9 @@
       const cap = r.cap >= 99 ? "UBA の選手が2人以上で、上限なし。" :
         r.pros ? "UBA の選手が1人なので OVR は" + CAP_ONE + "まで（超えるには2人要る）。" :
         r.base >= CAP_NONE ? "UBA の選手がいないので、これ以上は上がらない。" : "UBA の選手がいないので OVR は" + CAP_NONE + "まで。";
-      return "もとは OVR がいちばん高い " + esc(r.order[0].name) + "（" + r.base + "）。ほかの2人が強いほど大きく伸びる。" + cap + "ポジションはランダム。";
+      const g = Math.min(r.raw, r.cap) - r.base;
+      const weak = r.base >= r.cap ? "" : g <= 0 ? "ほかの2人が弱すぎて OVR は上がらない。" : g < .5 ? "ほかの2人が弱く、OVR はほとんど上がらない。" : r.ceil < r.cap ? "ほかの2人の強さで、伸びは OVR " + r.ceil + " まで。" : "";
+      return "もとは OVR がいちばん高い " + esc(r.order[0].name) + "（" + r.base + "）。" + (weak || "ほかの2人が近い OVR ほど大きく伸びる。") + cap + "ポジションはランダム。";
     }
     function reviewScreen() {
       let pending = false;

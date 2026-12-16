@@ -54,10 +54,11 @@
     if (!three.p) {
       const base = FX.opts.base || '';
       three.p = (window.THREE ? Promise.resolve() : addScript(base + 'three-pack/vendor/three-r149.min.js?v=1'))
-        .then(() => window.HoopThree ? 0 : addScript(base + 'three-pack/hoop-three.js?v=2'))
+        .then(() => window.HoopThree ? 0 : addScript(base + 'three-pack/hoop-three.js?v=4'))
         .then(() => {
           const cv = document.createElement('canvas');
-          const player = HoopThree.create(cv, { base, pack: base + 'three-pack/', width: 540, onLost: () => { three.lost = true; three.why = 'context lost'; } });
+          /* v1.6.37: the live corner three and rebound draw at 1080x1920 (the 540x960 picture was stretched about 2x on a phone) */
+          const player = HoopThree.create(cv, { base, pack: base + 'three-pack/', width: 540, hiWidth: 1080, onLost: () => { three.lost = true; three.why = 'context lost'; } });
           three.e = { player, cv };
           return three.e;
         });

@@ -79,22 +79,34 @@ test("caps: no UBA player stays at 70, one UBA player stops at 80 until the base
  }
  assert(fuse([plain("p",80,"UBA STARTER"),plain("q",80,"UBA STARTER"),plain("r",80,"UBA STARTER")]).ovr>80);
  assert.equal(fuse([plain("p1",80,"UBA PLAYER"),plain("q1",80),plain("r1",80)]).ovr,80);
- assert(fuse([plain("p2",85,"ALL-STAR"),plain("q2",60),plain("r2",60)]).ovr>85);
+ assert(fuse([plain("p2",85,"ALL-STAR"),plain("q2",83),plain("r2",83)]).ovr>85);
 });
-test("stacking grows step by step; weak donors slow down and strong donors end up far stronger",()=>{
- let weak=plain("w0",85,"ALL-STAR"),strong=plain("s0",85,"ALL-STAR");
- const wg=[];
- for(let i=0;i<24;i++){
-  const before=weak.ovr;weak=fuse([weak,plain("wa"+i,25,"YOUTH PLAYER"),plain("wb"+i,25,"YOUTH PLAYER")]);wg.push(weak.ovr-before);
-  assert(weak.ovr>=before);
+test("stacking grows step by step, at most 3 a time; weak donors add little and strong donors end up far stronger",()=>{
+ const gain=cards=>{const r=reach(cards);return r.raw-r.base};
+ const uba76=plain("u76",76,"UBA PLAYER"),hs=i=>plain("h"+i,41,"HIGH SCHOOL PLAYER"),col=i=>plain("c"+i,58);
+ assert(gain([uba76,hs(1),hs(2)])<.3,"two high school donors add under 0.3 to a UBA 76");
+ const g=gain([uba76,col(1),col(2)]);assert(g>1&&g<3,"two college donors add 1 to 3: "+g);
+ assert.equal(gain([plain("t85",85,"ALL-STAR"),plain("y1",21,"YOUTH PLAYER"),plain("y2",21,"YOUTH PLAYER")]),0,"donors 45 or more below the base add nothing");
+ const gu=gain([plain("t85b",85,"ALL-STAR"),plain("v1",80,"UBA STARTER"),plain("v2",80,"UBA STARTER")]);assert(gu>.8&&gu<3,"UBA donors keep an 85 climbing: "+gu);
+ assert.equal(gain([plain("a",60),plain("b",60),plain("c",60)]),3,"one fusion adds at most 3");
+ let weak=uba76,strong=plain("s76",76,"UBA PLAYER");
+ for(let i=0;i<14;i++){
+  const bw=weak.ovr;weak=fuse([weak,plain("wa"+i,41,"HIGH SCHOOL PLAYER"),plain("wb"+i,41,"HIGH SCHOOL PLAYER")]);assert(weak.ovr>=bw&&weak.ovr-bw<=3);
+  const bs=strong.ovr;strong=fuse([strong,plain("sa"+i,58),plain("sb"+i,58)]);assert(strong.ovr>=bs&&strong.ovr-bs<=3);
  }
- for(let i=0;i<8;i++)strong=fuse([strong,plain("sa"+i,80,"UBA STARTER"),plain("sb"+i,80,"UBA STARTER")]);
- const first=wg.slice(0,8).reduce((a,b)=>a+b,0),last=wg.slice(-8).reduce((a,b)=>a+b,0);
- assert(last<first,`${first} -> ${last}`);
- assert(strong.ovr>weak.ovr,`${strong.ovr} vs ${weak.ovr}`);
- let hs=plain("h0",30,"HIGH SCHOOL PLAYER");const seen=[hs.ovr];
- for(let i=0;i<12;i++){hs=fuse([hs,plain("ha"+i,30,"HIGH SCHOOL PLAYER"),plain("hb"+i,30,"HIGH SCHOOL PLAYER")]);seen.push(hs.ovr)}
- assert(seen[1]>seen[0]&&seen.at(-1)===70&&seen.every((v,i)=>!i||v>=seen[i-1]),seen.join(" "));
+ assert.equal(strong.ovr,80);assert(weak.ovr<=strong.ovr);
+ let c=plain("c0",58);const seen=[c.ovr];
+ for(let i=0;i<6;i++){c=fuse([c,plain("ca"+i,58),plain("cb"+i,58)]);seen.push(c.ovr)}
+ assert.deepEqual(seen,[58,61,64,67,70,70,70]);
+ let h=plain("h0",44,"HIGH SCHOOL PLAYER");
+ for(let i=0;i<40;i++)h=fuse([h,plain("ha"+i,44,"HIGH SCHOOL PLAYER"),plain("hb"+i,44,"HIGH SCHOOL PLAYER")]);
+ assert.equal(h.ovr,69,"high school donors never pass their average + 25");
+ let u=plain("u90",90,"MVP");
+ for(let i=0;i<200;i++)u=fuse([u,plain("ka"+i,65),plain("kb"+i,65)]);
+ assert.equal(u.ovr,90,"college donors (average 65) never lift a 90: the ceiling is 90");
+ let v=plain("v80",80,"UBA STARTER");
+ for(let i=0;i<300;i++)v=fuse([v,plain("ga"+i,72,"UBA PLAYER"),plain("gb"+i,72,"UBA PLAYER")]);
+ assert(v.ovr<=97,"donors at 72 stop at 97: "+v.ovr);
 });
 test("the new position is random and the height follows it",()=>{
  const pos={},H={PG:186,SG:193,SF:200,PF:205,C:211};

@@ -27,11 +27,13 @@
       !locked.has(id(c)) && !Object.hasOwn(team.eq || {}, id(c)));
   }
   // v1.6.36 (owner's request): three bench players make one. The strongest is the base; the other two raise it.
-  // Gain per donor = RATE x (99 - base) x (donor / base)^POW: weak donors and a high base both give less, so a
-  // card fed only weak players slows down to almost nothing, while strong donors keep it climbing.
+  // v1.6.37 (owner: "adjust it", the first numbers let any card reach 98 in about 100 lives): a donor adds
+  //   A x ((99 - base) / 30)^2 x (1 - (base - donor) / M)^2   (the last factor 0 when the donor is M or more below),
+  // so a donor far below the base adds nothing and a high base grows slowly; one fusion adds at most MAX_STEP,
+  // and never past CEIL above the two donors' average OVR (owner: weak players stacked forever must not make a 99).
   // Caps: no UBA player among the three -> at most 70; one UBA player and a base of 80 or less -> at most 80;
   // after that no cap. A fused card made with a UBA player counts as one (fusion.pro).
-  const RATE = .10, POW = 1.5, CAP_NONE = 70, CAP_ONE = 80;
+  const A = 3, M = 45, MAX_STEP = 3, CEIL = 25, CAP_NONE = 70, CAP_ONE = 80;
   const PRO = ["UBA PLAYER", "UBA STARTER", "ALL-STAR", "SUPERSTAR", "MVP", "LEGEND", "MYTHIC", "GOAT"];
   const power = c => clamp(+c.ovr, 0, 99);
   const pro = c => PRO.includes(c.title) || (c.title === "FUSION" && !!c.fusion?.pro);
@@ -46,11 +48,12 @@
     const base = power(order[0]), pros = cards.filter(pro).length;
     let raw = base;
     for (const d of order.slice(1)) {
-      const g = RATE * (99 - base) * Math.pow(power(d) / Math.max(1, base), POW);
-      raw += Math.max(0, g);
+      const near = Math.max(0, Math.min(1, 1 - (base - power(d)) / M));
+      raw += A * Math.pow(Math.max(0, 99 - base) / 30, 2) * near * near;
     }
     const cap = !pros ? Math.max(base, CAP_NONE) : pros < 2 && base <= CAP_ONE ? CAP_ONE : 99;
-    return {order, base, raw: Math.min(raw, 99), cap, pros};
+    const ceil = Math.max(base, Math.floor((power(order[1]) + power(order[2])) / 2) + CEIL);
+    return {order, base, raw: Math.min(raw, base + MAX_STEP, ceil, 99), cap, ceil, pros};
   }
   function hash(str, seed) {
     let n = seed;
@@ -92,7 +95,7 @@
     const R = reach(cards), [a, b, c] = R.order;
     // a fraction of an OVR point is kept as a chance of one more point, so small gains still add up
     const whole = Math.floor(R.raw), frac = R.raw - whole;
-    const target = clamp(Math.min(R.cap, whole + (random(1000) < frac * 1000 ? 1 : 0)), R.base, 99);
+    const target = clamp(Math.min(R.cap, R.ceil, whole + (random(1000) < frac * 1000 ? 1 : 0)), R.base, 99);
     // stats: the base's own stats, each card's best skill kept (three different skills), the rest moved to the target
     const st = Object.fromEntries(skills.map(k => [k, skill(a, k)]));
     const kept = [];
@@ -155,5 +158,5 @@
     storage.setItem(key, raw);
     return {card, coll, raw};
   }
-  return Object.freeze({bench, id, plan, commit, reach, trio, pro, CAP_NONE, CAP_ONE});
+  return Object.freeze({bench, id, plan, commit, reach, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL});
 });
