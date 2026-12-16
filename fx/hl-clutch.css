@@ -3,6 +3,13 @@
 /* WebKit can autoscroll #ov toward the oversized entrance sweep.
    Only its inner #ovi panel should scroll while a match is on screen. */
 .ov:has(#msb) {overflow:clip}
+/* A short landscape display has room for the score and skip controls, but
+   not for every play card at once. Keep any overflow in the play log. */
+@media (max-height:430px) and (orientation:landscape) {
+  .ov:has(#msb) #ovi {height:100%; grid-template-rows:minmax(0,1fr); overflow:clip}
+  .ov:has(#msb) .mt {height:100%; grid-template-rows:auto auto minmax(0,1fr) auto}
+  .ov:has(#msb) .mlg {min-height:0; overflow:auto; overscroll-behavior:contain}
+}
 /* Don't let debris from an earlier dunk cross the clock or suggest a win. */
 .ov:has(>.lastShot) ~ #fxc {visibility:hidden}
 .lastShot {
