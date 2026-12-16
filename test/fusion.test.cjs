@@ -1,87 +1,118 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {bench,plan,commit}=require("../fx/hl-fusion.js");
-const names={first:["リク","アイザイア","ジャクソン","ノア"],last:["フロスト","グラント","リード"],faces:141};
+const {bench,plan,commit,reach}=require("../fx/hl-fusion.js");
+const names={faces:141};
 const stats=["fin","sht","hdl","pas","def","reb","ath","iq"];
-const player=(id,skill="sht",pos="SG",base=65)=>({id,name:"選手 "+id,pos,h:190,face:id==="b"?1:2,title:"UBA PLAYER",ovr:Math.round((7*base+95)/8),st:Object.fromEntries(stats.map(k=>[k,k===skill?95:base])),path:["高校"],tour:[{tier:1}],awards:["新人王"],rank:10,type:"晩成",talent:4});
+const avg=st=>Math.round(Object.values(st).reduce((a,b)=>a+b,0)/8);
+const player=(id,skill="sht",pos="SG",base=65,title="UBA PLAYER")=>({id,name:"選手 "+id,pos,h:190,face:{a:1,b:2,c:3,d:4}[id]||5,title,ovr:Math.round((7*base+95)/8),st:Object.fromEntries(stats.map(k=>[k,k===skill?95:base])),path:["高校"],tour:[{tier:1}],awards:["新人王"],rank:40,nk:["x"],nb:0,lr:{g:1}});
+const plain=(id,ovr,title="COLLEGE PLAYER",pos="SG")=>({id,name:"選手 "+id+"・"+id,pos,h:190,face:1+id.length%140,title,ovr,st:Object.fromEntries(stats.map((k,i)=>[k,Math.max(0,Math.min(99,ovr+(i===2?6:i===5?-6:0)))]))});
 const team=()=>{
- const s=player("s"),a=player("a","sht"),b=player("b","def","SF"),c=player("c");
- return {name:"テスト",lives:6,best:92,bt:5,rec:{w:12},inv:{s:1},eq:{s:3},nkc:{x:1},coll:[s,a,b,c],slots:{SG:s},other:42};
+ const s=player("s"),a=player("a","sht","SG",70),b=player("b","def","SF",66),c=player("c","reb","C",60),d=player("d");
+ return {name:"テスト",lives:6,best:92,bt:5,rec:{w:12},inv:{s:1},eq:{s:3},nkc:{x:1},coll:[s,a,b,c,d],slots:{SG:s},other:42};
 };
 const mem=t=>({raw:JSON.stringify(t),writes:0,getItem(){return this.raw},setItem(k,v){this.writes++;this.raw=v}});
-test("two donors become a new player with two distinct inherited traits; preview is order-independent",()=>{
+const fuse=cards=>plan({coll:cards,eq:{},slots:{}},cards.map(c=>c.id),names);
+
+test("three donors become a new player that keeps each one's best skill; preview is order-independent",()=>{
  const t=team(),raw=JSON.stringify(t);
- const p=plan(t,["a","b"],names),q=plan(t,["b","a"],names);
+ const p=plan(t,["a","b","c"],names),q=plan(t,["c","a","b"],names);
  assert.deepEqual(q,p);
  assert.equal(JSON.stringify(t),raw);
  assert.equal(p.title,"FUSION");
  assert(!t.coll.some(c=>c.id===p.id||c.name===p.name||c.face===p.face));
- assert.deepEqual(p.fusion.parents.map(x=>x.name),["選手 a","選手 b"]);
- assert.equal(p.st.sht,95);assert.equal(p.st.def,95);
- assert.equal(p.ovr,Math.round(Object.values(p.st).reduce((a,b)=>a+b,0)/8));
+ assert.deepEqual(p.fusion.parents.map(x=>x.name),["選手 a","選手 b","選手 c"]);
+ assert.equal(new Set(p.fusion.parents.map(x=>x.skill)).size,3);
+ for(const x of p.fusion.parents)assert(p.st[x.skill]>=x.value);
+ assert.equal(p.st.sht,95);assert.equal(p.st.def,95);assert.equal(p.st.reb,95);
+ assert.equal(p.ovr,avg(p.st));
+ assert(p.ovr>=t.coll[1].ovr);
  assert(!p.rank&&!p.nk&&!p.nb&&!p.lr);
  assert.deepEqual(p.awards,[]);assert.deepEqual(p.tour,[]);
- assert(p.path.some(v=>v.includes("選手 a"))&&p.path.some(v=>v.includes("選手 b")));
+ assert(["選手 a","選手 b","選手 c"].every(n=>p.path.some(v=>v.includes(n))));
+ assert.equal(p.fusion.pro,true);
 });
-test("only distinct, unambiguous, playable, unequipped bench cards may be used",()=>{
- const t=team();assert.deepEqual(bench(t).map(x=>x.id),["a","b","c"]);
- for(const ids of [["s","a"],["a","a"],["a","x"],["b"],["a","b","c"]])assert.throws(()=>plan(t,ids,names));
- t.coll.push({...t.coll[1]});assert.throws(()=>plan(t,["a","b"],names));
- t.coll[2].demo=true;t.eq.c=1;assert.equal(bench(t).length,0);
+test("only three distinct, unambiguous, playable, unequipped bench cards may be used",()=>{
+ const t=team();assert.deepEqual(bench(t).map(x=>x.id),["a","b","c","d"]);
+ for(const ids of [["s","a","b"],["a","a","b"],["a","b","x"],["a","b"],["a","b","c","d"]])assert.throws(()=>plan(t,ids,names));
+ t.coll.push({...t.coll[1]});assert.throws(()=>plan(t,["a","b","c"],names));
+ t.coll[2].demo=true;t.eq.c=1;assert.deepEqual(bench(t).map(x=>x.id),["d"]);
 });
 test("legacy cards without IDs can be fused if their fallback identifiers are unique",()=>{
- const t=team();delete t.coll[1].id;delete t.coll[2].id;
- const p=plan(t,t.coll.slice(1,3).map(c=>c.name+"|"+c.pos+"|"+c.ovr),names);
- assert.equal(p.fusion.parents.length,2);
+ const t=team();for(const c of t.coll.slice(1,4))delete c.id;
+ const p=plan(t,t.coll.slice(1,4).map(c=>c.name+"|"+c.pos+"|"+c.ovr),names);
+ assert.equal(p.fusion.parents.length,3);
 });
-test("one write consumes precisely two cards; no changes to starters, badges, careers or other data",()=>{
+test("one write consumes precisely three cards; no changes to starters, badges, careers or other data",()=>{
  const t=team(),storage=mem(t),expected=storage.raw;
- const out=commit(storage,"TK",expected,t,["a","b"],names);
+ const out=commit(storage,"TK",expected,t,["a","b","c"],names);
  const saved=JSON.parse(storage.raw);
  assert.equal(storage.writes,1);
- assert.deepEqual(saved.coll,[out.card,t.coll[0],t.coll[3]]);
+ assert.deepEqual(saved.coll,[out.card,t.coll[0],t.coll[4]]);
  assert.deepEqual({...saved,coll:t.coll},t);
  assert.deepEqual(t,JSON.parse(expected));
- assert.throws(()=>commit(storage,"TK",expected,t,["a","b"],names));
+ assert.throws(()=>commit(storage,"TK",expected,t,["a","b","c"],names));
  assert.equal(storage.writes,1);
 });
 test("stale saves, invalid inputs and failed writes never change the original roster",()=>{
  const t=team(),storage=mem(t),expected=storage.raw;
  t.slots.SF=t.coll[2];
- assert.throws(()=>commit(storage,"TK",expected,t,["a","b"],names));delete t.slots.SF;
- assert.throws(()=>commit(storage,"TK",expected,t,["s","a"],names));
- storage.raw=expected+" ";assert.throws(()=>commit(storage,"TK",expected,t,["a","b"],names));assert.equal(storage.writes,0);
+ assert.throws(()=>commit(storage,"TK",expected,t,["a","b","c"],names));delete t.slots.SF;
+ assert.throws(()=>commit(storage,"TK",expected,t,["s","a","b"],names));
+ storage.raw=expected+" ";assert.throws(()=>commit(storage,"TK",expected,t,["a","b","c"],names));assert.equal(storage.writes,0);
  storage.raw=expected;storage.setItem=()=>{throw Error("QuotaExceededError")};
- assert.throws(()=>commit(storage,"TK",expected,t,["a","b"],names));
+ assert.throws(()=>commit(storage,"TK",expected,t,["a","b","c"],names));
  assert.equal(storage.raw,expected);assert.equal(JSON.stringify(t),expected);
 });
-test("hundreds of repeated and mixed combinations stay in range and never compound a free rank boost",()=>{
- for(let i=0;i<1000;i++){
-  const a=player("a"+i,stats[i%8],"PG",i%100),b=player("b"+i,stats[(i+3)%8],"C",99-i%100);
-  const t={coll:[a,b],eq:{},slots:{}};
-  const c=plan(t,[a.id,b.id],names);
+test("caps: no UBA player stays at 70, one UBA player stops at 80 until the base is past 80, two go beyond; never below the strongest",()=>{
+ for(let i=0;i<1500;i++){
+  const o=k=>20+((i*37+k*53)%80);
+  const tt=[["COLLEGE PLAYER","HIGH SCHOOL PLAYER","YOUTH PLAYER"],["UBA PLAYER","COLLEGE PLAYER","SEMI-PRO"],["UBA STARTER","ALL-STAR","COLLEGE PLAYER"]][i%3];
+  const cards=[plain("x"+i,o(1),tt[0]),plain("y"+i,o(2),tt[1]),plain("z"+i,o(3),tt[2])];
+  const c=fuse(cards),top=Math.max(...cards.map(x=>x.ovr)),pros=i%3;
   assert(Object.values(c.st).every(v=>Number.isInteger(v)&&v>=0&&v<=99));
-  assert(c.ovr<=Math.round((a.ovr+b.ovr)/2)+4&&c.ovr<=99);
-  assert.equal(c.ovr,Math.round(Object.values(c.st).reduce((a,b)=>a+b,0)/8));
-  assert.equal(new Set(c.fusion.parents.map(x=>x.skill)).size,2);
-  for(const x of c.fusion.parents)assert.equal(c.st[x.skill],x.value);
+  assert.equal(c.ovr,avg(c.st));
+  assert(c.ovr>=top,`${c.ovr} < ${top}`);
+  if(pros===0)assert(c.ovr<=Math.max(70,top));
+  if(pros===1&&top<=80)assert(c.ovr<=80);
+  assert.equal(c.fusion.pro,pros>0);
+  assert(JSON.stringify(c).length<1800);
  }
- let a=player("root","sht","PG",66),b=player("root2","def","C",66);
- const cap=a.ovr+4;
- for(let i=0;i<50;i++){
-  const c=plan({coll:[a,b],eq:{},slots:{}},[a.id,b.id],names);
-  assert(c.ovr<=cap);assert(JSON.stringify(c).length<1600);
-  a=c;b=player("p"+i,"def","C",66);
- }
+ assert(fuse([plain("p",80,"UBA STARTER"),plain("q",80,"UBA STARTER"),plain("r",80,"UBA STARTER")]).ovr>80);
+ assert.equal(fuse([plain("p1",80,"UBA PLAYER"),plain("q1",80),plain("r1",80)]).ovr,80);
+ assert(fuse([plain("p2",85,"ALL-STAR"),plain("q2",60),plain("r2",60)]).ovr>85);
 });
-test("the same two players pass on a given name and a surname without rerolling the card",()=>{
- const t=team();t.coll[1].name="マーカス・リード";t.coll[2].name="レオン・カーター";
- const p=plan(t,["a","b"],names);
+test("stacking grows step by step; weak donors slow down and strong donors end up far stronger",()=>{
+ let weak=plain("w0",85,"ALL-STAR"),strong=plain("s0",85,"ALL-STAR");
+ const wg=[];
+ for(let i=0;i<24;i++){
+  const before=weak.ovr;weak=fuse([weak,plain("wa"+i,25,"YOUTH PLAYER"),plain("wb"+i,25,"YOUTH PLAYER")]);wg.push(weak.ovr-before);
+  assert(weak.ovr>=before);
+ }
+ for(let i=0;i<8;i++)strong=fuse([strong,plain("sa"+i,80,"UBA STARTER"),plain("sb"+i,80,"UBA STARTER")]);
+ const first=wg.slice(0,8).reduce((a,b)=>a+b,0),last=wg.slice(-8).reduce((a,b)=>a+b,0);
+ assert(last<first,`${first} -> ${last}`);
+ assert(strong.ovr>weak.ovr,`${strong.ovr} vs ${weak.ovr}`);
+ let hs=plain("h0",30,"HIGH SCHOOL PLAYER");const seen=[hs.ovr];
+ for(let i=0;i<12;i++){hs=fuse([hs,plain("ha"+i,30,"HIGH SCHOOL PLAYER"),plain("hb"+i,30,"HIGH SCHOOL PLAYER")]);seen.push(hs.ovr)}
+ assert(seen[1]>seen[0]&&seen.at(-1)===70&&seen.every((v,i)=>!i||v>=seen[i-1]),seen.join(" "));
+});
+test("the new position is random and the height follows it",()=>{
+ const pos={},H={PG:186,SG:193,SF:200,PF:205,C:211};
+ for(let i=0;i<600;i++){const c=fuse([plain("a"+i,50,"COLLEGE PLAYER","C"),plain("b"+i,50,"COLLEGE PLAYER","C"),plain("c"+i,50,"COLLEGE PLAYER","C")]);pos[c.pos]=(pos[c.pos]||0)+1;assert(Math.abs(c.h-H[c.pos])<=3)}
+ assert.deepEqual(Object.keys(pos).sort(),["C","PF","PG","SF","SG"]);
+ assert(Object.values(pos).every(n=>n>60),JSON.stringify(pos));
+});
+test("reach() reports the base, the cap and the number of UBA players",()=>{
+ const r=reach([plain("m",75,"UBA PLAYER"),plain("n",60),plain("o",60)]);
+ assert.equal(r.base,75);assert.equal(r.cap,80);assert.equal(r.pros,1);assert(r.raw>75&&r.raw<80);
+ assert.equal(reach([plain("m",60),plain("n",60),plain("o",60)]).cap,70);
+ assert.equal(reach([plain("m",75,"UBA PLAYER"),plain("n",75,"UBA PLAYER"),plain("o",60)]).cap,99);
+});
+test("the two strongest players pass on a given name and a surname",()=>{
+ const t=team();t.coll[1].name="マーカス・リード";t.coll[2].name="レオン・カーター";t.coll[3].name="ノア・グラント";
+ const p=plan(t,["a","b","c"],names);
  assert.equal(p.name,"マーカス・カーター");
- assert.deepEqual(plan(t,["b","a"],names),p);
- // Exact pre-change seed, including random draws after the old name picker.
- assert.deepEqual([p.id,p.face,p.h,p.pos,p.ovr],["f1-1qetylf-10na264",137,191,"SF",73]);
- assert.deepEqual(p.st,{sht:95,def:95,fin:64,hdl:64,pas:66,reb:67,ath:67,iq:66});
+ assert.deepEqual(plan(t,["c","b","a"],names),p);
 });
 test("namesakes, mononyms and custom names still give a distinct, stable name",()=>{
  for(const [left,right,expected] of [
@@ -97,8 +128,8 @@ test("namesakes, mononyms and custom names still give a distinct, stable name",(
   ["A".repeat(16),"B".repeat(16)]
  ]){
   const t=team();t.coll[1].name=left;t.coll[2].name=right;
-  const c=plan(t,["a","b"],names);
-  assert.equal(c.name,plan(t,["b","a"],names).name);
+  const c=plan(t,["a","b","c"],names);
+  assert.equal(c.name,plan(t,["c","b","a"],names).name);
   assert(![left,right].includes(c.name)&&c.name.trim()&&[...c.name].length<=16,c.name);
   if(expected)assert.equal(c.name,expected);
  }
@@ -106,7 +137,7 @@ test("namesakes, mononyms and custom names still give a distinct, stable name",(
 test("an older fused starter is never renamed or rewritten by a new fusion",()=>{
  const t=team();const old=Object.assign(t.coll[0],{title:"FUSION",name:"アイザイア・コールマン",fusion:{generation:2,natural:80},ovr:84});
  const storage=mem(t),snapshot=JSON.parse(storage.raw);
- commit(storage,"TK",storage.raw,t,["a","b"],names);
+ commit(storage,"TK",storage.raw,t,["a","b","c"],names);
  const saved=JSON.parse(storage.raw);
  assert.deepEqual(saved.slots.SG,snapshot.slots.SG);
  assert.deepEqual(saved.coll.find(c=>c.id===old.id),snapshot.coll[0]);

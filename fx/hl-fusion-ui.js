@@ -7,7 +7,8 @@
   const skillIcon = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M11 0L0 14h8L5 24l15-15h-9l4-9Z" fill="currentColor"/></svg>';
   function open(ctx) {
     const {team, expected, key, normalize, options, esc, faceUrl, AB, SFX, back, view, show, accept, stale, burst, reduced, short} = ctx;
-    const {bench,id,plan,commit} = window.HoopFusion;
+    const {bench,id,plan,commit,reach,trio,CAP_NONE,CAP_ONE} = window.HoopFusion;
+    const NEED = 3, COLORS = ["ice", "pink", "gold"];
     const pool = bench(team).sort((a, b) => b.ovr - a.ovr);
     const label = Object.fromEntries(AB);
     const selected = [];
@@ -16,13 +17,10 @@
     const face = c => faceUrl(Math.max(1, Math.min(options.faces, Math.floor(+c.face || 1))));
     const name = c => esc(c.name);
     const keys = () => selected.map(id);
-    // The engine canonicalizes by ID; keep A/B colors in tap order, even for namesakes.
-    const donors = p => {
-      const sorted = keys().sort();
-      return keys().map(key => p.fusion.parents[sorted.indexOf(key)]);
-    };
+    // The engine orders the parents by strength; keep the colors in tap order, even for namesakes.
+    const donors = p => keys().map(key => p.fusion.parents.find(x => x.key === key.slice(0, 80)));
     const screen = (type, content) => show('<div class="pg fus ' + type + '">' + content + '</div>');
-    const header = title => `<div class="fuHeader"><button type="button" id="fusionBack" aria-label="コレクションへ戻る">${arrow}</button><div><small>PLAYER FUSION</small><h2>${title}</h2></div><span aria-hidden="true">2 → 1</span></div>`;
+    const header = title => `<div class="fuHeader"><button type="button" id="fusionBack" aria-label="コレクションへ戻る">${arrow}</button><div><small>PLAYER FUSION</small><h2>${title}</h2></div><span aria-hidden="true">3 → 1</span></div>`;
     const button = (key, caption, style = "") => `<button type="button" class="fuAction ${style}" id="${key}">${caption}</button>`;
     const row = c => {
       const k = strongest(c);
@@ -33,7 +31,7 @@
        <span class="fuCheck" aria-hidden="true">＋</span></button>`;
     };
     function slot(index, card, locked) {
-      const color = index ? "pink" : "ice";
+      const color = COLORS[index];
       if (!card) return `<div class="fuSlot ${color} empty"><strong>＋</strong>${index + 1}人目</div>`;
       const donor = preview ? donors(preview)[index] : null;
       const k = donor?.skill || strongest(card);
@@ -43,17 +41,17 @@
       if (locked) return `<div class="fuSlot ${color}">${content}</div>`;
       return `<button type="button" class="fuSlot ${color}" data-remove="${index}" aria-label="${name(card)}を選択から外す">${content}</button>`;
     }
-    const slots = locked => slot(0, selected[0], locked) + '<span class="fuCross">' + cross + '</span>' + slot(1, selected[1], locked);
+    const slots = locked => [0, 1, 2].map(i => slot(i, selected[i], locked)).join('<span class="fuCross">' + cross + '</span>');
     const inherit = p => donors(p).map((d, i) =>
-      `<div class="fuTrait ${i ? "pink" : "ice"}"><span>${esc(d.name)}</span><b>${skillIcon}${label[d.skill]} <strong>${d.value}</strong></b></div>`).join("");
+      `<div class="fuTrait ${COLORS[i]}"><span>${esc(d.name)}</span><b>${skillIcon}${label[d.skill]} <strong>${d.value}</strong></b></div>`).join("");
     const backToCollection = () => { SFX.tick(); back(); };
     function selectScreen() {
-      const missing = pool.length < 2;
+      const missing = pool.length < NEED;
       screen("fuSelect", `${header("選手合成")}
        <div id="fusionPair" class="fuPair"></div>
        <div class="fuTip" id="fusionTip" role="status"></div>
-       ${missing ? `<div class="fuEmpty"><strong>${pool.length ? "あと1人で合成できる" : "控え選手が2人必要"}</strong>
-         <p>育成で選手を増やすか、チームでスタメンから外そう。合成に使った2人は元に戻せない。</p></div>` :
+       ${missing ? `<div class="fuEmpty"><strong>${pool.length ? "あと" + (NEED - pool.length) + "人で合成できる" : "控え選手が3人必要"}</strong>
+         <p>育成で選手を増やすか、チームでスタメンから外そう。合成に使った3人は元に戻せない。</p></div>` :
         `<div class="fuFilters" role="group" aria-label="ポジションで絞り込む">${["","PG","SG","SF","PF","C"].map(v =>
           `<button type="button" data-position="${v}" aria-pressed="${filter===v}">${v||"全員"}</button>`).join("")}</div>
         <div class="fuList" id="fusionList" aria-label="控え選手一覧"></div>`}
@@ -69,23 +67,23 @@
       function update() {
         preview = null;
         let invalid = false;
-        if (selected.length === 2) {
+        if (selected.length === NEED) {
           try { preview = plan(team, keys(), options); } catch { invalid = true; }
         }
         get("#fusionPair").innerHTML = slots(false);
         get("#fusionTip").textContent = invalid ? "この組み合わせでは合成できません" :
-          preview ? "それぞれの得意な能力を1つずつ継承" :
-          selected.length ? "もう1人選ぼう。選んだカードをタップで解除" : "控え選手から2人を選ぼう。スタメンは対象外";
+          preview ? "3人の得意な能力を1つずつ継承。ポジションはランダム" :
+          selected.length ? "あと" + (NEED - selected.length) + "人選ぼう。選んだカードをタップで解除" : "控え選手から3人を選ぼう。スタメンは対象外";
         if (!list) return;
         const review = get("#fusionReview");
         review.disabled = !preview;
-        review.textContent = preview ? "合成内容を確認" : "選手を選択　" + selected.length + " / 2";
+        review.textContent = preview ? "合成内容を確認" : "選手を選択　" + selected.length + " / " + NEED;
         for (const el of list.querySelectorAll(".fusionPick")) {
           const n = keys().indexOf(el.dataset.id);
           el.setAttribute("aria-pressed", String(n !== -1));
           el.setAttribute("data-choice", String(n));
           el.querySelector(".fuCheck").textContent = n === -1 ? "＋" : "✓";
-          el.disabled = selected.length === 2 && n === -1;
+          el.disabled = selected.length === NEED && n === -1;
         }
       }
       get("#fusionPair").onclick = e => {
@@ -100,7 +98,7 @@
           if (!item || item.disabled) return;
           const i = keys().indexOf(item.dataset.id);
           if (i !== -1) selected.splice(i, 1);
-          else if (selected.length < 2) selected.push(pool.find(c => id(c) === item.dataset.id));
+          else if (selected.length < NEED) selected.push(pool.find(c => id(c) === item.dataset.id));
           SFX.tick(); update();
         };
         get(".fuFilters").onclick = e => {
@@ -117,16 +115,24 @@
       }
       update();
     }
+    // v1.6.36: the base, how the other two count, and the cap (no UBA player 70, one UBA player 80)
+    function grow() {
+      const r = reach(trio(team, keys()));
+      const cap = r.cap >= 99 ? "UBA の選手が2人以上で、上限なし。" :
+        r.pros ? "UBA の選手が1人なので OVR は" + CAP_ONE + "まで（超えるには2人要る）。" :
+        r.base >= CAP_NONE ? "UBA の選手がいないので、これ以上は上がらない。" : "UBA の選手がいないので OVR は" + CAP_NONE + "まで。";
+      return "もとは OVR がいちばん高い " + esc(r.order[0].name) + "（" + r.base + "）。ほかの2人が強いほど大きく伸びる。" + cap + "ポジションはランダム。";
+    }
     function reviewScreen() {
       let pending = false;
       const input = keys();
       screen("fuReview", `${header("合成の確認")}
        <div class="fuPair">${slots(true)}</div>
        <section class="fuNotes"><h3>新選手が引き継ぐ能力</h3>${inherit(preview)}
-        <p>残る6つの能力は2人のバランスで決まる。肩書きや受賞歴は引き継がない。</p></section>
-       <div class="fuWarning"><strong>選んだ2人は消えます</strong><span>新しい選手1人が控えに加わります。合成後は元に戻せません。</span></div>
+        <p>${grow()}肩書きと受賞歴は引き継がない。</p></section>
+       <div class="fuWarning"><strong>選んだ3人は消えます</strong><span>新しい選手1人が控えに加わります。合成後は元に戻せません。</span></div>
        <p role="alert" id="fusionError" hidden></p>
-       <div class="fuActions pair">${button("fusionCancel","選び直す")}${button("fusionCommit","2人を合成する","primary")}</div>`);
+       <div class="fuActions pair">${button("fusionCancel","選び直す")}${button("fusionCommit","3人を合成する","primary")}</div>`);
       const cancel = get("#fusionCancel"), submit = get("#fusionCommit"), backButton = get("#fusionBack");
       backButton.onclick = backToCollection;
       cancel.onclick = () => { if (!pending) { SFX.tick(); selectScreen(); } };

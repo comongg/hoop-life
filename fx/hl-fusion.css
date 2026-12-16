@@ -1,4 +1,4 @@
-/* A pair of iridescent tickets inside the game's dark arena. */
+/* Three iridescent tickets inside the game's dark arena. */
 /* The existing light sweep is wider than the viewport. Focus must scroll the inner list,
    never the overlay itself (especially in landscape). */
 #ov:has(.fus),#ov:has(.fusionTools){overflow:clip}
@@ -13,18 +13,19 @@
 #staleTeam>div{border:1px solid #6a7fab;background:#0c1626;border-radius:20px;padding:22px;max-width:370px}
 #staleTeam p{font-size:14px}
 #staleTeam button{border:0;background:#ffcb59;color:#231400;font-weight:900;border-radius:12px;min-height:48px;padding:0 15px}
-.fus{--blue:#8df3ff;--pink:#ffc0ff;--ink:#080e20;--line:#536183;--muted:#c4cedf;--pad:12px;gap:12px;isolation:isolate;position:relative;padding:2px 0}
+.fus{--blue:#8df3ff;--pink:#ffc0ff;--gold:#ffe08c;--ink:#080e20;--line:#536183;--muted:#c4cedf;--pad:12px;gap:12px;isolation:isolate;position:relative;padding:2px 0}
 .fus button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}
 .fus button:disabled{cursor:default}
 .fus .pink{--ac:var(--pink);--wash:#d63bdf;--glass:#51225a}
 .fus .ice{--ac:var(--blue);--wash:#008eba;--glass:#123e59}
+.fus .gold{--ac:var(--gold);--wash:#c98f12;--glass:#4d3a10}
 .fuHeader{display:grid;grid-template-columns:44px minmax(0,1fr) 54px;align-items:center;gap:8px}
 .fuHeader h2,.fuLead h2{color:#fff;margin:0;text-shadow:0 1px 6px #000;font-weight:900;font-size:24px;line-height:1.25;letter-spacing:.025em}
 .fuHeader small,.fuLead small{display:block;font:800 10px/1.5 system-ui;color:#9de7ff;letter-spacing:.19em;text-shadow:0 1px 5px #010313}
 .fuHeader>span{font:400 20px Anton,Impact,sans-serif;color:#f4ddff;letter-spacing:.04em;text-align:right}
 #fusionBack{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#161e32e6;border:1px solid #667394}
 #fusionBack svg{width:22px}
-.fuPair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);align-items:center;width:100%;max-width:398px;margin-inline:auto}
+.fuPair{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr);align-items:center;width:100%;max-width:398px;margin-inline:auto}
 .fuSlot{position:relative;display:flex;flex-direction:column;justify-content:end;align-items:center;overflow:hidden;height:clamp(130px,24.5dvh,200px);border-radius:15px;border:1px solid var(--ac);background:linear-gradient(144deg,var(--glass),var(--ink));box-shadow:0 3px 13px #040712bd;color:white;padding:9px 6px;isolation:isolate}
 .fuSlot::before{content:"";position:absolute;height:58%;left:0;right:0;bottom:0;z-index:-1;background:linear-gradient(transparent,#060c1e 58%,var(--glass));pointer-events:none}
 .fuSlot::after{content:"";position:absolute;left:0;top:0;width:18%;height:100%;background:linear-gradient(115deg,#ffffff26,transparent 62%);transform:skewX(-19deg);pointer-events:none}
@@ -39,7 +40,7 @@
 .fuSlot.empty{justify-content:center;color:var(--ac);font-size:13px;font-weight:800;gap:8px;background:linear-gradient(130deg,var(--glass),#0e182e);border:1px dashed var(--ac)}
 .fuSlot.empty>strong{font-size:26px;font-weight:400;border-radius:50%;border:1px solid var(--ac);display:grid;place-items:center;width:42px;height:42px;line-height:1}
 .fuCross{display:grid;place-items:center;color:#ffe08c;filter:drop-shadow(0 1px 5px #ffd44766)}
-.fuCross svg{width:26px;height:26px}
+.fuCross svg{width:16px;height:16px}
 .fuTip,.fuThanks{font-size:12px;font-weight:700;text-align:center;color:#f0f5ff;margin:0;text-shadow:0 1px 5px #000}
 .fuSelect .fuTip{min-height:19px}
 .fuFilters{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
@@ -52,6 +53,7 @@
 .fusionPick{display:grid;align-items:center;grid-template-columns:46px 37px minmax(0,1fr) 32px;gap:10px;width:100%;border-radius:13px;min-height:62px;padding:6px 10px 6px 7px;border:1px solid #4b5877;text-align:left;background:#0a1224f2;flex-shrink:0}
 .fusionPick[data-choice="0"]{--ac:var(--blue);--glass:#0b354d}
 .fusionPick[data-choice="1"]{--ac:var(--pink);--glass:#391934}
+.fusionPick[data-choice="2"]{--ac:var(--gold);--glass:#3a2c0b}
 .fusionPick[aria-pressed=true]{background:linear-gradient(110deg,var(--glass),#0b1226);border-color:var(--ac)}
 .fusionPick:disabled{opacity:.6}
 .fuFace{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:8px}
@@ -84,8 +86,9 @@
 .fuCombine{position:relative;isolation:isolate;width:100%}
 .fuBirth h2{margin:20px 0 0;text-align:center;font:italic 900 34px/1.1 system-ui;letter-spacing:.1em;color:white;text-shadow:0 1px 4px #04040d,0 0 14px #86ebff}
 .fuField{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,#d4f6ffcc,#778af766 44%,#814abb22 70%,transparent);animation:fuBurst 1.35s both}
-.fuBirth .fuSlot{animation:fuJoin 1.32s cubic-bezier(.45,.05,.32,1) both;--dx:calc(50% + 15px);--angle:-9deg}
-.fuBirth .fuSlot.pink{--dx:calc(-50% - 15px);--angle:9deg}
+.fuBirth .fuSlot{animation:fuJoin 1.32s cubic-bezier(.45,.05,.32,1) both;--dx:calc(100% + 20px);--angle:-9deg}
+.fuBirth .fuSlot.pink{--dx:0px;--angle:0deg}
+.fuBirth .fuSlot.gold{--dx:calc(-100% - 20px);--angle:9deg}
 .fuBirth .fuCross{opacity:0}
 @keyframes fuJoin{0%{transform:scale(.85) rotate(var(--angle))}40%{transform:scale(1.02) rotate(var(--angle))}72%{transform:translateX(var(--dx)) scale(.93);opacity:1}100%{transform:translateX(var(--dx)) scale(.46) rotateY(80deg);opacity:0}}
 @keyframes fuBurst{0%{opacity:.35;transform:scale(.55)}60%{opacity:.6;transform:scale(1)}100%{opacity:1;transform:scale(2.35)}}
@@ -124,6 +127,7 @@
  .fuReview .fuNotes{grid-area:1 / 2 / 3 / 3}.fuReview .fuWarning{grid-area:3 / 2 / 4 / 3}
  .fuReview .fuActions{grid-area:4 / 2}.fuReview #fusionError{grid-area:4 / 1}.fuReview .fuNotes h3{font-size:14px}
  .fuReview .fuWarning,.fuReview .fuNotes p{font-size:11px}.fuReview .fuWarning strong{font-size:13px}
+ .fuReview .fuNotes{gap:3px;padding:8px 10px}.fuReview .fuTrait{padding-top:2px}.fuReview .fuTrait strong{font-size:16px}.fuReview .fuTrait>span{font-size:12px}.fuReview .fuWarning{padding:7px 10px}
  .fuResult{justify-content:center}.fuResult .fuWinner{width:min(32vw,50dvh);grid-area:1 / 1 / 4 / 2;justify-self:center}
  #fusionResult{display:grid;grid-template-columns:38% 1fr;justify-content:center}.fuResult .fuActions{margin:0}
  .fuStats b{font-size:18px}.fuStats span{font-size:10px}

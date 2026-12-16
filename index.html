@@ -1264,7 +1264,7 @@ body.calm .tile.hit::after{display:none}
 .itm.t svg{display:block;width:100%;height:100%;overflow:visible}
 .mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
-<link rel="stylesheet" href="fx/hl-fusion.css?v=2">
+<link rel="stylesheet" href="fx/hl-fusion.css?v=3">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=1">
 </head>
@@ -1308,10 +1308,10 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/reach-five.js?v=1"></script>
 <script src="fx/corner-cues.js?v=1"></script>
 <script src="fx/dunk-cues.js?v=1"></script>
-<script src="fx/hl-fusion.js?v=2"></script>
+<script src="fx/hl-fusion.js?v=3"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=1"></script>
-<script src="fx/hl-fusion-ui.js?v=2"></script>
+<script src="fx/hl-fusion-ui.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1576,7 +1576,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.35";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.36";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
