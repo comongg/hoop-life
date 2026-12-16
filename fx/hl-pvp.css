@@ -1,0 +1,12 @@
+/* HOOP LIFE ▸ 対人戦 (v1.6.32) */
+.pvbtn{border-color:rgba(120,200,255,.55);background:linear-gradient(160deg,rgba(10,46,78,.96),rgba(4,16,30,.96))}
+.pvbtn b{color:#9fdcff}.pvbtn small{color:#b8cfe0}.pvbtn em{color:#6cc8ff}
+.pvp .pvme{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:11px 14px;border-radius:14px;background:linear-gradient(160deg,rgba(10,46,78,.9),rgba(4,16,30,.9));border:1px solid rgba(120,200,255,.35)}
+.pvp .pvme>div{min-width:0}
+.pvp .pvme small{display:block;font:700 11px/1.4 "Noto Sans JP",sans-serif;color:#9fc4dc}
+.pvp .pvme b{display:block;font:900 17px/1.35 "Noto Sans JP",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvp .pvme span{display:block;font:700 12px/1.4 "Noto Sans JP",sans-serif;color:#cfe3f1}
+.pvp .pvme button{flex:none;min-width:96px;padding:10px 14px;border-radius:12px;font:900 14px/1.2 "Noto Sans JP",sans-serif}
+.pvp .pvw{margin:14px 0}
+.pvp .pvf{margin-top:10px}
+.pvp .pvf button{font-size:13px}

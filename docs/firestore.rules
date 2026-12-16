@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // HOOP LIFE 対人戦: one team per anonymous sign-in. Everyone signed in can read the teams;
+    // only the owner can write or delete their own, and only in the shape the game sends.
+    function okP(p) {
+      return p is map && p.keys().hasOnly(['name', 'ovr', 'face', 'title', 'e'])
+        && p.name is string && p.name.size() <= 30
+        && p.ovr is int && p.ovr >= 1 && p.ovr <= 99
+        && p.face is int && p.face >= 1 && p.face <= 9999
+        && p.title is string && p.title.size() <= 20
+        && p.e is int && p.e >= 0 && p.e <= 5;
+    }
+    function okTeam(d) {
+      return d.keys().hasOnly(['v', 'name', 'sc', 'P', 'rec', 'at'])
+        && d.name is string && d.name.size() <= 24
+        && d.P is map && d.P.keys().hasOnly(['PG', 'SG', 'SF', 'PF', 'C']) && d.P.keys().hasAll(['PG', 'SG', 'SF', 'PF', 'C'])
+        && okP(d.P.PG) && okP(d.P.SG) && okP(d.P.SF) && okP(d.P.PF) && okP(d.P.C)
+        && d.sc == d.P.PG.ovr + d.P.PG.e + d.P.SG.ovr + d.P.SG.e + d.P.SF.ovr + d.P.SF.e + d.P.PF.ovr + d.P.PF.e + d.P.C.ovr + d.P.C.e
+        && d.rec is map && d.rec.w is int && d.rec.l is int
+        && d.at is int;
+    }
+    match /teams/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && okTeam(request.resource.data);
+    }
+  }
+}
