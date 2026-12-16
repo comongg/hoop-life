@@ -640,6 +640,20 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .flash.rain{background:linear-gradient(120deg,#ff3b3b,#ffb000,#ffe600,#30d158,#2fa8ff,#7a5cff,#ff3bd2)}
 @keyframes fl{0%{opacity:.95}100%{opacity:0}}
 #stp{position:fixed;inset:0;z-index:39;pointer-events:none}
+/* v1.6.39 爆速モード: the list of what happened (under the overlays, .ov is 20, so it never covers a choice or the card), and the word of a gold or rainbow year */
+#tbf{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 180px);transform:translateX(-50%);z-index:19;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;width:min(92vw,440px)}
+.tbl{padding:4px 12px;border-radius:999px;background:rgba(6,10,20,.86);border:1px solid rgba(255,255,255,.18);color:#fff;font:800 12.5px/1.3 "Noto Sans JP",sans-serif;text-align:center;max-width:100%;animation:tbl 2.6s ease both}
+.tbl.hot{border-color:#ffc928;color:#ffe9a6;box-shadow:0 0 14px rgba(255,201,40,.45)}
+.tbl.rb{border-color:#fff;background:linear-gradient(90deg,rgba(255,59,59,.55),rgba(255,230,0,.5),rgba(47,168,255,.55),rgba(255,59,210,.55));box-shadow:0 0 18px rgba(255,255,255,.5)}
+@keyframes tbl{0%{opacity:0;transform:translateY(-8px) scale(.9)}8%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+#tbx{position:fixed;inset:0;z-index:40;pointer-events:none}
+.tbp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;animation:tbp 1.1s cubic-bezier(.2,1.4,.4,1) both;white-space:nowrap}
+.tbp b{display:block;font:900 clamp(64px,22vw,128px)/1 "Noto Sans JP",sans-serif;letter-spacing:.04em;-webkit-text-stroke:3px rgba(0,0,0,.55);paint-order:stroke}
+.tbp i{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font:800 clamp(13px,3.8vw,18px)/1.35 "Noto Sans JP",sans-serif;font-style:normal}
+.tbp.gold b{color:#ffd84a;text-shadow:0 0 18px rgba(255,201,40,.9),0 4px 0 #8a5a00}
+.tbp.red b{color:#ff4b4b;text-shadow:0 0 18px rgba(255,60,60,.9),0 4px 0 #6a0000}
+.tbp.rb b{background:linear-gradient(90deg,#ff3b3b,#ffb000,#ffe600,#30d158,#2fa8ff,#7a5cff,#ff3bd2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,255,255,.8))}
+@keyframes tbp{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}36%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(1.04)}}
 .stamp{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);padding:14px 48px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.78) 18%,rgba(0,0,0,.78) 82%,transparent);font:900 clamp(34px,11vw,60px)/1.05 "Noto Sans JP",sans-serif;color:#fff;text-shadow:var(--ol2),0 5px 0 #111;white-space:nowrap;text-align:center;animation:st 1.1s ease-out forwards}
 .stamp i{display:block;font-style:normal;font-size:17px;font-weight:700;text-shadow:0 2px 4px #000;margin-top:10px}
 .stamp.dim{color:#bbb;font-size:32px}
@@ -1295,7 +1309,7 @@ body.calm .tile.hit::after{display:none}
 <button id="push" class="push" type="button">PUSH</button>
 <div id="cut" class="cut"><div class="bg"></div><div class="rays"></div><canvas id="sl"></canvas><img id="cpl" class="cpl" alt="" hidden><div class="band" id="band"><div id="ct"></div><div id="cs"></div></div></div>
 <div id="quitp" role="dialog" aria-modal="true" aria-labelledby="quitH"><div class="box"><h2 id="quitH">ホームに戻る？</h2><p>この人生はここで終わり、選手もカードも残らない。チケットを使って始めた人生なら、チケットは持ち物に戻る。</p><div class="qbt"><button type="button" id="quitN">続ける</button><button type="button" class="y" id="quitY">ホームに戻る</button></div></div></div>
-<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari では、保存データが別々です。引き継ぐときは、元の画面でコードをコピーし、新しい画面で貼り付けてください。</small><button type="button" class="xb" id="xfOut">引き継ぎコードをコピー</button><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを貼り付け"></textarea><button type="button" class="xb" id="xfIn">貼り付けたコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><p>コーナー3Pとリバウンドのリーチの選手の動きは、次の映像の動きを参考に作りました。映像から体の動きのタイミングと一部の関節の位置を測り、時間、姿勢、距離、画角を変えて、別に作った3Dの選手に当てています。選手、顔、ユニフォーム、コートは創作で、映像そのものはゲームに入っていません。</p><ul><li>F. Erčulj, E. Štrumbelj (2015) “Basketball Shot Types and Shot Success in Different Levels of Competitive Basketball”, PLOS ONE, <a href="https://doi.org/10.1371/journal.pone.0128885" target="_blank" rel="noopener">S1・S4 Video</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）：コーナー3P、リバウンド</li>
+<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>爆速モード</span><button type="button" class="tg" data-k="turbo" aria-pressed="false">オフ</button><small>人生を止めずに最後まで進めます。演出は出さず、1年ごとのルーレットの結果を続けて出します。クラブの誘いなどの選択と、最後のカードでは止まります。進めている間に下のボタンを押すと、その年で止まります。</small></div><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。当たりの見せ場そのものは省きません。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari では、保存データが別々です。引き継ぐときは、元の画面でコードをコピーし、新しい画面で貼り付けてください。</small><button type="button" class="xb" id="xfOut">引き継ぎコードをコピー</button><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを貼り付け"></textarea><button type="button" class="xb" id="xfIn">貼り付けたコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><p>コーナー3Pとリバウンドのリーチの選手の動きは、次の映像の動きを参考に作りました。映像から体の動きのタイミングと一部の関節の位置を測り、時間、姿勢、距離、画角を変えて、別に作った3Dの選手に当てています。選手、顔、ユニフォーム、コートは創作で、映像そのものはゲームに入っていません。</p><ul><li>F. Erčulj, E. Štrumbelj (2015) “Basketball Shot Types and Shot Success in Different Levels of Competitive Basketball”, PLOS ONE, <a href="https://doi.org/10.1371/journal.pone.0128885" target="_blank" rel="noopener">S1・S4 Video</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）：コーナー3P、リバウンド</li>
 <li>目で見て参考にした映像：Coentor, <a href="https://commons.wikimedia.org/wiki/File:VCB_FCB%285%29.webm" target="_blank" rel="noopener">VCB FCB(5).webm</a> (2014)（<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）：リバウンド</li><li>描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r149（MIT License）</li></ul><p>映像の撮影者、出演者、団体がこのゲームを推薦しているわけではありません。</p></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="gase">ハズレ</button><button type="button" data-v="4">赤</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button><button type="button" data-v="freeze">フリーズ</button><button type="button" data-v="bloom">全回転</button></div><small>次に「回す」を押した1年だけ、結果を固定します。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="gold">リーチ当たり</button><button type="button" data-d="sp">決勝リーチ</button><button type="button" data-d="gase">ガセリーチ</button><button type="button" data-d="revive">黒画面復活</button><button type="button" data-d="tip">リーチ復活</button><button type="button" data-d="ft">コート動画リーチ</button><button type="button" data-d="coach">セリフ予告</button><button type="button" data-d="panel">視察団</button><button type="button" data-d="chain">連続カット</button><button type="button" data-d="rtell">ライバル予告</button><button type="button" data-d="step">STEP</button><button type="button" data-d="gim">役物・群・STEP5</button><button type="button" data-d="rain">虹</button><button type="button" data-d="freeze">フリーズ</button><button type="button" data-d="bloom">全回転</button><button type="button" data-d="zone">ゾーン</button><button type="button" data-d="rush3">RUSH・Three.js</button><button type="button" data-d="rush2">RUSH・2D</button><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><small id="admRs">2回押すと消えます。元に戻せません。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=1"></script>
@@ -1489,7 +1503,7 @@ const sl=$("#sl"),sx=sl.getContext("2d");let slOn=false;
 function slStart(){if(slOn)return;slOn=true;const d=Math.min(1.5,DPR);sl.width=innerWidth*d;sl.height=innerHeight*d;const loop=()=>{const W=sl.width,H=sl.height;sx.clearRect(0,0,W,H);if(!slOn)return;const mx=W/2,my=H/2,R=Math.hypot(W,H)/2;sx.fillStyle="rgba(255,255,255,.8)";for(let i=0;i<55;i++){const a=Math.random()*Math.PI*2,w=.003+Math.random()*.012,r0=R*(.38+Math.random()*.3);sx.beginPath();sx.moveTo(mx+Math.cos(a)*r0,my+Math.sin(a)*r0);sx.lineTo(mx+Math.cos(a-w)*R,my+Math.sin(a-w)*R);sx.lineTo(mx+Math.cos(a+w)*R,my+Math.sin(a+w)*R);sx.fill()}requestAnimationFrame(loop)};loop()}
 function cutHide(){$("#cut").className="cut";slOn=false}
 async function cut(kind,text,sub,ms){
-  const sk=skipping;
+  if(TB)return;const sk=skipping;
   if(skipping){if(/^(gold|rain|red|zone|chance)/.test(kind))hold();else return}
   if(fxOn()&&text[0]==="@"){const f=fxCut(kind,text.slice(1),sub);if(f){f[1].atKey=sk;cutHide();await fx(f[0],f[1]);return}}
   const lg=text[0]==="@",ct=$("#ct");
@@ -1505,14 +1519,18 @@ async function cut(kind,text,sub,ms){
 }
 
 /* timing, skip, PUSH */
-const wait=ms=>new Promise(r=>{if(skipping)return r();const k=()=>{clearTimeout(t);r()};const t=setTimeout(()=>{pend=pend.filter(f=>f!==k);r()},ms);pend.push(k)});
+/* v1.6.39 爆速モード (owner: a setting anyone can turn on; no effects, the choices still show, no auto-tapping, the results of each year
+   just come out one after another with punchy effects). TB is true only while such a life runs: every effect below returns at once, and
+   turboYear shows the year. The draw (planYear) and everything a life writes (tournaments, awards, rival, cards) run as before */
+let TB=false,TBstop=false;
+const wait=ms=>new Promise(r=>{if(skipping||TB)return r();const k=()=>{clearTimeout(t);r()};const t=setTimeout(()=>{pend=pend.filter(f=>f!==k);r()},ms);pend.push(k)});
 let skipLock=0;
 function hold(){skipping=false;skipLock=performance.now()+700}
 /* a tap skips only the effect that is playing; the next one plays in full */
 function unskip(){skipping=false}
 function skipNow(){if(!busy||tapRes)return;if(window.FX&&FX.cur){FX.skip();return}if(performance.now()<skipLock)return;skipping=true;const p=pend;pend=[];p.forEach(f=>f());$("#stp").innerHTML="";cutHide();$("#coach").className="";$("#bk").className=""}
-const waitTap=()=>new Promise(r=>{tapRes=()=>{tapRes=null;skipping=false;r();setBtn()};setBtn()});
-function pushWait(c){hold();const b=$("#push");b.className="push show c"+(c==null?3:c);SFX.hint();return new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);b.className="push";b.onclick=null;r()};const t=setTimeout(fin,5000);pend.push(fin);b.onclick=e=>{e.stopPropagation();ac();SFX.kick();buzz(70);const r=b.getBoundingClientRect();if(!fxFire("push",{lv:c==null?3:c,x:r.left+r.width/2,y:r.top+r.height/2}))flash("white",250);fin()}})}
+const waitTap=force=>new Promise(r=>{if(TB&&!force)return r();tapRes=()=>{tapRes=null;skipping=false;r();setBtn()};setBtn()});
+function pushWait(c){if(TB)return Promise.resolve();hold();const b=$("#push");b.className="push show c"+(c==null?3:c);SFX.hint();return new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);b.className="push";b.onclick=null;r()};const t=setTimeout(fin,5000);pend.push(fin);b.onclick=e=>{e.stopPropagation();ac();SFX.kick();buzz(70);const r=b.getBoundingClientRect();if(!fxFire("push",{lv:c==null?3:c,x:r.left+r.width/2,y:r.top+r.height/2}))flash("white",250);fin()}})}
 const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 /* WebGL effect engine (fx/*.js, GSAP + PixiJS). It loads in the background. Until it is ready, or without WebGL, the CSS effects are used. */
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
@@ -1522,8 +1540,8 @@ function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/aj
 async function fxBoot(){try{window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);encoreMore();FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
-async function fx(name,p){fxAudio();fxApply();await FX.play(name,p||{})}
-function fxFire(name,p){if(!fxOn())return false;fxAudio();fxApply();FX.fire(name,p||{});return true}
+async function fx(name,p){if(TB)return;fxAudio();fxApply();await FX.play(name,p||{})}
+function fxFire(name,p){if(TB||!fxOn())return false;fxAudio();fxApply();FX.fire(name,p||{});return true}
 /* the play picture of a gold cut-in (the old scene shows p.cut) when its text names one skill (owner's choice, 2026-12-12): 3P = シュート, board layup = 決定力, dunk = 身体能力 */
 const SKILL_PLAY={シュート:"pl_shot",決定力:"pl_layup",身体能力:"pl_dunk",ドリブル:"pl_drib"};
 function skillPlay(sub){const m=/金\s+(\S+)\s+\+\d/.exec(sub||"");return m&&SKILL_PLAY[m[1]]||null}
@@ -1561,8 +1579,44 @@ function extraStamp(t,c,ms,sub) {
   $('#stp').appendChild(canvas);
   return wait(ms).finally(()=>{cancelAnimationFrame(frame);canvas.remove()});
 }
-async function stamp(t,c,ms,sub){if(skipping)return;const extra=extraStamp(t,c,ms,sub);if(extra)return extra;const e=document.createElement("div");e.className="stamp "+(c||"");if(t[0]==="@"){e.classList.add("logo");e.innerHTML=LG(t.slice(1))}else{e.textContent=t;const L=[...t].length;if(L>6)e.style.fontSize=`min(${(86/L).toFixed(1)}vw,60px)`}if(sub){const i=document.createElement("i");i.textContent=sub;e.appendChild(i)}$("#stp").appendChild(e);await wait(ms);e.remove()}
+async function stamp(t,c,ms,sub){if(skipping||TB)return;const extra=extraStamp(t,c,ms,sub);if(extra)return extra;const e=document.createElement("div");e.className="stamp "+(c||"");if(t[0]==="@"){e.classList.add("logo");e.innerHTML=LG(t.slice(1))}else{e.textContent=t;const L=[...t].length;if(L>6)e.style.fontSize=`min(${(86/L).toFixed(1)}vw,60px)`}if(sub){const i=document.createElement("i");i.textContent=sub;e.appendChild(i)}$("#stp").appendChild(e);await wait(ms);e.remove()}
 function cleanup(){cutHide();clearInterval(clockT);clearInterval(allT);$("#reach").className="";$("#push").className="push";$("#stepb").className="";$("#coach").className="";$("#bk").className="";$("#gim").setAttribute("class","");$("#sh").className="sh";document.querySelectorAll(".swb").forEach(e=>e.remove());$("#board").classList.remove("sus");document.querySelectorAll(".tile").forEach(t=>{t.classList.remove("wait","w1","w2","w3","w4","w5");if(t.querySelector(".strip"))t.querySelector(".reel").innerHTML='<span class="num">--</span>'});$("#ov").classList.remove("lo")}
+/* 爆速モード: one tap (はじめる or 回す) plays the life to its end. A year shows its eight results in a quick cascade with bursts; a gold or
+   rainbow year adds a flash, a shake and a word over the board. What happened between the years (tournaments, the path, awards) goes to a
+   short list at the top. Choices (the club or school offer, a stronger starter) and the final card still wait for the player */
+const tsleep=ms=>new Promise(r=>setTimeout(r,ms));
+let tbSeen=null;
+function tbLog(t,c){let box=$("#tbf");if(!box){box=document.createElement("div");box.id="tbf";box.setAttribute("aria-live","polite");document.body.appendChild(box)}
+  /* under the player's card, over the caption line, so the name and the eight results stay in sight */
+  const sc=$("#scene");if(sc)box.style.top=Math.round(sc.getBoundingClientRect().bottom+4)+"px";
+  const e=document.createElement("div");e.className="tbl"+(c?" "+c:"");e.textContent=t;box.appendChild(e);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>e.remove(),2600)}
+function tbPop(t,sub,c){let box=$("#tbx");if(!box){box=document.createElement("div");box.id="tbx";document.body.appendChild(box)}
+  box.innerHTML="";const e=document.createElement("div");e.className="tbp "+c;e.innerHTML=`<b>${esc(t)}</b>${sub?`<i>${esc(sub).replace(/\n/g,"<br>")}</i>`:""}`;const w=[...t].reduce((a,ch)=>a+(/[\x00-\x7f]/.test(ch)?.62:1),0);if(w>2){const b=e.querySelector("b");b.style.fontSize=`min(${(78/w).toFixed(1)}vw,${Math.round(330/w)}px)`;b.style.letterSpacing="0"}box.appendChild(e);setTimeout(()=>e.remove(),1100)}
+/* what the life wrote since the last look: new path lines, tournament results with their awards, the rival games, 限界突破 */
+function tbFlush(){if(!S)return;const z=tbSeen||{p:0,t:0,q:0,lb:0};
+  (S.path||[]).slice(z.p).forEach(x=>tbLog(x));
+  (S.tour||[]).slice(z.t).forEach(x=>{tbLog(x.r,x.tier>=5?"hot":"");if(x.a&&x.a.length)tbLog("受賞 "+x.a.join("・"),"hot")});
+  const q=(S.rival&&S.rival.q)||"";q.slice(z.q).split("").forEach(r=>tbLog("ライバル "+S.rival.name+" に"+(r==="W"?"勝った":"負けた"),r==="W"?"hot":""));
+  if(S.lb&&!z.lb)tbLog("限界突破 8つの能力がすべて99","rb");
+  tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:q.length,lb:S.lb?1:0}}
+async function turboYear(p){
+  tbFlush();yearOn=true;S.rush=p.rush;S.gain=0;$("#sG").classList.remove("on");render();
+  if(p.rs==="start")tbPop("RUSH突入","継続率60%","red");else if(p.rs==="done")tbLog("RUSH 4年完走","hot");
+  if(p.bloom)tbPop("全回転","8つの能力がすべて大きく伸びる","rb");else if(p.freeze)tbPop("フリーズ","","rb");
+  spinStart();await tsleep(110);
+  for(let i=0;i<8;i++){stopTile(i,p.res[i]);await tsleep(26)}
+  const best=Math.max(...p.res.map(x=>x.r)),bi=p.res.findIndex(x=>x.r===best);
+  if(best>=5){const rb=best===6,[px,py]=at($("#t"+bi));buzz(rb?[60,30,60,30,120]:[50,30,50]);
+    flash(rb?"rain":"gold",rb?420:300);shake(rb);rb?SFX.rainbow():SFX.gold();burst(px,py,rb?90:55,rb?RAINBOW:GOLD,rb?10:8);
+    burst(innerWidth/2,innerHeight*.38,rb?70:36,rb?RAINBOW:GOLD,rb?9:7);if(rb)waves(3,110);
+    if(!p.bloom)tbPop(rb?"虹":"金",winLines(bi,p.res,"\n"),rb?"rb":"gold");await tsleep(rb?620:400)}
+  else if(best===4){SFX.hit();await tsleep(120)}
+  await tsleep(p.bloom||p.freeze?520:260);
+  return finishYear(p,false)}
+function turboLife(first){return run(async()=>{TB=true;TBstop=false;tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:((S.rival&&S.rival.q)||"").length,lb:S.lb?1:0};setBtn();
+    if(first)tbLog(first,"rb");
+    try{while(S&&!TBstop){const ph=S.phase;if(ph==="youth")await yearTurn();else if(ph==="college")await collegeTurn();else if(ph==="nba")await nbaTurn();else break}tbFlush()}
+    finally{TB=false;TBstop=false}}).then(()=>{if(S&&S.phase==="done"&&!busy)showPick()})}
 async function run(fn){if(busy)return;busy=true;skipping=false;setBtn();try{await fn()}catch(e){console.error(e)}finally{busy=false;skipping=false;cleanup();setBtn();render()}}
 
 /* life model (demo only) */
@@ -1576,7 +1630,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.38";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.39";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -1694,7 +1748,7 @@ function render(){homeVis();document.body.classList.toggle("rushm",!!(S&&S.rush>
   $("#capT").innerHTML=S.rush>0?`成長期RUSH ${S.rush}年目 <b>継続率60%</b>`:busy?(S.grade?esc(label())+"の成長":"今年の成長"):S.phase==="youth"?"次は "+esc(nextLabel())+envTag():S.phase==="college"||S.phase==="nba"?"次は "+esc(nextLabel())+(S.phase==="nba"?`<small class="et">UBA・${NBAROLE(ovr())[0]}</small>`:""):"";
   setBtn()
 }
-function setBtn(){let t;if(tapRes)t="次へ";else if(busy)t="スキップ";else if(!S||S.phase==="done")t="もう\n一人";else t="回す";const g=$("#go");g.textContent=t;g.style.whiteSpace="pre-line";g.classList.toggle("busy",busy&&!tapRes);const w=$("#gow"),show=!busy&&!tapRes&&S&&(S.phase==="youth"||S.phase==="college"||S.phase==="nba")&&S.plan;w.className="gow"+(show?" h"+S.plan.hold:"")+(!busy?" ready":tapRes?"":" busy");document.querySelectorAll(".demo button").forEach(b=>{b.disabled=busy})}
+function setBtn(){let t;if(tapRes)t="次へ";else if(busy)t=TB?(TBstop?"止めます":"止める"):"スキップ";else if(!S||S.phase==="done")t="もう\n一人";else t="回す";const g=$("#go");g.textContent=t;g.style.whiteSpace="pre-line";g.classList.toggle("busy",busy&&!tapRes);const w=$("#gow"),show=!busy&&!tapRes&&S&&(S.phase==="youth"||S.phase==="college"||S.phase==="nba")&&S.plan;w.className="gow"+(show?" h"+S.plan.hold:"")+(!busy?" ready":tapRes?"":" busy");document.querySelectorAll(".demo button").forEach(b=>{b.disabled=busy})}
 function ovShow(h,bg,solid){const oi=$("#ovi");oi.innerHTML=h;oi.classList.remove("ovin");void oi.offsetWidth;oi.classList.add("ovin");const o=$("#ov");o.style.backgroundColor=solid||"";o.style.backgroundImage=bg?`linear-gradient(rgba(6,6,10,.45),rgba(6,6,10,.8)),url(img/${bg}.jpg)`:"";o.classList.add("show")}
 function ovHide(){$("#ov").classList.remove("show","lo");$("#ovi").innerHTML=""}
 
@@ -1756,7 +1810,7 @@ function encoreLayer(key,p,mode,ms,host,css){const api=window.Encore;if(!fxOn()|
   /* the words (mode 'text') start just before their impact, so they land with the game's own flash */
   const paint=()=>{if(!c.isConnected&&raf)return;const dt=(performance.now()-t0)/ms;api.draw(c,key,still?duration-.03:Math.min(duration,from+dt*(to-from)),Object.assign({},p,{still}),mode);if(!still&&dt<1)raf=requestAnimationFrame(paint)};
   paint();host.prepend(c);return c}
-function extraScene(api, key, params){
+function extraScene(api, key, params){if(TB)return null;
   if(!fxOn() || skipping || !api?.ready?.(key) || typeof api.attach!=='function')return null;
   FX.scenes.hoopExtra ||= { build(sc,p){return p.api.attach(sc,p.key,p.args)} };
   return fx('hoopExtra',{api,key,args:params});
@@ -1878,6 +1932,7 @@ async function allSpin(p){
    shows first when it comes back (before, it showed a fake lower value first) */
 function darkTile(i){const t=$("#t"+i);t.className="tile r0 dark";t.querySelector(".reel").innerHTML='<span class="num">‐</span>'}
 async function playYear(p,fast){
+  if(TB)return turboYear(p);
   yearOn=true;S.rush=p.rush;S.gain=0;$("#sG").classList.remove("on");
   if(p.rs==="start"){render();if(fxOn())buzz([40,30,80]);else{SFX.riser(.7);await wait(650);SFX.hit();buzz([40,30,80]);shake();flash("red",400)}await cut("zone","@gp_enter","継続率60%  金と虹が出やすくなる",1500)}
   else if(p.rs==="cont"){render();buzz([40,30,60]);if(fxOn())await cut("red","@gp_rush",S.rush+"年目  継続率60%",1100);else await stamp(S.rush+"年目 RUSH継続","hot",800)}
@@ -1959,7 +2014,7 @@ async function chapterDoor(t,sub,from){
   document.body.appendChild(e);SFX.dribble();
   const s1=setTimeout(()=>{if(!skipping)SFX.whoosh()},420*T),s2=setTimeout(()=>{if(!skipping){SFX.stamp();if(c[0]>=4)SFX.crowd(1.8)}},1000*T);
   await wait(1900*T);clearTimeout(s1);clearTimeout(s2);e.classList.add("out");await wait(280);e.remove();return true}
-async function banner(t,sub){const from=render.bg;render();if(await chapterDoor(t,sub,from))return;SFX.dribble();await stamp(t,"",1100,sub)}
+async function banner(t,sub){const from=render.bg;render();if(TB)return;if(await chapterDoor(t,sub,from))return;SFX.dribble();await stamp(t,"",1100,sub)}
 
 /* events */
 async function rosterEvent(made,name){
@@ -2032,6 +2087,7 @@ const POSN={PG:"ポイントガード",SG:"シューティングガード",SF:"�
 function showNickAura(host,c){const n=c.nkx||(c.nk&&NICKBY[c.nk]);if(!n||!host||!window.HoopCardFX?.map[n[0]])return;host.querySelector(".lr")?.classList.remove("on");
   return HoopCardFX.attach(host,c,{level:n[3],reduce:FXO.calm||FXO.flash||RM||!fxOn(),short:FXO.short})}
 async function cardEvent(c){
+  if(TB)tbFlush();
   const [cap,tc]=TITLES[c.title]||["","t7"],tier=+tc.slice(1);
   ovShow(`<div>${cardBody(c)}<div class="pres">${c.demo?"演出デモ用のカードです":"人生終了。PUSHでカードをめくる"}</div></div>`,"bg_card");fitSoon($("#ov"));
   if(fxOn()&&!skipping&&FX.scenes.reveal){const lv=[4,3,2,1][tier]??0;await fx("reveal",{hint:c.hint??revealHint(lv),pos:c.pos,posName:POSN[c.pos]||c.pos,posDesc:(POS[c.pos]||{}).d||"",st:AB.map(([k,n])=>[n,c.st[k]]),ovr:c.ovr})}
@@ -2062,7 +2118,7 @@ async function cardEvent(c){
      have given a higher title by the card's own rule (nearTitle), and otherwise says タップで次へ */
   {const pr=$("#ovi .pres");if(pr&&!c.demo&&S){const n=nearTitle(c,!!S.pick,!!S.cy);await wait(300);
     if(n){pr.innerHTML=`惜しい！ あと OVR <b>${n[0]}</b> で ${esc(n[1])}`;pr.classList.add("near")}else pr.textContent="タップで次へ"}}
-  await waitTap();ovHide()
+  await waitTap(true);ovHide()
 }
 /* the title the card would have had with 1 to 3 more OVR, by makeCard's rule: drafted, the higher of the career title and ovrTitle; college
    only, SEMI-PRO at 55 and PRO PLAYER at 60; high school only, none. The 肩書き bonus (c.nb) is added after the title, so it is taken off */
@@ -2382,7 +2438,7 @@ async function quitCheck(stg){const q=QUIT[stg];if(!(S.forceQuit===stg||(ovr()<=
   {const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd)}S.phase="done";return true}
 const NBAROLE=o=>o>=80?["エース",24]:o>=76?["スタメン",15]:o>=68?["ローテーション",9]:["ベンチ",4];
 const POSR={PG:[.3,.55],SG:[.35,.3],SF:[.5,.25],PF:[.7,.15],C:[.8,.12]};
-async function bigTitle(text,sub,v,bg,logo){if(skipping)hold();if(fxOn()){await fx("title",{v,text,sub,bg,logo});return}flash(v==="rb"?"white":"gold",500);v==="rb"?SFX.rainbow():SFX.gold();shake(true);waves(v==="rb"?4:2,140,v==="rb"?undefined:GOLD);await cut(v==="rb"?"rain":"gold",text,sub,1900)}
+async function bigTitle(text,sub,v,bg,logo){if(TB)return;if(skipping)hold();if(fxOn()){await fx("title",{v,text,sub,bg,logo});return}flash(v==="rb"?"white":"gold",500);v==="rb"?SFX.rainbow():SFX.gold();shake(true);waves(v==="rb"?4:2,140,v==="rb"?undefined:GOLD);await cut(v==="rb"?"rain":"gold",text,sub,1900)}
 /* the result is decided first, then the ladder lights up row by row. It changes no stat. */
 /* rival: a player from the same year who keeps turning up. The VS screen comes in three looks;
    the flashier the look, the more likely the game is won. */
@@ -2462,7 +2518,7 @@ const SCOUT={
   ms:{h:"高校進学",thr:.10,tit:"名門校から\n誘いが来た",q:"「うちで鍛えれば、\n大学もプロも見えてくる」",img:"k3",A:"名門プレップスクール",Ai:"k1",B:"地元の高校",Bi:"k4"}};
 /* only a player in the top part of the year gets an offer; otherwise the local team, with no screen */
 async function scoutEvent(stg,o){
-  o=o||{};const D=SCOUT[stg],p=rankOf()/GRADE_N;
+  if(TB)tbFlush();o=o||{};const D=SCOUT[stg],p=rankOf()/GRADE_N;
   if(!o.force&&p>D.thr){if(!o.demo){S.env="local";S[stg==="es"?"em":"eh"]="local"}return}
   const pct=p<.01?"上位1%以内":"上位"+Math.max(1,Math.round(p*100))+"%",eS=p<=.05,lS=p<=.35;
   const pip=(a,n)=>`<span class="pips">${a.map(c=>`<i class="${c}"></i>`).join("")}${"<i></i>".repeat(n-a.length)}</span>`;
@@ -2740,6 +2796,7 @@ ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands 
     /* the ticket leaves the bag before the life starts; it comes back only if the life is left unfinished (showPick) */
     /* v1.6.38 (owner: players want to replay one name to build the strongest one): the name of this life is kept and filled in next time; 別の名前 still draws a new one */
     if(tk){TEAM.inv.t--;TEAM.tk=1}newLife(TEAM.sel,$("#nmIn").value.trim(),tk);TEAM.pn=S.name;saveTeam();ovHide();render();
+    if(FXO.turbo){turboLife(tk?"素質4以上 確定":"");return}
     if(tk)run(async()=>{SFX.rainbow();flash("rain",450);if(fxOn())await cut("blue","@innate","素質4以上 確定",1300);else await stamp("素質4以上 確定","hot",1200)})};
   tabWire();setBtn()}
 /* the badge of one starter: put one on (the old one goes back to the bag), or take it off */
@@ -3210,10 +3267,11 @@ async function teamAdd(c){if(c.demo)return;
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,pos:c.pos,ovr:c.ovr,title:c.title,face:c.face,h:c.h,st:c.st,path:c.path,tour:c.tour,talent:c.talent,type:c.type,rank:c.rank,awards:c.awards,note:c.note,lr:c.lr};if(c.nk){rec.nk=c.nk;rec.nks=c.nks.slice();rec.nb=c.nb}
   TEAM.coll.unshift(rec);TEAM.nkc=TEAM.nkc||{};(c.nks||[]).forEach(id=>{TEAM.nkc[id]=(TEAM.nkc[id]||0)+1});trimColl();TEAM.lives=(TEAM.lives||0)+1;TEAM.best=Math.max(TEAM.best||0,c.ovr);TEAM.bt=Math.min(9,(TEAM.bt||0)+3);TEAM.tk=0;
   const cur=TEAM.slots[c.pos];
-  if(!cur){TEAM.slots[c.pos]=rec;saveTeam();hold();flash("gold",500);SFX.gold();waves(2,110,GOLD);await stamp(c.pos+" スタメン入り","hot",1300);return}
+  if(!cur){TEAM.slots[c.pos]=rec;saveTeam();hold();if(TB)tbLog(c.pos+" スタメン入り","hot");flash("gold",500);SFX.gold();waves(2,110,GOLD);await stamp(c.pos+" スタメン入り","hot",1300);return}
   saveTeam();
   const mini=(x,cl)=>`<div class="mini ${cl}"><img src="img/ui/pos_${x.pos}.webp" alt="${x.pos}"><b>${x.ovr}</b><span>${esc(x.name)}</span><span>${x.title}</span></div>`;
   const up=c.ovr>cur.ovr;
+  if(TB&&!up){tbLog("コレクションに保存（今の"+c.pos+"は OVR "+cur.ovr+"）");return}
   ovShow(`<div class="reg"><div class="ph">${up?"スタメン交代?":"コレクションに保存"}</div><div class="ps">${up?`今の${c.pos}より強い選手が育った`:`今の${c.pos}は OVR ${cur.ovr}。今回の選手はコレクションに入った`}</div><div class="vs">${mini(cur,"")}<i>VS</i>${mini(rec,"new")}</div>${up?`<div class="regb"><button type="button" id="rgN">今のまま</button><button type="button" class="y" id="rgY">入れ替える</button></div>`:`<div class="regb" style="grid-template-columns:1fr"><button type="button" id="rgN">OK</button></div>`}</div>`,"bg_card");
   if(up)SFX.hint();
   await new Promise(r=>{$("#rgN").onclick=e=>{e.stopPropagation();ac();r()};if(up)$("#rgY").onclick=async e=>{e.stopPropagation();ac();passEq(cur,rec);TEAM.slots[c.pos]=rec;saveTeam();flash("gold",500);SFX.gold();waves(2,110,GOLD);r()}});
@@ -3254,7 +3312,7 @@ const DEMO={
 };
 
 /* input */
-$("#go").onclick=()=>{ac();if(tapRes){tapRes();return}if(busy){skipNow();return}if(!S||S.phase==="done"){showPick();return}if(S.phase==="college")run(collegeTurn);else if(S.phase==="nba")run(nbaTurn);else run(yearTurn)};
+$("#go").onclick=()=>{ac();if(tapRes){tapRes();return}if(busy&&TB){TBstop=true;setBtn();return}if(busy){skipNow();return}if(!S||S.phase==="done"){showPick();return}if(FXO.turbo){turboLife();return}if(S.phase==="college")run(collegeTurn);else if(S.phase==="nba")run(nbaTurn);else run(yearTurn)};
 $("#ov").onclick=e=>{if(e.target.closest("button,input,label"))return;if(tapRes)tapRes();else if(busy)skipNow()};
 $("#reach").onclick=()=>{if(busy&&!tapRes)skipNow()};
 $("#stage").onclick=e=>{if(e.target.closest("button"))return;if(busy&&!tapRes)skipNow()};
