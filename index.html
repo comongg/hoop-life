@@ -907,9 +907,10 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .tsel2 p{margin:0;font-size:12.5px;color:#c9ccd4;line-height:1.45}
 .hub .nmr{margin:0}
 .hub .go2{margin-top:0}
-.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:7px 4px calc(6px + env(safe-area-inset-bottom,0px));margin-top:auto;border-radius:16px;background:#080b16;border:1px solid rgba(160,180,220,.18);box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 4px calc(6px + env(safe-area-inset-bottom,0px));margin-top:auto;border-radius:16px;background:#080b16;border:1px solid rgba(160,180,220,.18);box-shadow:0 -8px 24px rgba(0,0,0,.5)}
 .tabs button{position:relative;display:grid;justify-items:center;gap:3px;padding:5px 0 4px;border:0;border-radius:10px;background:none;color:#8b97ad;font:700 11px/1.1 "Noto Sans JP",sans-serif;white-space:nowrap}
 .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:370px){.tabs button{font-size:10px;letter-spacing:-.03em}}
 .tabs .on{color:#ffd23a;background:linear-gradient(180deg,rgba(255,210,58,.14),rgba(255,210,58,0))}
 .tabs .on::before{content:"";position:absolute;top:-7px;left:28%;right:28%;height:3px;border-radius:2px;background:#ffd23a;box-shadow:0 0 10px #ffc928}
 .tabs em{position:absolute;top:1px;left:57%;min-width:16px;padding:1px 4px;border-radius:8px;background:#e8641c;color:#fff;font:700 10px/1.3 "Noto Sans JP",sans-serif;font-style:normal;text-align:center}
@@ -1278,7 +1279,7 @@ body.calm .tile.hit::after{display:none}
 .itm.t svg{display:block;width:100%;height:100%;overflow:visible}
 .mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
-<link rel="stylesheet" href="fx/hl-fusion.css?v=4">
+<link rel="stylesheet" href="fx/hl-fusion.css?v=5">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=1">
 </head>
@@ -1322,10 +1323,10 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
 <script src="fx/corner-cues.js?v=1"></script>
-<script src="fx/hl-fusion.js?v=4"></script>
+<script src="fx/hl-fusion.js?v=5"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=1"></script>
-<script src="fx/hl-fusion-ui.js?v=4"></script>
+<script src="fx/hl-fusion-ui.js?v=5"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1630,7 +1631,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.40";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.41";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2760,9 +2761,9 @@ async function demoBoss(i){const keep=TEAM.slots,kb=TEAM.boss;TEAM.boss=i;
 const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),p=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 /* final margin = 1.6 x (difference in average OVR) + noise with sd 10; the shown chance uses the same numbers */
 const MK=1.6,MSD=10,winP=(a,b)=>Phi((a-b)/5*MK/MSD);
-const TAB_IC={home:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3.2 3.4 3.2 9.6 0 13M18 5.5c-3.2 3.4-3.2 9.6 0 13"/>',bat:'<path d="M4 5l7 7-7 7M20 5l-7 7 7 7"/>',rank:'<path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/>',col:'<rect x="4" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h9.5A2.5 2.5 0 0 1 20 6v12"/>'};
-function tabBar(on){return `<nav class="tabs" aria-label="メニュー">${[["home","育成"],["bat","対戦"],["rank","ランキング"],["col","コレクション"]].map(([k,n])=>`<button type="button" data-t="${k}" id="tab_${k}"${k===on?' class="on" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_IC[k]}</svg>${n}${k==="col"&&TEAM.coll.length?`<em>${TEAM.coll.length}</em>`:k==="bat"&&TEAM.bt&&SLOTS.every(s=>TEAM.slots[s])?`<em>${TEAM.bt}</em>`:""}</button>`).join("")}</nav>`}
-function tabWire(){document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;ac();SFX.tick();({home:showPick,bat:battleScreen,rank:rankScreen,col:collScreen})[b.dataset.t]()})}
+const TAB_IC={home:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3.2 3.4 3.2 9.6 0 13M18 5.5c-3.2 3.4-3.2 9.6 0 13"/>',bat:'<path d="M4 5l7 7-7 7M20 5l-7 7 7 7"/>',rank:'<path d="M5 20v-6M12 20V5M19 20v-9M3 20h18"/>',col:'<rect x="4" y="7" width="12" height="14" rx="2"/><path d="M8 3.5h9.5A2.5 2.5 0 0 1 20 6v12"/>',fus:'<path d="M3 5h4l9 14h5m-3-3 3 3-3 3M3 19h4l9-14h5m-3-3 3 3-3 3"/>'};
+function tabBar(on){return `<nav class="tabs" aria-label="メニュー">${[["home","育成"],["bat","対戦"],["rank","ランキング"],["col","コレクション"],["fus","合成"]].map(([k,n])=>`<button type="button" data-t="${k}" id="tab_${k}"${k===on?' class="on" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_IC[k]}</svg>${n}${k==="col"&&TEAM.coll.length?`<em>${TEAM.coll.length}</em>`:k==="bat"&&TEAM.bt&&SLOTS.every(s=>TEAM.slots[s])?`<em>${TEAM.bt}</em>`:""}</button>`).join("")}</nav>`}
+function tabWire(){document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;ac();SFX.tick();({home:showPick,bat:battleScreen,rank:rankScreen,col:collScreen,fus:fusionScreen})[b.dataset.t]()})}
 const COURT_SVG=`<svg viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cwd" x1="0" x2="1"><stop offset="0" stop-color="#7a4520"/><stop offset=".5" stop-color="#c88a4a"/><stop offset="1" stop-color="#7a4520"/></linearGradient><pattern id="cpk" width="16" height="420" patternUnits="userSpaceOnUse"><path d="M0 0V420" stroke="rgba(50,24,8,.4)" stroke-width="1.2"/><path d="M8 0V120M8 150V300M8 330V420" stroke="rgba(50,24,8,.16)"/></pattern><linearGradient id="cpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e170e"/><stop offset="1" stop-color="#b9361b"/></linearGradient><radialGradient id="cgl" cx=".5" cy=".62" r=".55"><stop offset="0" stop-color="#fff0d0" stop-opacity=".5"/><stop offset="1" stop-color="#fff0d0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="420" fill="#b27538"/><rect width="400" height="420" fill="url(#cwd)" opacity=".6"/><rect width="400" height="420" fill="url(#cpk)"/><rect x="140" y="0" width="120" height="170" fill="url(#cpt)" opacity=".94"/><circle cx="200" cy="420" r="62" fill="#b9361b" opacity=".5"/><g fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"><path d="M8 0V420M392 0V420M8 1H392M8 419H392"/><rect x="140" y="0" width="120" height="170"/><circle cx="200" cy="170" r="58"/><path d="M30 0V92A186 186 0 0 0 370 92V0"/><path d="M172 46A28 28 0 0 0 228 46"/><circle cx="200" cy="420" r="62"/><circle cx="200" cy="420" r="22"/></g><rect x="170" y="10" width="60" height="5" fill="#fff"/><circle cx="200" cy="27" r="10" fill="none" stroke="#ff6a1c" stroke-width="3.5"/><rect width="400" height="420" fill="url(#cgl)"/></svg>`;
 /* where each starter stands: x %, y % of the bottom of the card, and how near the camera (scale) */
 const SPOT={PG:[50,93,1],SG:[83,68,.92],SF:[17,68,.92],PF:[31,41,.84],C:[69,41,.84]};
@@ -3250,22 +3251,26 @@ ${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`
 function collScreen(focusId){
   const list=TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr);
   const row=(c,i)=>{const on=isStarter(c);return `<div class="crow${on?" on":""}" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${c.nk&&NICKBY[c.nk]?`<i class="nkc ${NICK_RAR[NICKBY[c.nk][3]][1]}">${esc(NICKBY[c.nk][1])}</i>`:""}${esc(cardLook(c).title||"")}</small></span>${on?`<em>スタメン</em>`:`<button type="button" class="cin" data-i="${i}">スタメンへ</button>`}</div>`};
-  ovShow(`<div class="team coll pg"><div class="ph">コレクション</div><div class="ps">所持選手 ${list.length}人。タップでカードを見る</div><div class="fusionTools"><button type="button" class="nbo" id="nbo">肩書き図鑑<b>${nickGot()} / ${NICK.length}</b></button><button type="button" id="fusionOpen"><svg viewBox="0 0 34 30" fill="none" aria-hidden="true"><path d="M3 6h6l10 16h8l-4-4m4 4-4 4" stroke="#8cf8ff" stroke-width="3"/><path d="M3 22h6L19 6h8l-4 4m4-4-4-4" stroke="#fcb7ff" stroke-width="3"/></svg>選手合成</button></div>${list.length?`<div class="clist">${list.map(row).join("")}</div>`:`<div class="pres">まだ選手がいない。人生を終えるとここに入る</div>`}${tabBar("col")}</div>`,"bg_street");
+  ovShow(`<div class="team coll pg"><div class="ph">コレクション</div><div class="ps">所持選手 ${list.length}人。タップでカードを見る</div><div class="fusionTools"><button type="button" class="nbo" id="nbo">肩書き図鑑<b>${nickGot()} / ${NICK.length}</b></button></div>${list.length?`<div class="clist">${list.map(row).join("")}</div>`:`<div class="pres">まだ選手がいない。人生を終えるとここに入る</div>`}${tabBar("col")}</div>`,"bg_street");
   document.querySelectorAll(".crow").forEach(r=>r.onclick=e=>{if(e.target.closest(".cin"))return;viewCard(list[+r.dataset.i])});
   document.querySelectorAll(".cin").forEach(b=>b.onclick=e=>{e.stopPropagation();ac();const c=list[+b.dataset.i],cur=TEAM.slots[c.pos];keepInColl(cur);passEq(cur,c);TEAM.slots[c.pos]=c;TEAM.sel=c.pos;saveTeam();SFX.gold();flash("gold",400);collScreen()});
   $("#nbo").onclick=()=>{ac();SFX.tick();nickBook()};
-  $("#fusionOpen").onclick=()=>{ac();SFX.tick();HoopFusionUI.open({
+  if(focusId){const row=document.querySelectorAll(".crow")[list.findIndex(c=>recId(c)===focusId)];
+    if(row){row.classList.add("fusionFresh");requestAnimationFrame(()=>row.scrollIntoView({block:"center"}))}}
+  tabWire()}
+/* v1.6.41 (owner: fusion from its own tab, not from the collection): the select screen is the tab's page;
+   going back from the review returns here, and a finished fusion shows the new card in the collection */
+function fusionScreen(){
+  HoopFusionUI.open({
     team:TEAM, expected:teamSaved, key:TK, normalize:normTeam,
-    options:{faces:FACE_N}, cardLook, fitSoon, esc, faceUrl, AB, SFX, back:collScreen, view:viewCard,
+    options:{faces:FACE_N}, cardLook, fitSoon, esc, faceUrl, AB, SFX, back:fusionScreen, done:collScreen, view:viewCard,
+    tabs:()=>tabBar("fus"), wire:tabWire,
     show:html=>{ovShow(html,"bg_card","#080c19");$("#ovi").scrollTop=0},
     reduced:RM||FXO.calm||FXO.flash, short:FXO.short,
     accept:out=>{TEAM.coll=out.coll;teamSaved=out.raw}, stale:outdatedTeam, burst:(e)=>{
       if(!e.isConnected)return;const [x,y]=at(e);burst(x,y,44,["#8cf8ff","#ffc8ff","#efe3ff","#a490ff"],6);buzz([30,25,55])
     }
-  })};
-  if(focusId){const row=document.querySelectorAll(".crow")[list.findIndex(c=>recId(c)===focusId)];
-    if(row){row.classList.add("fusionFresh");requestAnimationFrame(()=>row.scrollIntoView({block:"center"}))}}
-  tabWire()}
+  })}
 async function teamAdd(c){if(c.demo)return;
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,pos:c.pos,ovr:c.ovr,title:c.title,face:c.face,h:c.h,st:c.st,path:c.path,tour:c.tour,talent:c.talent,type:c.type,rank:c.rank,awards:c.awards,note:c.note,lr:c.lr};if(c.nk){rec.nk=c.nk;rec.nks=c.nks.slice();rec.nb=c.nb}
   TEAM.coll.unshift(rec);TEAM.nkc=TEAM.nkc||{};(c.nks||[]).forEach(id=>{TEAM.nkc[id]=(TEAM.nkc[id]||0)+1});trimColl();TEAM.lives=(TEAM.lives||0)+1;TEAM.best=Math.max(TEAM.best||0,c.ovr);TEAM.bt=Math.min(9,(TEAM.bt||0)+3);TEAM.tk=0;

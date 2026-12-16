@@ -7,7 +7,9 @@
   const skillIcon = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M11 0L0 14h8L5 24l15-15h-9l4-9Z" fill="currentColor"/></svg>';
   function open(ctx) {
     const {team, expected, key, normalize, options, esc, faceUrl, AB, SFX, back, view, show, accept, stale, burst, reduced, short} = ctx;
-    const {bench,id,plan,commit,reach,trio,CAP_NONE,CAP_ONE} = window.HoopFusion;
+    // v1.6.41: opened from its own tab, the select screen carries the tab bar and has no back arrow; done() leaves after a fusion
+    const done = ctx.done || back, tabbed = typeof ctx.tabs === "function";
+    const {bench,id,plan,commit,reach,odds,trio,CAP_NONE,CAP_ONE} = window.HoopFusion;
     const NEED = 3, COLORS = ["ice", "pink", "gold"];
     const pool = bench(team).sort((a, b) => b.ovr - a.ovr);
     const label = Object.fromEntries(AB);
@@ -17,10 +19,15 @@
     const face = c => faceUrl(Math.max(1, Math.min(options.faces, Math.floor(+c.face || 1))));
     const name = c => esc(c.name);
     const keys = () => selected.map(id);
+    // v1.6.41: the OVR after fusion and its chance, for the three picked cards
+    const pct = (p, two) => { const n = Math.round(p * 100); return n < 1 ? "1%未満" : two && n > 99 ? "99%以上" : n + "%"; };
+    const chances = () => { const o = odds(trio(team, keys())); return o.list.map(x => ({ovr: x.ovr, up: x.ovr - o.base, text: pct(x.p, o.list.length > 1)})); };
+    const oddsLine = () => "合成後の OVR　" + chances().map(x => x.ovr + "（" + x.text + "）").join("　");
+    const oddsBox = () => `<div class="fuOdds">${chances().map(x => `<span><b>OVR ${x.ovr}</b><small>${x.up > 0 ? "+" + x.up : "変わらず"}</small><em>${x.text}</em></span>`).join("")}</div>`;
     // The engine orders the parents by strength; keep the colors in tap order, even for namesakes.
     const donors = p => keys().map(key => p.fusion.parents.find(x => x.key === key.slice(0, 80)));
     const screen = (type, content) => show('<div class="pg fus ' + type + '">' + content + '</div>');
-    const header = title => `<div class="fuHeader"><button type="button" id="fusionBack" aria-label="コレクションへ戻る">${arrow}</button><div><small>PLAYER FUSION</small><h2>${title}</h2></div><span aria-hidden="true">3 → 1</span></div>`;
+    const header = (title, root) => `<div class="fuHeader${root ? " root" : ""}">${root ? "" : `<button type="button" id="fusionBack" aria-label="${tabbed ? "合成の選択へ戻る" : "コレクションへ戻る"}">${arrow}</button>`}<div><small>PLAYER FUSION</small><h2>${title}</h2></div><span aria-hidden="true">3 → 1</span></div>`;
     const button = (key, caption, style = "") => `<button type="button" class="fuAction ${style}" id="${key}">${caption}</button>`;
     const row = c => {
       const k = strongest(c);
@@ -42,12 +49,13 @@
       return `<button type="button" class="fuSlot ${color}" data-remove="${index}" aria-label="${name(card)}を選択から外す">${content}</button>`;
     }
     const slots = locked => [0, 1, 2].map(i => slot(i, selected[i], locked)).join('<span class="fuCross">' + cross + '</span>');
-    const inherit = p => donors(p).map((d, i) =>
-      `<div class="fuTrait ${COLORS[i]}"><span>${esc(d.name)}</span><b>${skillIcon}${label[d.skill]} <strong>${d.value}</strong></b></div>`).join("");
+    // v1.6.41: a donor that covers a weak skill of the base is marked with how much it adds there
+    const inherit = p => { const cv = reach(trio(team, keys())).covers; return donors(p).map((d, i) => { const c = cv.find(x => x.key === d.key && x.skill === d.skill);
+      return `<div class="fuTrait ${COLORS[i]}"><span>${esc(d.name)}</span><b>${skillIcon}${label[d.skill]} <strong>${d.value}</strong>${c && c.gap > 0 ? `<i class="fuCover">補う +${c.gap}</i>` : ""}</b></div>`; }).join(""); };
     const backToCollection = () => { SFX.tick(); back(); };
     function selectScreen() {
       const missing = pool.length < NEED;
-      screen("fuSelect", `${header("選手合成")}
+      screen("fuSelect" + (tabbed ? " tabbed" : ""), `${header("選手合成", tabbed)}
        <div id="fusionPair" class="fuPair"></div>
        <div class="fuTip" id="fusionTip" role="status"></div>
        ${missing ? `<div class="fuEmpty"><strong>${pool.length ? "あと" + (NEED - pool.length) + "人で合成できる" : "控え選手が3人必要"}</strong>
@@ -55,9 +63,9 @@
         `<div class="fuFilters" role="group" aria-label="ポジションで絞り込む">${["","PG","SG","SF","PF","C"].map(v =>
           `<button type="button" data-position="${v}" aria-pressed="${filter===v}">${v||"全員"}</button>`).join("")}</div>
         <div class="fuList" id="fusionList" aria-label="控え選手一覧"></div>`}
-       <div class="fuActions">${missing ? button("fusionClose","コレクションに戻る") : button("fusionReview","合成を確認","primary")}</div>`);
-      get("#fusionBack").onclick = backToCollection;
-      if (missing) get("#fusionClose").onclick = backToCollection;
+       ${missing && tabbed ? "" : `<div class="fuActions">${missing ? button("fusionClose","コレクションに戻る") : button("fusionReview","合成を確認","primary")}</div>`}${tabbed ? ctx.tabs() : ""}`);
+      if (tabbed) ctx.wire(); else get("#fusionBack").onclick = backToCollection;
+      if (missing && !tabbed) get("#fusionClose").onclick = backToCollection;
       const list = get("#fusionList");
       function renderList() {
         const rows = pool.filter(c => !filter || c.pos === filter);
@@ -72,7 +80,7 @@
         }
         get("#fusionPair").innerHTML = slots(false);
         get("#fusionTip").textContent = invalid ? "この組み合わせでは合成できません" :
-          preview ? "3人の得意な能力を1つずつ継承。ポジションはランダム" :
+          preview ? oddsLine() :
           selected.length ? "あと" + (NEED - selected.length) + "人選ぼう。選んだカードをタップで解除" : "控え選手から3人を選ぼう。スタメンは対象外";
         if (!list) return;
         const review = get("#fusionReview");
@@ -123,21 +131,22 @@
         r.base >= CAP_NONE ? "UBA の選手がいないので、これ以上は上がらない。" : "UBA の選手がいないので OVR は" + CAP_NONE + "まで。";
       const g = Math.min(r.raw, r.cap) - r.base;
       const weak = r.base >= r.cap ? "" : g <= 0 ? "ほかの2人が弱すぎて OVR は上がらない。" : g < .5 ? "ほかの2人が弱く、OVR はほとんど上がらない。" : r.ceil < r.cap ? "ほかの2人の強さで、伸びは OVR " + r.ceil + " まで。" : "";
-      return "もとは OVR がいちばん高い " + esc(r.order[0].name) + "（" + r.base + "）。" + (weak || "ほかの2人が近い OVR ほど大きく伸びる。") + cap + "ポジションはランダム。";
+      const cover = r.base >= r.cap || g <= 0 ? "" : r.cover >= .5 ? "ほかの2人が弱い能力をよく補っているので、伸びが大きくなる。" : r.cover > 0 ? "ほかの2人が弱い能力を少し補っているので、少し伸びやすい。" : "";
+      return "もとは OVR がいちばん高い " + esc(r.order[0].name) + "（" + r.base + "）。" + (weak || "ほかの2人が近い OVR ほど大きく伸びる。") + (cover || (r.base < r.cap && g > 0 ? "弱い能力を補い合う組ほど上がりやすい。" : "")) + cap + "ポジションはランダム。";
     }
     function reviewScreen() {
       let pending = false;
       const input = keys();
       screen("fuReview", `${header("合成の確認")}
        <div class="fuPair">${slots(true)}</div>
-       <section class="fuNotes"><h3>新選手が引き継ぐ能力</h3>${inherit(preview)}
+       <section class="fuNotes"><h3>合成後の OVR と確率</h3>${oddsBox()}<h3>新選手が引き継ぐ能力</h3>${inherit(preview)}
         <p>${grow()}肩書きと受賞歴は引き継がない。</p></section>
        <div class="fuWarning"><strong>選んだ3人は消えます</strong><span>新しい選手1人が控えに加わります。合成後は元に戻せません。</span></div>
        <p role="alert" id="fusionError" hidden></p>
        <div class="fuActions pair">${button("fusionCancel","選び直す")}${button("fusionCommit","3人を合成する","primary")}</div>`);
       const cancel = get("#fusionCancel"), submit = get("#fusionCommit"), backButton = get("#fusionBack");
-      backButton.onclick = backToCollection;
       cancel.onclick = () => { if (!pending) { SFX.tick(); selectScreen(); } };
+      backButton.onclick = tabbed ? cancel.onclick : backToCollection;
       const lock = value => { pending = value; submit.disabled = cancel.disabled = backButton.disabled = value; };
       submit.onclick = async () => {
         if (pending || !submit.isConnected) return;
@@ -190,7 +199,7 @@
        </div><div class="fuActions">${button("fusionDone","コレクションへ","primary")}</div>`);
       const cardEl = get("#fusionCard");
       ctx.fitSoon(cardEl);
-      get("#fusionDone").onclick = () => { SFX.tick(); back(card.id); };
+      get("#fusionDone").onclick = () => { SFX.tick(); done(card.id); };
       cardEl.onclick = () => view(card);
       if (reduced || short) {get("#fusionResult").classList.add("still"); SFX.swish();}
       else {SFX.gold();setTimeout(() => {if (cardEl.isConnected) burst(cardEl);},380);}

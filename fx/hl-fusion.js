@@ -33,7 +33,11 @@
   // and never past CEIL above the two donors' average OVR (owner: weak players stacked forever must not make a 99).
   // Caps: no UBA player among the three -> at most 70; one UBA player and a base of 80 or less -> at most 80;
   // after that no cap. A fused card made with a UBA player counts as one (fusion.pro).
-  const A = 3, M = 45, MAX_STEP = 3, CEIL = 25, CAP_NONE = 70, CAP_ONE = 80;
+  // v1.6.41 (owner: "a little easier to rise when they cover what is missing"): a donor covers the base when the skill it
+  //   passes on is above the base's own value of that skill: cover = (donor's value - base's value) / COVER, 0 to 1.
+  //   Its rise is x (1 + COVER_UP x cover), and one fusion may add up to MAX_STEP + the two donors' average cover (3 to 4).
+  //   The caps and the ceiling stay as they are.
+  const A = 3, M = 45, MAX_STEP = 3, CEIL = 25, CAP_NONE = 70, CAP_ONE = 80, COVER = 20, COVER_UP = .3;
   const PRO = ["UBA PLAYER", "UBA STARTER", "ALL-STAR", "SUPERSTAR", "MVP", "LEGEND", "MYTHIC", "GOAT"];
   const power = c => clamp(+c.ovr, 0, 99);
   const pro = c => PRO.includes(c.title) || (c.title === "FUSION" && !!c.fusion?.pro);
@@ -42,18 +46,46 @@
     const all = bench(team);
     return ids.slice().sort().map(key => all.find(c => id(c) === key) || fail("pair"));
   }
-  // what three cards can reach: the base, the uncapped value, and the cap that applies
+  // the skill each card passes on: the strongest card first, each its best skill not taken yet (three different skills)
+  function keeps(order) {
+    const kept = [];
+    return order.map(d => {
+      const k = skills.filter(x => !kept.includes(x)).reduce((p, x) => skill(d, x) > skill(d, p) ? x : p, skills.find(x => !kept.includes(x)));
+      kept.push(k);
+      return k;
+    });
+  }
+  // what three cards can reach: the base, the uncapped value, the cap that applies, and how the two donors cover the base
   function reach(cards) {
     const order = cards.slice().sort((a, b) => power(b) - power(a) || (id(a) < id(b) ? -1 : 1));
-    const base = power(order[0]), pros = cards.filter(pro).length;
+    const base = power(order[0]), pros = cards.filter(pro).length, kept = keeps(order);
+    const covers = order.slice(1).map((d, i) => {
+      const k = kept[i + 1], gap = skill(d, k) - skill(order[0], k);
+      return {key: id(d).slice(0, 80), skill: k, gap, cover: Math.max(0, Math.min(1, gap / COVER))};
+    });
     let raw = base;
-    for (const d of order.slice(1)) {
+    order.slice(1).forEach((d, i) => {
       const near = Math.max(0, Math.min(1, 1 - (base - power(d)) / M));
-      raw += A * Math.pow(Math.max(0, 99 - base) / 30, 2) * near * near;
-    }
+      raw += A * Math.pow(Math.max(0, 99 - base) / 30, 2) * near * near * (1 + COVER_UP * covers[i].cover);
+    });
+    const cover = (covers[0].cover + covers[1].cover) / 2;
     const cap = !pros ? Math.max(base, CAP_NONE) : pros < 2 && base <= CAP_ONE ? CAP_ONE : 99;
     const ceil = Math.max(base, Math.floor((power(order[1]) + power(order[2])) / 2) + CEIL);
-    return {order, base, raw: Math.min(raw, base + MAX_STEP, ceil, 99), cap, ceil, pros};
+    return {order, base, raw: Math.min(raw, base + MAX_STEP + cover, ceil, 99), cap, ceil, pros, kept, covers, cover};
+  }
+  // v1.6.41 (owner: show the chance of the rise when fusing): the OVR after fusion is one of two values, the whole part of the
+  // computed value or one more, with the chance of its fraction (plan() draws it the same way); both are held by the cap and
+  // the ceiling and never fall below the base. Returns the base and each possible OVR with its chance (0 to 1).
+  function odds(cards) {
+    const R = reach(cards), whole = Math.floor(R.raw), frac = R.raw - whole;
+    const at = v => clamp(Math.min(R.cap, R.ceil, v), R.base, 99);
+    const list = [];
+    for (const [ovr, p] of [[at(whole), 1 - frac], [at(whole + 1), frac]]) {
+      if (p <= 0) continue;
+      const same = list.find(x => x.ovr === ovr);
+      if (same) same.p += p; else list.push({ovr, p});
+    }
+    return {base: R.base, list};
   }
   function hash(str, seed) {
     let n = seed;
@@ -100,8 +132,8 @@
     const st = Object.fromEntries(skills.map(k => [k, skill(a, k)]));
     const kept = [];
     const parents = [];
-    for (const d of R.order) {
-      const k = skills.filter(x => !kept.includes(x)).reduce((p, x) => skill(d, x) > skill(d, p) ? x : p, skills.find(x => !kept.includes(x)));
+    for (const [i, d] of R.order.entries()) {
+      const k = R.kept[i];
       kept.push(k);
       st[k] = Math.max(st[k], skill(d, k));
       parents.push({key:id(d).slice(0, 80), name:d.name.slice(0, 32), pos:d.pos, ovr:d.ovr, skill:k, value:skill(d, k), pro:pro(d)});
@@ -158,5 +190,5 @@
     storage.setItem(key, raw);
     return {card, coll, raw};
   }
-  return Object.freeze({bench, id, plan, commit, reach, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL});
+  return Object.freeze({bench, id, plan, commit, reach, odds, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL, COVER, COVER_UP});
 });

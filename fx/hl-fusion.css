@@ -2,12 +2,10 @@
 /* The existing light sweep is wider than the viewport. Focus must scroll the inner list,
    never the overlay itself (especially in landscape). */
 #ov:has(.fus),#ov:has(.fusionTools){overflow:clip}
-.fusionTools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.fusionTools .nbo,#fusionOpen{height:48px;width:100%;margin:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:900 15px "Noto Sans JP",system-ui,sans-serif}
+.fusionTools{display:grid;grid-template-columns:1fr;gap:8px}
+.fusionTools .nbo{height:48px;width:100%;margin:0;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:900 15px "Noto Sans JP",system-ui,sans-serif}
 .fusionTools .nbo{padding:0 6px;font-size:14px}
 .fusionTools .nbo b{font-size:15px}
-#fusionOpen{border:1px solid #84cfee;background:linear-gradient(110deg,#104a66,#1c2146 45%,#512359);box-shadow:inset 0 1px 0 #c3f4ff66,0 3px 14px #080d21aa;color:#fff}
-#fusionOpen svg{width:27px;height:26px}
 .fusionFresh{border-color:#9aeefb!important;box-shadow:inset 0 0 24px #388edc45}
 #staleTeam{position:fixed;inset:0;background:#020718ef;display:grid;place-items:center;text-align:center;z-index:2000;padding:20px}
 #staleTeam>div{border:1px solid #6a7fab;background:#0c1626;border-radius:20px;padding:22px;max-width:370px}
@@ -20,6 +18,9 @@
 .fus .ice{--ac:var(--blue);--wash:#008eba;--glass:#123e59}
 .fus .gold{--ac:var(--gold);--wash:#c98f12;--glass:#4d3a10}
 .fuHeader{display:grid;grid-template-columns:44px minmax(0,1fr) 54px;align-items:center;gap:8px}
+/* v1.6.41: the select screen as the fusion tab's page: no back arrow, the tab bar under the button */
+.fuHeader.root{grid-template-columns:minmax(0,1fr) 54px}
+.fuSelect.tabbed .fuActions{position:static;background:none;padding-bottom:0}
 .fuHeader h2,.fuLead h2{color:#fff;margin:0;text-shadow:0 1px 6px #000;font-weight:900;font-size:24px;line-height:1.25;letter-spacing:.025em}
 .fuHeader small,.fuLead small{display:block;font:800 10px/1.5 system-ui;color:#9de7ff;letter-spacing:.19em;text-shadow:0 1px 5px #010313}
 .fuHeader>span{font:400 20px Anton,Impact,sans-serif;color:#f4ddff;letter-spacing:.04em;text-align:right}
@@ -78,6 +79,16 @@
 .fuTrait b{display:flex;align-items:center;white-space:nowrap;color:var(--ac);font-size:12px;flex-shrink:0}
 .fuTrait strong{font:400 20px Anton,Impact,sans-serif;margin-left:6px}
 .fuNotes p{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+/* v1.6.41: the OVR after fusion and its chance */
+.fuOdds{display:flex;gap:8px}
+.fuOdds span{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;border-radius:11px;background:#121c38;border:1px solid #4d6390;padding:4px 6px;white-space:nowrap}
+.fuOdds b{font-size:15px;font-weight:900;color:#fff}
+.fuOdds small{font-size:11px;color:var(--muted)}
+.fuOdds em{font-style:normal;font-size:18px;font-weight:900;color:#ffd75e}
+/* the notes scroll on short screens, so the warning and the buttons always stay in view */
+.fuReview .fuNotes{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:0 1 auto}
+/* v1.6.41: a donor that covers a weak skill of the base */
+.fuCover{font-style:normal;font-size:11px;font-weight:900;color:#0b1a10;background:#7ee8a0;border-radius:8px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .fuWarning{display:grid;gap:5px;border-radius:13px;background:#331818ef;border:1px solid #df7959;padding:12px 14px;color:#ffe1d7;font-size:13px}
 .fuWarning strong{font-weight:900;font-size:15px;color:#ffbc9d}
 #fusionError{margin:0;padding:10px;font-size:13px;background:#8b141d;color:white;border:1px solid #ff898b;border-radius:10px}
@@ -111,7 +122,7 @@
  .fuStats>div{padding:5px 0}.fuLead h2{font-size:24px}.fuWinner{width:min(65vw,34dvh,215px)}
 }
 @media(max-width:360px){
- .fusionTools .nbo,#fusionOpen{font-size:12px;gap:4px}.fusionTools .nbo b{font-size:13px}
+ .fusionTools .nbo{font-size:12px;gap:4px}.fusionTools .nbo b{font-size:13px}
  .fuHeader h2{font-size:20px}.fuTip,.fuThanks{font-size:11px}.fuFilters button{font-size:12px}
  .fusionPick{grid-template-columns:38px 32px minmax(0,1fr) 28px;gap:7px;padding-inline:6px}
  .fuTitle strong{font-size:13px}.fuTitle>span{font-size:11px}.fuAction{font-size:14px}
@@ -123,7 +134,7 @@
  .fuSelect .fuHeader,.fuReview .fuHeader{grid-area:1 / 1}.fuSelect .fuPair,.fuReview .fuPair{grid-area:2 / 1 / 4 / 2}
  .fuSelect .fuTip{grid-area:4 / 1;align-self:center}.fuSelect .fuFilters{grid-area:1 / 2}
  .fuSelect .fuList,.fuSelect .fuEmpty{grid-area:2 / 2 / 4 / 3;min-height:110px}
- .fuSelect .fuActions{grid-area:4 / 2}.fuSelect .fuSlot,.fuReview .fuSlot{height:clamp(118px,42dvh,176px)}
+ .fuSelect .fuActions{grid-area:4 / 2}.fuSelect.tabbed>.tabs{grid-column:1 / -1}.fuSelect .fuSlot,.fuReview .fuSlot{height:clamp(118px,42dvh,176px)}
  .fuReview .fuNotes{grid-area:1 / 2 / 3 / 3}.fuReview .fuWarning{grid-area:3 / 2 / 4 / 3}
  .fuReview .fuActions{grid-area:4 / 2}.fuReview #fusionError{grid-area:4 / 1}.fuReview .fuNotes h3{font-size:14px}
  .fuReview .fuWarning,.fuReview .fuNotes p{font-size:11px}.fuReview .fuWarning strong{font-size:13px}

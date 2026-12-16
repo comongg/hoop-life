@@ -1,6 +1,6 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {bench,plan,commit,reach}=require("../fx/hl-fusion.js");
+const {bench,plan,commit,reach,odds}=require("../fx/hl-fusion.js");
 const names={faces:141};
 const stats=["fin","sht","hdl","pas","def","reb","ath","iq"];
 const avg=st=>Math.round(Object.values(st).reduce((a,b)=>a+b,0)/8);
@@ -153,4 +153,41 @@ test("an older fused starter is never renamed or rewritten by a new fusion",()=>
  const saved=JSON.parse(storage.raw);
  assert.deepEqual(saved.slots.SG,snapshot.slots.SG);
  assert.deepEqual(saved.coll.find(c=>c.id===old.id),snapshot.coll[0]);
+});
+test("odds() gives the OVR values a fusion can give and their chances, matching what plan() draws",()=>{
+ const cases=[[60,58,57,"UBA PLAYER"],[45,44,40,"COLLEGE PLAYER"],[83,81,80,"ALL-STAR"],[70,69,69,"COLLEGE PLAYER"],[79,78,78,"UBA PLAYER"]];
+ for(const [x,y,z,t] of cases){
+  const mk=i=>[plain("x"+x+"-"+i,x,t),plain("y"+x+"-"+i,y,t==="UBA PLAYER"?"COLLEGE PLAYER":t),plain("z"+x+"-"+i,z,t==="ALL-STAR"?"UBA STARTER":"COLLEGE PLAYER")];
+  const o=odds(mk(0));
+  assert(Math.abs(o.list.reduce((s,v)=>s+v.p,0)-1)<1e-9,JSON.stringify(o));
+  assert(o.list.every(v=>v.ovr>=o.base&&v.ovr<=99));
+  assert.equal(new Set(o.list.map(v=>v.ovr)).size,o.list.length);
+  const seen={},N=2000;
+  for(let i=0;i<N;i++){const c=fuse(mk(i));seen[c.ovr]=(seen[c.ovr]||0)+1}
+  for(const k of Object.keys(seen))assert(o.list.some(v=>v.ovr===+k),`${k} not in ${JSON.stringify(o)}`);
+  for(const v of o.list)assert(Math.abs((seen[v.ovr]||0)/N-v.p)<.04,`${x}: ${JSON.stringify(seen)} vs ${JSON.stringify(o)}`);
+ }
+ // the cap holds both values: no UBA player and a base of 70 gives 70 for sure
+ assert.deepEqual(odds([plain("c1",70),plain("c2",69),plain("c3",69)]).list,[{ovr:70,p:1}]);
+});
+test("donors that cover the base's weak skills raise it a little more (at most 4 a time); the caps still hold",()=>{
+ const shaped=(id,o,strong,weak,title)=>{const st=Object.fromEntries(stats.map(k=>[k,o]));st[strong]+=12;st[weak]-=12;return {id,name:"選手 "+id,pos:"SG",h:190,face:1+id.length%140,title,ovr:o,st}};
+ const gain=cards=>{const r=reach(cards);return r.raw-r.base};
+ for(const [b,x,y,t] of [[76,70,68,"UBA PLAYER"],[82,79,77,"ALL-STAR"],[88,84,83,"SUPERSTAR"],[60,58,57,"COLLEGE PLAYER"]]){
+  const same=[shaped("a"+b,b,"sht","reb",t),shaped("b"+b,x,"sht","reb",t),shaped("c"+b,y,"sht","reb",t)];
+  const cover=[shaped("a"+b,b,"sht","reb",t),shaped("d"+b,x,"reb","iq",t),shaped("e"+b,y,"def","fin",t)];
+  assert.equal(reach(same).cover,0);
+  assert(reach(cover).cover>.5,JSON.stringify(reach(cover).covers));
+  assert(gain(cover)>gain(same),b+": "+gain(cover)+" vs "+gain(same));
+  assert(gain(cover)<=4);
+ }
+ // full cover lifts one step to 4 at most, and the cap without UBA players stays 70
+ const full=[shaped("f1",60,"sht","reb","COLLEGE PLAYER"),shaped("f2",59,"reb","sht","COLLEGE PLAYER"),shaped("f3",59,"def","fin","COLLEGE PLAYER")];
+ assert(gain(full)>3&&gain(full)<=4,String(gain(full)));
+ let c=shaped("g0",62,"sht","reb","COLLEGE PLAYER");
+ for(let i=0;i<10;i++){const b=c.ovr;c=fuse([c,shaped("ga"+i,61,"reb","sht","COLLEGE PLAYER"),shaped("gb"+i,61,"def","fin","COLLEGE PLAYER")]);assert(c.ovr-b<=4&&c.ovr<=70)}
+ assert.equal(c.ovr,70);
+ // the preview of the covering skill shows how much it adds there
+ const r=reach(cover4()); assert(r.covers.some(v=>v.skill==="reb"&&v.gap===24));
+ function cover4(){return [shaped("h1",76,"sht","reb","UBA PLAYER"),shaped("h2",76,"reb","iq","UBA PLAYER"),shaped("h3",70,"def","fin","UBA PLAYER")]}
 });
