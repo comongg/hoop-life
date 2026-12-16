@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+ <defs>
+  <linearGradient id="edge" x1="15" y1="0" x2="386" y2="490" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#167ab6"/><stop offset=".11" stop-color="#e4fffd"/><stop offset=".19" stop-color="#65ecf5"/><stop offset=".39" stop-color="#3c5fe4"/><stop offset=".45" stop-color="#fbecff"/><stop offset=".58" stop-color="#8153c3"/><stop offset=".73" stop-color="#fb9cef"/><stop offset=".88" stop-color="#e1ffff"/><stop offset="1" stop-color="#2297d3"/>
+  </linearGradient>
+  <linearGradient id="metal" x2="1" y2="1">
+   <stop stop-color="#2b4384"/><stop offset=".23" stop-color="#060e25"/><stop offset=".5" stop-color="#24204a"/><stop offset=".78" stop-color="#090c21"/><stop offset="1" stop-color="#4d2759"/>
+  </linearGradient>
+  <linearGradient id="letter" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".55" stop-color="#d9fbff"/><stop offset=".58" stop-color="#75ceff"/><stop offset="1" stop-color="#ffbdff"/>
+  </linearGradient>
+  <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse">
+   <path d="M-4 4 4-4M0 8 8 0M4 12 12 4" stroke="#e9c9ff" opacity=".12" stroke-width="2"/>
+  </pattern>
+  <path id="body" fill-rule="evenodd" d="M43 5H357L394 43V457L357 495H43L6 457V43ZM54 85V325L78 348H322L346 325V85L331 70H69Z"/>
+  <g id="wing">
+   <path d="M18 57 57 17H117L77 39 28 121Z" fill="url(#edge)"/>
+   <path d="M11 116 42 72 26 138 15 150ZM14 180 41 141V204L33 235 14 257ZM12 283 42 231V298L17 333Z" fill="#52cbe7" opacity=".55"/>
+   <path d="m15 345 25-32 2 29 56 35H56Z" fill="#8aefff" opacity=".8"/>
+   <path d="M15 381 65 440 146 468 46 463 15 447Z" fill="url(#edge)"/>
+   <path d="M14 159 43 109M16 271 40 231M16 359 49 386M43 445 79 464" stroke="#deffff" stroke-width="3"/>
+  </g>
+ </defs>
+ <use href="#body" fill="url(#metal)" stroke="url(#edge)" stroke-width="8" stroke-linejoin="round"/>
+ <use href="#body" fill="url(#grain)"/>
+ <use href="#wing"/><use href="#wing" transform="translate(400 0) scale(-1 1)"/>
+ <path d="M50 82 67 65H333L350 82V327L324 353H76L50 327Z" stroke="url(#edge)" stroke-width="5"/>
+ <path d="M103 11H297L338 27 316 61H84L62 27Z" fill="#111938" stroke="url(#edge)" stroke-width="3"/>
+ <text x="201" y="50" fill="url(#letter)" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-style="italic" font-size="39" letter-spacing="4" text-anchor="middle">FUSION</text>
+ <path d="M27 387 54 363H346L373 387 356 430 319 447H81L44 430Z" fill="url(#edge)"/>
+ <path d="M36 389 56 369H344L364 389 350 425 318 439H82L50 425Z" fill="#091329"/>
+ <path d="M75 431H325" stroke="#73d7ef" opacity=".7"/>
+ <path d="M163 456H184L207 478H186ZM205 456H234L212 478H209L197 466Z" fill="url(#edge)"/>
+ <path d="m105 454 44 16h22m124-16-44 16h-22" stroke="#d6ebff" stroke-width="2"/>
+ <path d="m56 36 3 14 13 4-13 3-3 15-3-15-13-3 13-4ZM343 329l4 16 16 3-16 4-4 16-4-16-16-4 16-3Z" fill="white"/>
+</svg>

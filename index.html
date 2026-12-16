@@ -1262,6 +1262,7 @@ body.calm .tile.hit::after{display:none}
 .itm.t svg{display:block;width:100%;height:100%;overflow:visible}
 .mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
+<link rel="stylesheet" href="fx/hl-fusion.css?v=1">
 </head>
 <body>
 <div id="bgv"></div>
@@ -1301,6 +1302,8 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
+<script src="fx/hl-fusion.js?v=1"></script>
+<script src="fx/hl-fusion-ui.js?v=1"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1356,7 +1359,7 @@ const FRAC=[.66,.69,.72,.745,.77,.8,.83,.87,.92,.955,.98,.99,1];
 /* [caption, tier class (t0 to t7, the strength of the card effects), frame (v1.6.7, Codex's card-kit)]; the order is the rank, highest first.
    MYTHIC, MVP, UBA STARTER and SEMI-PRO are new in v1.6.7 (owner's choice); saved cards keep their title */
 const TITLES={"GOAT":["史上最高クラス","t0"],"MYTHIC":["神話になった選手","t1","mythic"],"LEGEND":["殿堂入り級","t1"],"MVP":["シーズンMVPの選手","t2","mvp"],"SUPERSTAR":["MVP級のトップ選手","t2"],"ALL-STAR":["オールスター級","t3"],"UBA STARTER":["UBAで先発を張った選手","t4","starter"],"UBA PLAYER":["UBAでプレーした選手","t4","uba"],"PRO PLAYER":["プロとしてプレーした選手","t5","pro"],"SEMI-PRO":["セミプロでプレーした選手","t6","semi-pro"],"COLLEGE PLAYER":["大学でプレーした選手","t6","college"],"HIGH SCHOOL PLAYER":["高校で競技を終えた選手","t7","high-school"],"YOUTH PLAYER":["少年時代に競技を終えた選手","t7","youth"]};
-const frameAt=t=>{const f=(TITLES[t]||[])[2];return f?` data-frame="${f}"`:""};
+const frameAt=t=>{const f=t==="FUSION"?"fusion":(TITLES[t]||[])[2];return f?` data-frame="${f}"`:""};
 const BADGE=[["見習い",""],["ベンチ入り","b1"],["スタメン","b2"],["エース","b3"],["全国区","b4"]];
 const rname=()=>pick(FIRST)+"・"+pick(LAST);
 const team=i=>CITY[(i*7)%10]+"・"+MASC[(i*3)%10];
@@ -1560,7 +1563,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.30";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.31";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2537,12 +2540,23 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
   const ids=new Set(Object.values(slots).map(c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr)));
   if(T.eq&&typeof T.eq==="object"&&!Array.isArray(T.eq))for(const [id,v] of Object.entries(T.eq)){const L=Math.floor(+v);if(!(L>=1&&L<=4))continue;if(ids.has(id))eq[id]=L;else inv[BDG[L-1]]=Math.min(99,inv[BDG[L-1]]+1)}
   return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,tk:T.tk?1:0,boss:Math.max(0,Math.min(5,Math.floor(+T.boss||0))),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn)}}
-let TEAM=(()=>{const raw=(()=>{try{return localStorage.getItem(TK)}catch(e){return null}})();if(!raw)return normTeam(null);let T=null;try{T=JSON.parse(raw)}catch(e){}
+let teamSaved=null;
+let TEAM=(()=>{const raw=(()=>{try{return teamSaved=localStorage.getItem(TK)}catch(e){return null}})();if(!raw)return normTeam(null);let T=null;try{T=JSON.parse(raw)}catch(e){}
   const N=normTeam(T),lost=!T||typeof T!=="object"||(Array.isArray(T.coll)?T.coll.length:0)>N.coll.length||Object.keys(T.slots&&typeof T.slots==="object"?T.slots:{}).length>Object.keys(N.slots).length;
   if(lost)try{localStorage.setItem(TK+"_backup",raw)}catch(e){}return N})();
 /* a badge stays only on a starter: one left on a benched player goes back to the bag before every save */
 function syncEq(){const on=new Set(SLOTS.filter(k=>TEAM.slots[k]).map(k=>recId(TEAM.slots[k])));for(const id of Object.keys(TEAM.eq))if(!on.has(id)){const k=BDG[TEAM.eq[id]-1];TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);delete TEAM.eq[id]}}
-function saveTeam(){syncEq();try{localStorage.setItem(TK,JSON.stringify(TEAM))}catch(e){}}
+function saveTeam(){syncEq();try{
+  // Do not let a stale tab resurrect a pair that another tab has already fused.
+  if(localStorage.getItem(TK)!==teamSaved){outdatedTeam();return}
+  const json=JSON.stringify(TEAM);localStorage.setItem(TK,json);teamSaved=json
+}catch(e){}}
+function outdatedTeam(){
+  if($("#staleTeam"))return;
+  const box=document.createElement("div");box.id="staleTeam";box.setAttribute("role","alertdialog");box.setAttribute("aria-modal","true");
+  box.innerHTML='<div><strong>保存データが更新された</strong><p>別の画面で変更があった。上書きを防ぐため、最新のチームを読み込んでください。</p><button type="button">最新のチームに戻る</button></div>';
+  document.body.appendChild(box);const reload=box.querySelector("button");reload.onclick=()=>location.reload();reload.focus()
+}
 /* eqLv: which badge a starter wears (1 bronze .. 4 rainbow, 0 none); eqOf: the OVR it adds */
 function eqLv(c){return c&&TEAM.eq[recId(c)]||0}
 function eqOf(c){const L=eqLv(c);return L?ITEM[BDG[L-1]][2]:0}
@@ -3048,13 +3062,24 @@ ${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`
   {const d=res.drop,e=d&&$(".mres .drop .itm");if(e){const [x,y]=at(e);
     if(d==="t"||d==="r"){SFX.rainbow();flash("rain",400);burst(x,y,64,RAINBOW,8)}else if(d==="g"){SFX.gold();burst(x,y,44,GOLD,7)}else{SFX.star(d==="s"?3:1);burst(x,y,24,ICOL[d],5)}}}
   $("#mHome").onclick=()=>{ac();SFX.tick();showPick()};$("#mNext").onclick=()=>{ac();SFX.tick();battleScreen()}}
-function collScreen(){
+function collScreen(focusId){
   const list=TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr);
   const row=(c,i)=>{const on=isStarter(c);return `<div class="crow${on?" on":""}" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${c.nk&&NICKBY[c.nk]?`<i class="nkc ${NICK_RAR[NICKBY[c.nk][3]][1]}">${esc(NICKBY[c.nk][1])}</i>`:""}${esc(c.title||"")}</small></span>${on?`<em>スタメン</em>`:`<button type="button" class="cin" data-i="${i}">スタメンへ</button>`}</div>`};
-  ovShow(`<div class="team coll pg"><div class="ph">コレクション</div><div class="ps">これまで育てた選手 ${list.length}人。タップでカードを見る</div><button type="button" class="nbo" id="nbo">肩書き図鑑<b>${nickGot()} / ${NICK.length}</b></button>${list.length?`<div class="clist">${list.map(row).join("")}</div>`:`<div class="pres">まだ選手がいない。人生を終えるとここに入る</div>`}${tabBar("col")}</div>`,"bg_street");
+  ovShow(`<div class="team coll pg"><div class="ph">コレクション</div><div class="ps">所持選手 ${list.length}人。タップでカードを見る</div><div class="fusionTools"><button type="button" class="nbo" id="nbo">肩書き図鑑<b>${nickGot()} / ${NICK.length}</b></button><button type="button" id="fusionOpen"><svg viewBox="0 0 34 30" fill="none" aria-hidden="true"><path d="M3 6h6l10 16h8l-4-4m4 4-4 4" stroke="#8cf8ff" stroke-width="3"/><path d="M3 22h6L19 6h8l-4 4m4-4-4-4" stroke="#fcb7ff" stroke-width="3"/></svg>選手合成</button></div>${list.length?`<div class="clist">${list.map(row).join("")}</div>`:`<div class="pres">まだ選手がいない。人生を終えるとここに入る</div>`}${tabBar("col")}</div>`,"bg_street");
   document.querySelectorAll(".crow").forEach(r=>r.onclick=e=>{if(e.target.closest(".cin"))return;viewCard(list[+r.dataset.i])});
   document.querySelectorAll(".cin").forEach(b=>b.onclick=e=>{e.stopPropagation();ac();const c=list[+b.dataset.i],cur=TEAM.slots[c.pos];keepInColl(cur);passEq(cur,c);TEAM.slots[c.pos]=c;TEAM.sel=c.pos;saveTeam();SFX.gold();flash("gold",400);collScreen()});
   $("#nbo").onclick=()=>{ac();SFX.tick();nickBook()};
+  $("#fusionOpen").onclick=()=>{ac();SFX.tick();HoopFusionUI.open({
+    team:TEAM, expected:teamSaved, key:TK, normalize:normTeam,
+    options:{first:FIRST,last:LAST,faces:FACE_N}, esc, faceUrl, AB, SFX, back:collScreen, view:viewCard,
+    show:html=>{ovShow(html,"bg_card","#080c19");$("#ovi").scrollTop=0},
+    reduced:RM||FXO.calm||FXO.flash, short:FXO.short,
+    accept:out=>{TEAM.coll=out.coll;teamSaved=out.raw}, stale:outdatedTeam, burst:(e)=>{
+      if(!e.isConnected)return;const [x,y]=at(e);burst(x,y,44,["#8cf8ff","#ffc8ff","#efe3ff","#a490ff"],6);buzz([30,25,55])
+    }
+  })};
+  if(focusId){const row=document.querySelectorAll(".crow")[list.findIndex(c=>recId(c)===focusId)];
+    if(row){row.classList.add("fusionFresh");requestAnimationFrame(()=>row.scrollIntoView({block:"center"}))}}
   tabWire()}
 async function teamAdd(c){if(c.demo)return;
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,pos:c.pos,ovr:c.ovr,title:c.title,face:c.face,h:c.h,st:c.st,path:c.path,tour:c.tour,talent:c.talent,type:c.type,rank:c.rank,awards:c.awards,note:c.note,lr:c.lr};if(c.nk){rec.nk=c.nk;rec.nks=c.nks.slice();rec.nb=c.nb}
