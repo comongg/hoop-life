@@ -1,0 +1,122 @@
+/* Q4: the hard cut replaces the separate wait, logo and late horn.
+   Keep the numbers motionless until the shot lands. */
+/* WebKit can autoscroll #ov toward the oversized entrance sweep.
+   Only its inner #ovi panel should scroll while a match is on screen. */
+.ov:has(#msb) {overflow:clip}
+/* Don't let debris from an earlier dunk cross the clock or suggest a win. */
+.ov:has(>.lastShot) ~ #fxc {visibility:hidden}
+.lastShot {
+  --amber:#ffc16b; --ice:#8acfff;
+  --team:var(--amber); --rim:min(78vw,36vh,326px);
+  position:fixed; inset:0; z-index:5; overflow:hidden;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto auto;
+  padding:max(16px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+  justify-items:center; color:#fff; text-align:center;
+  font:900 16px/1.25 "Noto Sans JP",sans-serif; letter-spacing:.025em;
+  background:linear-gradient(180deg,#030714f5 0%,#030714a8 26%,#03071414 52%,#030714c9 78%,#030714 100%),
+    #050719 url(../img/bg_buzzer.jpg) center 39%/cover no-repeat;
+}
+.lastShot[data-side="1"] {--team:var(--ice)}
+.lsBoard {position:relative; width:min(100%,454px); z-index:1}
+.lsFlag {
+  display:flex; align-items:center; gap:10px; text-align:center;
+  font:900 13px/1.1 Arial,sans-serif; color:#eee; letter-spacing:.1em;
+}
+.lsFlag span {font:800 11px "Noto Sans JP",sans-serif; color:#ccdaed; letter-spacing:.16em}
+.lsFlag::before,.lsFlag::after {content:"";flex:1;height:2px; background:linear-gradient(to right,transparent,var(--amber))}
+.lsFlag::after {background:linear-gradient(to left,transparent,var(--ice))}
+.lsLine {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(76px,26%) minmax(0,1fr);
+  align-items:center; gap:6px; margin:12px auto 0;
+}
+.lsTeam {
+  color:var(--amber); font-size:clamp(11px,3vw,14px);
+  display:grid; grid-template-rows:2.6em auto; align-items:center;
+}
+.lsTeam:last-child {color:var(--ice)}
+.lsTeam span {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  line-height:1.3; overflow-wrap:anywhere; text-wrap:balance;
+  overflow:hidden; text-shadow:0 2px 3px #000;
+}
+.lsScore {
+  display:block; color:#fff; margin-top:4px; font:900 clamp(43px,14vw,66px)/1 "Arial Black",Arial,sans-serif;
+  font-variant-numeric:tabular-nums; letter-spacing:-.06em;
+  text-shadow:0 4px 10px #000;
+}
+.lsTime {color:#ffa092; font-size:11px;letter-spacing:.2em}
+.lsClock {
+  display:block; font:900 clamp(28px,8.4vw,40px)/1.25 "Courier New",monospace;
+  font-variant-numeric:tabular-nums; letter-spacing:-.06em;
+  background:#100b12; border:1px solid #ef473c80; border-radius:6px; margin-top:6px;
+  color:#ff6956; text-shadow:0 0 12px #f43d29b0;
+}
+.lsCourt {width:100%; display:grid;place-items:center}
+.lsHoop {
+  width:var(--rim); aspect-ratio:520/392; position:relative;
+  background:url(../img/hoop.webp) center/contain no-repeat;
+}
+.lsBall {
+  width:28%; aspect-ratio:1; display:block; position:absolute; left:36%; top:35%;
+  background:url(../img/ball.webp) center/contain no-repeat;
+  transform:translateY(-30%); filter:drop-shadow(0 4px 10px #ff7c2580)
+}
+/* The ball passes behind the front rim and net. */
+.lsHoop::after {
+  content:""; position:absolute; inset:0; background:inherit;
+  clip-path:polygon(26% 56%,34% 60%,50% 65%,66% 60%,74% 56%,74% 100%,26% 100%);
+}
+.lsRibbon {z-index:1; width:min(100%,430px); margin-bottom:clamp(10px,4.5vh,48px)}
+.lsCall {
+  font:900 clamp(36px,11vw,56px)/1.15 "Noto Sans JP",sans-serif;
+  color:#fff; text-shadow:0 3px 0 #060914,0 3px 20px #040717;
+  transform:skewX(-9deg); letter-spacing:.04em;
+}
+.lsCredit {margin-top:9px; height:38px; display:flex; align-items:center; justify-content:center; gap:8px; color:#d1dbee; font-size:14px; letter-spacing:.16em}
+.lsSkip {color:#afbbcd; font-weight:700; font-size:11px; letter-spacing:.06em}
+.lastShot.made .lsCredit {color:#fff; letter-spacing:0; font-size:clamp(14px,4vw,20px)}
+.lsCredit i {flex:0 0 36px; height:36px; border-radius:50%; border:2px solid var(--team); background:center 18%/cover no-repeat}
+.lsCredit b {white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:900}
+.lsCredit em {color:var(--team); font:900 24px/1 Arial,sans-serif}
+.lastShot.made .lsCall {color:var(--team)}
+.lastShot.made[data-side="0"] .lsTeam:first-child b,
+.lastShot.made[data-side="1"] .lsTeam:last-child b {color:var(--team);text-shadow:0 0 20px var(--team)}
+.lastShot.made .lsBall {opacity:0}
+.lastShot.made .lsClock {background:#a81e1a;color:white;border-color:#ff9884}
+@media(prefers-reduced-motion:no-preference){
+  .lastShot:not(.still,.made) .lsBall {animation:lsHang var(--wind) linear both}
+  .lastShot.made:not(.still) .lsBall {animation:lsDrop .39s ease-in both}
+  .lastShot.made:not(.still) .lsCall {animation:lsPunch .32s cubic-bezier(.18,.8,.2,1.3) both}
+  .lastShot.made:not(.still) .lsHoop::after {animation:lsSwish .36s ease-out; transform-origin:50% 62%}
+}
+@keyframes lsHang {
+  0% {transform:translate(-146%,155%) scale(1.72) rotate(-140deg); opacity:0}
+  10% {opacity:1}
+  27% {transform:translate(-72%,-87%) scale(1.24) rotate(-65deg)}
+  49% {transform:translate(-31%,-158%) scale(1.04) rotate(10deg)}
+  64% {transform:translate(-11%,-139%) rotate(43deg)}
+  81% {transform:translate(0,-52%) rotate(84deg)}
+  100% {transform:translateY(-30%) rotate(96deg)}
+}
+@keyframes lsDrop {
+  0% {transform:translateY(-30%) rotate(96deg); opacity:1}
+  62% {transform:translateY(100%) rotate(135deg); opacity:1}
+  100% {transform:translateY(184%) rotate(168deg); opacity:0}
+}
+@keyframes lsSwish {0%,100% {transform:none} 46% {transform:scale(.98,1.13)}}
+@keyframes lsPunch {from {transform:skewX(-9deg) scale(.74)}}
+@media(max-height:470px) and (orientation:landscape){
+  .lastShot {
+    --rim:min(40vw,57vh,252px);
+    grid-template-columns:44% 56%; grid-template-rows:auto auto auto;
+    align-items:center; align-content:center; gap:12px 0;
+    padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))
+  }
+  .lsCourt {grid-area:1/1/4/2}
+  .lsRibbon {margin-bottom:0}
+  .lsScore {font-size:39px}
+  .lsClock {font-size:26px}
+  .lsCall {font-size:32px}
+  .lsTeam {font-size:11px}
+  .lastShot.made .lsCredit {font-size:14px}
+}

@@ -1080,7 +1080,6 @@ body.calm .mres .drop,body.calm .mres .drop .itm::after,body.calm .eqp{animation
 .qd{text-align:center;font:400 12px/1.6 DotGothic16,monospace;color:#8b97ad;letter-spacing:.12em;animation:evin .3s both}
 @keyframes evin{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 .mtip{text-align:center;font-size:12px;color:#6f7890}
-.msb.clutch{box-shadow:0 0 0 2px rgba(255,90,58,.8),0 0 30px rgba(255,60,30,.5)}
 .mvs{position:fixed;inset:0;z-index:45;display:grid;grid-template-rows:1fr auto 1fr;gap:10px;overflow:hidden;pointer-events:none;background:radial-gradient(80% 50% at 50% 50%,#1a1030,#04060c);animation:rvin .25s both}
 .mvs::before{content:"";position:absolute;left:-20%;right:-20%;top:50%;height:4px;background:linear-gradient(90deg,transparent,#ff8a3c,#fff,#6fb2ff,transparent);transform:rotate(-8deg);box-shadow:0 0 26px #ff6a3d}
 .mvs .sd{position:relative;display:grid;gap:8px;padding:0 18px}
@@ -1263,6 +1262,7 @@ body.calm .tile.hit::after{display:none}
 .mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
 <link rel="stylesheet" href="fx/hl-fusion.css?v=2">
+<link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 </head>
 <body>
 <div id="bgv"></div>
@@ -2948,6 +2948,53 @@ function matchArtSwitch(){
   button.onclick=e=>{e.stopPropagation();matchArtOn=!matchArtOn;update()};
   update()
 }
+/* Final-possession highlight only. The five-second clock is compressed theatre;
+   score, scorer and deciding basket all come from the actual final qStep. */
+async function lastPossession(op,e,a,b,scoreBasket){
+  const quiet=RM||FXO.calm||FXO.flash,fast=FXO.short;
+  const wind=fast?710:1540,pause=fast?145:285;
+  const shot=document.createElement("div");
+  shot.className="lastShot"+(quiet?" still":"");shot.dataset.side=e.side;
+  shot.style.setProperty("--wind",wind+"ms");
+  const team=(name,pts)=>`<div class="lsTeam"><span>${esc(name).replace("・","<br>")}</span><b class="lsScore">${pts}</b></div>`;
+  shot.innerHTML=`<div class="lsBoard">
+    <div class="lsFlag">4Q <span>ハイライト</span></div>
+    <div class="lsLine">${team(TEAM.name,a)}
+      <div class="lsTime">残り <b class="lsClock">5.0</b></div>
+      ${team(op.name,b)}</div>
+    </div>
+    <div class="lsCourt" aria-hidden="true"><div class="lsHoop"><i class="lsBall"></i></div></div>
+    <div class="lsRibbon" role="status">
+      <div class="lsCall">${a===b?"同点":Math.abs(a-b)+"点差"}</div>
+      <div class="lsCredit">ラストショット</div>
+    </div>
+    <div class="lsSkip">時計は演出用　｜　タップでスキップ</div>`;
+  const clock=shot.querySelector(".lsClock"),digits=shot.querySelectorAll(".lsScore");
+  const credit=shot.querySelector(".lsCredit"),call=shot.querySelector(".lsCall");
+  $("#ov").appendChild(shot);
+  const start=performance.now();
+  let tick;
+  const count=()=>{
+    const pct=Math.min(1,(performance.now()-start)/(wind-pause));
+    const next=(Math.max(1,Math.ceil(50*(1-pct)))/10).toFixed(1);
+    if(clock.textContent!==next)clock.textContent=next;
+    if(pct<1)tick=requestAnimationFrame(count)
+  };
+  try{
+    if(!quiet)count();
+    SFX.heart();if(!quiet)buzz(20);
+    await wait(wind);
+    cancelAnimationFrame(tick);
+    scoreBasket();
+    digits[e.side].textContent=e.side?b+e.pts:a+e.pts;
+    clock.textContent="0.0";$("#mQ").textContent="FINAL";
+    shot.classList.add("made");
+    call.textContent=a===b?"勝ち越し":"逆転";
+    credit.innerHTML=`<i style="background-image:url(${faceUrl(e.p.face)})"></i><b>${esc(e.p.name)}</b><em>+${e.pts}</em>`;
+    SFX.buzzer();SFX.swish();SFX.crowd(2.6);if(!quiet)buzz(42);
+    await wait(fast?670:1210)
+  }finally{cancelAnimationFrame(tick);shot.remove()}
+}
 async function showMatch(op,res,tn){const my=teamRank(teamScore());
   /* v1.6.12: the boss match opens with the siren (and a crash for the last boss); the low tone is kept for a loss or a miss */
   hold();if(op.boss){SFX.siren();if(op.boss===BOSS.length)SFX.crash();/* v1.6.21 (owner: use every material): Codex's ボス戦 / 最後のボス pictures */const be=extraScene(window.Encore,op.boss===BOSS.length?"lastBoss":"bossIntro",{sub:op.name});if(be)await be;else await stamp(op.boss===BOSS.length?"最後のボス":"ボス戦","hot",1000)}else if(tn){/* a round of a tournament rises: the final gets the kyuin and a long cheer, the other rounds the hint and a cheer (the low tone made a final sound like a loss) */if(tn.rd==="決勝"){SFX.kyuin();SFX.crowd(1.6)}else{SFX.hint();SFX.crowd(1)}await stamp(tn.rd,"hot",1000)}
@@ -2961,16 +3008,30 @@ async function showMatch(op,res,tn){const my=teamRank(teamScore());
   let a=0,b=0;const L=$("#mLog"),put=h=>{L.insertAdjacentHTML("afterbegin",h);while(L.children.length>5)L.lastChild.remove()};
   const score=()=>{$("#mA").textContent=a;$("#mB").textContent=b;$("#mMo").style.width=Math.max(8,Math.min(92,50+(a-b)*2.5))+"%"};
   const SND={"3pt":()=>SFX.swish(),dunk:()=>{SFX.kick();SFX.crash()},drive:()=>SFX.swish(),block:()=>SFX.stamp(),steal:()=>{SFX.whoosh();SFX.swish()}};
-  for(let q=0;q<4;q++){$("#mQ").textContent=(q+1)+"Q";const st=qSteps(q,res);
+  for(let q=0;q<4;q++){$("#mQ").textContent=(q+1)+"Q";const st=qSteps(q,res);let hornPlayed=false;
     for(let i=0;i<st.length;i++){const [side,p,e]=st[i];
-      if(e&&e.clutch){const sb=$("#msb");sb.classList.add("clutch");$("#mQ").textContent="残り 5 秒";for(let k=0;k<3;k++){SFX.heart();buzz(25);await wait(420)}sb.classList.remove("clutch")}
-      if(side)b+=p;else a+=p;score();
-      if(e){put(`<div data-play="${e.clutch?'clutch':esc(e.t)}" class="ev ${side?"b":"a"}${e.big?" evb":""}"><i style="background-image:url(${faceUrl(e.p.face)})"></i><span><b class="playText">${esc(e.text)}</b><b class="playLabel">${esc(e.p.name)}<strong>${e.clutch?"ブザービーター":({"3pt":"3ポイント",dunk:"ダンク",drive:"ドライブ",block:"ブロック",steal:"スティールから速攻"})[e.t]}</strong></b><small>${esc(side?op.name:TEAM.name)}・${e.p.k}</small></span><em>${e.pts?"+"+e.pts:""}</em></div>`);SND[e.t]();
-        if(e.clutch){SFX.crowd(2.6);if(!side){flash("gold",300);const bz=extraScene(window.Encore,"buzzer",{sub:e.p.name});if(bz)await bz;else await stamp("@buzzer","hot",1100)}}
-        else if(!side&&e.t==="dunk"){shake();const [x,y]=at(L.firstElementChild);burst(x,y,22,GOLD,6)}
-        await wait(e.big?700:560)}
+      const basket=()=>{if(side)b+=p;else a+=p;score()};
+      const lead=side?b-a:a-b;
+      const deciding=e?.clutch&&q===3&&i===st.length-1&&lead<=0&&lead+p>0;
+      if(deciding&&!skipping){
+        await lastPossession(op,e,a,b,basket);
+        hornPlayed=true
+      }else basket();
+      if(e){
+        const play=deciding?"clutch":e.t;
+        const label=({"3pt":"3ポイント",dunk:"ダンク",drive:"ドライブ",block:"ブロック",steal:"スティールから速攻",clutch:"ブザービーター"})[play];
+        const text=e.clutch&&!deciding?PLAYS[e.t][2](e.p.name):e.text;
+        put(`<div data-play="${esc(play)}" class="ev ${side?"b":"a"}${deciding?" evb":""}">
+          <i style="background-image:url(${faceUrl(e.p.face)})"></i>
+          <span><b class="playText">${esc(text)}</b><b class="playLabel">${esc(e.p.name)}<strong>${label}</strong></b>
+          <small>${esc(side?op.name:TEAM.name)}・${e.p.k}</small></span><em>${e.pts?"+"+e.pts:""}</em></div>`);
+        if(deciding&&hornPlayed)continue;
+        SND[e.t]();
+        if(!side&&e.t==="dunk"){shake();const [x,y]=at(L.firstElementChild);burst(x,y,22,GOLD,6)}
+        await wait(560)}
       else{if(i%3===0)SFX.tick();await wait(65)}}
-    SFX.buzzer();put(`<div class="qd">${q+1}Q 終了 ${a}-${b}</div>`);await wait(q===3?300:700)}
+    if(!hornPlayed)SFX.buzzer();
+    put(`<div class="qd">${q+1}Q 終了 ${a}-${b}</div>`);await wait(q===3?300:700)}
   $("#mQ").textContent="FINAL";SFX.crowd(3);hold();await wait(400);
   if(res.win){const ws=res.comeback?"comeback":res.A-res.B>=20?"perfect_win":"";if(ws){const we=extraScene(window.Encore,ws,{sub:`${res.A}-${res.B}`});if(we)await we;else await stamp("@"+ws,"hot",1300)}
     await bigTitle(tn?tn.win:res.bossFirst?(op.boss===BOSS.length?"全ボス制覇":"ボス撃破"):"WIN",`${res.A}-${res.B}　${op.name}に勝利`,tn?tn.v:res.upset||res.bossFirst&&op.boss===BOSS.length?"rb":"gold","bg_final")}
