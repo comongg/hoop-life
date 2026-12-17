@@ -129,8 +129,9 @@
     const when = t => { if (!t) return ""; const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + "更新"; };
 
     function card(o, i) {
-      const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), t = tier(p);
-      return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${tg[t]}${o.at ? "・" + when(o.at) : ""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">チーム力<b>${o.sc}</b>・レート<b>${o.rt || 1000}</b></div></div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b>${ctx.edge ? `<small class="cm">組み方 ${(e > 0 ? "+" : e < 0 ? "−" : "±") + Math.abs(e)}</small>` : ""}</div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${me().full ? "" : " disabled"}>対戦する</button></div>`;
+      const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), t = tier(p), r = ctx.rd ? ctx.rd(o) : null;
+      /* v1.6.47: the place in this month's ranking, and what a win or a loss would do to the rating */
+      return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${o.rk ? `<em class="rk">${o.rk}位</em>` : ""}${tg[t]}${o.at ? "・" + when(o.at) : ""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">チーム力<b>${o.sc}</b>・レート<b>${o.rt || 1000}</b>${o.rg ? `（${o.rg}試合）` : ""}</div>${r ? `<div class="rd">勝てば <b class="u">+${r.up}</b>・負ければ <b class="d">−${r.dn}</b>${r.n ? `<small>今日${r.n}勝した相手</small>` : ""}</div>` : ""}</div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b>${ctx.edge ? `<small class="cm">組み方 ${(e > 0 ? "+" : e < 0 ? "−" : "±") + Math.abs(e)}</small>` : ""}</div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${me().full ? "" : " disabled"}>対戦する</button></div>`;
     }
 
     function render() {
@@ -142,8 +143,10 @@
         body = `<div class="pvme"><div><small>${on ? "登録中の自分のチーム" : "自分のチーム（まだ登録していない）"}</small><b>${esc(M.name)}</b><span>チーム力 ${M.sc}・対人 ${M.w}勝${M.l}敗${M.bst > 1 ? `・最高${M.bst}連勝` : ""}</span></div>${on ? "" : `<button type="button" class="y" id="pvJ"${M.full ? "" : " disabled"}>${M.full ? "登録する" : "スタメン5人で登録"}</button>`}</div>`;
         if (!on) body += `<p class="nt">登録すると、ほかのプレイヤーの対人戦の一覧に自分のチームが出る。選手を入れ替えると、登録も自動で新しくなる。登録しなくても、登録している人とは戦える。</p>`;
         if (news) body += news;
+        /* v1.6.47: the ranking sits on top and is always shown, every registered team in rating order */
+        body += legacy ? `<div class="pres pvw">今月のランキングと防衛の記録は準備中（サーバーの決まりの更新待ち）</div>` : board.length ? `<div class="pvrk"><h3>今月のランキング（レート順）</h3>${board.map((r, i) => `<div class="${r.me ? "me" : ""}${r.g ? "" : " z"}"><em>${i + 1}</em><span>${esc(r.name)}${r.me ? "（自分）" : ""}</span><b>${r.rt}</b><small>${r.g}試合</small></div>`).join("")}<p>レートは毎月1000から始まり、勝つと上がり、負けると下がる。予想勝率の高い相手に勝っても少ししか上がらず、格上に負けても少ししか下がらない。同じ相手に同じ日に勝つたびに、その相手に次に勝ったときの上がり方は半分になる。月の終わりに、その月に1試合以上したチームの中の1位にはレインボーバッジとチケット、2位にゴールドバッジ2個、3位にゴールドバッジ1個。</p></div>` : "";
+        body += teams.length ? `<h3 class="pvh">挑戦する（ランキング順）</h3>` : "";
         body += teams.length ? `<div class="opl">${teams.map(card).join("")}</div>` : `<div class="pres pvw">まだほかに登録している人がいない</div>`;
-        body += legacy ? `<div class="pres pvw">今月のランキングと防衛の記録は準備中（サーバーの決まりの更新待ち）</div>` : board.length ? `<div class="pvrk"><h3>今月のランキング</h3>${board.map((r, i) => `<div class="${r.me ? "me" : ""}"><em>${i + 1}</em><span>${esc(r.name)}</span><b>${r.rt}</b><small>${r.g}試合</small></div>`).join("")}<p>レートは1000から始まり、勝つと上がり、負けると下がる。強い相手に勝つほど大きく上がる。月の終わりの1位にはレインボーバッジとチケット、2位にゴールドバッジ2個、3位にゴールドバッジ1個</p></div>` : "";
         body += `<div class="btns pvf"><button type="button" id="pvR">一覧を新しくする</button>${on ? `<button type="button" id="pvX">登録をやめる</button>` : ""}</div>`;
       }
       show(`<div class="pg pvp"><div class="pgh"><h2>対人戦</h2><small>対人 ${M.w}勝${M.l}敗</small></div>
@@ -180,6 +183,10 @@ ${body}
         if (ctx.defend && me().on) { try { news += ctx.defend(await defenses(ctx.lastDef())); } catch (e) {} }
         if (ctx.monthly) news += ctx.monthly(r.teams, mine);
         board = ctx.board ? ctx.board(r.teams, mine) : [];
+        /* the list follows the ranking (with the old server rules there is no ranking: strongest first, as before) */
+        const rk = new Map(board.map((b, i) => [b.id, i + 1]));
+        teams.forEach(o => { o.rk = rk.get(o.pvp) || 0; });
+        if (board.length) teams.sort((a, b) => (a.rk || 999) - (b.rk || 999) || b.sc - a.sc);
         state = "ok";
       } catch (e) { state = "err"; msg = why(e); }
       render();

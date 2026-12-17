@@ -274,7 +274,7 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .ppi .ppc{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#123526;color:#7dffb5;font:400 18px/1 Anton,sans-serif}.ppi.on{border-color:#7dffb5;background:rgba(18,52,38,.95)}.ppi.on em{color:#7dffb5}
 .pvnw{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(14,30,52,.92);border:1px solid rgba(120,190,255,.45);color:#d6e9ff;font-size:12.5px;line-height:1.5;text-align:left}.pvnw b{font-size:14.5px;color:#9fd2ff}.pvnw.mo{border-color:#ffd23a;background:rgba(52,40,8,.92)}.pvnw.mo b{color:#ffd23a}.pvnw div{display:flex;flex-wrap:wrap;gap:5px}.pvnw i{font-style:normal;font-size:11.5px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08)}.pvnw i.w{color:#7dffb5}.pvnw i.l{color:#ff9d8a}
 .pvtoast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:90;width:min(420px,calc(100% - 20px));animation:equp .3s ease-out}
-.pvrk{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(10,14,26,.88);border:1px solid #2d3754}.pvrk h3{margin:0 0 4px;font:900 14px/1.3 "Noto Sans JP",sans-serif;color:#ffd23a}.pvrk>div{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:13px}.pvrk>div.me{color:#ffd23a}.pvrk em{font-style:normal;font:400 16px/1 Anton,sans-serif;text-align:center}.pvrk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pvrk b{font:400 17px/1 Anton,sans-serif}.pvrk small{font-size:11px;color:#9aa3b5}.pvrk p{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#9aa3b5}
+.pvrk{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:rgba(10,14,26,.88);border:1px solid #2d3754}.pvrk h3{margin:0 0 4px;font:900 14px/1.3 "Noto Sans JP",sans-serif;color:#ffd23a}.pvrk>div{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:13px}.pvrk>div.me{color:#ffd23a}.pvrk>div.z b{color:#8b97ad}.pvh{margin:4px 2px -2px;font:900 14px/1.3 "Noto Sans JP",sans-serif;color:#ffd23a}.pvrk em{font-style:normal;font:400 16px/1 Anton,sans-serif;text-align:center}.pvrk span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pvrk b{font:400 17px/1 Anton,sans-serif}.pvrk small{font-size:11px;color:#9aa3b5}.pvrk p{margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#9aa3b5}
 .scb{display:grid;gap:2px;width:100%;padding:10px 14px;border-radius:14px;background:linear-gradient(160deg,rgba(70,48,6,.92),rgba(24,18,6,.92));border:1px solid #ffd23a;color:#fff3c4;text-align:left}.scb b{font:900 15px/1.3 "Noto Sans JP",sans-serif;color:#ffd23a}.scb span{font:700 12px/1.5 "Noto Sans JP",sans-serif}
 .sct .clist{margin-bottom:10px}.sct .btns{display:grid;gap:8px;width:100%}.sct .crow.on{border-color:#ffd23a;background:rgba(60,46,8,.92)}.sct .scs[aria-pressed=true]{background:#ffd23a;color:#231400}
 .crow em{font-style:normal;font-size:12px;font-weight:900;color:#231400;background:#ffd23a;border-radius:6px;padding:4px 8px}
@@ -971,6 +971,8 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .op::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--oc)}
 .op.up{--oc:#ff5a3a}.op.eq{--oc:#ffc928}.op.dn{--oc:#3d8bff}
 .op .tg{font:900 11px/1 "Noto Sans JP",sans-serif;color:var(--oc);letter-spacing:.12em}
+.op .tg .rk{font:400 13px/1 Anton,sans-serif;font-style:normal;letter-spacing:.02em;color:#fff;margin-right:6px}
+.op .rd{font-size:11.5px;color:#9aa3b5;white-space:nowrap;margin-top:3px}.op .rd b{font:400 13px/1 Anton,sans-serif}.op .rd .u{color:#7dffb5}.op .rd .d{color:#ff8a7a}.op .rd small{margin-left:6px;color:#ffd23a}
 .op .nm{font:900 16px/1.35 "Noto Sans JP",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .op .mt2{font-size:12px;color:#aab2c4;white-space:nowrap}
 .op .mt2 b{font:400 14px/1 Anton,sans-serif;color:#fff;margin:0 2px}
@@ -1368,7 +1370,7 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/corner-cues.js?v=1"></script>
 <script src="fx/hl-fusion.js?v=6"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=3"></script>
+<script src="fx/hl-pvp.js?v=4"></script>
 <script src="fx/hl-fusion-ui.js?v=6"></script>
 <script>
 {
@@ -1440,7 +1442,7 @@ const letter=v=>v<20?"G":v<30?"F":v<40?"E":v<50?"D":v<60?"C":v<70?"B":v<80?"A":"
 const FACE_N=141,faceUrl=n=>{n=+n||1;return n<=21?"img/p"+n+".jpg":"img/f/f"+(n-21)+".jpg"};
 let S=null,muted=false,busy=false,skipping=false,pend=[],tapRes=null,clockT=0,lastBadge=-1,yearOn=false;
 /* read-only view for the regression tests in qa/: whether something is playing, and a tap for screens that wait for one */
-window.HL_QA={/* tests: the tournaments */tn:{list:()=>TOURN,field:i=>tnField(i).map(t=>({rank:t.rank,sc:t.sc,name:t.name})),odds:i=>tnOdds(tnField(i)),run:i=>{const C=tnRun(i);return{place:C.place,prize:C.prize,games:C.G.map(g=>({rd:g.rd,a:g.a.me?"me":g.a.name,b:g.b.me?"me":g.b.name,sa:g.sa,sb:g.sb}))}}},/* tests: the title table and the limit break */get nick(){return{n:NICK.length,cat:NICK_CAT,rar:NICK_RAR,limit:LIMIT,rows:NICK.map(n=>[n[0],n[1],n[2],n[3],n[4],n[5]])}},/* tests: every skill of the current player set to v, then the screen redrawn (returns the OVR) */
+window.HL_QA={/* tests: the team (v1.6.47) */get team(){return TEAM},/* tests: the tournaments (win: enters with a run that ends in a title) */tn:{list:()=>TOURN,win:i=>{let C=null;for(let n=0;n<300&&!(C&&C.place===1);n++)C=tnRun(i);if(C&&C.place===1)tnEnter(i,C);return C?C.place:0},field:i=>tnField(i).map(t=>({rank:t.rank,sc:t.sc,name:t.name})),odds:i=>tnOdds(tnField(i)),run:i=>{const C=tnRun(i);return{place:C.place,prize:C.prize,games:C.G.map(g=>({rd:g.rd,a:g.a.me?"me":g.a.name,b:g.b.me?"me":g.b.name,sa:g.sa,sb:g.sb}))}}},/* tests: the title table and the limit break */get nick(){return{n:NICK.length,cat:NICK_CAT,rar:NICK_RAR,limit:LIMIT,rows:NICK.map(n=>[n[0],n[1],n[2],n[3],n[4],n[5]])}},/* tests: every skill of the current player set to v, then the screen redrawn (returns the OVR) */
   ovrTo(v){if(!S)return 0;AB.forEach(([k])=>{S.st[k]=v});render();return ovr()},
   get audio(){return AC?AC.state:""},audioSleep(){return AC?AC.suspend():null},
   /* the iOS case: sound left "interrupted"; counts the resume() calls that a return to the page and one tap make */
@@ -1674,7 +1676,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.46";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.47";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2664,13 +2666,13 @@ function normRec(R){R=R&&typeof R==="object"&&!Array.isArray(R)?R:{};const n=x=>
 function ymKey(t){const d=t instanceof Date?t:new Date(t||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
 function ymdKey(){const d=new Date();return ymKey(d)+"-"+String(d.getDate()).padStart(2,"0")}
 function ymPrev(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ymKey(d)}
-function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>Math.max(0,Math.floor(+x||0)),rt=x=>isFinite(+x)&&x!==""&&x!==null?Math.max(0,Math.min(5000,Math.round(+x))):1000,ym=x=>typeof x==="string"&&/^\d{4}-\d{2}$/.test(x)?x:"",dy=x=>x&&typeof x==="object"&&typeof x.d==="string"?{d:x.d.slice(0,10),n:Math.min(99,n(x.n))}:{d:"",n:0};
+function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>Math.max(0,Math.floor(+x||0)),rt=x=>isFinite(+x)&&x!==""&&x!==null?Math.max(0,Math.min(5000,Math.round(+x))):1000,ym=x=>typeof x==="string"&&/^\d{4}-\d{2}$/.test(x)?x:"",dy=x=>x&&typeof x==="object"&&typeof x.d==="string"?{d:x.d.slice(0,10),n:Math.min(99,n(x.n))}:{d:"",n:0},dv=x=>x&&typeof x==="object"&&typeof x.d==="string"&&x.o&&typeof x.o==="object"&&!Array.isArray(x.o)?{d:x.d.slice(0,10),o:Object.fromEntries(Object.entries(x.o).slice(-60).map(([k,v])=>[String(k).slice(0,64),Math.min(99,n(v))]))}:{d:"",o:{}};
   return{on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),
     /* v1.6.43: the month's rating and games, last month's, the month whose places were given, today's rewarded wins and
        defenses, the last match read as a defense, the defense log and totals */
-    rt:rt(V.rt),rm:ym(V.rm),rg:n(V.rg),pr:rt(V.pr),pm:ym(V.pm),pg:n(V.pg),mc:ym(V.mc),wd:dy(V.wd),dd:dy(V.dd),dl:typeof V.dl==="string"?V.dl.slice(0,200):"",fw:n(V.fw),fl:n(V.fl),
+    rt:rt(V.rt),rm:ym(V.rm),rg:n(V.rg),pr:rt(V.pr),pm:ym(V.pm),pg:n(V.pg),mc:ym(V.mc),wd:dy(V.wd),dd:dy(V.dd),dl:typeof V.dl==="string"?V.dl.slice(0,200):"",fw:n(V.fw),fl:n(V.fl),dv:dv(V.dv),
     dh:(Array.isArray(V.dh)?V.dh:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,24),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0})),h:(Array.isArray(V.h)?V.h:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,40),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0}))}}
-function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:{b:0,s:0,g:0,t:0,u:0},eq:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:"",scp:null,r1:0,pp:0,pq:{sc:0,rv:0},pku:null,nmt:0,pnt:0,cos:cosNorm(null)};if(!T||typeof T!=="object"||Array.isArray(T))return D;
+function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:{b:0,s:0,g:0,t:0,u:0},eq:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:"",scp:null,r1:0,pp:0,pq:{sc:0,rv:0},pku:null,nmt:0,pnt:0,cos:cosNorm(null),ubd:""};if(!T||typeof T!=="object"||Array.isArray(T))return D;
   /* v1.4 renamed the leagues to fictional ones (the real NBA and NCAA names are trademarks), and v1.5.1 the college rounds
      (the NCAA round names are marks too). Cards saved before keep the old names in their title, path, awards
      and tournament log, so every text inside a saved card is renamed on load. Nothing is dropped */
@@ -2687,7 +2689,7 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
   const ids=new Set(Object.values(slots).map(c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr)));
   if(T.eq&&typeof T.eq==="object"&&!Array.isArray(T.eq))for(const [id,v] of Object.entries(T.eq)){const L=Math.floor(+v);if(!(L>=1&&L<=4))continue;if(ids.has(id))eq[id]=L;else inv[BDG[L-1]]=Math.min(99,inv[BDG[L-1]]+1)}
   return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,tk:T.tk===2?2:T.tk?1:0,boss:Math.max(0,Math.min(5,Math.floor(+T.boss||0))),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):"",nmd:T.nmd?1:0,
-    scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
+    scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),ubd:typeof T.ubd==="string"?T.ubd.slice(0,10):"",pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
 let teamSaved=null;
 /* v1.6.46: the team name colours bought in the 店 (own: bought, on: shown) */
 function cosNorm(c){const K=["gold","neon","fire","rainbow"],own=c&&Array.isArray(c.own)?[...new Set(c.own.filter(k=>K.includes(k)))]:[];return{own,on:c&&own.includes(c.on)?c.on:""}}
@@ -2926,7 +2928,7 @@ const SHOP_TABS=[["item","品物"],["bdg","バッジ"],["look","見た目"]];
 const DECO=[["gold","金の文字"],["neon","ネオン"],["fire","炎"],["rainbow","虹"]];
 function shopScreen(focusSel,shelf){const q=TEAM.pq,left=TEAM.pp-ppCost(q),inv=TEAM.inv;let tab="item";try{if(shelf){sessionStorage.setItem("hl_shopTab",shelf);sessionStorage.setItem("hl_shopY","0")}tab=sessionStorage.getItem("hl_shopTab")||"item"}catch(e){}if(!SHOP_TABS.some(([k])=>k===tab))tab="item";
   const tg=(k,nm,d)=>{const on=!!q[k],ok=on||left>=PP[k];return `<button type="button" class="eqi ppi${on?" on":""}" data-k="${k}" aria-pressed="${on}"${ok?"":" disabled"}><b class="ppc">${PP[k]}</b><span>${nm}<small>${d}</small></span><em>${on?"使う":ok?"使わない":"足りない"}</em></button>`};
-  const buy=(id,c,nm,d,ok,full)=>`<button type="button" class="eqi ppi" id="${id}"${ok?"":" disabled"}><b class="ppc">${c}</b><span>${nm}<small>${d}</small></span><em>${ok?"交換":full?"上限":"足りない"}</em></button>`;
+  const buy=(id,c,nm,d,ok,full)=>`<button type="button" class="eqi ppi" id="${id}"${ok?"":" disabled"}><b class="ppc">${c}</b><span>${nm}<small>${d}</small></span><em>${ok?"交換":full===true?"上限":full||"足りない"}</em></button>`;
   const cnt=(k,n,u)=>`<span class="${n?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${n}${u}">${icon(k,"sm")}${n}</span>`;
   const wal=[["b",inv.b,"個"],["s",inv.s,"個"],["g",inv.g,"個"],["r",inv.r,"個"],["t",inv.t,"枚"],["u",inv.u,"枚"]].map(([k,n,u])=>cnt(k,n,u)).join("")
     +`<span class="${TEAM.nmt?"":"z"}" role="img" aria-label="名前変更権 ${TEAM.nmt}枚"><i class="nmi" aria-hidden="true">名</i>${TEAM.nmt}</span><span class="${TEAM.pnt?"":"z"}" role="img" aria-label="選手名変更権 ${TEAM.pnt}枚"><i class="nmi pl" aria-hidden="true">選</i>${TEAM.pnt}</span>`;
@@ -2936,7 +2938,7 @@ ${buy("shN",PP.nm,"名前変更権1枚",`チーム名を1回変えられる。�
 ${buy("shP",PP.pn,"選手名変更権1枚",`自分の選手の名前を1回変えられる。選手のカードを開いて「名前を変える」で使う。持っている数 ${TEAM.pnt}枚`,left>=PP.pn&&TEAM.pnt<99,TEAM.pnt>=99)}
 <h3 class="shh">対戦と選手</h3>
 ${buy("shB",PP.bt,"対戦の回数+1",`対戦できる回数を1回ふやす（9回まで）。今 ${bt}/9回`,left>=PP.bt&&bt<9,bt>=9)}
-${buy("shU",PP.ub,"UBA の選手をスカウト",`OVR 72〜80 の UBA の選手を1人、コレクションに入れる。ポジションはランダム。合成の材料にもなる`,left>=PP.ub,false)}
+${(()=>{const done=TEAM.ubd===ymdKey()?"今日は済み":false;return buy("shU",PP.ub,"UBA の選手をスカウト",`OVR 72〜80 の UBA の選手を1人、コレクションに入れる。ポジションはランダム。合成の材料にもなる。1日1人まで`,left>=PP.ub&&!done,done)})()}
 <h3 class="shh">チケット</h3>
 ${buy("ppT",PP.tk,"素質4以上確定チケット1枚",`今すぐ持ち物に入る。持っている数 ${inv.t}枚`,left>=PP.tk&&inv.t<99,inv.t>=99)}
 ${buy("shT5",PP.u,"素質5以上確定チケット1枚",`次の人生の素質を5か6にする（5と6は5対2の割合）。持っている数 ${inv.u}枚`,left>=PP.u&&inv.u<99,inv.u>=99)}
@@ -2974,7 +2976,7 @@ ${tabBar("shop")}</div>`,"bg_final");tabWire();
   on("#shN",b=>{if(TEAM.nmt>=99||!pay(PP.nm))return;TEAM.nmt++;saveTeam();fx(b,"g");again("#shN")});
   on("#shP",b=>{if(TEAM.pnt>=99||!pay(PP.pn))return;TEAM.pnt++;saveTeam();fx(b,"g");again("#shP")});
   on("#shB",b=>{if((TEAM.bt||0)>=9||!pay(PP.bt))return;TEAM.bt=Math.min(9,(TEAM.bt||0)+1);saveTeam();fx(b,"s");again("#shB")});
-  on("#shU",b=>{if(TEAM.pp-ppCost(TEAM.pq)<PP.ub)return;const c=shopScout();if(!c)return;pay(PP.ub);TEAM.coll.unshift(c);saveTeam();fx(b,"r");flash("gold",500);again("#shU");setTimeout(()=>viewCard(c),250)});
+  on("#shU",b=>{if(TEAM.pp-ppCost(TEAM.pq)<PP.ub||TEAM.ubd===ymdKey())return;const c=shopScout();if(!c)return;pay(PP.ub);TEAM.ubd=ymdKey();TEAM.coll.unshift(c);saveTeam();fx(b,"r");flash("gold",500);again("#shU");setTimeout(()=>viewCard(c),250)});
   BDG.slice(0,3).forEach(k=>on("#shBy"+k,b=>{if(TEAM.inv[k]>=99||!pay(PP.buy[k]))return;TEAM.inv[k]++;saveTeam();fx(b,k);again("#shBy"+k)}));
   document.querySelectorAll(".shop .xch").forEach(b=>b.onclick=()=>{ac();const [f,t,n]=XCH[+b.dataset.x];if(TEAM.inv[f]<n||TEAM.inv[t]>=99)return;
     TEAM.inv[f]-=n;TEAM.inv[t]=Math.min(99,TEAM.inv[t]+1);saveTeam();fx(b,t==="t"?"r":t);again(`.xch[data-x="${b.dataset.x}"]`)});
@@ -3135,6 +3137,12 @@ function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return
 /* v1.6.43 (owner: a ranking among friends, rewards and the defense record; the numbers are mine, owner-approved). The rating starts at
    1000 every month and moves by Elo (K 32) on the challenger's device; the match goes to the server with the change, and the
    defender takes the opposite change when they next open the game. Last month's top three get their prize once */
+/* v1.6.47 (owner: beating weaker teams over and over should hardly raise the rating). Elo (K 32) against the opponent's rating, then two
+   brakes (Claude's numbers): a win's gain is cut by the chance of winning that match (full at 50% or less, x0.4 at 80%, x0.2 at 90%), a
+   defeat's loss by the chance of losing it the same way (losing to a far stronger team costs little); each win over the same team on the
+   same day halves the next gain from that team. The defender still takes the opposite change */
+function pvpDelta(op,p){const V=TEAM.pvp;pvpRoll(V);const ex=1/(1+Math.pow(10,((op.rt||1000)-V.rt)/400)),n=V.dv.d===ymdKey()?(V.dv.o[op.pvp]||0):0;
+  return{up:Math.max(0,Math.round(32*(1-ex)*Math.min(1,2*(1-p))/Math.pow(2,n))),dn:Math.max(0,Math.round(32*ex*Math.min(1,2*p))),n}}
 function pvpRoll(V){const m=ymKey();if(V.rm!==m){if(V.rm){V.pm=V.rm;V.pr=V.rt;V.pg=V.rg}V.rm=m;V.rt=1000;V.rg=0}}
 function pvpDefend(L){const V=TEAM.pvp;if(!Array.isArray(L)||!L.length)return "";const dk=ymdKey();if(V.dd.d!==dk)V.dd={d:dk,n:0};let w=0,l=0,got=0;
   for(const m of L){if(!m||typeof m.id!=="string"||m.id<=V.dl)continue;V.dl=m.id.slice(0,200);const won=!m.w,d=Math.max(-40,Math.min(40,Math.round(+m.d||0)));
@@ -3148,15 +3156,17 @@ function pvpMonthly(docs,mine){const V=TEAM.pvp,pm=ymPrev();pvpRoll(V);if(V.mc==
   const rows=(docs||[]).filter(d=>d&&d.id!==mine).map(d=>d.rm===pm?[+d.rt,+d.rg]:d.pm===pm?[+d.pr,+d.pg]:null).filter(x=>x&&x[1]>0&&isFinite(x[0]));
   const place=1+rows.filter(x=>x[0]>V.pr).length,prize=[[],["r","t"],["g","g"],["g"]][place]||[];prize.forEach(k=>{TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1)});saveTeam();
   return `<div class="pvnw mo"><b>先月（${+pm.slice(5)}月）の対人戦 ${place}位</b><span>レート ${V.pr}・${V.pg}試合${prize.length?"・報酬 "+prize.map(k=>ITEM[k][0]).join("、"):""}</span></div>`}
-function pvpBoard(docs,mine){const cur=ymKey(),V=TEAM.pvp;
-  const rows=(docs||[]).filter(d=>d&&d.id!==mine&&d.rm===cur&&(+d.rg||0)>0).map(d=>({name:String(d.name||"チーム").slice(0,24),rt:Math.max(0,Math.min(5000,Math.round(+d.rt||1000))),g:Math.floor(+d.rg||0)}));
-  if(V.on&&V.rm===cur&&V.rg>0)rows.push({name:TEAM.name,rt:V.rt,g:V.rg,me:1});return rows.sort((a,b)=>b.rt-a.rt||b.g-a.g).slice(0,20)}
+/* v1.6.47 (owner: the ranking always in rating order): every registered team, with this month's rating (1000 before its first game), and
+   this player when registered or after a match this month; ties go to more games, then the stronger team */
+function pvpBoard(docs,mine){const cur=ymKey(),V=TEAM.pvp;pvpRoll(V);
+  const rows=(docs||[]).filter(d=>d&&d.id&&d.id!==mine).map(d=>{const o=pvpOp(d);return o&&{id:String(d.id),name:o.name,rt:o.rt,g:o.rg,sc:o.sc}}).filter(Boolean);
+  if(V.on||V.rg>0)rows.push({id:mine||"me",name:TEAM.name,rt:V.rt,g:V.rg,sc:teamScore(),me:1});return rows.sort((a,b)=>b.rt-a.rt||b.g-a.g||b.sc-a.sc).slice(0,50)}
 /* a registered team looks for the matches against it a moment after the game opens, and shows them on top */
 function pvpWake(){if(!TEAM.pvp.on||!window.HoopPvp||!HoopPvp.ready())return;setTimeout(()=>{HoopPvp.defenses(TEAM.pvp.dl).then(L=>{const h=pvpDefend(L);if(!h)return;
   const e=document.createElement("div");e.className="pvtoast";e.setAttribute("role","status");e.innerHTML=h;e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}).catch(()=>{})},2500)}
 function pvpScreen(){if(!window.HoopPvpUI){battleScreen();return}const V=TEAM.pvp;
   HoopPvpUI.open({esc,SFX,ac,winP,faceRow,opOf:pvpOp,doc:pvpDoc,back:battleScreen,start:startMatch,view:o=>oppView(o),
-    edge:o=>comp(o).e,defend:pvpDefend,lastDef:()=>TEAM.pvp.dl,monthly:pvpMonthly,board:pvpBoard,
+    edge:o=>comp(o).e,rd:o=>pvpDelta(o,winP(teamScore()+comp(o).e,o.sc)),defend:pvpDefend,lastDef:()=>TEAM.pvp.dl,monthly:pvpMonthly,board:pvpBoard,
     show:h=>{ovShow(h,"bg_final");$("#ovi").scrollTop=0},
     me:()=>({name:TEAM.name,sc:teamScore(),on:!!V.on,w:V.w,l:V.l,bst:V.bst,full:SLOTS.every(k=>TEAM.slots[k])}),
     setOn:on=>{if(!!V.on!==!!on){V.on=on?1:0;saveTeam()}}})}
@@ -3169,7 +3179,9 @@ async function playMatch(op,demo,force){let res=simMatch(op);if(force)for(let i=
   /* the result is saved before it is shown, so reloading the page cannot undo a loss (the developer demo saves nothing) */
   if(demo)res.newTop=false;else if(op.pvp){const V=TEAM.pvp;res.newTop=false;if(res.win){V.w++;V.st++;V.bst=Math.max(V.bst,V.st)}else{V.l++;V.st=0}V.h.unshift({o:op.name,s:[res.A,res.B],w:res.win?1:0});V.h.length=Math.min(V.h.length,10);
   /* v1.6.43: the rating (Elo, K 32, against the opponent's rating this month) and the first three wins of the day give an item */
-  pvpRoll(V);const ex=1/(1+Math.pow(10,((op.rt||1000)-V.rt)/400));res.rd=Math.round(32*((res.win?1:0)-ex));V.rt=Math.max(0,Math.min(5000,V.rt+res.rd));V.rg++;
+  /* v1.6.47: the change comes from pvpDelta (the same numbers the list showed before the match) */
+  const dl=pvpDelta(op,res.pv);res.rd=res.win?dl.up:-dl.dn;res.rdn=res.win?dl.n:0;V.rt=Math.max(0,Math.min(5000,V.rt+res.rd));V.rg++;
+  if(res.win){const dk=ymdKey();if(V.dv.d!==dk)V.dv={d:dk,o:{}};const ks=Object.keys(V.dv.o);if(ks.length>=60&&!(op.pvp in V.dv.o))delete V.dv.o[ks[0]];V.dv.o[op.pvp]=Math.min(99,(V.dv.o[op.pvp]||0)+1)}
   const dk=ymdKey();if(V.wd.d!==dk)V.wd={d:dk,n:0};if(res.win&&V.wd.n<3){V.wd.n++;res.daily=V.wd.n;res.drop=rollDrop(res.tier);if(res.drop)TEAM.inv[res.drop]=Math.min(99,TEAM.inv[res.drop]+1)}else if(res.win)res.daily=-1;
   if(window.HoopPvp&&HoopPvp.report)HoopPvp.report({an:TEAM.name.slice(0,24),df:String(op.pvp),w:res.win?1:0,s:[res.A,res.B],d:res.rd,m:V.rm}).catch(()=>{});saveTeam()}else{if(res.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!op.boss&&(!R.top||op.rank<R.top))R.top=op.rank}else{R.l++;R.st=0}
   res.newTop=res.win&&!op.boss&&(!top0||op.rank<top0);R.h.unshift({o:op.name,r:op.rank,s:[res.A,res.B],w:res.win?1:0});R.h.length=Math.min(R.h.length,10);
@@ -3365,14 +3377,14 @@ function tnRun(i){const T=TOURN[i],ent=tnOrder(tnField(i)),G=[];
   const place=f.w.me?1:f.l.me?2:t3.w.me?3:t3.l.me?4:5;return{i,T,ent,G,place,prize:place<=3?T.pz[place-1].slice():[],mine:G.filter(g=>g.res)}}
 const tnPrize=T=>[["優勝",0],["準優勝",1],["3位",2]].map(([l,k])=>`<span role="img" aria-label="${l} ${T.pz[k].map(x=>ITEM[x][0]).join("、")}"><small>${l}</small>${T.pz[k].map(x=>icon(x,"sm")).join("")}</span>`).join("");
 function tnScreen(){const bt=TEAM.bt,n=SLOTS.filter(k=>TEAM.slots[k]).length,full=n===5,ok=bt>=TN_COST&&full,N=TEAM.tn||tnNorm(null);
-  const card=(T,i)=>{const f=full?tnField(i):[],sc=f.map(t=>t.sc),od=full?tnOdds(f):0,rec=N.w[T.id]?`優勝 ${N.w[T.id]}回`:N.b[T.id]?`最高 ${TN_PL[N.b[T.id]]}`:"まだ出ていない";
+  const card=(T,i)=>{const f=full?tnField(i):[],sc=f.map(t=>t.sc),od=full?tnOdds(f):0,rec=(N.w[T.id]?`優勝 ${N.w[T.id]}回`:N.b[T.id]?`最高 ${TN_PL[N.b[T.id]]}`:"まだ出ていない")+(N.w[T.id]?"":"・初優勝でスカウト権");
     return `<div class="tnc t${i}"><div class="tnh"><b>${T.name}</b><small>${T.hi<=8?"全国1〜8位のチーム":`全国${T.lo.toLocaleString()}〜${T.hi.toLocaleString()}位のチーム`}</small></div>
 <div class="tnme"><span>相手のチーム力<b>${full?Math.min(...sc)+"〜"+Math.max(...sc):"-"}</b></span><span>優勝の見込み<b>${full?Math.round(od*100)+"%":"-"}</b></span></div>
 <div class="tpz">${tnPrize(T)}</div><div class="tnf"><small>${rec}</small><button type="button" class="tvw" data-i="${i}"${full?"":" disabled"}>出場チーム</button><button type="button" class="tgo" data-i="${i}"${ok?"":" disabled"}>出場する</button></div></div>`};
   ovShow(`<div class="pg tnl"><div class="pgh"><h2>トーナメント</h2><small>対戦できる回数 ${bt}/9</small></div>
 ${!full?`<div class="bnr">トーナメントはスタメンが5人そろってから</div>`:bt<TN_COST?`<div class="bnr">出場には対戦できる回数が3回いる。今は${bt}回</div>`:""}
 <div class="tnL">${TOURN.map(card).join("")}</div>
-<p class="nt">8チームの勝ち抜き戦で、準々決勝、準決勝、決勝と戦う。準決勝で負けると3位決定戦に回る。出場すると対戦できる回数を3回使い、3位までは表のアイテムを必ずもらえる。相手は大会ごとに決まった順位の範囲から選ばれ、出場するたびに入れ替わる。試合の勝ち負けは通算成績にも入る。</p>
+<p class="nt">8チームの勝ち抜き戦で、準々決勝、準決勝、決勝と戦う。準決勝で負けると3位決定戦に回る。出場すると対戦できる回数を3回使い、3位までは表のアイテムを必ずもらえる。それぞれの大会で初めて優勝したときだけ、決勝の相手の5人から1人をスカウトできる。相手は大会ごとに決まった順位の範囲から選ばれ、出場するたびに入れ替わる。試合の勝ち負けは通算成績にも入る。</p>
 <div class="btns one"><button type="button" id="tnB">対戦の画面へ戻る</button></div>${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".tgo").forEach(b=>b.onclick=()=>{if(!b.disabled)tnEnter(+b.dataset.i)});
   document.querySelectorAll(".tvw").forEach(b=>b.onclick=()=>{if(b.disabled)return;ac();SFX.tick();tnPreview(+b.dataset.i)});
@@ -3385,12 +3397,13 @@ function tnPreview(i){const T=TOURN[i],ent=tnOrder(tnField(i)),ok=TEAM.bt>=TN_CO
 <div class="btns"><button type="button" id="tpB">戻る</button><button type="button" class="y" id="tpG"${ok?"":" disabled"}>${ok?"出場する<small>回数を3回使う</small>":"回数が足りない"}</button></div></div>`,"bg_final");
   $("#tpB").onclick=()=>{ac();SFX.tick();tnScreen()};$("#tpG").onclick=()=>{if(TEAM.bt>=TN_COST)tnEnter(i)}}
 /* the whole tournament is played and saved when entering, before any of it is shown, so reloading cannot undo it */
-function tnEnter(i){ac();if(TEAM.bt<TN_COST||SLOTS.some(k=>!TEAM.slots[k])){tnScreen();return}
-  const C=tnRun(i),R=TEAM.rec;
+function tnEnter(i,C0){ac();if(TEAM.bt<TN_COST||SLOTS.some(k=>!TEAM.slots[k])){tnScreen();return}
+  const C=C0||tnRun(i),R=TEAM.rec;
   C.mine.forEach(g=>{const x=g.res,op=g.op;if(x.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!R.top||op.rank<R.top)R.top=op.rank}else{R.l++;R.st=0}R.h.unshift({o:op.name,r:op.rank,s:[x.A,x.B],w:x.win?1:0})});
   R.h.length=Math.min(R.h.length,10);TEAM.bt=Math.max(0,TEAM.bt-TN_COST);C.prize.forEach(k=>{TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1)});C.pp=C.mine.filter(g=>g.res.win).reduce((t,g)=>t+(PP.win[tierOf(g.res.pv)]||0),0)+(PP.place[C.place]||0);TEAM.pp=Math.min(9999,(TEAM.pp||0)+C.pp);
-  const N=TEAM.tn=TEAM.tn||tnNorm(null),id=C.T.id;N.n++;N.b[id]=Math.min(N.b[id]||9,C.place);if(C.place===1)N.w[id]=(N.w[id]||0)+1;
-  if(C.place===1){const f=C.mine.find(g=>g.rd===2);if(f)TEAM.scp=scoutPack(f.op,`${C.T.name}で優勝した（決勝の相手は${f.op.name}）`)}saveTeam();
+  const N=TEAM.tn=TEAM.tn||tnNorm(null),id=C.T.id,first=C.place===1&&!N.w[id];N.n++;N.b[id]=Math.min(N.b[id]||9,C.place);if(C.place===1)N.w[id]=(N.w[id]||0)+1;
+  /* v1.6.47 (owner: winning the top 8 again and again gave an OVR 80 every time): the scout comes with the first title of each tournament only */
+  if(first){const f=C.mine.find(g=>g.rd===2);if(f)TEAM.scp=scoutPack(f.op,`${C.T.name}で優勝した（決勝の相手は${f.op.name}）`)}saveTeam();
   SFX.whoosh();tnBoard(C,0)}
 /* the bracket, one stage at a time (0 quarterfinals, 1 semifinals, 2 final and third place, 3 all played) */
 function tnBoard(C,s){const T=C.T,stg=g=>Math.min(g.rd,2),nx=C.G.find(g=>g.res&&stg(g)===s);
@@ -3423,7 +3436,7 @@ function matchResult(op,res){const R=op.pvp?TEAM.pvp:TEAM.rec,top=rosterLines(re
   const sp=!!TEAM.scp&&!res.demo&&!op.pvp;if(res.bossFirst)bd.push([op.boss===BOSS.length?"全ボス制覇":`ボス ${op.boss} 撃破`,"g"]);if(sp)bd.push(["スカウト権","g"]);if(res.upset)bd.push(["格上に勝利","g"]);if(res.newTop)bd.push([`倒した最高順位 ${op.rank.toLocaleString()}位`,"g"]);if(res.comeback)bd.push(["逆転勝ち","g"]);if(res.win&&R.st>=3)bd.push([`${R.st}連勝`,"g"]);if(res.clutch)bd.push(["接戦",""]);
   const qr=(nm,cl,q,t)=>`<tr class="${cl}"><td>${nm}</td>${q.map(x=>`<td>${x}</td>`).join("")}<td class="t">${t}</td></tr>`;
   ovShow(`<div class="mres ${res.win?"win":"lose"}"><div class="resultLine"><div class="wl">${res.win?"WIN":"LOSE"}</div><div class="fs">${res.A} - ${res.B}</div></div><div class="vs2">${esc(TEAM.name)} 対 ${esc(op.name)}（${op.boss?`BOSS ${op.boss}/${BOSS.length}`:op.pvp?`対人戦・チーム力${op.sc}`:`全国${op.rank.toLocaleString()}位`}）</div>
-${op.pvp?(res.win&&res.daily===-1?`<div class="drop none">今日のアイテムは3勝分もらい終えた（1日3勝まで）</div>`:dropHtml(res))+(res.rd!==undefined?`<div class="ppg">レート <b>${TEAM.pvp.rt}</b><small>${sgn(res.rd)}</small></div>`:""):dropHtml(res)}${res.pp&&!res.demo?`<div class="ppg">練習ポイント <b>+${res.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}${sp?scoutBanner():""}
+${op.pvp?(res.win&&res.daily===-1?`<div class="drop none">今日のアイテムは3勝分もらい終えた（1日3勝まで）</div>`:dropHtml(res))+(res.rd!==undefined?`<div class="ppg">レート <b>${TEAM.pvp.rt}</b><small>${sgn(res.rd)}${res.win&&res.rdn?`・今日${res.rdn+1}勝目の相手`:res.win&&res.pv>.6?`・予想勝率 ${Math.round(res.pv*100)}%の相手`:!res.win&&res.pv<.4?`・格上に負け`:""}</small></div>`:""):dropHtml(res)}${res.pp&&!res.demo?`<div class="ppg">練習ポイント <b>+${res.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}${sp?scoutBanner():""}
 <table class="qt"><tr><th></th><th>1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>計</th></tr>${qr("自分","a",res.qa,res.A)}${qr("相手","b",res.qb,res.B)}</table>
 <div class="mvp"><i style="background-image:url(${faceUrl(p.face)})"></i><div><small>${res.win?"この試合の MVP":"チーム最多得点"}</small><span class="fit"><span class="nmt">${esc(p.name)}</span></span><span class="mvst">${p.k}・${top.pts}点 ${top.reb}リバウンド ${top.ast}アシスト</span></div></div>
 <section class="boxscore" aria-label="個人成績"></section>
