@@ -187,9 +187,11 @@
         if (!on) body += `<button type="button" class="pvb y" id="pvJ"${M.full ? "" : " disabled"}>${M.full ? "自分のチームを登録する" : "スタメンが5人そろうと登録できる"}</button><p class="nt">登録すると順位に入り、ほかのプレイヤーから挑まれるようになる。登録しなくても、下のチームとは戦える。</p>`;
         if (news) body += news;
         if (legacy) body += `<div class="pres pvw">自分のレートはサーバーに送れていない。ランキングは準備中（サーバーの決まりの更新待ち）</div>`;
-        body += `<div class="pvz"><small>月末の賞品</small><span>1位${ic("r", "sm")}${ic("t", "sm")}</span><span>2位${ic("g", "sm")}×2</span><span>3位${ic("g", "sm")}</span></div>`;
+        const Z = ctx.prize, end = new Date(), left = new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate() - end.getDate(), wz = Z ? Z.wait() : 0;
+        if (wz && !/id="pvZ"/.test(news)) body += `<button type="button" class="pvb y" id="pvZ">${wz > 0 ? `賞品の選手（OVR ${wz}）を選ぶ` : "選んでいないスカウトの選手がいる"}</button>`;
+        if (Z) body += `<div class="pvz"><h3>今月の賞品<small>${Z.all.n}試合以上が対象・${left ? `あと${left}日` : "今日まで"}</small></h3>${Z.top.map((q, i) => `<div class="z z${i + 1}"><em>${i + 1}<i>位</i></em><b>OVR<i>${q.o}</i>の選手を5人から1人</b><span>${Z.text(q)}</span></div>`).join("")}<p>4位から下 ${Z.text(Z.all)}</p></div>`;
         body += teams.length ? `<div class="opl pvrk">${board.map(row).join("")}</div>` : `<div class="pres pvw">まだほかに登録している人がいない</div>`;
-        body += `<details class="pvd"><summary>ルールと報酬</summary><ul><li>何度でも戦える。対戦できる回数は使わない。相手がゲームを開いていなくてもよい。</li><li>1日の最初の3勝は、ふだんの対戦と同じ表でアイテムをもらえる。</li><li>自分のチームが挑まれて守り切ると、ブロンズバッジを1日3個までもらえる。</li><li>レートは毎月1000から始まる。勝つと上がり、負けると下がる。</li><li>楽に勝てる相手に勝っても少ししか上がらず、格上に負けても少ししか下がらない。同じ相手に同じ日に勝つたびに、上がり方は半分になる。</li><li>月末の賞品は、その月に1試合以上したチームが対象。</li></ul></details>
+        body += `<details class="pvd"><summary>ルールと報酬</summary><ul><li>何度でも戦える。対戦できる回数は使わない。相手がゲームを開いていなくてもよい。</li><li>1日の最初の3勝は、ふだんの対戦と同じ表でアイテムをもらえる。</li><li>自分のチームが挑まれて守り切ると、ブロンズバッジを1日3個までもらえる。</li><li>レートは毎月1000から始まる。勝つと上がり、負けると下がる。</li><li>楽に勝てる相手に勝っても少ししか上がらず、格上に負けても少ししか下がらない。同じ相手に同じ日に勝つたびに、上がり方は半分になる。</li><li>賞品は、次の月に対人戦を開いたときに届く。賞品の順位は、その月に${ctx.prize ? ctx.prize.all.n : 5}試合以上したチームで決まる。挑まれた試合も数える。pt は練習ポイント。</li></ul></details>
 <div class="pvf"><button type="button" class="pvb" id="pvR">一覧を新しくする</button>${on ? `<button type="button" class="pvb q" id="pvX">登録をやめる</button>` : ""}</div>`;
       }
       document.querySelectorAll(".pvtoast").forEach(e => e.remove());
@@ -203,6 +205,7 @@ ${ctx.tabs ? ctx.tabs() : ""}</div>`);
       const $ = s => document.querySelector(s), on = (s, f) => { const e = $(s); if (e) e.onclick = f; };
       if (ctx.tabWire) ctx.tabWire();
       on("#pvB", () => { ac(); SFX.tick(); back(); }); on(".pvp #tab_bat", () => { ac(); SFX.tick(); back(); });
+      on("#pvZ", () => { ac(); SFX.gold(); ctx.prize.go(); });
       on("#pvR", () => { ac(); SFX.tick(); load(true); });
       on("#pvJ", () => act(async () => { const d = ctx.doc(); if (!d) throw new Error("スタメンが5人そろっていない"); await register(d); ctx.setOn(true); SFX.gold(); }));
       on("#pvX", () => { const b = $("#pvX"); if (!b.dataset.ok) { ac(); SFX.tick(); b.dataset.ok = 1; b.textContent = "もう一度押すとやめる"; return; } act(async () => { await unregister(); ctx.setOn(false); SFX.tick(); }); });
