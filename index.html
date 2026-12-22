@@ -742,6 +742,7 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .tnme{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:#aab2c4}
 .tnme b{font:400 16px/1 Anton,sans-serif;color:#fff;margin-left:5px}
 .tpz{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;padding:7px 9px;border-radius:10px;background:rgba(0,0,0,.28)}
+.tpz.paid{font:700 13px/1.5 "Noto Sans JP",sans-serif;color:#cfd6e4}
 .tpz span{display:inline-flex;align-items:center;gap:3px}
 .tpz small{font:900 11px "Noto Sans JP",sans-serif;color:#ffd23a;margin-right:3px;white-space:nowrap}
 .tnf{display:flex;align-items:center;gap:8px}
@@ -1720,7 +1721,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.50";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.51";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2724,11 +2725,13 @@ const ITEM={b:["ブロンズバッジ","+1",1],s:["シルバーバッジ","+2",2
    whenever something had to be dropped, so nothing the player owns is lost silently */
 /* v1.6 トーナメント: eight teams play quarterfinals, semifinals, a final and a third-place game; entering uses three battles.
    Each tournament draws its seven other teams from its own band of the fixed league, and the first three places get these items for sure */
+/* day:1 (v1.6.51, owner: the nationwide prize was filling every bag with rainbows): the items come once a day, after that only the practice points */
 const TOURN=[{id:"d",name:"地区大会",lo:20000,hi:80000,pz:[["s","b"],["b","b"],["b"]]},{id:"s",name:"州大会",lo:3000,hi:15000,pz:[["g","s"],["s","b"],["s"]]},
-  {id:"n",name:"全国大会",lo:100,hi:1500,pz:[["g","g","s"],["g","s"],["g"]]},{id:"u",name:"全米トップ8",lo:1,hi:8,pz:[["r","g","t"],["r"],["g","g"]]}];
+  {id:"n",name:"全国大会",lo:100,hi:1500,day:1,pz:[["g","g","s"],["g","s"],["g"]]},{id:"u",name:"全米トップ8",lo:1,hi:8,pz:[["r","g","t"],["r"],["g","g"]]}];
 const TN_COST=3,TN_RD=["準々決勝","準決勝","決勝","3位決定戦"],TN_PL=["","優勝","準優勝","3位","4位","ベスト8"];
 function tnNorm(v){const o={n:0,b:{},w:{}};if(!v||typeof v!=="object"||Array.isArray(v))return o;o.n=Math.max(0,Math.min(1e6,Math.floor(+v.n||0)));
-  for(const T of TOURN){const b=Math.floor(+(v.b&&v.b[T.id])||0),w=Math.floor(+(v.w&&v.w[T.id])||0);if(b>=1&&b<=5)o.b[T.id]=b;if(w>0)o.w[T.id]=Math.min(1e6,w)}return o}
+  for(const T of TOURN){const b=Math.floor(+(v.b&&v.b[T.id])||0),w=Math.floor(+(v.w&&v.w[T.id])||0);if(b>=1&&b<=5)o.b[T.id]=b;if(w>0)o.w[T.id]=Math.min(1e6,w)}if(typeof v.d==="string"&&/^[0-9-]{8,10}$/.test(v.d))o.d=v.d;return o}
+const tnPaid=T=>!!(T.day&&TEAM.tn&&TEAM.tn.d===ymdKey());
 function normRec(R){R=R&&typeof R==="object"&&!Array.isArray(R)?R:{};const n=x=>Math.max(0,Math.floor(+x||0));
   return{w:n(R.w),l:n(R.l),st:n(R.st),bst:n(R.bst),top:n(R.top),h:(Array.isArray(R.h)?R.h:[]).filter(x=>x&&typeof x==="object"&&typeof x.o==="string"&&Array.isArray(x.s)&&x.s.length===2).slice(0,10).map(x=>({o:x.o.slice(0,40),r:n(x.r),s:[n(x.s[0]),n(x.s[1])],w:x.w?1:0}))}}
 /* v1.6.32 対人戦: whether this team is registered, and the record against other players' teams */
@@ -3466,11 +3469,11 @@ function tnScreen(){const bt=TEAM.bt,n=SLOTS.filter(k=>TEAM.slots[k]).length,ful
   const card=(T,i)=>{const f=full?tnField(i):[],sc=f.map(t=>t.sc),od=full?tnOdds(f):0,rec=(N.w[T.id]?`優勝 ${N.w[T.id]}回`:N.b[T.id]?`最高 ${TN_PL[N.b[T.id]]}`:"まだ出ていない")+(N.w[T.id]?"":"・初優勝でスカウト権");
     return `<div class="tnc t${i}"><div class="tnh"><b>${T.name}</b><small>${T.hi<=8?"全国1〜8位のチーム":`全国${T.lo.toLocaleString()}〜${T.hi.toLocaleString()}位のチーム`}</small></div>
 <div class="tnme"><span>相手のチーム力<b>${full?Math.min(...sc)+"〜"+Math.max(...sc):"-"}</b></span><span>優勝の見込み<b>${full?(f.some(t=>t.top)?"？？":Math.round(od*100)+"%"):"-"}</b></span></div>
-<div class="tpz">${tnPrize(T)}</div><div class="tnf"><small>${rec}</small><button type="button" class="tvw" data-i="${i}"${full?"":" disabled"}>出場チーム</button><button type="button" class="tgo" data-i="${i}"${ok?"":" disabled"}>出場する</button></div></div>`};
+${tnPaid(T)?`<div class="tpz paid">今日のアイテムは受け取り済み。練習ポイントだけもらえる</div>`:`<div class="tpz">${tnPrize(T)}</div>`}<div class="tnf"><small>${rec}</small><button type="button" class="tvw" data-i="${i}"${full?"":" disabled"}>出場チーム</button><button type="button" class="tgo" data-i="${i}"${ok?"":" disabled"}>出場する</button></div></div>`};
   ovShow(`<div class="pg tnl"><div class="pgh"><h2>トーナメント</h2><small>対戦できる回数 ${bt}/9</small></div>
 ${!full?`<div class="bnr">トーナメントはスタメンが5人そろってから</div>`:bt<TN_COST?`<div class="bnr">出場には対戦できる回数が3回いる。今は${bt}回</div>`:""}
 <div class="tnL">${TOURN.map(card).join("")}</div>
-<p class="nt">8チームの勝ち抜き戦で、準々決勝、準決勝、決勝と戦う。準決勝で負けると3位決定戦に回る。出場すると対戦できる回数を3回使い、3位までは表のアイテムを必ずもらえる。それぞれの大会で初めて優勝したときだけ、決勝の相手の5人から1人をスカウトできる。相手は大会ごとに決まった順位の範囲から選ばれ、出場するたびに入れ替わる。試合の勝ち負けは通算成績にも入る。</p>
+<p class="nt">8チームの勝ち抜き戦で、準々決勝、準決勝、決勝と戦う。準決勝で負けると3位決定戦に回る。出場すると対戦できる回数を3回使い、3位までは表のアイテムを必ずもらえる。全国大会のアイテムは1日1回まで。それぞれの大会で初めて優勝したときだけ、決勝の相手の5人から1人をスカウトできる。相手は大会ごとに決まった順位の範囲から選ばれ、出場するたびに入れ替わる。試合の勝ち負けは通算成績にも入る。</p>
 <div class="btns one"><button type="button" id="tnB">対戦の画面へ戻る</button></div>${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".tgo").forEach(b=>b.onclick=()=>{if(!b.disabled)tnEnter(+b.dataset.i)});
   document.querySelectorAll(".tvw").forEach(b=>b.onclick=()=>{if(b.disabled)return;ac();SFX.tick();tnPreview(+b.dataset.i)});
@@ -3484,10 +3487,10 @@ function tnPreview(i){const T=TOURN[i],ent=tnOrder(tnField(i)),ok=TEAM.bt>=TN_CO
   $("#tpB").onclick=()=>{ac();SFX.tick();tnScreen()};$("#tpG").onclick=()=>{if(TEAM.bt>=TN_COST)tnEnter(i)}}
 /* the whole tournament is played and saved when entering, before any of it is shown, so reloading cannot undo it */
 function tnEnter(i,C0){ac();if(TEAM.bt<TN_COST||SLOTS.some(k=>!TEAM.slots[k])){tnScreen();return}
-  const C=C0||tnRun(i),R=TEAM.rec;
+  const C=C0||tnRun(i),R=TEAM.rec;if(C.prize.length&&tnPaid(C.T)){C.prize=[];C.paid=1}
   C.mine.forEach(g=>{const x=g.res,op=g.op;if(x.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!R.top||op.rank<R.top)R.top=op.rank}else{R.l++;R.st=0}R.h.unshift({o:op.name,r:op.rank,s:[x.A,x.B],w:x.win?1:0})});
   R.h.length=Math.min(R.h.length,10);TEAM.bt=Math.max(0,TEAM.bt-TN_COST);C.prize.forEach(k=>{TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1)});C.pp=C.mine.filter(g=>g.res.win).reduce((t,g)=>t+(PP.win[tierOf(g.res.pv)]||0),0)+(PP.place[C.place]||0);TEAM.pp=Math.min(9999,(TEAM.pp||0)+C.pp);
-  const N=TEAM.tn=TEAM.tn||tnNorm(null),id=C.T.id,first=C.place===1&&!N.w[id];N.n++;N.b[id]=Math.min(N.b[id]||9,C.place);if(C.place===1)N.w[id]=(N.w[id]||0)+1;
+  const N=TEAM.tn=TEAM.tn||tnNorm(null),id=C.T.id,first=C.place===1&&!N.w[id];N.n++;if(C.T.day&&C.prize.length)N.d=ymdKey();N.b[id]=Math.min(N.b[id]||9,C.place);if(C.place===1)N.w[id]=(N.w[id]||0)+1;
   /* v1.6.47 (owner: winning the top 8 again and again gave an OVR 80 every time): the scout comes with the first title of each tournament only */
   if(first){const f=C.mine.find(g=>g.rd===2);if(f)TEAM.scp=scoutPack(f.op,`${C.T.name}で優勝した（決勝の相手は${f.op.name}）`)}saveTeam();
   SFX.whoosh();tnBoard(C,0)}
@@ -3505,7 +3508,7 @@ ${lost&&s<3?`<div class="bnr">${TN_RD[lost.rd]}で負けた</div>`:""}
     else if(s<3)tnBoard(C,3);else tnEnd(C)}}
 function tnEnd(C){const T=C.T,R=TEAM.rec,pl=C.place,N=TEAM.tn||tnNorm(null);
   ovShow(`<div class="mres tne ${pl<=3?"win":"lose"}"><div class="wl">${TN_PL[pl]}</div><div class="vs2">${T.name}・${esc(TEAM.name)}</div>
-${C.prize.length?`<div class="tpr">${C.prize.map(k=>`<div class="drop ${k}">${icon(k,"lg")}<div><small>${TN_PL[pl]}の報酬</small><b>${ITEM[k][0]}</b><span>${k==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${ITEM[k][1]}`}</span></div></div>`).join("")}</div>`:`<div class="drop none">報酬は3位まで</div>`}
+${C.prize.length?`<div class="tpr">${C.prize.map(k=>`<div class="drop ${k}">${icon(k,"lg")}<div><small>${TN_PL[pl]}の報酬</small><b>${ITEM[k][0]}</b><span>${k==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${ITEM[k][1]}`}</span></div></div>`).join("")}</div>`:`<div class="drop none">${C.paid?`${T.name}のアイテムは1日1回まで。今日はもう受け取った`:"報酬は3位まで"}</div>`}
 ${C.pp?`<div class="ppg">練習ポイント <b>+${C.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}<div class="tgl">${C.mine.map(g=>`<div class="${g.res.win?"w":"l"}"><small>${TN_RD[g.rd]}</small><span>${esc(g.op.name)}</span><b>${g.res.A}-${g.res.B}</b><em>${g.res.win?"勝ち":"負け"}</em></div>`).join("")}</div>
 <section class="boxscore" aria-label="個人成績"></section>
 <div class="vs2">${T.name}の優勝 ${N.w[T.id]||0}回・通算 ${R.w}勝${R.l}敗</div>
