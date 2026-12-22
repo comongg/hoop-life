@@ -1768,7 +1768,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.0.2";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.0.3";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2238,15 +2238,17 @@ const POSN={PG:"ポイントガード",SG:"シューティングガード",SF:"�
    card leaves the page */
 function showNickAura(host,c){const n=c.nkx||(c.nk&&NICKBY[c.nk]);if(!n||!host||!window.HoopCardFX?.map[n[0]])return;host.querySelector(".lr")?.classList.remove("on");
   return HoopCardFX.attach(host,c,{level:n[3],reduce:FXO.calm||FXO.flash||RM||!fxOn(),short:FXO.short})}
-async function cardEvent(c){
-  if(BRD)BRD.hide();
-  if(TB)tbFlush();
+/* v2.0.3 (owner: the card effects were gone): since every life runs straight through (TB), the reveal was cut short with everything else.
+   The card is the prize of the life, so it plays in full: a career that reached 大学 or the UBA with the reveal and PUSH, a shorter one with
+   a plain flip. A tap still skips */
+async function cardEvent(c){const tb=TB;if(BRD)BRD.hide();if(tb)tbFlush();TB=false;hold();try{await cardShow(c,tb)}finally{TB=tb}}
+async function cardShow(c,tb){const full=!!c.demo||!tb||!!(S&&S.cy);
   const [cap,tc]=TITLES[c.title]||["","t7"],tier=+tc.slice(1);
-  ovShow(`<div>${cardBody(c)}<div class="pres">${c.demo?"演出デモ用のカードです":"人生終了。PUSHでカードをめくる"}</div></div>`,"bg_card");fitSoon($("#ov"));
-  if(fxOn()&&!skipping&&FX.scenes.reveal){const lv=[4,3,2,1][tier]??0;await fx("reveal",{hint:c.hint??revealHint(lv),pos:c.pos,posName:POSN[c.pos]||c.pos,posDesc:(POS[c.pos]||{}).d||"",st:AB.map(([k,n])=>[n,c.st[k]]),ovr:c.ovr})}
+  ovShow(`<div>${cardBody(c)}<div class="pres">${c.demo?"演出デモ用のカードです":full?"人生終了。PUSHでカードをめくる":"人生終了"}</div></div>`,"bg_card");fitSoon($("#ov"));
+  if(full&&fxOn()&&!skipping&&FX.scenes.reveal){const lv=[4,3,2,1][tier]??0;await fx("reveal",{hint:c.hint??revealHint(lv),pos:c.pos,posName:POSN[c.pos]||c.pos,posDesc:(POS[c.pos]||{}).d||"",st:AB.map(([k,n])=>[n,c.st[k]]),ovr:c.ovr})}
   await wait(500);
   if(tier<=3){$("#lr").classList.add("on");$("#cw").classList.add("rattle");SFX.riser(tier<=1?1.6:1);buzz(tier<=1?[30,30,30,30,30,30,60]:[30,30,30]);await wait(tier<=1?1600:1000)}
-  await pushWait(tier===0?5:tier===1?4:tier<=3?3:(Math.random()<.2?3:1));
+  if(full)await pushWait(tier===0?5:tier===1?4:tier<=3?3:(Math.random()<.2?3:1));
   $("#cw").classList.remove("rattle");
   SFX.swish();$("#card").classList.add("flip");setTimeout(()=>{const e=$("#ci");if(e)e.classList.add("on")},450);await wait(500);
   /* v1.6.12: MVP and MYTHIC get Codex's own entry (fx/card-fx.js: a purple spotlight and gold confetti for MVP, white-gold wings for
@@ -2271,7 +2273,7 @@ async function cardEvent(c){
      have given a higher title by the card's own rule (nearTitle), and otherwise says タップで次へ */
   {const pr=$("#ovi .pres");if(pr&&!c.demo&&S){const n=nearTitle(c,!!S.pick,!!S.cy);await wait(300);
     if(n){pr.innerHTML=`惜しい！ あと OVR <b>${n[0]}</b> で ${esc(n[1])}`;pr.classList.add("near")}else pr.textContent="タップで次へ"}}
-  if(!c.demo&&S&&TB){const b=document.createElement("button");b.type="button";b.id="agn";/* v2.0.1 (owner): it goes home; the next life starts only from there */b.textContent="ホームに戻る";b.onclick=e=>{e.stopPropagation();ac();SFX.tick();if(tapRes)tapRes()};$("#ovi").firstElementChild.appendChild(b)}
+  if(!c.demo&&S&&tb){const b=document.createElement("button");b.type="button";b.id="agn";/* v2.0.1 (owner): it goes home; the next life starts only from there */b.textContent="ホームに戻る";b.onclick=e=>{e.stopPropagation();ac();SFX.tick();if(tapRes)tapRes()};$("#ovi").firstElementChild.appendChild(b)}
   await waitTap(true);ovHide()
 }
 /* the title the card would have had with 1 to 3 more OVR, by makeCard's rule: drafted, the higher of the career title and ovrTitle; college
@@ -2756,7 +2758,7 @@ async function collegeTurn(){
 /* v1.6.15: Codex's encore award screen for the awards actually won that have no screen of their own (得点王, オールUBA, the school
    and college awards...); one screen, the first award as its title and the others under it. Without the picture, nothing extra */
 /* v1.6.22: a life that ends above every earlier one shows the owner's キャリアハイ logo (the 最高 OVR of the team screen) */
-async function bestFx(c){if(!fxOn()||skipping||!(TEAM.lives>0)||!(c.ovr>(TEAM.best||0)))return;await bigTitle("キャリアハイ","最高 OVR "+TEAM.best+" → "+c.ovr,"gold","bg_card","career_high")}
+async function bestFx(c){if(!fxOn()||!(TEAM.lives>0)||!(c.ovr>(TEAM.best||0)))return;const tb=TB;TB=false;hold();try{await bigTitle("キャリアハイ","最高 OVR "+TEAM.best+" → "+c.ovr,"gold","bg_card","career_high")}finally{TB=tb}}
 async function awardFx(list){if(!list||!list.length||skipping)return;
   /* v1.6.22: a tournament MVP gets the owner's 大会MVP logo first; the other awards follow in Codex's award picture */
   const mv=list.find(x=>/大会MVP/.test(x));if(mv){await bigTitle("大会MVP",mv,"gold","bg_final","final_mvp");list=list.filter(x=>x!==mv);if(!list.length||skipping)return}
