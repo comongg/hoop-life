@@ -19,18 +19,23 @@
   }
 
   function install(FX, options = {}) {
-    if (!FX || !FX.scenes) return Promise.resolve(false);
-    if (FX.__hoopLive) return FX.__hoopLive.ready;
+    if (!FX || !FX.scenes) return null;
+    if (FX.__hoopLive) return FX.__hoopLive;
     const S = FX.scenes;
     const baseSpot = options.spotlightBase || 'img/spotlight/';
     const baseEncore = options.encoreBase || 'img/encore/';
     const encoreKeys = ['gold', 'rain', 'uba', 'nopick', 'second', 'stars', 'five', 'nat_watch', 'varsity', 'growth_sign', 'something', 'talent_glimpse', 'awaken_sign', 'rush_end', 'gm', 'notyet', 'bd1', 'bd4', 'chain', 'fast'];
+    /* the pictures load when `ready` is first read (only the old roulette's scenes show them) */
+    let all = null;
+    const load = () => {
+    globalThis.MultiGrowth?.load?.(); FX.pics?.('old', {});
     const required = encoreKeys.map(k =>
       globalThis.Encore?.load?.(k, baseEncore) ?? Promise.resolve(false));
     const spotlightKeys = [...new Set(Object.values(LOGO_KEYS).concat(['height', 'draft', 'step']))];
     for (const k of spotlightKeys) required.push(globalThis.Spotlight?.load?.(k, baseSpot) ?? Promise.resolve(false));
-    const ready = Promise.all(required.map(p => Promise.resolve(p).catch(() => false))).then(results => results.every(Boolean));
-    const state = FX.__hoopLive = { ready, originals: Object.create(null), installed: true };
+    return Promise.all(required.map(p => Promise.resolve(p).catch(() => false))).then(results => results.every(Boolean));
+    };
+    const state = FX.__hoopLive = { get ready() { return all = all || load(); }, originals: Object.create(null), installed: true };
 
     function replace(name, decide) {
       const def = S[name];
@@ -100,7 +105,7 @@
       return p.logo === 'nat_watch' && canScene(sc) && globalThis.Encore?.attach?.(sc, 'nat_watch', { sub: p.sub }) === true;
     });
 
-    return ready;
+    return state;
   }
 
   globalThis.HOOPLive = Object.freeze({ install, parseItems });

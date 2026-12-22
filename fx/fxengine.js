@@ -273,6 +273,7 @@
   async function run(name, params, main) {
     const def = FX.scenes[name]; if (!def) { console.warn('no scene', name); return; }
     if (!FX.ok) { if (def.fallback) await def.fallback(params); return; }
+    { const w = FX.pics && FX.pics(name, params); if (w) await w; } // the game loads the pictures of the old scenes when one is first asked for
     if (main && FX.cur) FX.cur.tl.progress(1);
     layerOn(1); FX.fit(); const sc = new Scene(params); if (main) FX.cur = sc;
     try { await def.build(sc, params); } catch (e) { console.error(e); }
@@ -299,18 +300,19 @@
   /* ---------- init ---------- */
   /* first-use costs (texture upload to the GPU, filter shader compile) are paid here, a few at a time while the home screen is idle,
      instead of as a 200-400 ms freeze in the middle of the first big effect. Draws into a tiny off-screen target, so nothing shows. */
+  const warm = new Set();
   FX.warm = async function () {
-    if (!FX.app || FX.warmed) return; FX.warmed = true;
+    if (!FX.app) return;
     const r = FX.app.renderer, rt = P.RenderTexture.create({ width: 16, height: 16 });
-    const frame = () => new Promise(res => requestAnimationFrame(res));
+    const frame = async () => { await new Promise(res => requestAnimationFrame(res)); if (FX.rest) await FX.rest(); }; // FX.rest: the game's own pause (not while a life is played)
     const draw = (objs) => { const c = new P.Container(); objs.forEach(o => c.addChild(o)); r.render({ container: c, target: rt, clear: true }); c.destroy({ children: true }); };
-    const texs = [...new Set([...Object.values(FX.img), ...Object.values(FX.tex)])].filter(t => t && t.source);
+    const texs = [...new Set([...Object.values(FX.img), ...Object.values(FX.tex)])].filter(t => t && t.source && !warm.has(t)); texs.forEach(t => warm.add(t)); // called again, it warms only what is new
     for (let i = 0; i < texs.length; i += 4) {
       if (FX.cur) await new Promise(res => { const w = () => FX.cur ? setTimeout(w, 300) : res(); w(); });
       try { draw(texs.slice(i, i + 4).map(t => { const s = new P.Sprite(t); s.width = s.height = 8; s.blendMode = 'add'; return s; })); } catch (e) { }
       await frame();
     }
-    const F = FX.filters;
+    const F = FX.warmed ? null : FX.filters; FX.warmed = true;
     if (F) for (const mk of [() => new F.ShockwaveFilter({ center: { x: 8, y: 8 }, time: .1 }), () => new F.ZoomBlurFilter({ strength: .1, center: { x: 8, y: 8 } }), () => new F.OutlineFilter({ thickness: 2 }), () => new F.RGBSplitFilter()]) {
       try { const f = mk(), s = new P.Sprite(P.Texture.WHITE); s.width = s.height = 8; s.filters = [f]; draw([s]); f.destroy(); } catch (e) { }
       await frame();
@@ -349,7 +351,7 @@
       /* PixiJS measures the stage again on every window resize, from innerWidth and innerHeight, which a zoomed iPhone gives small: a resize
          in the middle of an effect shrank it again. After each of its measurements the stage is fitted to the effect layer once more */
       { const pixiResize = FX.app.resize; FX.app.resize = function () { pixiResize.call(this); FX.fit(); }; }
-      FX.layer.appendChild(FX.app.canvas); makeTextures(); FX.filters = P.filters || null;
+      if (FX.rest) await FX.rest(); FX.layer.appendChild(FX.app.canvas); makeTextures(); FX.filters = P.filters || null;
       FX.app.ticker.add(t => stepParts(t.deltaMS / 1000 * G.globalTimeline.timeScale() * (FX.cur ? (FX.timeK || 1) : 1)));
       FX.ok = true;
     } catch (e) { console.warn('FX: WebGL init failed', e); FX.ok = false; }

@@ -186,6 +186,6 @@ function attach(sc,k,p={}){
  for(const [t,a,o] of cues(k,p)){if(still&&(a==='riser'||a==='silence'||a==='heart'))continue;sc.sfx(still?Math.max(0,t-key):t,a,o||{})} /* v1.6.20: a still keeps the sound, from its impact */
  sc.tl.to(x,{t:duration,duration:still?min(1.8,duration):duration,ease:'none',onUpdate:still?undefined:paint},0);return true
 }
-root.Encore={load,scenes,draw,timing,cues,attach,ready:k=>!!imgs[file(k)]}
+root.Encore={load,scenes,draw,timing,cues,attach,base:'',/* with base set by the page, asking for a picture that is not here yet loads it for the next time */ready:k=>{const f=file(k);if(!imgs[f]&&root.Encore.base)load(k,root.Encore.base);return !!imgs[f]}}
 })(globalThis)
 

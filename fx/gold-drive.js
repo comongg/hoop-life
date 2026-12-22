@@ -193,7 +193,7 @@
     }
     return (FX.scenes.goldDrive.warmed = true);
   };
-  preload(); // Call warm() explicitly from the idle screen.
+  // preload() and warm() are called by the page (index.html fxOld, fxlab.html)
 })();
 
 

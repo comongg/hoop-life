@@ -6,20 +6,22 @@
   const GOLD = [0xfff3b0, 0xffd23a, 0xffb000, 0xffe680, 0xffffff], RB = [0xff4d4d, 0xffa200, 0xffe600, 0x3ddc6f, 0x36a8ff, 0x8a5cff, 0xff4dd2], RED = [0xff3030, 0xff7a6a, 0xffd0c8];
 
   /* extra textures (rays) */
-  FX.sceneTex = function () {
-    const T = FX.tex; const mk = (cols, n, soft) => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.translate(512, 512);
+  // one step per texture, so the game can rest between them; sceneTex() makes them all at once
+  const mk = (cols, n, soft) => { const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.translate(512, 512);
       for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + Math.random() * .04, base = Math.PI / n * (soft ? .8 : .62) * (.6 + Math.random() * .7); g.fillStyle = cols[i % cols.length];
         for (const [kw, al] of [[1, .14], [.75, .2], [.5, .3], [.28, .55], [.1, .8]]) { g.globalAlpha = al; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 720, a - base * kw, a + base * kw); g.closePath(); g.fill(); } }
       g.globalAlpha = 1;
       const r = g.createRadialGradient(0, 0, 0, 0, 0, 512); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(.18, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = r; g.fillRect(-512, -512, 1024, 1024);
       return P.Texture.from(c); };
-    T.raysGold = mk(['rgba(255,214,90,.95)', 'rgba(255,170,20,.55)'], 36);
-    T.raysRb = mk(['#ff4d4d', '#ffa200', '#ffe600', '#3ddc6f', '#36a8ff', '#8a5cff', '#ff4dd2'], 42, true);
-    T.raysRed = mk(['rgba(255,60,50,.9)', 'rgba(120,0,0,.6)'], 30);
-    T.raysWhite = mk(['rgba(255,255,255,.9)', 'rgba(200,230,255,.4)'], 48);
+  FX.sceneTexs = [
+    () => FX.tex.raysGold = mk(['rgba(255,214,90,.95)', 'rgba(255,170,20,.55)'], 36),
+    () => FX.tex.raysRb = mk(['#ff4d4d', '#ffa200', '#ffe600', '#3ddc6f', '#36a8ff', '#8a5cff', '#ff4dd2'], 42, true),
+    () => FX.tex.raysRed = mk(['rgba(255,60,50,.9)', 'rgba(120,0,0,.6)'], 30),
+    () => FX.tex.raysWhite = mk(['rgba(255,255,255,.9)', 'rgba(200,230,255,.4)'], 48),
     // vignette
-    { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); const r = g.createRadialGradient(256, 256, 120, 256, 256, 362); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = r; g.fillRect(0, 0, 512, 512); T.vig = P.Texture.from(c); }
-  };
+    () => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); const r = g.createRadialGradient(256, 256, 120, 256, 256, 362); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = r; g.fillRect(0, 0, 512, 512); FX.tex.vig = P.Texture.from(c); }
+  ];
+  FX.sceneTex = () => FX.sceneTexs.forEach(f => f());
   const rays = (sc, tex, o = {}) => { const s = sc.sprite(tex, { blend: o.blend || 'add' }, o.layer || sc.bg); const k = Math.hypot(sc.w, sc.h) / 1024 * (o.k || 2.1); s.scale.set(k); s.alpha = 0; s.position.set(o.x ?? sc.w / 2, o.y ?? sc.h / 2);
     const k2 = { u: (dt) => { s.rotation += dt * (o.spin ?? .35); } }; sc.kill.push(k2); return s; };
   const vig = (sc, a = .85) => { const s = sc.sprite('vig', {}, sc.top); s.width = sc.w * 1.3; s.height = sc.h * 1.3; s.alpha = a; return s; };
