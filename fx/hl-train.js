@@ -9,6 +9,8 @@
   const V = { es: [0, 1, 2, 3, 6, 15], ms: [0, 1, 2, 3, 6, 15], hs: [0, 1, 2, 3, 6, 15], col: [0, 1, 2, 3, 6, 15], nba: [0, 1, 2, 3, 6, 15] };
   /* the four schools (ln): two skills get the balls of others; picking the same one again adds balls (LV, by how many times) */
   const LV = [0, 0, 1, 1, 2];
+  /* the defence gets harder with the stage (v2.0.0): so many of the white, then the blue hoops become empty ones, on average; the gears of the life make up for it */
+  const Z = { es: .3, ms: 1.7, hs: 3.6, col: 6, nba: 7 };
   const CARDS = {
     sht: { nm: "シュート漬け", ln: 1, up: ["sht", "fin"], d: "シュートと決定力の球が増える", c: "ほかの球が減る" },
     hdl: { nm: "ハンドリング地獄", ln: 1, up: ["hdl", "pas"], d: "ドリブルとパスの球が増える", c: "ほかの球が減る" },
@@ -36,7 +38,7 @@
     if (o.form && R() < .5) o.form > 0 ? plus(1) : cut(1);
     if (o.F) sk = sk.concat(sk); for (let i = sk.length - 1; i > 0; i--) { const j = any(i + 1); [sk[i], sk[j]] = [sk[j], sk[i]]; }
     const t = Math.max(1, Math.min(6, o.talent || 3));
-    return { sk, V: V[o.stage] || V.es, money: id === "mny" ? 4 : 2, need: id === "star" ? 2 : 3, board: { gold: (t - 3) * 1.1, gr: 6 - (t - 3) * .5, gates: id === "gate" ? 2 : 1, map: id === "base" ? [1, 1, 1, 3, 3, 5] : id === "bet" ? [0, 0, 4, 3, 4, 5] : null } };
+    return { sk, V: V[o.stage] || V.es, money: id === "mny" ? 4 : 2, need: id === "star" ? 2 : 3, board: { hard: Math.floor((Z[o.stage] || 0) + R()), gold: (t - 3) * 1.1, gr: 6 - (t - 3) * .5, gates: id === "gate" ? 2 : 1, map: id === "base" ? [1, 1, 1, 3, 3, 5] : id === "bet" ? [0, 0, 4, 3, 4, 5] : null } };
   }
   /* three cards to choose from: two schools (the last one picked is always among them) and one that changes the board */
   function offer(T, stage, o, R) {
@@ -46,6 +48,6 @@
     return [a, b, pick(S.filter(k => k !== cur(T)))];
   }
   const norm = T => Array.isArray(T) ? T.filter(own).slice(0, 5) : [];
-  const api = { STAGES, CARDS, LV, V, cur, level, plan, offer, norm };
+  const api = { STAGES, CARDS, LV, V, Z, cur, level, plan, offer, norm };
   if (typeof module === "object" && module.exports) module.exports = api; else root.HoopTrain = api;
 })(typeof window === "undefined" ? globalThis : window);

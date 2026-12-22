@@ -100,8 +100,8 @@ const shad = inst(new THREE.PlaneGeometry(.3, .3), new THREE.MeshBasicMaterial({
 PINS.forEach((p, i) => put(shad, i, X(p[0]) + .04, Y3(p[1]) - .055, .006, .55));
 
 /* ---------- lettering textures (rendered in Blender), star pin, gate ---------- */
-const tl = new THREE.TextureLoader(), tex = {}, VALS = [[1], [2], [3, 4], [6, 8], [15, 20]].flatMap((vs, i) => vs.flatMap(v => [1, 2, 4].map(m => `p${i + 1}_${v * m}`)));
-const TN = ['n0', ...VALS, 'x2', 'rb', 'gd', 'fv', 'nc', 'full', 'up', 'grow', 'stay', 'quit', 'ms', 'hs', 'col', 'nba', 'lim', 'last', 'tal5', 'tal6'];
+const tl = new THREE.TextureLoader(), tex = {}, VALS = [[1], [2], [3, 4], [6, 8], [15, 20]].flatMap((vs, i) => vs.flatMap(v => [1, 2, 4].map(m => `p${i + 1}_${v * m}`))).concat(['p2_3', 'p2_6', 'p2_12', 'p3_5', 'p3_10', 'p3_20', 'p4_10', 'p4_20', 'p4_40', 'p5_120']);
+const TN = ['n0', ...VALS, 'x2', 'rb', 'gd', 'fv', 'nc', 'full', 'up', 'grow', 'stay', 'quit', 'ms', 'hs', 'col', 'nba', 'lim', 'last', 'tal5', 'tal6', 'gear'];
 const load = Promise.all(TN.map(n => new Promise(r => tl.load(`img/drop/t_${n}.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex[n] = t; r(); }, undefined, r))));
 const dress = (m, n, h) => { const t = tex[n]; if (!t) return m; if (m.material.map !== t) { m.material.map = t; m.material.needsUpdate = true; } m.userData.a = t.image.width / t.image.height; m.scale.set(h * m.userData.a, h, 1); return m; };
 const flat = (n, h, z, p = machine) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })); m.position.z = z; p.add(m); if (n) dress(m, n, h); return m; };
@@ -214,12 +214,14 @@ function lay(Y) {
     const h = hoops[i], r = (q.x1 - q.x0) / 200 - .03; h.r = r; h.g.position.set(X(q.x), Y3(RIM), .17); h.rim.scale.set(r, Math.min(r, .2), r); h.num.position.set(0, -.49, .3); h.pop = -i * .025; h.sw = 0; hoopLook(h, q.l);
     if (q.l === 5) { const m = G.rxs.length ? guard2 : guard; m.visible = true; m.position.set(X(q.x), Y3(RIM - H.GY), .17); guard.r0 = b.gr / 6; G.rxs.push(q.x); G.rx = q.x; } if (i) put(posts, i - 1, X(q.x0), Y3(RIM), .17);
   }); posts.instanceMatrix.needsUpdate = true;
-  gates.forEach((g, i) => { g.visible = !!b.gates[i]; if (b.gates[i]) g.position.set(X(b.gates[i].x), Y3(b.gates[i].y), 0); }); const p = PINS[b.star]; star.position.set(X(p[0]), Y3(p[1]), .24);
+  gates.forEach((g, i) => { g.scale.x = b.gates[i] ? b.gates[i].w / 56 : 1; if (g.tx) g.tx.userData.k = 1 / g.scale.x; g.visible = !!b.gates[i]; if (b.gates[i]) g.position.set(X(b.gates[i].x), Y3(b.gates[i].y), 0); }); const p = PINS[b.star]; star.position.set(X(p[0]), Y3(p[1]), .24);
   PINS.forEach((q, i) => put(pins, i, X(q[0]), Y3(q[1]), 0, i === b.star ? .001 : 1)); pins.instanceMatrix.needsUpdate = true;
 }
 function year(Y) {
   st = Y.st.slice(); lay(Y); skE.forEach((_, i) => bar(i)); if (Y.yi === 0) ovS = ovr(); S.fv = Y.F ? 1 : 0; S.play = 1;
   if (Y.grow) { title('grow', { d: .7, rays: 1 }); S.file('fan_gold', .7, 1.1, 1); shake(.4); boom(0xff60d0, .3); G.nt = W + .75; }
+  if (Y.gn) { $('#gg').hidden = false; $('#gg').classList.remove('full'); $('#gc').textContent = ''; $('#gb').style.width = Y.gx / Y.gn * 100 + '%'; } else $('#gg').hidden = true;
+  if (Y.gear !== life.gear) { life.gear = Y.gear; $('#gr').innerHTML = (Y.gear || '').split(' ').filter(Boolean).map(k => `<img src="img/gear/${k}.webp" alt="" width="30" height="30">`).join(''); size(); }
   $('#yr').textContent = Y.label; bump($('#yr'), 1.3); for (let i = 0; i < 19; i++) if (i >= Y.yi) dot(i, i === Y.yi ? Y.F ? 'fv' : 'on' : ''); stars();
   return new Promise(r => { G.res = r; });
 }
@@ -228,14 +230,15 @@ function release() {
     const miss = missing(), can = miss > 0 && miss <= G.Y.V[5] * G.Y.money + 12; if (can && G.balls.some(b => !b.done)) return; G.clutch = -1;
     if (miss > 0 && miss <= G.Y.V[5] * G.Y.money) { G.clutch = miss; title('last', { p: 1, d: .5 }); bq = []; S.file('kyuin', .5, .8, 1); S.kick(); shake(.25); G.nt = W + .75; return; }
   }
-  const m = G.rel === G.n - 1, k = G.sk[G.rel++]; let all = H.drop(G.b, axS, G.Y.seed ? H.rng(G.Y.seed * 31 + G.rel) : rnd, null, W);
+  const m = G.rel >= G.n - (G.Y.mn || 1), k = G.sk[G.rel++]; let all = H.drop(G.b, axS, G.Y.seed ? H.rng(G.Y.seed * 31 + G.rel) : rnd, null, W);
+  if (G.Y.spl && !force) { const sr = G.Y.seed ? H.rng(G.Y.seed * 67 + G.rel) : rnd; if (sr() < G.Y.spl) { all = all.concat(H.drop(G.b, axS + (sr() < .5 ? -9 : 9), sr, null, W)); spark(X(axS), Y3(34), .3, 14, 0x9fe8ff, 1.8, 0, .08, .35); S.file('coin', .25, 1.5); } }
   if (force) { for (let q = 0; q < 6000; q++) { all = H.drop(G.b, G.rx + (rnd() - .5) * 90, rnd, null, W); if (all.some(p => G.b.slots[p.slot].l === force)) break; } force = 0; } // tests only
   all.forEach(p => G.balls.push({ p, t0: W, k, m, h: 0, q: new THREE.Quaternion() })); G.nt = W + (G.F ? RULE.feverGap : RULE.gap); noz.k = 1; if (m) S.file('hint', .35);
 }
 function land(b) {
   const h = hoops[b.p.slot], l = h.l, mul = b.m ? G.Y.money : 1, v = VN[l] * mul, x = h.g.position.x, y = Y3(RIM), c = SK[b.k][1], cb = $('#cb');
-  b.done = W; h.sw = 1; G.hits++; G.top[b.k] = Math.max(G.top[b.k], l); if (l) { life.combo++; life.best = Math.max(life.best, life.combo); } else { life.combo = 0; G.zero++; }
-  if (v) { const was = st[b.k]; st[b.k] += v; G.gain[b.k] += v; if (was < 100 && st[b.k] > 99 && !life.lim) { life.lim = 1; title('lim', { d: .8, rays: 1 }); S.file('kakutei', .6, 1, 1); shake(.5); } bar(b.k); bump(skE[b.k], 1 + Math.min(.45, .1 + v * .03)); }
+  b.done = W; h.sw = 1; G.hits++; G.top[b.k] = Math.max(G.top[b.k], l); if (l) { life.combo++; life.best = Math.max(life.best, life.combo); G.cmax = Math.max(G.cmax || 0, life.combo); } else { life.combo = 0; G.zero++; }
+  if (v) { const was = st[b.k]; st[b.k] += v; G.gain[b.k] += v; gauge(v); if (was < 100 && st[b.k] > 99 && !life.lim) { life.lim = 1; title('lim', { d: .8, rays: 1 }); S.file('kakutei', .6, 1, 1); shake(.5); } bar(b.k); bump(skE[b.k], 1 + Math.min(.45, .1 + v * .03)); }
   S.land(l, life.combo); if (life.combo > 2) { cb.textContent = life.combo + ' コンボ'; cb.style.opacity = 1; bump(cb, 1.4); } else cb.style.opacity = 0;
   if (l) {
     pop(`p${l}_${v}`, x, y + .2, [0, .2, .25, .33, .5, .8][l] * (mul > 1 ? 1.25 : 1));
@@ -249,6 +252,8 @@ function land(b) {
     for (let i = 0; i < 3; i++) setTimeout(() => ring(x, y, [0xff5a36, 0xffe24a, 0x3fa2ff][i], 4.5, .8), i * 90); for (const q of SK) spark(x, y, .4, 24, q[1], 8, 2, .12, 1.1);
   }
 }
+// ギア: the gauge under the skills fills with what the hoops pay
+function gauge(v) { const Y = G.Y; if (!Y.gn) return; Y.gx += v; let up = 0; while (Y.gx >= Y.gn) { Y.gx -= Y.gn; Y.gn += 10; up++; } $('#gb').style.width = Math.min(100, Y.gx / Y.gn * 100) + '%'; if (up) { G.lv = (G.lv || 0) + up; title('gear', { d: .55, y: .05, w: .5 }); S.file('kyuin', .6, 1.2, 1); S.kick(.7); shake(.2); $('#gc').textContent = '×' + G.lv; $('#gg').classList.add('full'); bump($('#gg'), 1.12); } }
 function starHit(x, y) {
   life.stars++; S.file('star', .5, 1 + life.stars * .12, 1); spark(X(x), Y3(y), .35, 26, 0xffd23c, 2.6, .5, .09, .5); ring(X(x), Y3(y), 0xffd23c, .9); star.k = 1;
   if (life.stars >= G.Y.need) {
@@ -260,7 +265,7 @@ function starHit(x, y) {
   stars(); bump($('#st'), 1.4);
 }
 
-function finish() { const g = G; g.done = true; S.fv = 0; g.res({ gain: g.gain, top: g.top, miss: g.zero, balls: g.hits, up: g.up, gold: g.n4, rainbow: g.n5, combo: life.best, st: st.slice() }); }
+function finish() { const g = G; g.done = true; S.fv = 0; g.res({ gain: g.gain, top: g.top, miss: g.zero, balls: g.hits, up: g.up, gold: g.n4, rainbow: g.n5, combo: life.best, cy: G.cmax || 0, st: st.slice() }); }
 
 /* ---------- one frame ---------- */
 const qd = new THREE.Quaternion(), axv = new THREE.Vector3(), M4 = new THREE.Matrix4(), pos = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1); let slowOn = 0, bobA = 0;
@@ -269,6 +274,7 @@ function touch(b, q) {
   if (q.kind === 'pin') { pinHot[q.id] = 1; S.pin(PINS[q.id][2] + (b.k & 1), q.v); if (q.v > 170) spark(X(q.x), Y3(q.y), .3, 3, SK[b.k][1], .9, 0, .05, .22); b.zv = .9; }
   else if (q.kind === 'star') { pinHot[q.id] = 1; S.pin(8, q.v); starHit(q.x, q.y); }
   else if (q.kind === 'gate') { S.file('coin', .32, 1.15); gates[q.id].k = 1; spark(X(q.x), Y3(q.y), .3, 18, 0xffb030, 2.2, .4, .08, .4); ring(X(q.x), Y3(q.y), 0xffb030, .6, .3); }
+  else if (q.kind === 'rub') { const h = hoops[q.id]; h.sw = 1; S.file('bounce1', .7, .8); S.kick(.35); spark(X(q.x), Y3(q.y), .3, 16, 0xff5fc0, 2.4, 1.4, .08, .4); ring(X(q.x), Y3(q.y), 0xff5fc0, .7, .3); }
   else { S.pin(8, q.v); if (q.kind === 'guard') { S.file('bounce1', .4, 1.5); guard.k = 1; shake(.08); } }
 }
 function play(real, dt) { // the game itself: pour, follow the balls, score them, turn the year; returns where they are and whether to slow down
@@ -311,7 +317,7 @@ function tick(real) {
   if (G && G.b.env && G.b.env.mv) gates.forEach((g, i) => { if (G.b.gates[i]) g.position.x = X(H.gateX(G.b, G.b.gates[i], W)); });
   wind(real, dt);
   star.k = (star.k || 0) * Math.exp(-real * 6); star.rotation.y = Math.sin(clock * 2.6) * .7; star.scale.setScalar(1 + star.k * 1.1 + Math.sin(clock * 5) * .06); starM.emissiveIntensity = 1 + star.k * 7;
-  for (const g of gates) { g.k *= Math.exp(-real * 7); if (g.tx) { const q = .2 * (1 + g.k * .7 + Math.sin(clock * 6) * .05); g.tx.scale.set(q * g.tx.userData.a, q, 1); } g.gl.material.opacity = .45 + g.k * .9; }
+  for (const g of gates) { g.k *= Math.exp(-real * 7); if (g.tx) { const q = .2 * (1 + g.k * .7 + Math.sin(clock * 6) * .05); g.tx.scale.set(q * g.tx.userData.a * (g.tx.userData.k || 1), q, 1); } g.gl.material.opacity = .45 + g.k * .9; }
   guard.k = (guard.k || 0) * Math.exp(-real * 8); guard.scale.setScalar((guard.r0 || 1) * (1 + guard.k * .5)); guard2.scale.copy(guard.scale); guard.material.emissive.setHSL((clock * .6) % 1, 1, .55); guard.material.emissiveIntensity = .8 + guard.k * 5;
   for (const h of hoops) {
     if (h.pop < 1) h.pop = Math.min(1, h.pop + real * 4.2); const k = clamp(h.pop, 0, 1) - 1, w = Math.sin(h.sw * 16) * h.sw; h.g.scale.setScalar(Math.max(.001, 1 + 2.4 * k ** 3 + 1.4 * k ** 2)); h.sw *= Math.exp(-real * 5);

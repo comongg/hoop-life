@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
 <title>HOOP LIFE</title>
 <meta name="claude:search" content="アメリカのバスケ選手の人生を育てるゲーム。3Dの盤面を押している間ボールが落ち、入ったリングの分だけ8つの能力が伸びる。節目で特訓を選び、中学、高校、大学、UBA を目指す。育てた選手でチームを組み、対戦や合成ができるスマホ向けの画面。">
-<link rel="stylesheet" href="fx/drop/drop.css?v=2">
+<link rel="stylesheet" href="fx/drop/drop.css?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=DotGothic16&family=Graduate&family=M+PLUS+1:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
@@ -218,6 +218,7 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .dyr{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px}.dyr small{font:700 14px/1 "Noto Sans JP",sans-serif;color:#9fb2d6}.dyr b{font:400 44px/1 Anton,sans-serif}.go2.sub{background:linear-gradient(180deg,#2b5ec9,#183a86);box-shadow:0 5px 0 #0c1f4c}
 .dyh{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.dyh>div{flex:none;display:grid;justify-items:center;gap:3px;width:52px;padding:7px 0;border-radius:11px;background:rgba(14,20,38,.92)}.dyh small{font:700 12px/1 "Noto Sans JP",sans-serif;color:#9fb2d6}.dyh b{font:400 15px/1 Anton,sans-serif}.dyk>div{grid-template-columns:26px minmax(0,1fr) auto 52px;min-height:32px}.dyk b{text-align:right}
 .pg.dye{justify-content:center;text-align:center}.trg.two{grid-template-columns:1fr 1fr}.dys{font:400 min(34vw,150px)/1 Anton,sans-serif;color:#fff;text-shadow:0 6px 0 #0009}.dyb{display:flex;align-items:center;justify-content:center;gap:10px}.dyb b{font:900 22px/1.2 "Noto Sans JP",sans-serif}.dyb .mdl{width:44px;height:44px;font-size:20px}.dym{font:900 17px/1.3 "Noto Sans JP",sans-serif!important}
+.grp{position:relative;display:inline-block;margin-right:3px}.grp img{border-radius:8px;background:rgba(255,255,255,.07);vertical-align:middle}.grp i{position:absolute;right:-2px;bottom:-2px;background:#ffd23c;color:#3a1500;font:900 11px/15px "Noto Sans JP",sans-serif;font-style:normal;min-width:15px;text-align:center;border-radius:99px}.ger .tcd{border-color:rgba(125,240,255,.5);background:linear-gradient(120deg,rgba(9,66,84,.97),rgba(6,20,34,.97))}.ger .tcd i{color:#bdf3ff}
 #agn{position:sticky;bottom:10px;z-index:5;display:block;width:min(320px,88vw);margin:14px auto 6px;border:0;border-radius:15px;padding:13px 0 12px;background:linear-gradient(180deg,#ff6a2a,#d63a08);box-shadow:0 5px 0 #7c1c00;color:#fff;font:900 21px/1.2 "Noto Sans JP",sans-serif}#agn small{display:block;font:700 13px/1.3 "Noto Sans JP",sans-serif;opacity:.9}#agn:active{transform:translateY(4px);box-shadow:0 1px 0 #7c1c00}
 .nmr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:16px 0 12px;font-size:14px}
 .nmr input{height:44px;font-size:16px;border-radius:10px;border:2px solid #2a3650;background:#05080f;color:#fff;padding:0 10px;width:100%}
@@ -1408,8 +1409,8 @@ body.calm .tile.hit::after{display:none}
   </section>
 </div>
 <div id="dz" hidden><canvas class="z-gl" aria-label="ボールを落とす盤面。押している間、ボールが落ちる"></canvas>
-<div class="z-hud"><div class="z-top"><div class="z-lf"><img class="z-fc" alt="" hidden><div><div class="z-yr"></div><div class="z-pg"></div></div></div><div class="z-mid"><div class="z-ta"></div><div class="z-st"><i></i><i></i><i></i></div></div><div><div class="z-ov"><small>OVR</small><span class="z-on">0</span></div><div class="z-ln"></div></div></div><div class="z-sk"></div><div class="z-cb"></div><div class="z-wd"></div><div class="z-cl"></div></div>
-<button type="button" class="z-qt">中断</button></div>
+<div class="z-hud"><div class="z-top"><div class="z-lf"><img class="z-fc" alt="" hidden><div><div class="z-yr"></div><div class="z-pg"></div></div></div><div class="z-mid"><div class="z-ta"></div><div class="z-st"><i></i><i></i><i></i></div></div><div><div class="z-ov"><small>OVR</small><span class="z-on">0</span></div><div class="z-ln"></div></div></div><div class="z-sk"></div><div class="z-gg" hidden><div class="z-gb"></div><span>ギア <b class="z-gc"></b></span></div><div class="z-cb"></div><div class="z-wd"></div><div class="z-cl"></div></div>
+<div class="z-gr"></div><button type="button" class="z-qt">中断</button></div>
 <div id="ov" class="ov"><div class="spot"></div><div id="ovi"></div></div>
 <div id="reach"><div class="rcsbg" id="rcsbg"></div><div class="rcs" id="rcs"></div><div class="rtt" id="rtt"></div><div class="rres" id="rres"></div></div>
 <div id="bk"></div>
@@ -1434,9 +1435,10 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/corner-cues.js?v=1"></script>
 <script src="fx/hl-train.js?v=2"></script>
 <script src="fx/hl-courts.js?v=1"></script>
-<script src="fx/hl-goals.js?v=1"></script>
-<script src="fx/hl-daily.js?v=1"></script>
-<script src="fx/drop/physics.js?v=2"></script>
+<script src="fx/hl-goals.js?v=2"></script>
+<script src="fx/hl-daily.js?v=2"></script>
+<script src="fx/hl-gear.js?v=1"></script>
+<script src="fx/drop/physics.js?v=3"></script>
 <script src="fx/drop/sound.js?v=1"></script>
 <script src="fx/hl-fusion.js?v=7"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
@@ -1713,25 +1715,31 @@ function tbFlush(){if(!S)return;const z=tbSeen||{p:0,t:0,q:0,lb:0};
   (S.path||[]).slice(z.p).forEach(x=>tbLog(x));
   (S.tour||[]).slice(z.t).forEach(x=>{tbLog(x.r,x.tier>=5?"hot":"");if(x.a&&x.a.length)tbLog("受賞 "+x.a.join("・"),"hot")});
   const q=(S.rival&&S.rival.q)||"";q.slice(z.q).split("").forEach(r=>tbLog("ライバル "+S.rival.name+" に"+(r==="W"?"勝った":"負けた"),r==="W"?"hot":""));
-  if(S.lb&&!z.lb)tbLog("限界突破 8つの能力がすべて99","rb");
+  if(S.lb&&!z.lb)tbLog("限界突破 8つの能力がすべて +12","rb");
   tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:q.length,lb:S.lb?1:0}}
 /* v1.7.0 ボール落とし (owner: the roulette was the same every time; every friend played the fast mode only): a life is one run of years on the
    board (fx/drop/board.js, three.js). The player holds to pour and slides to aim. What the balls hit is what the skills gain. */
-let BRD=null;const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=3").then(m=>m.default.ready).then(b=>{BRD=b;b.onpress=()=>ac();const q=document.querySelector("#dz .z-qt");q.onclick=()=>{TBstop=true;q.textContent="この年で中断"};return b}).catch(e=>{console.error("board",e);return null});
+let BRD=null;const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=4").then(m=>m.default.ready).then(b=>{BRD=b;b.onpress=()=>ac();const q=document.querySelector("#dz .z-qt");q.onclick=()=>{TBstop=true;q.textContent="この年で中断"};return b}).catch(e=>{console.error("board",e);return null});
 setTimeout(dropLoad,700);
 const DLINE={es:{nm:"中学",to:"中学へ"},ms:{nm:"高校",to:"高校へ"},hs:{nm:"大学",to:"大学へ"},col:{nm:"UBA",to:"UBA へ"}};
 const yearIx=()=>S.ny?15+S.ny:S.cy?11+S.cy:S.grade-1;
 /* without the board (no WebGL): the same balls, dropped from the middle and not shown */
 function blindYear(Y){const D=HoopDrop,b=D.board(Math.random,Y.board),n=Y.sk.length,r={gain:Array(8).fill(0),top:Array(8).fill(0),miss:0,balls:0,gold:0,rainbow:0};let up=false;S.bst=S.bst||0;
   Y.sk.forEach((k,i)=>{for(const q of D.drop(b,180,Math.random)){for(const h of q.hits)if(h.kind==="star"&&++S.bst>=Y.need){S.bst=0;up=true}let l=b.slots[q.slot].l;if(up)l=D.up(l);r.gain[k]+=Y.V[l]*(i===n-1?Y.money:1);r.top[k]=Math.max(r.top[k],l);r.balls++;if(!l)r.miss++;if(l===4)r.gold++;if(l===5)r.rainbow++}});r.up=up;return r}
+const gearPics=(G,n)=>[...new Set(G)].map(k=>`<span class="grp" title="${HoopGear.GEARS[k].nm}"><img src="img/gear/${k}.webp" alt="${HoopGear.GEARS[k].nm}" width="${n||30}" height="${n||30}">${HoopGear.count(G,k)>1?`<i>${HoopGear.count(G,k)}</i>`:""}</span>`).join("");
+/* g: { G gears, gq waiting }; asks once for every gauge filled */
+async function gearAsk(g,where,R,talent){while(g.gq>0){const cs=HoopGear.offer(g.G,where,R(),talent());g.gq--;if(!cs.length)continue;
+    ovShow(`<div class="trn ger" id="trn"><div class="trt"><h2>ギアを選ぶ</h2><span>${g.G.length+1}<b>個目</b></span></div>${g.G.length?`<div class="trh"><small>いまのギア</small>${gearPics(g.G)}</div>`:`<p class="nt">リングに入るとゲージがたまり、満タンになるたびに1つ選べる。この人生の最後まで効く。</p>`}<div class="trs">${cs.map(k=>{const c=HoopGear.GEARS[k],n=HoopGear.count(g.G,k);return `<button type="button" class="tcd gcd" data-t="${k}" aria-pressed="false"><img src="img/gear/${k}.webp" alt="" width="72" height="72"><span><b>${c.nm}${n?`<em>${n+1}個目</em>`:""}</b><i>${c.d}</i></span></button>`}).join("")}</div></div>`,"bg_zone");
+    const k=await trainWait();g.G.push(k);if(!TEAM.gl.gr.includes(k)){TEAM.gl.gr.push(k);HoopGoals.add(TEAM.gl,"gear",TEAM.gl.gr.length)}HoopGoals.add(TEAM.gl,"gears",g.G.length);if(g.pick)g.pick(k)}}
 async function dropYear(p){
+  if(S.gq>0){tbFlush();await gearAsk({G:S.gr,get gq(){return S.gq},set gq(v){S.gq=v},pick:k=>{if(k==="tal"&&S.talent<6)S.talent++}},S.ny?"nba":"life",()=>Math.random,()=>S.talent)}
   tbFlush();yearOn=true;S.rush=p.rush;S.gain=0;render();if(p.rs==="done")tbLog("成長期が4年続いた","hot");
   const fever=S.fv>0;if(fever)S.fv--;const F=fever||p.rush>0,yi=yearIx(),last=yi===4||yi===7||yi===11||yi===15||yi===18;
-  const P=HoopTrain.plan({T:S.tr||[],stage:S.ny?"nba":S.cy?"col":S.grade<=5?"es":S.grade<=8?"ms":"hs",talent:S.talent,F,form:envOf()==="elite"?(roleOf()?1:-1):0,apt:POS[S.pos].apt},Math.random);const CT=HoopCourts.COURTS[S.crt]||HoopCourts.COURTS.gym;P.board=HoopCourts.on(S.crt,P.board);P.look=CT.look;P.rate=CT.rate;
+  const P=HoopTrain.plan({T:S.tr||[],stage:S.ny?"nba":S.cy?"col":S.grade<=5?"es":S.grade<=8?"ms":"hs",talent:S.talent,F,form:envOf()==="elite"?(roleOf()?1:-1):0,apt:POS[S.pos].apt},Math.random);const CT=HoopCourts.COURTS[S.crt]||HoopCourts.COURTS.gym;P.board=HoopCourts.on(S.crt,P.board);P.look=CT.look;P.rate=CT.rate;P.F2=F;HoopGear.apply(S.gr,P,{last,cmb:S.cm20},Math.random);P.gx=S.gx;P.gn=HoopGear.need(S.gl);P.gear=S.gr.join(" ");
   const sk=S.ny?"nba":S.cy?"col":S.grade<=5?"es":S.grade<=8?"ms":"hs",line=DLINE[sk]?{at:TRS[sk][2](),...DLINE[sk]}:null;
   const Y=Object.assign(P,{st:AB.map(([k])=>S.st[k]),yi,label:label().replace(/ (.)年$/,"$1").replace("小学","小").replace("中学","中").replace("高校","高").replace("大学","大").replace(/UBA (\d)年目/,"UBA$1"),stage:["es","ms","hs","col","nba"].indexOf(sk),F,grow:p.rs==="start",last,line});
   let r;if(BRD){BRD.talent(S.talent);BRD.show();if(p.force)BRD.qa.force(p.force);r=await BRD.year(Y)}else r=blindYear(Y);
-  p.res=AB.map(([k],i)=>{S.st[k]+=r.gain[i];S.gain+=r.gain[i];return{r:[0,1,2,3,5,6][r.top[i]],g:r.gain[i]}});p.bloom=!r.miss&&!r.up&&r.balls>=BLOOM_N;if(r.rainbow)S.fv=2;S.bk=(S.bk||0)+r.rainbow;S.gk=(S.gk||0)+r.gold;
+  p.res=AB.map(([k],i)=>{S.st[k]+=r.gain[i];S.gain+=r.gain[i];return{r:[0,1,2,3,5,6][r.top[i]],g:r.gain[i]}});p.bloom=!r.miss&&!r.up&&r.balls>=BLOOM_N;if(r.rainbow)S.fv=2+(HoopGear.has(S.gr,"fev")?1:0);S.cm20=(r.cy||0)>=20;HoopGear.fill(S,S.gain);S.bk=(S.bk||0)+r.rainbow;S.gk=(S.gk||0)+r.gold;
   {const g=TEAM.gl;HoopGoals.add(g,"rb",r.rainbow);HoopGoals.add(g,"gd",r.gold);HoopGoals.add(g,"year",S.gain);HoopGoals.add(g,"combo",r.combo||0);if(r.up)HoopGoals.add(g,"up",1);if(!r.miss&&r.balls>7)HoopGoals.add(g,"clean",1);goalNews()}
   AB.forEach((_,i)=>{showTile(i,p.res[i],true);setVal(i)});$("#sO").textContent=ovr();
   if(!BRD){const b=p.res.reduce((m,x,i)=>x.r>p.res[m].r?i:m,0);if(p.res[b].r>=5)tbPop(p.res[b].r===6?"虹":"金",AB[b][1]+" +"+p.res[b].g,p.res[b].r===6?"rb":"gold");await tsleep(500)}
@@ -1750,7 +1758,7 @@ async function run(fn){if(busy)return;busy=true;skipping=false;setBtn();try{awai
 /* life model (demo only) */
 /* tk: a "setting 4 or higher" ticket keeps only the 4, 5 and 6 of the usual draw, in the same proportions (13:5:2) */
 function newLife(pos,name,tk){const nm=name||rname(),fc=rnd(1,FACE_N);
-  S={pos,face:fc,rival:null,name:nm,talent:FXO.tal?FXO.tal:tk===2?wpick([5,2])+5:tk?wpick([13,5,2])+4:wpick([25,30,25,13,5,2])+1,tk:tk?1:0,rivalAt:"",type:TYPES[wpick([25,50,25])],adult:Math.round(POS[pos].h+gauss()*6),st:{},h:0,grade:0,cy:0,rush:0,phase:"youth",tr:[],trs:"",path:[],tour:[],env:null,pick:0,plan:null,hist:[],chist:[],gain:0,crt:TEAM.crt.on,fv:0,bk:0,gk:0,rkh:[],oh:[],rushN:0,rushMax:0,fb:0,em:null,eh:null,off:{es:0,ms:0},v1:null,stars:null,lb:0};/* the setting (talent) shows only as a faint lean in the start: a high OVR hints, never proves */AB.forEach(([k])=>{S.st[k]=rnd(6,15)+(Math.random()<(S.talent-1)/5?2:0)});S.rivalAt=(FXO.rv===1||(FXO.rv!==2&&Math.random()<.45))?["es","ms","hs","col"][wpick([35,35,20,10])]:"";S.h=Math.round(S.adult*hfrac(6));S.plan=planYear(6);lastBadge=-1}
+  S={pos,face:fc,rival:null,name:nm,talent:FXO.tal?FXO.tal:tk===2?wpick([5,2])+5:tk?wpick([13,5,2])+4:wpick([25,30,25,13,5,2])+1,tk:tk?1:0,rivalAt:"",type:TYPES[wpick([25,50,25])],adult:Math.round(POS[pos].h+gauss()*6),st:{},h:0,grade:0,cy:0,rush:0,phase:"youth",tr:[],trs:"",path:[],tour:[],env:null,pick:0,plan:null,hist:[],chist:[],gain:0,crt:TEAM.crt.on,fv:0,gr:[],gx:0,gl:0,gq:0,bk:0,gk:0,rkh:[],oh:[],rushN:0,rushMax:0,fb:0,em:null,eh:null,off:{es:0,ms:0},v1:null,stars:null,lb:0};/* the setting (talent) shows only as a faint lean in the start: a high OVR hints, never proves */AB.forEach(([k])=>{S.st[k]=rnd(6,15)+(Math.random()<(S.talent-1)/5?2:0)});S.rivalAt=(FXO.rv===1||(FXO.rv!==2&&Math.random()<.45))?["es","ms","hs","col"][wpick([35,35,20,10])]:"";S.h=Math.round(S.adult*hfrac(6));S.plan=planYear(6);lastBadge=-1}
 function hfrac(age){const sh=S.type==="早熟"?1:S.type==="晩成"?-1:0;return FRAC[Math.max(0,Math.min(12,age-6+sh))]}
 const ageOf=()=>S.ny?22+S.ny:S.cy?18+S.cy:S.grade+5;
 const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
@@ -1758,21 +1766,21 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.9.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.0.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
-   milestones: a 5-star (OVR 58 as a senior) is about 30th, OVR 84 after college is 1st, the 60th pick (OVR 66) about 60th.
+   milestones: a 5-star (OVR 58 as a senior) is about 30th, OVR 95 after college is 1st, the 60th pick (OVR 66) about 60th.
    The middle and the bottom stay on the old curve, so who starts and who sits does not change. */
 const RK12=[[0,130000],[30,110000],[36.5,78000],[44.3,32500],[49,2000],[53,350],[58,30],[64,6],[71,1]],
-  RK16=[[0,130000],[37.2,110000],[45.2,78000],[54.7,32500],[60,600],[66,60],[70,43],[73,30],[77,16],[84,1]];
+  RK16=[[0,130000],[37.2,110000],[45.2,78000],[54.7,32500],[60,600],[66,60],[70,43],[74,30],[84,12],[95,1]];
 const rkLog=(A,o)=>{if(o<=A[0][0])return Math.log(A[0][1]);for(let i=1;i<A.length;i++)if(o<A[i][0]){const [x0,r0]=A[i-1],[x1,r1]=A[i],t=(o-x0)/(x1-x0);return Math.log(r0)+(Math.log(r1)-Math.log(r0))*t}return 0};
-/* after college the rest of the year grows by what a life in the UBA grows a year (v1.7.0: OVR +4 with the balls),
+/* after college the rest of the year grows by what a life in the UBA grows a year (v2.0.0: OVR +5.5 with the gears),
    so an ordinary year keeps the rank, a bad year loses ground and only a good year climbs */
-const NBA_PEER=4;
+const NBA_PEER=5.5;
 /* OVR of an average UBA team's player: sets how often the title comes (about 1 year in 30 for an ordinary career) */
-const NBA_TEAM0=86;
+const NBA_TEAM0=100;
 /* up to grade 8 a bell curve, at grade 12 the high-school table, at grade 16 the draft table, then the UBA years.
    In between, the OVR needed for each place moves a quarter of the way a year (grade-8 curve -> grade 12 -> grade 16),
    so every place moves smoothly and no change of school makes the rank jump */
@@ -2285,7 +2293,7 @@ const NICK=[
 ["a06","生まれながらの怪物",0,2,306,"小学1年で全米3000位以内",X=>X.R(1)<=3000],
 ["a07","100年に一人の逸材",0,3,446,"素質6でドラフト全体1位",X=>X.tal===6&&X.L.pk===1],
 ["a08","努力を知らない天才",0,2,295,"素質5以上、成長期なしでUBAへ",X=>X.tal>=5&&!X.L.rushN&&X.uba],
-["a09","規格外の才能",0,1,250,"2つの能力が99に届く",X=>X.n99>=2],
+["a09","規格外の才能",0,1,250,"4つの能力が99に届く",X=>X.n99>=4],
 ["a10","天才の中の天才",0,3,429,"素質6で、UBAの最後の順位が1位",X=>X.tal===6&&X.uba&&X.rk===1],
 ["a11","神童",0,2,299,"小学生の大会で全米制覇し、大会MVP",X=>X.ch("小5")&&X.aw("小学大会MVP")],
 ["a12","未来を約束された男",0,2,332,"中学の最後に全米50位以内、強豪を2回選び、5-star",X=>X.R(8)<=50&&X.L.em==="elite"&&X.L.eh==="elite"&&X.L.stars===5],
@@ -2347,7 +2355,7 @@ const NICK=[
 ["d17","UCAAトーナメントの英雄",3,1,169,"大学最後の大会にスタメンで出て、全米制覇",X=>X.ch("大学")&&X.starter("大学")],
 ["d18","伝説の一年生",3,2,295,"大学1年で全米10位以内",X=>X.R(13)<=10],
 ["e01","歩く得点源",4,1,249,"1つの大会で平均25点以上",X=>X.ppg>=25],
-["e02","百発百中",4,2,315,"シュートと決定力が90以上",X=>X.s.sht>=90&&X.s.fin>=90],
+["e02","百発百中",4,2,315,"シュートと決定力が130以上",X=>X.s.sht>=130&&X.s.fin>=130],
 ["e03","冷酷なスナイパー",4,0,122,"シュートが一番高いSGで、OVRより12以上高い",X=>X.pos==="SG"&&X.top==="sht"&&X.sp("sht")>=12],
 ["e04","3ポイントの魔術師",4,0,124,"シュートがOVRより18以上高い",X=>X.sp("sht")>=18],
 ["e05","得点製造機",4,2,296,"UBAで得点王",X=>X.aw("得点王")>=1],
@@ -2361,7 +2369,7 @@ const NICK=[
 ["e13","ブザービーターの申し子",4,1,204,"平均20点以上で大会に優勝",X=>X.tours.some(t=>t.w>=t.n&&t.p>=20)],
 ["e14","沈黙の暗殺者",4,1,176,"決定力が一番、IQが二番目に高い",X=>X.top==="fin"&&X.second==="iq"],
 ["e15","50得点製造機",4,2,378,"UBAのシーズンで平均30点以上",X=>X.tours.some(t=>/^UBA/.test(t.k)&&t.p>=30)],
-["e16","コート上の重火器",4,2,340,"決定力、シュート、身体能力が85以上",X=>X.s.fin>=85&&X.s.sht>=85&&X.s.ath>=85],
+["e16","コート上の重火器",4,2,340,"決定力、シュート、身体能力が115以上",X=>X.s.fin>=115&&X.s.sht>=115&&X.s.ath>=115],
 ["f01","コートの魔術師",5,0,135,"ドリブルとパスがどちらもOVRより8以上高い",X=>X.sp("hdl")>=8&&X.sp("pas")>=8],
 ["f02","アンクルブレイカー",5,0,130,"ドリブルがOVRより18以上高い",X=>X.sp("hdl")>=18],
 ["f03","ボールと踊る男",5,0,120,"ドリブルが一番高い、PG以外の選手",X=>X.top==="hdl"&&X.pos!=="PG"],
@@ -2370,8 +2378,8 @@ const NICK=[
 ["f06","神の視野",5,1,233,"パスが95以上",X=>X.s.pas>=95],
 ["f07","パスの芸術家",5,0,129,"パスがOVRより18以上高い",X=>X.sp("pas")>=18],
 ["f08","歩く戦術書",5,0,120,"IQがOVRより15以上高い",X=>X.sp("iq")>=15],
-["f09","コートの支配人",5,2,306,"IQとパスが90以上",X=>X.s.iq>=90&&X.s.pas>=90],
-["f10","ディフェンスを嘲笑う男",5,2,330,"ドリブルと決定力が90以上",X=>X.s.hdl>=90&&X.s.fin>=90],
+["f09","コートの支配人",5,2,306,"IQとパスが120以上",X=>X.s.iq>=120&&X.s.pas>=120],
+["f10","ディフェンスを嘲笑う男",5,2,330,"ドリブルと決定力が120以上",X=>X.s.hdl>=120&&X.s.fin>=120],
 ["f11","予測不能",5,0,91,"OVRより12以上高い能力と、12以上低い能力が2つずつある",X=>X.K.filter(k=>X.sp(k)>=12).length>=2&&X.K.filter(k=>X.sp(k)<=-12).length>=2],
 ["f12","5人目の目を持つ男",5,0,148,"IQとパスがどちらもOVRより8以上高い",X=>X.sp("iq")>=8&&X.sp("pas")>=8],
 ["f13","味方を輝かせる天才",5,1,232,"パスが一番高い選手で、大会に優勝",X=>X.top==="pas"&&X.champs>=1],
@@ -2385,14 +2393,14 @@ const NICK=[
 ["g05","人間離れした跳躍力",6,0,143,"身体能力がOVRより18以上高い",X=>X.sp("ath")>=18],
 ["g06","重力に逆らう男",6,0,149,"身体能力が一番高いガード",X=>(X.pos==="PG"||X.pos==="SG")&&X.top==="ath"],
 ["g07","リバウンドの鬼",6,0,114,"リバウンドがOVRより18以上高い",X=>X.sp("reb")>=18],
-["g08","ゴール下の暴君",6,2,282,"リバウンドと決定力が90以上",X=>X.s.reb>=90&&X.s.fin>=90],
+["g08","ゴール下の暴君",6,2,282,"リバウンドと決定力が120以上",X=>X.s.reb>=120&&X.s.fin>=120],
 ["g09","シュートを許さない男",6,1,238,"守備が95以上",X=>X.s.def>=95],
 ["g10","ディフェンスの悪魔",6,2,281,"UBAの最優秀守備選手",X=>X.aw("最優秀守備選手")>=1],
 ["g11","動く城壁",6,1,194,"身長220cm以上",X=>X.h>=220],
 ["g12","ペイントエリアの絶対王者",6,2,335,"センターで、UBAのエース",X=>X.pos==="C"&&X.ubaRole("エース")>=1],
 ["g13","空中戦の支配者",6,0,147,"リバウンドと身体能力がどちらもOVRより8以上高い",X=>X.sp("reb")>=8&&X.sp("ath")>=8],
-["g14","フィジカルモンスター",6,2,377,"身体能力、リバウンド、守備が90以上",X=>X.s.ath>=90&&X.s.reb>=90&&X.s.def>=90],
-["g15","人類の身体能力の限界",6,2,271,"身体能力が99以上",X=>X.s.ath>=99],
+["g14","フィジカルモンスター",6,2,377,"身体能力、リバウンド、守備が115以上",X=>X.s.ath>=115&&X.s.reb>=115&&X.s.def>=115],
+["g15","人類の身体能力の限界",6,2,271,"身体能力が140以上",X=>X.s.ath>=140],
 ["g16","地上最強のセンター",6,3,522,"センターで、UBAの最後の順位が1位",X=>X.pos==="C"&&X.uba&&X.rk===1],
 ["h01","小さな巨人",7,2,304,"身長180cm以下でUBAへ",X=>X.h<=180&&X.uba],
 ["h02","巨人の中の小兵",7,1,166,"身長195cm以下のPFかセンター",X=>(X.pos==="PF"||X.pos==="C")&&X.h<=195],
@@ -2401,7 +2409,7 @@ const NICK=[
 ["h05","シュート以外は完璧",7,2,276,"シュートだけがOVRより12以上低く、ほかはOVRより3低いまで",X=>X.sp("sht")<=-12&&X.K.every(k=>k==="sht"||X.sp(k)>=-3)],
 ["h06","一芸に生きた男",7,0,113,"1つの能力がOVRより28以上高い",X=>X.mx-X.o>=28],
 ["h07","極端すぎる才能",7,0,133,"一番高い能力と一番低い能力の差が50以上",X=>X.mx-X.mn>=50],
-["h08","万能型の完成形",7,2,338,"8つの能力がすべて70以上",X=>X.mn>=70],
+["h08","万能型の完成形",7,2,338,"8つの能力がすべて90以上",X=>X.mn>=90],
 ["h09","数字に表れない男",7,1,195,"IQが一番高く、決定力が一番低い",X=>X.top==="iq"&&X.low==="fin"],
 ["h10","勝利の影の立役者",7,1,246,"IQが一番高い選手で、大会に優勝",X=>X.top==="iq"&&X.champs>=1],
 ["h11","チームの心臓",7,0,123,"小学・中学・高校の最後の大会にスタメンで出て、すべて州大会まで進む",X=>["小5","中3","高4"].every(k=>X.starter(k)&&X.w(k)>=(k==="高4"?2:3))],
@@ -2439,18 +2447,18 @@ const NICK=[
 ["j09","コーチ最大の誤算",9,2,318,"2年生で2軍だった選手が、高校の最後に全米1000位以内",X=>X.L.v1===0&&X.R(12)<=1000],
 ["j10","ボールを持たせるな",9,1,223,"ドリブルが一番低いPG",X=>X.pos==="PG"&&X.low==="hdl"],
 ["j11","地元では有名人",9,0,45,"ふつうの高校で州大会に出て、高校で終わる",X=>X.L.eh==="local"&&X.w("高4")>=2&&X.w("高4")<7&&X.hs],
-["j12","バスケが好きな一般人",9,2,277,"高校の最後にOVR30未満",X=>X.hs&&X.o<30],
+["j12","バスケが好きな一般人",9,2,277,"高校の最後にOVR24未満",X=>X.hs&&X.o<24],
 ["j13","ベンチの指定席",9,1,171,"強豪校で、高校最後の大会に控えで出る",X=>X.L.eh==="elite"&&X.bench("高4")],
 ["j14","体育館の常連",9,0,14,"高校でバスケを終える",X=>X.hs],
 ["j15","伸びしろのまま引退",9,0,90,"晩成型で、高校の最後にOVR38以上なのに大学のオファーがない",X=>X.typ==="晩成"&&X.hs&&X.o>=38],
 ["j16","なぜかプロになれた男",9,1,199,"ドラフト55位以下で指名される、UBAでベンチの年がある、または素質1で海外リーグへ",X=>X.L.pk>=55||X.ubaRole("ベンチ")>=1||(X.tal===1&&X.over)],
 ["k01","アメリカ最強の男",10,3,363,"高校の最後に全米1位",X=>X.R(12)===1],
 ["k02","バスケの神に選ばれし者",10,3,455,"素質6で、GOATのカード",X=>X.tal===6&&X.tier==="GOAT"],
-["k03","人類最高傑作",10,3,482,"8つの能力がすべて99以上",X=>X.mn>=99],
+["k03","人類最高傑作",10,3,482,"8つの能力がすべて120以上",X=>X.mn>=120],
 ["k04","時代が追いつけなかった男",10,3,462,"小学・中学・高校の最後にすべて全米10位以内",X=>X.R(5)<=10&&X.R(8)<=10&&X.R(12)<=10],
 ["k05","全てを手に入れた男",10,3,451,"得点王、シーズンMVP、UBA優勝、ファイナルMVPをすべて取る",X=>X.aw("得点王")&&X.aw("シーズンMVP")&&X.aw("UBA優勝")&&X.aw("ファイナルMVP")],
-["k06","バスケットボールの完成形",10,3,424,"8つの能力がすべて75以上",X=>X.mn>=75],
-["k07","神を超えた男",10,3,482,"OVR99以上",X=>X.o>=99],
+["k06","バスケットボールの完成形",10,3,424,"8つの能力がすべて100以上",X=>X.mn>=100],
+["k07","神を超えた男",10,3,482,"OVR150以上",X=>X.o>=150],
 ["k08","歴史そのもの",10,3,443,"高校と大学の大会で全米制覇し、UBAでも優勝",X=>X.ch("高4")&&X.ch("大学")&&X.aw("UBA優勝")],
 ["k09","比較対象の存在しない男",10,3,449,"高校の最後に全米1位、UBAの最後の順位も1位",X=>X.R(12)===1&&X.uba&&X.rk===1],
 ["k10","唯一無二",10,3,540,"素質1で、UBAのスタメンになる",X=>X.tal===1&&X.ubaRole("エース")+X.ubaRole("スタメン")>=1],
@@ -2517,8 +2525,8 @@ function nickBook(){const C=TEAM.nkc||{},got=nickGot(),pc=(100*got/NICK.length).
 <div class="nbl">${sec}</div><div class="btns one"><button type="button" id="nbB">コレクションへ戻る</button></div>${tabBar("col")}</div>`,"bg_street");
   $("#nbB").onclick=()=>{ac();SFX.tick();collScreen()};tabWire()}
 /* 限界突破: all eight skills become 99 */
-async function limitBreak(demo){hold();if(!demo&&S){AB.forEach(([k])=>{S.st[k]=Math.max(99,S.st[k])});S.lb=1;recYear();render()}
-  flash("rain",700);SFX.rainbow();buzz([90,40,90,40,200]);shake(true);waves(5,160);await bigTitle("限界突破","8つの能力がすべて99になった","rb","bg_final","limit_break")}
+async function limitBreak(demo){hold();if(!demo&&S){AB.forEach(([k])=>{S.st[k]+=12});S.lb=1;recYear();render()}
+  flash("rain",700);SFX.rainbow();buzz([90,40,90,40,200]);shake(true);waves(5,160);await bigTitle("限界突破","8つの能力がすべて +12","rb","bg_final","limit_break")}
 /* the line under the name on a card for a life that ended before the UBA: something that happened in this life when there is one,
    otherwise a line about what came after. Picked once when the card is made and stored on it */
 const NOTE_AFTER={
@@ -2536,7 +2544,7 @@ function lifeNote(t,o){if(!NOTE_AFTER[t])return"";const tr=k=>(S.tour||[]).find(
   if(rv&&rv.w+rv.l)A.push(rv.w>rv.l?"ライバルに勝ち越した":rv.w<rv.l?"宿敵に勝てなかった":"ライバルと五分の勝負");
   if(t==="HIGH SCHOOL PLAYER"){if(o>=42)A.push("奨学金まであと一歩");if(has("2年生で1軍入り"))A.push("2年で1軍入り");else if(has("2軍"))A.push("2軍から這い上がった");if(S.env==="elite")A.push("強豪校で揉まれた3年間")}
   const B=A.filter(Boolean);return B.length&&Math.random()<.7?pick(B):pick(NOTE_AFTER[t])}
-function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){/* v1.6.7 (owner's choice): MYTHIC = 1st without the season MVP, MVP = the season MVP below 2nd, UBA STARTER = OVR 76 (the starter line of NBAROLE) */t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk===1?"MYTHIC":rk<=2?"LEGEND":aw.includes("シーズンMVP")?"MVP":rk<=5?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":o>=76?"UBA STARTER":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy&&o>=55)t="SEMI-PRO";else if(S.cy)t="COLLEGE PLAYER";else t=S.quit?"YOUTH PLAYER":"HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,tr:HoopTrain.norm(S.tr),path:S.path.concat((S.tr||[]).length?["特訓は"+HoopTrain.norm(S.tr).map(k=>HoopTrain.CARDS[k].nm).join("、")]:[],S.tup?["ライバルに刺激され、素質が"+S.t0+"から"+S.talent+"に上がった"]:[],S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,t0:S.t0,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
+function makeCard(){const o=ovr(),rk=rankOf(),aw=S.awards||[];let t;if(S.pick){/* v1.6.7 (owner's choice): MYTHIC = 1st without the season MVP, MVP = the season MVP below 2nd, UBA STARTER = OVR 76 (the starter line of NBAROLE) */t=rk===1&&aw.includes("シーズンMVP")?"GOAT":rk===1?"MYTHIC":rk<=2?"LEGEND":aw.includes("シーズンMVP")?"MVP":rk<=5?"SUPERSTAR":rk<=15||aw.includes("オールスター")?"ALL-STAR":o>=76?"UBA STARTER":"UBA PLAYER";/* v1.6.1 (owner's choice): the OVR rule of the other teams' cards counts too, and the higher title wins (OVR 81 ALL-STAR, 87 SUPERSTAR, 93 LEGEND) */const ot=ovrTitle(o),R=Object.keys(TITLES);if(R.indexOf(ot)<R.indexOf(t))t=ot}else if(S.cy&&o>=60)t="PRO PLAYER";else if(S.cy&&o>=55)t="SEMI-PRO";else if(S.cy)t="COLLEGE PLAYER";else t=S.quit?"YOUTH PLAYER":"HIGH SCHOOL PLAYER";return nickApply({face:S.face,name:S.name,pos:S.pos,h:S.h,ovr:o,st:Object.assign({},S.st),title:t,tr:HoopTrain.norm(S.tr),path:S.path.concat((S.tr||[]).length?["特訓は"+HoopTrain.norm(S.tr).map(k=>HoopTrain.CARDS[k].nm).join("、")]:[],S.gr&&S.gr.length?["ギアは"+[...new Set(S.gr)].map(k=>HoopGear.GEARS[k].nm+(HoopGear.count(S.gr,k)>1?"×"+HoopGear.count(S.gr,k):"")).join("、")]:[],S.tup?["ライバルに刺激され、素質が"+S.t0+"から"+S.talent+"に上がった"]:[],S.rival&&(S.rival.w+S.rival.l)?["ライバル "+S.rival.name+"に"+S.rival.w+"勝"+S.rival.l+"敗"]:[]),tour:(S.tour||[]).map(x=>Object.assign({},x)),talent:S.talent,t0:S.t0,type:S.type,rank:rankOf(),awards:(S.awards||[]).slice(),note:lifeNote(t,o),lr:lifeRec()})}
 
 /* teams, tournaments, scouting, route */
 const ENVN={ms:{elite:"強豪クラブ",local:"中学の部活"},hs:{elite:"名門プレップスクール",local:"地元の高校"}};
@@ -2555,14 +2563,14 @@ const TOURS={
 const AWD=[["シーズンMVP","rb"],["ファイナルMVP","rb"],["UBA優勝","g"],["得点王","g"],["最優秀守備選手","g"],["オールUBA 1st","g"],["オールUBA 2nd","r"],["オールUBA 3rd","r"],["オールスター","r"],["新人王","r"],
   ["大学最優秀選手","g"],["UCAA 大会MVP","r"],["大学オールアメリカン","r"],["高校最優秀選手","g"],["高校オールアメリカン","b"],["高校大会MVP","b"],["中学大会MVP","b"],["小学大会MVP","b"]];
 function giveAwards(key,champ,ppg,starter){const A=[],o=ovr(),rk=rankOf(),R=Math.random;
-  if(key==="nba"){const ace=o>=80,top=(n,ps)=>rk<=n&&R()<ps[rk-1];
+  if(key==="nba"){const ace=o>=94,top=(n,ps)=>rk<=n&&R()<ps[rk-1];
     /* the league holds about fifteen years of players, so the best of one year is an all-star, not automatically the MVP */
     if(S.ny===1&&top(3,[1,.6,.3]))A.push("新人王");
     if(top(5,[1,.75,.5,.25,.1]))A.push("オールスター");
     if(top(1,[.3]))A.push("シーズンMVP");
     if(rk===1)A.push(R()<.5?"オールUBA 1st":"オールUBA 2nd");else if(top(3,[0,.7,.35]))A.push(R()<.3?"オールUBA 2nd":"オールUBA 3rd");
     if(ppg>=27&&R()<.6)A.push("得点王");
-    if(S.st.def>=92&&o>=76&&R()<.45)A.push("最優秀守備選手");
+    if(S.st.def>=112&&o>=76&&R()<.45)A.push("最優秀守備選手");
     if(champ)A.push("UBA優勝");
     if(champ&&ace&&R()<.75)A.push("ファイナルMVP")}
   else if(key==="col"){if(rk<=3)A.push("大学最優秀選手");if(rk<=30)A.push("大学オールアメリカン");if(champ&&starter&&R()<.6)A.push("UCAA 大会MVP")}
@@ -2573,7 +2581,7 @@ function giveAwards(key,champ,ppg,starter){const A=[],o=ovr(),rk=rankOf(),R=Math
 const awdHtml=a=>{if(!a||!a.length)return"";const n={};a.forEach(x=>n[x]=(n[x]||0)+1);
   return`<div class="awd"><h5>実績</h5>${AWD.filter(([k])=>n[k]).map(([k,c])=>`<span class="${c}">${k}${n[k]>1?`<b>×${n[k]}</b>`:""}</span>`).join("")}</div>`};
 /* v1.6 限界突破: in a UBA season a player at OVR 85 or more can, very rarely, have all eight skills raised to 99 (about one life in 90,000) */
-const LIMIT={o:85,p:.02};
+const LIMIT={o:90,p:.04};
 /* v1.6.30 挫折エンド (the owner's idea, to make a life shorter; the lines are mine): right after the 小学校 and 中学 tournaments,
    a life at or below the OVR line ends with this chance (es: 小5, ms: 中3). In 200,000 simulated lives about 15% end at 小5 and 13% at 中3,
    the card of such a life is YOUTH PLAYER in Codex's youth frame, the scene before the 挫折 screen is Codex's quit picture,
@@ -2590,10 +2598,10 @@ async function quitEvent(stg,demo){
     await (extraScene(window.Encore,"quit",{title:"挫折",sub:why})??stamp("挫折","dim",1000));
   ovShow(`<div class="quit"><div class="qzw">${stg==="es"?"小学5年の終わり":"中学3年の終わり"}</div><div class="qzt">挫折</div><div class="qzy">${esc(why)}</div><div class="qzn">${esc(name)}はバスケをやめた</div><div class="qzo">最後の OVR ${o}</div></div>`,"bg_sunset");
   await wait(600);await waitTap();ovHide()}
-async function quitCheck(stg){const q=QUIT[stg];if(!(S.forceQuit===stg||(ovr()<=q[0]&&Math.random()<q[1]))){if(ovr()<=q[0]&&TB&&BRD&&BRD.on)await BRD.moment("stay");return false}
+async function quitCheck(stg){const q=QUIT[stg];if(!(S.forceQuit===stg||(ovr()<=q[0]&&!HoopGear.has(S.gr,"omr")&&Math.random()<q[1]))){if(ovr()<=q[0]&&TB&&BRD&&BRD.on)await BRD.moment("stay");return false}
   delete S.forceQuit;await quitEvent(stg);S.quit=stg;S.path.push(stg==="es"?"小学校でバスケをやめた":"中学でバスケをやめた");
   {const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd)}S.phase="done";return true}
-const NBAROLE=o=>o>=80?["エース",24]:o>=76?["スタメン",15]:o>=68?["ローテーション",9]:["ベンチ",4];
+const NBAROLE=o=>o>=94?["エース",24]:o>=84?["スタメン",15]:o>=74?["ローテーション",9]:["ベンチ",4];
 const POSR={PG:[.3,.55],SG:[.35,.3],SF:[.5,.25],PF:[.7,.15],C:[.8,.12]};
 async function bigTitle(text,sub,v,bg,logo){if(TB)return;if(skipping)hold();if(fxOn()){await fx("title",{v,text,sub,bg,logo});return}flash(v==="rb"?"white":"gold",500);v==="rb"?SFX.rainbow():SFX.gold();shake(true);waves(v==="rb"?4:2,140,v==="rb"?undefined:GOLD);await cut(v==="rb"?"rain":"gold",text,sub,1900)}
 /* the result is decided first, then the ladder lights up row by row. It changes no stat. */
@@ -2649,7 +2657,7 @@ async function tourEvent(key,o){
   if(S&&!S.rival&&o.demo&&o.rival){makeRival();await rivalIntro(TOURS[key].t)}unskip();rvPrep();const T=TOURS[key],N=T.R.length,z=zOf(),elite=envOf()==="elite",nr=T.nba?NBAROLE(ovr()):null,st=nr?nr[1]>=15:roleOf();
   let w=0;if(o.wins!=null)w=o.wins;else{const team=nr?(ovr()-NBA_TEAM0)/5+gauss()*.8:1.15*2.6*Math.tanh(z/2.6)+(elite?.5:0)+gauss()*.55;/* one player alone cannot carry a team: the strength levels off at the top */for(let i=0;i<N;i++){if(Math.random()<1/(1+Math.exp(-(team+1-.42*i))))w++;else break}}
   const meet=!S.rival?-1:w>=N?N-1:(w>=Math.min(T.ms,N-2)||Math.random()<.35)?w:-1;
-  const champ=w>=N,games=w+(champ?0:1),ppg=nr?Math.max(1.5,nr[1]+(ovr()-74)*.35+gauss()*1.5):Math.max(1.5,(7+4.2*z)*(st?1:.42)+gauss()*1.5),pr=POSR[S.pos];
+  const champ=w>=N,games=w+(champ?0:1),ppg=nr?Math.max(1.5,nr[1]+(ovr()-88)*.35+gauss()*1.5):Math.max(1.5,(7+4.2*z)*(st?1:.42)+gauss()*1.5),pr=POSR[S.pos];
   const nm=champ?"":T.R[w][0],res=champ?T.ct:T.R[w][2]?T.R[w][2]:/ 決勝$/.test(nm)?nm.replace(/ 決勝$/," 準優勝"):nm+"敗退",tier=champ?6:w?T.R[w-1][1]:1;
   const role=nr?nr[0]:(elite?"強豪・":"")+(st?"スタメン":"控え");
   ovShow(`<div class="tour"><div class="tg">${T.nba&&S.ny?"UBA "+S.ny+"年目・プレーオフ":T.tag}</div><div class="tt">${T.t}</div><div class="tm">${esc(teamNow())}・${role}・${S.pos}</div><div class="tlst">${T.R.map((r,i)=>`<div class="trw${i===meet?" rv":""}" id="tr${i}"><i class="tfc" style="background-image:url(${faceUrl(i===meet?S.rival.f:rnd(22,FACE_N))})"></i><span>${r[0]}${i===meet?`<em>ライバル ${esc(S.rival.name)}</em>`:""}</span><b></b></div>`).reverse().join("")}</div><div class="tres c${tier}" id="tres"></div><div class="tst" id="tst"></div><button type="button" class="tbtn" id="tnx">次へ</button></div>`,T.bg);
@@ -2739,7 +2747,7 @@ async function collegeTurn(){
   if(S.cy<4){S.plan=planYear(19+S.cy);return}
   await tourEvent("col");
   const o=ovr();S.phase="draft";render();
-  if(o>=66){const p=Math.max(1,Math.min(60,Math.round((80-o)*4.2)+1));S.pick=p;S.nteam=team(p);await draftEvent(p,S.name);S.path.push("ドラフト"+(p<=30?"1巡目":"2巡目")+p+"位");S.phase="nba";S.ny=0;S.plan=planYear(23);lastBadge=badgeNow();render();return}
+  if(o>=66){const p=Math.max(1,Math.min(60,Math.round((92-o)*2.3)+1));S.pick=p;S.nteam=team(p);await draftEvent(p,S.name);S.path.push("ドラフト"+(p<=30?"1巡目":"2巡目")+p+"位");S.phase="nba";S.ny=0;S.plan=planYear(23);lastBadge=badgeNow();render();return}
   else{await draftEvent(0,S.name);S.path.push(o>=60?"指名なし・海外リーグでプロへ":"大学で競技を終える")}
   {const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd)}S.phase="done"
 }
@@ -3667,7 +3675,7 @@ function dailyScreen(){const k=ymdKey(),D=HoopDaily.of(k),C=HoopCourts.COURTS[D.
 <div class="dyt">${[1,2,3].map(i=>`<div class="${m>=i?"got":""}">${mdl(i)}<b>${D.th[i-1]}</b><small>練習 +${HoopDaily.PP[i]}</small></div>`).join("")}</div>
 ${fin?`<div class="dyr"><small>今日の記録</small><b>${y.s}</b>${mdl(m)}</div><button type="button" class="go2 sub" id="dyg">練習する<small>記録には残らない</small></button>`:`<button type="button" class="go2" id="dyg">${mine&&y.y?`${y.y+1}年目から続ける`:"挑戦する"}<small>記録に残るのは1日1回</small></button>`}
 <div id="dyl"></div>${days.length?`<h3 class="glh">これまで</h3><div class="dyh">${days.map(([d,s,q])=>`<div><small>${+d.slice(5,7)}/${+d.slice(8)}</small>${mdl(q)}<b>${s}</b></div>`).join("")}</div>`:""}
-<p class="nt">全員が同じ盤面、同じ素質、同じ特訓の選択肢で、小1から高4までの12年を遊ぶ。能力が伸びた合計が得点になる。同じ場所に落とした球は、同じように落ちる。日付が変わると新しい挑戦になる。</p>${tabBar("")}</div>`,"bg_final");
+<p class="nt">全員が同じ盤面、同じ素質、同じ特訓とギアの選択肢で、小1から高4までの12年を遊ぶ。能力が伸びた合計が得点になる。同じ場所に落とした球は、同じように落ちる。日付が変わると新しい挑戦になる。</p>${tabBar("")}</div>`,"bg_final");
   $("#dyg").onclick=()=>{ac();SFX.dribble();dailyRun(!fin)};tabWire();dailyList(k)}
 /* the friends' scores of the day, for players registered in 対人戦 (the team name is already shared there) */
 async function dailyList(k){const box=()=>$("#dyl"),pv=TEAM.pvp&&TEAM.pvp.on&&window.HoopPvp&&HoopPvp.ready();
@@ -3676,16 +3684,17 @@ async function dailyList(k){const box=()=>$("#dyl"),pv=TEAM.pvp&&TEAM.pvp.on&&wi
   const L=await HoopPvp.dayList(k),b=box();if(!b)return;
   b.innerHTML=L===""?`<p class="nt">仲間の順位は、サーバーの決まりが新しくなると出る。</p>`:!L?`<p class="nt">仲間の順位を読めなかった。</p>`:L.length?`<div class="pvrk dyk"><h3>今日の順位</h3>${L.map((r,i)=>`<div class="${r.me?"me":""}"><em>${i+1}</em><span>${esc(r.n)}${r.me?"（自分）":""}</span>${mdl(Math.max(0,Math.min(3,r.m)))}<b>${r.s}</b></div>`).join("")}</div>`:`<p class="nt">今日はまだ誰も挑戦していない。</p>`}
 function dailyRun(rec){const k=ymdKey(),D=HoopDaily.of(k),C=HoopCourts.COURTS[D.court];let R=TEAM.dy;
-  if(!rec)R={d:k,y:0,s:0,fv:0,T:[],st:D.st.slice()};else if(R.d!==k||!R.st){R=TEAM.dy={d:k,y:0,s:0,fv:0,done:0,sr:0,T:[],st:D.st.slice(),h:R.h||[]};saveTeam()}
+  if(!rec)R={d:k,y:0,s:0,fv:0,T:[],G:[],gx:0,gl:0,gq:0,c20:0,st:D.st.slice()};else if(R.d!==k||!R.st){R=TEAM.dy={d:k,y:0,s:0,fv:0,done:0,sr:0,T:[],G:[],gx:0,gl:0,gq:0,c20:0,st:D.st.slice(),h:R.h||[]};saveTeam()}
   let end=false;return run(async()=>{TB=true;TBstop=false;const q=document.querySelector("#dz .z-qt");q.textContent="中断";
     try{await Promise.race([dropLoad(),tsleep(15000)]);DropSnd.start(AC,ACM);if(!BRD){hold();SFX.low();return}
       BRD.begin({resume:R.y>0,talent:D.talent,st:R.st,calm:FXO.calm,flash:FXO.flash});BRD.show();ovHide();
       while(R.y<HoopDaily.YEARS&&!TBstop){const y=R.y+1;
         if(HoopDaily.asks(y)&&R.T.length<["es","ms","hs"].indexOf(HoopDaily.stage(y))+1){const cs=HoopDaily.offer(D,y,R.T,HoopTrain);
           ovShow(`<div class="trn" id="trn"><div class="trt"><h2>${{es:"小学生",ms:"中学生",hs:"高校生"}[HoopDaily.stage(y)]}の特訓</h2><span>得点<b>${R.s}</b></span></div><div class="trg two mid"><div><small>今日のルール</small><b class="dym">${HoopDaily.MODS[D.mod].nm}</b></div><div><small>コート</small><b class="dym">${C.nm}</b></div></div>${R.T.length?`<div class="trh"><small>これまで</small>${trainPics(R.T)}</div>`:""}${trainCards(cs,R.T)}</div>`,"bg_final");R.T.push(await trainWait())}
-        const P=HoopDaily.plan(D,y,R.T,R.fv>0,HoopTrain,HoopCourts);if(R.fv>0)R.fv--;
-        const r=await BRD.year(Object.assign(P,{st:R.st,yi:y-1,label:(y<=5?"小"+y:y<=8?"中"+(y-5):"高"+(y-8)),stage:["es","ms","hs"].indexOf(HoopDaily.stage(y)),grow:false,last:false,line:null,look:C.look,rate:C.rate,score:R.s}));
-        R.st=r.st;R.s+=r.gain.reduce((a,b)=>a+b,0);R.y=y;if(r.rainbow)R.fv=HoopDaily.fever(D);if(rec)saveTeam()}
+        await gearAsk({G:R.G,get gq(){return R.gq},set gq(v){R.gq=v}},"day",()=>HoopDaily.rng(D.seed+31337*(R.G.length+1)),()=>HoopDaily.talent(D,R.G));
+        const P=HoopDaily.plan(D,y,R.T,R.fv>0,HoopTrain,HoopCourts,HoopGear,R);if(R.fv>0)R.fv--;
+        const r=await BRD.year(Object.assign(P,{st:R.st,yi:y-1,label:(y<=5?"小"+y:y<=8?"中"+(y-5):"高"+(y-8)),stage:["es","ms","hs"].indexOf(HoopDaily.stage(y)),grow:false,last:false,line:null,look:C.look,rate:C.rate,score:R.s,gx:R.gx,gn:HoopGear.need(R.gl),gear:R.G.join(" ")}));
+        R.st=r.st;R.s+=r.gain.reduce((a,b)=>a+b,0);R.y=y;HoopGear.fill(R,r.gain.reduce((a,b)=>a+b,0));R.c20=(r.cy||0)>=20?1:0;if(r.rainbow)R.fv=HoopDaily.fever(D)+(HoopGear.has(R.G,"fev")?1:0);if(rec)saveTeam()}
       if(R.y>=HoopDaily.YEARS){end=true;const m=HoopDaily.medal(D,R.s);if(rec){R.done=1;R.h=(R.h||[]).concat([[k,R.s,m]]).slice(-60);TEAM.pp=Math.min(9999,TEAM.pp+HoopDaily.PP[m]);HoopGoals.add(TEAM.gl,"day",1);if(m===3)HoopGoals.add(TEAM.gl,"dgold",1);saveTeam()}await BRD.moment(m>1?"tal"+(m+3>5?6:5):"stay").catch(()=>{})}
     }finally{TB=false;TBstop=false;if(BRD)BRD.hide()}}).then(()=>{if(!end){dailyScreen();return}dailyEnd(D,R,rec)})}
 function dailyEnd(D,R,rec){const m=HoopDaily.medal(D,R.s),nx=D.th[m];
@@ -3697,6 +3706,7 @@ function courtSheet(nw){const C=HoopCourts.COURTS,T=TEAM.crt;
   document.querySelectorAll(".crt").forEach(b=>b.onclick=()=>{if(b.disabled)return;ac();TEAM.crt.on=b.dataset.c;saveTeam();SFX.swish();showPick()});tabWire()}
 async function teamAdd(c){if(c.demo)return;
   const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:c.name,pos:c.pos,ovr:c.ovr,title:c.title,face:c.face,h:c.h,st:c.st,path:c.path,tour:c.tour,talent:c.talent,type:c.type,rank:c.rank,awards:c.awards,note:c.note,lr:c.lr};if(c.nk){rec.nk=c.nk;rec.nks=c.nks.slice();rec.nb=c.nb}
+  if(S&&S.gr&&S.gr.length)rec.gr=S.gr.slice();
   if(S&&S.trs){const g=TEAM.gl,A=HoopGoals.add,pro=PRO_T.includes(c.title);A(g,"lives",1);A(g,"ovr",c.ovr);if(S.cy)A(g,"col",1);if(S.quit)A(g,"quit",1);if(pro){A(g,"uba",1);if((c.t0||c.talent)===1)A(g,"low",1);if(!g.cu.includes(S.crt))g.cu.push(S.crt);A(g,"crt",g.cu.length)}(S.tr||[]).forEach(k=>{if(!g.tr.includes(k))g.tr.push(k)});A(g,"trn",g.tr.length);TEAM.crt.b[S.crt]=Math.max(TEAM.crt.b[S.crt]||0,c.ovr);rec.crt=S.crt}
   TEAM.coll.unshift(rec);TEAM.nkc=TEAM.nkc||{};(c.nks||[]).forEach(id=>{TEAM.nkc[id]=(TEAM.nkc[id]||0)+1});trimColl();TEAM.lives=(TEAM.lives||0)+1;TEAM.best=Math.max(TEAM.best||0,c.ovr);TEAM.bt=Math.min(9,(TEAM.bt||0)+3);TEAM.tk=0;TEAM.pku=null;
   const cur=TEAM.slots[c.pos];
