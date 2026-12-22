@@ -85,6 +85,7 @@
 .fuOdds b{font-size:15px;font-weight:900;color:#fff}
 .fuOdds small{font-size:11px;color:var(--muted)}
 .fuOdds em{font-style:normal;font-size:18px;font-weight:900;color:#ffd75e}
+@media(max-width:380px){.fuOdds{gap:6px}.fuOdds span{flex-wrap:wrap;gap:0 5px;padding:3px 2px}.fuOdds b{font-size:14px}.fuOdds em{font-size:16px}}
 /* the notes scroll on short screens, so the warning and the buttons always stay in view */
 .fuReview .fuNotes{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:0 1 auto}
 /* v1.6.41: a donor that covers a weak skill of the base */

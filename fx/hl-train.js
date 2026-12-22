@@ -23,7 +23,7 @@
     mny: { nm: "勝負強さ", d: "最後の金の球が4倍になる", c: "球が1つ減る" },
     early: { nm: "前倒し", d: "この時期は球が2つ増える", c: "次の時期は2つ減る" },
     late: { nm: "下積み", d: "次の時期に球が3つ増える", c: "この時期は2つ減る" },
-    foe: { nm: "宿敵を探す", d: "大会でライバルに必ず会う（素質+1）", c: "この時期は球が1つ減る" }
+    foe: { nm: "宿敵を探す", d: "大会にライバルが必ず現れる（素質+1）", c: "この時期は球が1つ減る" }
   };
   const cur = T => T && T.length ? T[T.length - 1] : "", prev = T => T && T.length > 1 ? T[T.length - 2] : "";
   const level = (T, id) => T.filter(x => x === id).length, own = k => Object.prototype.hasOwnProperty.call(CARDS, k);
