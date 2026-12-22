@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="HOOP LIFE">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
-<title>HOOP LIFE 演出デモ</title>
+<title>HOOP LIFE</title>
 <meta name="claude:search" content="アメリカのバスケ選手の人生を1年ずつ回す育成スロットゲームの演出デモ。8つの能力を大きなタイルのリールで回し、保留の色、監督のセリフ予告、ステップアップ、擬似連、役物、リーチ、PUSHボタン、黒画面からの復活、フリーズ、全回転で期待をあおる。同学年の中の順位と立場を表示するスマホ向けの画面。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -893,7 +893,7 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .tmeta b{color:#fff;font:400 15px/1 Anton,sans-serif;margin:0 3px;letter-spacing:.03em}
 .court2{position:relative;flex:none;height:clamp(292px,88vw,352px);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(5,7,13,.5),rgba(5,7,13,.92) 40%),url(img/bg_final.jpg) center 22%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.55);perspective:640px;isolation:isolate}
 .court2 .flr{position:absolute;left:-16%;width:132%;bottom:-4%;height:142%;transform-origin:50% 100%;transform:rotateX(50deg);z-index:0}
-.court2 .flr svg{display:block;width:100%;height:100%}
+.court2 .flr svg,.court2 .flr img{display:block;width:100%;height:100%}
 .court2 .lgt{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 52% at 50% 66%,rgba(255,232,190,.20),transparent 70%),linear-gradient(180deg,rgba(5,7,13,.96) 0,rgba(5,7,13,.55) 14%,rgba(5,7,13,0) 34%,rgba(5,7,13,0) 80%,rgba(5,7,13,.45) 100%),conic-gradient(from 168deg at 24% -8%,transparent 0 6deg,rgba(255,240,214,.09) 9deg 17deg,transparent 21deg),conic-gradient(from 175deg at 76% -8%,transparent 0 6deg,rgba(255,240,214,.09) 9deg 17deg,transparent 21deg)}
 .court2::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 50px 8px rgba(0,0,0,.7)}
 .ctag{position:absolute;left:12px;top:10px;z-index:3;font:400 12px/1 Graduate,serif;letter-spacing:.12em;color:#ffd27a;text-shadow:0 1px 2px #000}
@@ -1023,6 +1023,26 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .sht{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:rgba(8,12,24,.85);border:1px solid rgba(160,180,220,.2)}
 .sht button{height:38px;border:0;border-radius:9px;background:none;color:#9aa3b5;font:900 14px/1 "Noto Sans JP",sans-serif}.sht button.on{background:linear-gradient(180deg,rgba(255,210,58,.22),rgba(255,210,58,.08));color:#ffd23a;box-shadow:inset 0 0 0 1px rgba(255,210,58,.5)}
 .eqi.sel em{background:linear-gradient(180deg,#3a8f62,#1f5c3e)}
+/* v1.6.49: the shop's tiles */
+.shop .shtop{position:sticky;top:0;z-index:6;display:grid;gap:8px;margin:0 -6px;padding:6px;border-radius:0 0 16px 16px;background:rgba(6,9,18,.94)}
+.shop .shw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 14px}
+.shop .shp i{font:900 13px/1 "Noto Sans JP",sans-serif;color:#7dffb5;margin-left:-6px}
+.shop .bag{gap:4px 9px}
+.shi-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shi-g.shi-c3{grid-template-columns:repeat(3,minmax(0,1fr))}.shi-g.shi-c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.shi{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:10px 8px 9px;border-radius:14px;border:1px solid rgba(160,180,220,.28);background:linear-gradient(180deg,#222b4a,#151b31);color:#fff;text-align:center;font:900 14px/1.3 "Noto Sans JP",sans-serif}
+.shi .shi-p{width:64px;height:64px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.45))}.shi .bd{flex:none}
+.shi .shi-t{font-weight:900}.shi small{font:400 12px/1.4 "Noto Sans JP",sans-serif;color:#b9c4d8}
+.shi em{display:flex;align-items:baseline;justify-content:center;gap:3px;width:100%;margin-top:auto;padding:8px 4px;border-radius:9px;background:linear-gradient(180deg,#ff6a3d,#c82e14);font:900 13px/1 "Noto Sans JP",sans-serif;white-space:nowrap}
+.shi em .ppc{display:inline;width:auto;height:auto;background:none;color:inherit;font:400 19px/1 Anton,sans-serif}.shi em u{margin-left:5px;text-decoration:none;font-size:11.5px;color:#ffb35c}
+.shi .shi-n{position:absolute;right:7px;top:7px;padding:3px 7px;border-radius:9px;background:#ffd23a;color:#1b1503;font:900 12px/1 "Noto Sans JP",sans-serif}
+.shi[disabled]{background:#12172a;border-color:rgba(160,180,220,.16)}.shi[disabled] .shi-p,.shi[disabled] .bd,.shi[disabled] .shi-x{opacity:.75}.shi[disabled] .shi-t{color:#c3cbdb}.shi[disabled] em{background:#262d44;color:#aab4c8}
+.shi.on{border-color:#7dffb5;box-shadow:inset 0 0 0 1px #7dffb5}.shi.on em{background:#123526;color:#7dffb5}
+.shi.own:not(.on) em,.shi.sel:not([disabled]) em{background:linear-gradient(180deg,#3a8f62,#1f5c3e)}
+.shi .flp{width:100%;height:auto;aspect-ratio:16/10;margin:0 0 2px;background-position:center 0}.shi .dcs{width:100%;margin:0;padding:13px 2px;font-size:17px!important}
+.shi .shi-x{display:flex;align-items:center;gap:5px;font:900 15px/1 "Noto Sans JP",sans-serif}.shi .shi-x i{font-style:normal;color:#ffd23a}
+.shi-g.shi-c3 .shi{padding-top:22px}.shi-g.shi-c4 .shi{padding:22px 3px 7px;font-size:12px}@media(max-width:360px){.shi-c3 em u{display:none}.shi-g.shi-c4 .shi{font-size:11px;letter-spacing:-.04em}}.shi-g.shi-c4 .shi-n{right:4px;top:4px;font-size:11px;padding:3px 5px}
+.shi-0{width:100%;min-height:42px;border-radius:11px;border:1px solid rgba(160,180,220,.3);background:rgba(20,26,46,.95);color:#d8e0f0;font:900 13.5px/1 "Noto Sans JP",sans-serif}
+.flp{display:block;height:46px;margin-top:6px;border-radius:8px;background:center 6%/100% auto no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .dcs{font:900 15px/1.4 "Noto Sans JP",sans-serif!important;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dc-gold{color:#ffd23a!important;text-shadow:0 0 10px rgba(255,190,40,.7),0 2px 0 #6e4200}
 .dc-neon{color:#c8faff!important;text-shadow:0 0 5px #3df,0 0 14px #0af,0 0 26px #08f}
@@ -1331,7 +1351,7 @@ body.calm .tile.hit::after{display:none}
 <body>
 <div id="bgv"></div>
 <div id="app">
-  <header class="hd"><div class="brand">HOOP LIFE<small>演出デモ</small></div><div class="hdr"><button id="homeb" class="pill ico" type="button" aria-label="ホームに戻る" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button id="setb" class="pill" type="button" aria-haspopup="dialog">設定</button><button id="mute" class="pill" type="button" aria-pressed="false">音あり</button></div></header>
+  <header class="hd"><div class="brand">HOOP LIFE</div><div class="hdr"><button id="homeb" class="pill ico" type="button" aria-label="ホームに戻る" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button id="setb" class="pill" type="button" aria-haspopup="dialog">設定</button><button id="mute" class="pill" type="button" aria-pressed="false">音あり</button></div></header>
   <section id="stage">
     <div id="scene" class="scene s-street">
       <div class="sr"><img id="av" class="av" alt="" hidden><div class="whoz"><div class="gr" id="gr">小学 1年</div><div class="sub" id="sub"></div></div><div class="rt"><span id="badge" class="badge">見習い</span><span class="ht" id="ht">-</span></div></div>
@@ -1676,7 +1696,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v1.6.48";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v1.6.49";window.APP_VER_SHOWN=APP_VER;
 const GRADE_N=130000;
 /* rank among the 130,000 of the same year. Up to middle school a bell curve; from high school the top end follows the
    milestones: a 5-star (OVR 58 as a senior) is about 30th, a no.1 pick (OVR 80 after college) is 1st, the 60th pick (OVR 66) about 60th.
@@ -2692,9 +2712,11 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
     scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),ubd:typeof T.ubd==="string"?T.ubd.slice(0,10):"",pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
 let teamSaved=null;
 /* v1.6.46: the team name colours bought in the 店 (own: bought, on: shown) */
-function cosNorm(c){const K=["gold","neon","fire","rainbow"],own=c&&Array.isArray(c.own)?[...new Set(c.own.filter(k=>K.includes(k)))]:[];return{own,on:c&&own.includes(c.on)?c.on:""}}
+/* own, on: the team name's colours. fo, fn: the home court's floors (v1.6.49, rendered with Blender: blender/court-floors) */
+function cosNorm(c){const pick=(L,K)=>Array.isArray(L)?[...new Set(L.filter(k=>K.includes(k)))]:[],own=pick(c&&c.own,["gold","neon","fire","rainbow"]),fo=pick(c&&c.fo,["street","ice","neon","gold"]);
+  return{own,on:c&&own.includes(c.on)?c.on:"",fo,fn:c&&fo.includes(c.fn)?c.fn:""}}
 /* v1.6.43 練習ポイント: the table (see shopScreen), before the save is read */
-const PP={win:{dn:1,eq:2,up:3},boss:5,place:[0,5,3,2,0,0],sc:10,rv:15,tk:25,nm:10,pn:5,bt:8,ub:50,u:60,buy:{b:5,s:15,g:40},sell:{b:1,s:3,g:8,r:20},deco:{gold:15,neon:15,fire:15,rainbow:30}};
+const PP={win:{dn:1,eq:2,up:3},boss:5,place:[0,5,3,2,0,0],sc:10,rv:15,tk:25,nm:10,pn:5,bt:8,ub:50,u:60,buy:{b:5,s:15,g:40},sell:{b:1,s:3,g:8,r:20},deco:{gold:15,neon:15,fire:15,rainbow:30},floor:{street:15,ice:20,neon:20,gold:30}};
 let TEAM=(()=>{const raw=(()=>{try{return teamSaved=localStorage.getItem(TK)}catch(e){return null}})();if(!raw)return normTeam(null);let T=null;try{T=JSON.parse(raw)}catch(e){}
   const N=normTeam(T),lost=!T||typeof T!=="object"||(Array.isArray(T.coll)?T.coll.length:0)>N.coll.length||Object.keys(T.slots&&typeof T.slots==="object"?T.slots:{}).length>Object.keys(N.slots).length;
   if(lost)try{localStorage.setItem(TK+"_backup",raw)}catch(e){}return N})();
@@ -2874,6 +2896,9 @@ const TAB_IC={home:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5
 function tabBar(on){return `<nav class="tabs" aria-label="メニュー">${[["home","育成"],["bat","対戦"],["rank","ランキング","順位"],["col","コレクション","カード"],["fus","合成"],["shop","店"]].map(([k,n,sh])=>`<button type="button" data-t="${k}" id="tab_${k}"${sh?` aria-label="${n}"`:""}${k===on?' class="on" aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${TAB_IC[k]}</svg>${sh?`<span class="tf">${n}</span><span class="tsh">${sh}</span>`:n}${k==="col"&&TEAM.coll.length?`<em>${TEAM.coll.length}</em>`:k==="bat"&&TEAM.bt&&SLOTS.every(s=>TEAM.slots[s])?`<em>${TEAM.bt}</em>`:""}</button>`).join("")}</nav>`}
 function tabWire(){document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;ac();SFX.tick();({home:showPick,bat:battleScreen,rank:rankScreen,col:collScreen,fus:fusionScreen,shop:()=>shopScreen()})[b.dataset.t]()})}
 const COURT_SVG=`<svg viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cwd" x1="0" x2="1"><stop offset="0" stop-color="#7a4520"/><stop offset=".5" stop-color="#c88a4a"/><stop offset="1" stop-color="#7a4520"/></linearGradient><pattern id="cpk" width="16" height="420" patternUnits="userSpaceOnUse"><path d="M0 0V420" stroke="rgba(50,24,8,.4)" stroke-width="1.2"/><path d="M8 0V120M8 150V300M8 330V420" stroke="rgba(50,24,8,.16)"/></pattern><linearGradient id="cpt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e170e"/><stop offset="1" stop-color="#b9361b"/></linearGradient><radialGradient id="cgl" cx=".5" cy=".62" r=".55"><stop offset="0" stop-color="#fff0d0" stop-opacity=".5"/><stop offset="1" stop-color="#fff0d0" stop-opacity="0"/></radialGradient></defs><rect width="400" height="420" fill="#b27538"/><rect width="400" height="420" fill="url(#cwd)" opacity=".6"/><rect width="400" height="420" fill="url(#cpk)"/><rect x="140" y="0" width="120" height="170" fill="url(#cpt)" opacity=".94"/><circle cx="200" cy="420" r="62" fill="#b9361b" opacity=".5"/><g fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3"><path d="M8 0V420M392 0V420M8 1H392M8 419H392"/><rect x="140" y="0" width="120" height="170"/><circle cx="200" cy="170" r="58"/><path d="M30 0V92A186 186 0 0 0 370 92V0"/><path d="M172 46A28 28 0 0 0 228 46"/><circle cx="200" cy="420" r="62"/><circle cx="200" cy="420" r="22"/></g><rect x="170" y="10" width="60" height="5" fill="#fff"/><circle cx="200" cy="27" r="10" fill="none" stroke="#ff6a1c" stroke-width="3.5"/><rect width="400" height="420" fill="url(#cgl)"/></svg>`;
+/* v1.6.49: the floors of the shop. Pictures seen from straight above with the lines of COURT_SVG in the same places, so they tilt with it */
+const FLOORS=[["street","ストリート"],["ice","氷のコート"],["neon","ネオンコート"],["gold","黄金のコート"]];
+const homeFloor=()=>TEAM.cos.fn?`<img src="img/floor/${TEAM.cos.fn}.webp" alt="" onerror="this.nextElementSibling.hidden=false;this.remove()"><div style="height:100%" hidden>${COURT_SVG}</div>`:COURT_SVG;
 /* where each starter stands: x %, y % of the bottom of the card, and how near the camera (scale) */
 const SPOT={PG:[50,93,1],SG:[83,68,.92],SF:[17,68,.92],PF:[31,41,.84],C:[69,41,.84]};
 /* a ticket whose life was left before the end comes back to the bag */
@@ -2887,7 +2912,7 @@ function showPick(){S=null;yearOn=false;homeVis();if(TEAM.tk){const k=TEAM.tk===
 <div class="tpw2" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${sc}</b></div><div class="trk2"><small>全国順位</small><b>${teamRank(sc).toLocaleString()}</b><em>位</em></div>
 <div class="tbar"><i style="--pc:${pc}%"></i>${nx?`<span><b>${nx[0]}</b> まであと ${nx[1]-sc}</span>`:"<span>最高ランク</span>"}</div>
 <div class="tmeta"><span>対戦<b>${R.w}</b>勝<b>${R.l}</b>敗</span><button type="button" class="ppb${ppLabel(TEAM.pq)?" on":""}" id="ppb" aria-label="練習ポイント ${TEAM.pp}${ppLabel(TEAM.pq)?"・次の人生で "+ppLabel(TEAM.pq):"・店を開く"}">練習<b>${TEAM.pp}</b></button><span>最高 OVR<b>${TEAM.best||"-"}</b></span></div></div>
-<div class="court2"><div class="flr">${COURT_SVG}</div><div class="lgt"></div><span class="ctag">STARTING 5</span><span class="ctag2">${n}/5人</span>${(()=>{const bp=bestPlan(),d=bp.reduce((a,[k,b])=>a+b.ovr-(TEAM.slots[k]?TEAM.slots[k].ovr:0),0);return `<button type="button" class="cbest" id="cbest"${bp.length?"":" disabled"} aria-label="${bp.length?`最強スタメンにする（${bp.length}人入れ替え、チーム力 +${d}）`:"すでに最強スタメン"}">${bp.length?`<span>最強スタメン <b>+${d}</b></span><small>${bp.length}人を入れ替える</small>`:`<span>最強スタメン</span><small>いまが最強</small>`}</button>`})()}${["C","PF","SF","SG","PG"].map(tok).join("")}</div>
+<div class="court2"><div class="flr">${homeFloor()}</div><div class="lgt"></div><span class="ctag">STARTING 5</span><span class="ctag2">${n}/5人</span>${(()=>{const bp=bestPlan(),d=bp.reduce((a,[k,b])=>a+b.ovr-(TEAM.slots[k]?TEAM.slots[k].ovr:0),0);return `<button type="button" class="cbest" id="cbest"${bp.length?"":" disabled"} aria-label="${bp.length?`最強スタメンにする（${bp.length}人入れ替え、チーム力 +${d}）`:"すでに最強スタメン"}">${bp.length?`<span>最強スタメン <b>+${d}</b></span><small>${bp.length}人を入れ替える</small>`:`<span>最強スタメン</span><small>いまが最強</small>`}</button>`})()}${["C","PF","SF","SG","PG"].map(tok).join("")}</div>
 <div class="tsel2" id="tsel"></div>
 <div class="nmr"><label for="nmIn">名前</label><input id="nmIn" maxlength="16" value="${esc(TEAM.pn||rname())}"><button type="button" id="reroll">別の名前</button></div>
 <div class="gorow">${TEAM.inv.t||TEAM.inv.u?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質確定チケットを使う（4以上 ${TEAM.inv.t}枚・5以上 ${TEAM.inv.u}枚）">${icon(TEAM.inv.t?"t":"u")}<span>使わない<b>×${TEAM.inv.t+TEAM.inv.u}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
@@ -2940,41 +2965,34 @@ const XCH=[["b","s",3],["s","g",3],["g","r",3],["r","t",1]];const XN=k=>k==="t"?
 const SHOP_TABS=[["item","品物"],["bdg","バッジ"],["look","見た目"]];
 const DECO=[["gold","金の文字"],["neon","ネオン"],["fire","炎"],["rainbow","虹"]];
 function shopScreen(focusSel,shelf){const q=TEAM.pq,left=TEAM.pp-ppCost(q),inv=TEAM.inv;let tab="item";try{if(shelf){sessionStorage.setItem("hl_shopTab",shelf);sessionStorage.setItem("hl_shopY","0")}tab=sessionStorage.getItem("hl_shopTab")||"item"}catch(e){}if(!SHOP_TABS.some(([k])=>k===tab))tab="item";
-  const tg=(k,nm,d)=>{const on=!!q[k],ok=on||left>=PP[k];return `<button type="button" class="eqi ppi${on?" on":""}" data-k="${k}" aria-pressed="${on}"${ok?"":" disabled"}><b class="ppc">${PP[k]}</b><span>${nm}<small>${d}</small></span><em>${on?"使う":ok?"使わない":"足りない"}</em></button>`};
-  const buy=(id,c,nm,d,ok,full)=>`<button type="button" class="eqi ppi" id="${id}"${ok?"":" disabled"}><b class="ppc">${c}</b><span>${nm}<small>${d}</small></span><em>${ok?"交換":full===true?"上限":full||"足りない"}</em></button>`;
-  const cnt=(k,n,u)=>`<span class="${n?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${n}${u}">${icon(k,"sm")}${n}</span>`;
-  const wal=[["b",inv.b,"個"],["s",inv.s,"個"],["g",inv.g,"個"],["r",inv.r,"個"],["t",inv.t,"枚"],["u",inv.u,"枚"]].map(([k,n,u])=>cnt(k,n,u)).join("")
-    +`<span class="${TEAM.nmt?"":"z"}" role="img" aria-label="名前変更権 ${TEAM.nmt}枚"><i class="nmi" aria-hidden="true">名</i>${TEAM.nmt}</span><span class="${TEAM.pnt?"":"z"}" role="img" aria-label="選手名変更権 ${TEAM.pnt}枚"><i class="nmi pl" aria-hidden="true">選</i>${TEAM.pnt}</span>`;
-  const bt=TEAM.bt||0;let body="";
-  if(tab==="item")body=`<h3 class="shh">名前を変える</h3>
-${buy("shN",PP.nm,"名前変更権1枚",`チーム名を1回変えられる。ホームのチーム名を押して使う。持っている数 ${TEAM.nmt}枚`,left>=PP.nm&&TEAM.nmt<99,TEAM.nmt>=99)}
-${buy("shP",PP.pn,"選手名変更権1枚",`自分の選手の名前を1回変えられる。選手のカードを開いて「名前を変える」で使う。持っている数 ${TEAM.pnt}枚`,left>=PP.pn&&TEAM.pnt<99,TEAM.pnt>=99)}
-<h3 class="shh">対戦と選手</h3>
-${buy("shB",PP.bt,"対戦の回数+1",`対戦できる回数を1回ふやす（9回まで）。今 ${bt}/9回`,left>=PP.bt&&bt<9,bt>=9)}
-${(()=>{const done=TEAM.ubd===ymdKey()?"今日は済み":false;return buy("shU",PP.ub,"UBA の選手をスカウト",`OVR 72〜80 の UBA の選手を1人、コレクションに入れる。ポジションはランダム。合成の材料にもなる。1日1人まで`,left>=PP.ub&&!done,done)})()}
-<h3 class="shh">チケット</h3>
-${buy("ppT",PP.tk,"素質4以上確定チケット1枚",`今すぐ持ち物に入る。持っている数 ${inv.t}枚`,left>=PP.tk&&inv.t<99,inv.t>=99)}
-${buy("shT5",PP.u,"素質5以上確定チケット1枚",`次の人生の素質を5か6にする（5と6は5対2の割合）。持っている数 ${inv.u}枚`,left>=PP.u&&inv.u<99,inv.u>=99)}
-<p class="shn">チケットは育成の画面で、人生を始めるときに使う。2種類持っているときは、ボタンを押すたびに「4以上」「5以上」「使わない」と変わる</p>
-<h3 class="shh">次の人生に使う</h3>
-${tg("sc","強豪クラブと名門校の誘いが必ず来る","中学と高校への進学のとき、順位に関係なく誘いが来る。進むかどうかは選べる")}
-${tg("rv","ライバルが必ず出る","ライバルが初めて出たとき、素質が1段階上がる")}
-<p class="shn">この2つは次の人生だけに効き、人生を始めたときに点が減る。人生を途中でやめると点は戻る</p>`;
-  else if(tab==="bdg")body=`<h3 class="shh">バッジを買う</h3>
-${BDG.slice(0,3).map(k=>buy("shBy"+k,PP.buy[k],`${ITEM[k][0]}1個`,`スタメンにつけるとチーム力 ${ITEM[k][1]}。持っている数 ${inv[k]}個`,left>=PP.buy[k]&&inv[k]<99,inv[k]>=99)).join("")}
-<p class="shn">レインボーバッジは売っていない。対戦で勝つか、ゴールドバッジ3個と交換して手に入れる</p>
-<h3 class="shh">バッジを交換</h3>
-${XCH.map(([f,t,n],i)=>{const ok=inv[f]>=n&&inv[t]<99;return `<button type="button" class="eqi xch" data-x="${i}"${ok?"":" disabled"}>${icon(f)}<span>${XN(f)} ${n}個 → ${XN(t)} 1${t==="t"?"枚":"個"}<small>持っている数　${XN(f)} ${inv[f]}個・${XN(t)} ${inv[t]}${t==="t"?"枚":"個"}</small></span><em>${ok?"交換":inv[t]>=99?"上限":"足りない"}</em></button>`}).join("")}
-<h3 class="shh">バッジを練習ポイントに替える</h3>
-${BDG.map(k=>{const ok=inv[k]>0&&TEAM.pp<9999;return `<button type="button" class="eqi sel" data-b="${k}"${ok?"":" disabled"}>${icon(k)}<span>${ITEM[k][0]}1個 → 練習ポイント ${PP.sell[k]}<small>持っている数 ${inv[k]}個</small></span><em>${ok?"替える":"なし"}</em></button>`}).join("")}
-<p class="shn">スタメンにつけているバッジは替えられない。替える値は買う値より安い</p>`;
-  else{const cs=TEAM.cos;body=`<h3 class="shh">チーム名の色</h3>
-${DECO.map(([k,nm])=>{const own=cs.own.includes(k),on=cs.on===k,ok=own||left>=PP.deco[k];return `<button type="button" class="eqi ppi dco${on?" on":""}" data-d="${k}"${ok?"":" disabled"}${own?` aria-pressed="${on}"`:""}><b class="ppc">${own?"✓":PP.deco[k]}</b><span>${nm}<small class="dcs dc-${k}">${esc(TEAM.name)}</small></span><em>${on?"使っている":own?"使う":ok?"交換":"足りない"}</em></button>`}).join("")}
-${cs.on?`<button type="button" class="eqi dco0" id="shD0"><b class="ppc">−</b><span>色をつけない<small>買った色はなくならない。あとでまた選べる</small></span><em>戻す</em></button>`:""}
-<p class="shn">ホームのチーム名の色が変わる。一度交換した色は、何度でも付け替えられる。コートの床などの見た目は、絵が届いたら並べる</p>`}
-  ovShow(`<div class="pg shop"><div class="pgh"><h2>店</h2><small>練習ポイントとバッジで交換</small></div>
-<div class="shw"><div class="shp"><small>練習ポイント</small><b>${TEAM.pp}</b>${ppCost(q)?`<em>次の人生で ${ppCost(q)} 使う</em>`:""}</div><div class="bag">${wal}</div></div>
-<div class="sht" role="tablist" aria-label="店の棚">${SHOP_TABS.map(([k,n])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${k===tab}"${k===tab?' class="on"':""}>${n}</button>`).join("")}</div>
+  /* v1.6.49 (owner: the shop was hard to read): tiles with a picture, one short line and the price on the button. An unaffordable tile says how
+     many points are missing. The pictures are rendered with Blender (blender/shop-icons) */
+  const price=(c,ok)=>`<em><b class="ppc">${c}</b>pt${ok||left>=c?"":`<u>あと${c-left}</u>`}</em>`;
+  const tile=(at,pic,nm,d,em,o)=>`<button type="button" class="shi ${o.c||""}${o.on?" on":""}" ${at}${o.ok?"":" disabled"}${o.p===undefined?"":` aria-pressed="${o.p}"`}>${o.n?`<i class="shi-n" aria-label="持っている数 ${o.n}">×${o.n}</i>`:""}${pic}<b class="shi-t">${nm}</b>${d?`<small>${d}</small>`:""}${em}</button>`;
+  const im=k=>`<img class="shi-p" src="img/shop/${k}.webp" alt="" width="64" height="64">`;
+  const tg=(k,pic,nm,d)=>{const on=!!q[k],ok=on||left>=PP[k];return tile(`data-k="${k}"`,im(pic),nm,d,on?"<em>予約中</em>":price(PP[k],ok),{c:"ppi",on,ok,p:on})};
+  const buy=(id,pic,c,nm,d,n,full)=>{const ok=left>=c&&!full;return tile(`id="${id}"`,pic,nm,d,full?`<em>${full===true?"上限":full}</em>`:price(c,ok),{ok,n})};
+  const wal=[["b",inv.b,"個"],["s",inv.s,"個"],["g",inv.g,"個"],["r",inv.r,"個"],["t",inv.t,"枚"],["u",inv.u,"枚"]].filter(([,n])=>n>0).map(([k,n,u])=>`<span role="img" aria-label="${ITEM[k][0]} ${n}${u}">${icon(k,"sm")}${n}</span>`).join("");
+  const bt=TEAM.bt||0,grid=(h,c,x)=>`<h3 class="shh">${h}</h3><div class="shi-g ${c}">${x}</div>`;let body="";
+  if(tab==="item")body=grid("次の人生を強くする","",
+    buy("ppT",im("tk4"),PP.tk,"素質4以上チケット","次の素質が4〜6に",inv.t,inv.t>=99)+buy("shT5",im("tk5"),PP.u,"素質5以上チケット","次の素質が5か6に",inv.u,inv.u>=99)
+    +tg("sc","invite","強豪の誘い確定","強豪クラブと名門校から必ず誘いが来る")+tg("rv","rival","ライバル確定","必ず出て、素質が1段階上がる"))
++`<p class="shn">チケットは育成の画面で使う。誘いとライバルは次の人生だけに効き、始めたときに pt が減る</p>`
++grid("チームを強くする","",buy("shB",im("battle"),PP.bt,"対戦の回数+1",`いま ${bt}/9回`,0,bt>=9)+buy("shU",im("scout"),PP.ub,"UBA選手スカウト","OVR 72〜80 が1人。1日1人",0,TEAM.ubd===ymdKey()?"今日は済み":false))
++grid("名前を変える","",buy("shN",im("name"),PP.nm,"名前変更権","チーム名を1回変える",TEAM.nmt,TEAM.nmt>=99)+buy("shP",im("pname"),PP.pn,"選手名変更権","選手のカードから使う",TEAM.pnt,TEAM.pnt>=99));
+  else if(tab==="bdg")body=grid("バッジを買う","shi-c3",BDG.slice(0,3).map(k=>buy("shBy"+k,icon(k),PP.buy[k],`${XN(k)} ${ITEM[k][1]}`,"",inv[k],inv[k]>=99)).join(""))
++grid("3個を1つ上にまとめる","",XCH.map(([f,t,n],i)=>{const ok=inv[f]>=n&&inv[t]<99;return tile(`data-x="${i}"`,`<span class="shi-x">${icon(f)}<b>×${n}</b><i>→</i>${icon(t)}</span>`,`${XN(t)}にする`,`${XN(f)}${n}個・いま${inv[f]}個`,`<em>${ok?"交換":inv[t]>=99?"上限":"足りない"}</em>`,{c:"xch",ok})}).join(""))
++grid("バッジを pt に替える","shi-c4",BDG.map(k=>{const ok=inv[k]>0&&TEAM.pp<9999;return tile(`data-b="${k}"`,icon(k),XN(k),"",`<em>${ok?"+"+PP.sell[k]+"pt":"なし"}</em>`,{c:"sel",ok,n:inv[k]})}).join(""))
++`<p class="shn">レインボーは売っていない。スタメンにつけているバッジは替えられない</p>`;
+  else{const cs=TEAM.cos,st=(own,on,c)=>on?"<em>使用中</em>":own?"<em>使う</em>":price(c,left>=c);
+  body=grid("ホームのコートの床","",FLOORS.map(([k,nm])=>{const own=cs.fo.includes(k),on=cs.fn===k;return tile(`data-f="${k}"`,`<i class="flp" style="background-image:url(img/floor/${k}.webp)"></i>`,nm,"",st(own,on,PP.floor[k]),{c:"flo"+(own?" own":""),on,ok:own||left>=PP.floor[k],p:own?on:undefined})}).join(""))
++(cs.fn?`<button type="button" class="shi-0" id="shF0">もとの床に戻す</button>`:"")
++grid("チーム名の色","",DECO.map(([k,nm])=>{const own=cs.own.includes(k),on=cs.on===k;return tile(`data-d="${k}"`,`<span class="dcs dc-${k}">${esc(TEAM.name)}</span>`,nm,"",st(own,on,PP.deco[k]),{c:"dco"+(own?" own":""),on,ok:own||left>=PP.deco[k],p:own?on:undefined})}).join(""))
++(cs.on?`<button type="button" class="shi-0" id="shD0">色をつけない</button>`:"")
++`<p class="shn">一度買ったものは、何度でも付け替えられる。強さは変わらない</p>`}
+  ovShow(`<div class="pg shop"><div class="pgh"><h2>店</h2><small>対戦で勝つと pt がたまる</small></div>
+<div class="shtop"><div class="shw"><div class="shp"><small>練習ポイント</small><b>${TEAM.pp}</b><i>pt</i>${ppCost(q)?`<em>予約 ${ppCost(q)}</em>`:""}</div><div class="bag">${wal}</div></div>
+<div class="sht" role="tablist" aria-label="店の棚">${SHOP_TABS.map(([k,n])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${k===tab}"${k===tab?' class="on"':""}>${n}</button>`).join("")}</div></div>
 ${body}
 <p class="shn">練習ポイントは対戦で勝つとたまる（格下1・互角2・格上3、ボスを初めて倒すと5、トーナメントは勝った試合の分に加えて優勝5・準優勝3・3位2）</p>
 ${tabBar("shop")}</div>`,"bg_final");tabWire();
@@ -2995,6 +3013,8 @@ ${tabBar("shop")}</div>`,"bg_final");tabWire();
     TEAM.inv[f]-=n;TEAM.inv[t]=Math.min(99,TEAM.inv[t]+1);saveTeam();fx(b,t==="t"?"r":t);again(`.xch[data-x="${b.dataset.x}"]`)});
   document.querySelectorAll(".shop .sel").forEach(b=>b.onclick=()=>{ac();const k=b.dataset.b;if(!(TEAM.inv[k]>0))return;TEAM.inv[k]--;TEAM.pp=Math.min(9999,TEAM.pp+PP.sell[k]);saveTeam();SFX.tick();again(`.sel[data-b="${k}"]`)});
   document.querySelectorAll(".shop .dco[data-d]").forEach(b=>b.onclick=()=>{ac();const k=b.dataset.d,cs=TEAM.cos;if(!cs.own.includes(k)){if(!pay(PP.deco[k]))return;cs.own.push(k);fx(b,"g")}else SFX.tick();cs.on=k;saveTeam();again(`.dco[data-d="${k}"]`)});
+  document.querySelectorAll(".shop .flo[data-f]").forEach(b=>b.onclick=()=>{ac();const k=b.dataset.f,cs=TEAM.cos;if(!cs.fo.includes(k)){if(!pay(PP.floor[k]))return;cs.fo.push(k);fx(b,"g")}else SFX.tick();cs.fn=k;saveTeam();again(`.flo[data-f="${k}"]`)});
+  on("#shF0",()=>{TEAM.cos.fn="";saveTeam();SFX.tick();again(".sht .on")});
   on("#shD0",()=>{TEAM.cos.on="";saveTeam();SFX.tick();again(".sht .on")})}
 /* v1.6.46: a UBA player from the shop: a league player of OVR 72 to 80 (his card is made as an opponent's, with the career that OVR gives) */
 function shopScout(){for(let i=0;i<600;i++){const op=oppTeam(rnd(20,40000)),ks=SLOTS.filter(k=>{const p=op.P&&op.P[k];return p&&!p.no1&&p.ovr>=72&&p.ovr<=80});if(!ks.length)continue;
