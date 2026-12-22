@@ -9,18 +9,22 @@
    skills (for the make-up) and the month's rating; every match is written to "matches" with the id
    "<defender uid>_<time>_<random>", so the defender reads only the matches against them, by id, without an index.
    Until the new Firestore rules (docs/firestore.rules) are published the server refuses those fields: the team is then
-   written in the v1 shape and the ranking and the defense record wait (legacy). */
+   written in the v1 shape and the ranking and the defense record wait (legacy).
+   v2.0.4: the rules look at no more than 1,000 expressions a write, and checking five players' eight skills one by one went past it,
+   so every team with skills was refused and fell back to the v1 shape without a rating. The skills now travel in rec.s ({PG:[8 numbers in
+   the order of AB],...}), which the published rules let through, together with rec.dl (the last defense already counted). The screen adds the
+   matches a team has not counted yet, so a rating is right even while its owner is away. */
 (function () {
   "use strict";
   const VER = "13.5.1", CDN = "https://www.gstatic.com/firebasejs/" + VER + "/", COL = "teams", MCOL = "matches", XCOL = "xfer", DCOL = "daily";
   const LK = "hoop_pvp_last"; // the last team written, so an unchanged team is not written twice
   const cfg = () => window.HOOP_PVP_CONFIG || null;
-  let fb = null, booting = null, cache = null, cacheAt = 0, timer = 0, legacy = false;
+  let fb = null, booting = null, cache = null, cacheAt = 0, timer = 0, legacy = false, tried = null;
   const denied = e => /permission-denied|insufficient/.test(String(e && (e.code || e.message) || ""));
   const cap99 = d => { const m = v => Math.min(99, v), P = Object.fromEntries(Object.entries(d.P).map(([k, p]) => [k, Object.assign({}, p, { ovr: m(p.ovr) }, p.st ? { st: Object.fromEntries(Object.entries(p.st).map(([a, v]) => [a, m(v)])) } : {})]));
     return Object.assign({}, d, { P, sc: Object.values(P).reduce((a, p) => a + p.ovr + p.e, 0) }); };
   /* the v1 shape the old rules accept */
-  const v1 = d => ({ v: 1, name: d.name, sc: d.sc, P: Object.fromEntries(Object.entries(d.P).map(([k, p]) => [k, { name: p.name, ovr: p.ovr, face: p.face, title: p.title, e: p.e }])), rec: d.rec, at: d.at });
+  const v1 = d => ({ v: 1, name: d.name, sc: d.sc, P: Object.fromEntries(Object.entries(d.P).map(([k, p]) => [k, { name: p.name, ovr: p.ovr, face: p.face, title: p.title, e: p.e }])), rec: { w: d.rec.w, l: d.rec.l }, at: d.at });
 
   function ready() { return !!(window.HOOP_PVP_MOCK || cfg()); }
 
@@ -51,6 +55,8 @@
         /* v1.9.0 今日の挑戦: one score a player a day; written once, read by the day */
         dput: (id, doc) => F.setDoc(F.doc(db, DCOL, id), doc),
         dlist: async d => (await F.getDocs(F.query(F.collection(db, DCOL), F.where("d", "==", d), F.limit(100)))).docs.map(x => x.data()),
+        /* v2.0.4 every match of the group after a moment, oldest first */
+        recent: async at => (await F.getDocs(F.query(F.collection(db, MCOL), F.where("at", ">", at), F.orderBy("at"), F.limit(500)))).docs.map(d => Object.assign({}, d.data(), { id: d.id })),
         defs: async after => (await F.getDocs(F.query(F.collection(db, MCOL), F.where(F.documentId(), ">", after || uid + "_"), F.where(F.documentId(), "<", uid + "_~"), F.limit(50)))).docs.map(d => Object.assign({}, d.data(), { id: d.id }))
       };
       return fb;
@@ -68,16 +74,36 @@
     return { me: b.uid(), teams: cache };
   }
   async function register(doc) {
-    const b = await boot();
+    const b = await boot(); let full = true;
     try { await b.put(doc); legacy = false; }
     catch (e) {
       if (!denied(e) || doc.v !== 2) throw e;
       /* v1.7.0: rules from before the ceiling of 99 was lifted refuse anything above it, so it is sent as 99 until they are updated */
       const c = cap99(doc); let ok = false;
       if (JSON.stringify(c) !== JSON.stringify(doc)) { try { await b.put(c); ok = true; legacy = false; } catch (e2) { if (!denied(e2)) throw e2; } }
-      if (!ok) { await b.put(v1(c)); legacy = true; }
+      if (!ok) { await b.put(v1(c)); legacy = true; full = false; }
     }
-    lastSet(doc); cache = null;
+    /* a team that only went through in the v1 shape is tried again at the next opening, not at every save */
+    tried = doc; lastSet(full ? doc : v1(doc)); cache = null;
+  }
+  /* this month's matches of the whole group. Only the new ones are read from the server; the rest are kept on the device */
+  const MK = "hoop_pvp_month";
+  async function month(m) {
+    let k = null; try { k = JSON.parse(localStorage.getItem(MK) || "null"); } catch (e) {}
+    if (!k || k.m !== m || !Array.isArray(k.L)) k = { m, t: new Date(+m.slice(0, 4), +m.slice(5) - 1, 1).getTime(), L: [] };
+    const b = await boot(); if (!b.recent) return k.L;
+    try {
+      const seen = new Set(k.L.map(x => x[0]));
+      for (const x of await b.recent(k.t - 600000)) { if (Number.isFinite(x.at)) k.t = Math.max(k.t, Math.min(x.at, Date.now())); if (x.m === m && !seen.has(x.id)) k.L.push([x.id, x.a, x.df, Math.max(-40, Math.min(40, Math.round(+x.d || 0))), +x.at || 0]); }
+      try { localStorage.setItem(MK, JSON.stringify(k)); } catch (e) {}
+    } catch (e) {}
+    return k.L;
+  }
+  /* a team as it stands now: its own rating and the defenses it has not counted yet, or for a team sent without a rating every match of the month */
+  function settle(d, L, m) {
+    const own = d.rm === m, dl = own && d.rec && typeof d.rec.dl === "string" ? d.rec.dl : null; let rt = own ? +d.rt || 1000 : 1000, rg = own ? +d.rg || 0 : 0;
+    for (const [id, a, df, v, at] of L) { if (df === d.id && (!own || (dl !== null ? id > dl : at > d.at))) { rt -= v; rg++; } else if (a === d.id && !own) { rt += v; rg++; } }
+    return rg ? Object.assign({}, d, own || !d.rm ? {} : { pm: d.rm, pr: d.rt, pg: d.rg }, { rm: m, rt: Math.max(0, Math.min(5000, rt)), rg }) : d;
   }
   /* a match the challenger played: written once; refused by the old rules (legacy) */
   async function report(m) {
@@ -92,7 +118,7 @@
   /* called after every save of a registered team: an unchanged team writes nothing, a changed one is written
      a few seconds later (several saves in a row become one write) */
   function changed(doc) {
-    if (!ready() || !doc || same(doc, lastGet())) return;
+    if (!ready() || !doc || same(doc, lastGet()) || same(doc, tried)) return;
     clearTimeout(timer);
     timer = setTimeout(() => { register(doc).catch(() => {}); }, 4000);
   }
@@ -132,52 +158,56 @@
   /* today's score: sent once (the rules refuse a second one); the list of the day, best first. "" when the rules do not know it yet */
   async function dayPut(r) { try { const b = await boot(), u = b.uid(); await b.dput(r.d + "_" + u, { d: r.d, u, n: String(r.n).slice(0, 24), s: r.s | 0, m: r.m | 0, at: Date.now() }); return true; } catch (e) { return denied(e) ? "" : false; } }
   async function dayList(d) { try { const b = await boot(), u = b.uid(); return (await b.dlist(d)).filter(x => x && typeof x.n === "string" && Number.isFinite(x.s)).map(x => ({ n: x.n.slice(0, 24), s: x.s | 0, m: x.m | 0, me: x.u === u })).sort((a, c) => c.s - a.s); } catch (e) { return denied(e) ? "" : null; } }
-  window.HoopPvp = { dayPut, dayList, ready, list, register, unregister, changed, why, report, defenses, xferPut, xferGet, xferDone, xnorm, denied, legacy: () => legacy, uid: async () => (await boot()).uid(), registeredHere: () => !!lastGet() };
+  window.HoopPvp = { dayPut, dayList, ready, list, register, unregister, changed, why, report, defenses, month, settle, xferPut, xferGet, xferDone, xnorm, denied, legacy: () => legacy, uid: async () => (await boot()).uid(), registeredHere: () => !!lastGet() };
 
   /* ---------- the screen ---------- */
   function open(ctx) {
     const { esc, show, back, me, opOf, winP, faceRow, view, start, SFX, ac } = ctx;
     let state = "load", msg = "", teams = [], busy = false, news = "", board = [];
-    const tier = p => p < .4 ? "up" : p <= .6 ? "eq" : "dn";
-    const tg = { up: "格上", eq: "互角", dn: "格下" };
-    const when = t => { if (!t) return ""; const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate() + "更新"; };
+    const tier = p => p < .4 ? "up" : p <= .6 ? "eq" : "dn", away = t => { const n = Math.floor((Date.now() - t) / 864e5); return t && n > 1 ? `<i class="aw">${n}日前から更新なし</i>` : ""; };
 
-    function card(o, i) {
-      const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), t = tier(p), r = ctx.rd ? ctx.rd(o) : null;
-      /* v1.6.47: the place in this month's ranking, and what a win or a loss would do to the rating */
-      return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${o.rk ? `<em class="rk">${o.rk}位</em>` : ""}${tg[t]}${o.at ? "・" + when(o.at) : ""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">チーム力<b>${o.sc}</b>・レート<b>${o.rt || 1000}</b>${o.rg ? `（${o.rg}試合）` : ""}</div>${r ? `<div class="rd">勝てば <b class="u">+${r.up}</b>・負ければ <b class="d">−${r.dn}</b>${r.n ? `<small>今日${r.n}勝した相手</small>` : ""}</div>` : ""}</div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b>${ctx.edge ? `<small class="cm">組み方 ${(e > 0 ? "+" : e < 0 ? "−" : "±") + Math.abs(e)}</small>` : ""}</div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${me().full ? "" : " disabled"}>対戦する</button></div>`;
+    /* v2.0.4 (owner: hard to read, buttons of another make, some players' results missing): one list in rating order with this player in it, in
+       place of a table and then the same teams again; the long rules are folded away and the menu stays below */
+    function row(r, i) {
+      const no = `<em class="no n${i + 1}">${i + 1}</em>`, rate = `<span class="pvr">レート <b>${r.rt}</b><small>${r.g ? r.g + "試合" : "今月はまだ試合なし"}</small></span>`;
+      if (r.me) return `<div class="op pvt me">${no}<div class="pvn"><div class="nm">${esc(r.name)}<i>自分</i></div>${rate}<span class="pvs">チーム力 ${r.sc}</span></div></div>`;
+      const k = teams.findIndex(o => o.pvp === r.id), o = teams[k]; if (!o) return "";
+      const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), d = ctx.rd ? ctx.rd(o) : null;
+      return `<div class="op pvt ${tier(p)}" data-i="${k}">${no}<div class="pvn"><div class="nm">${esc(o.name)}</div>${rate}<span class="pvs">チーム力 ${o.sc}${away(o.at)}</span></div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b></div>
+<div class="pvg"><button type="button" class="fc5" data-i="${k}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button>${d ? `<span class="rd">勝てば <b class="u">+${d.up}</b><br>負ければ <b class="d">−${d.dn}</b></span>` : ""}<button type="button" class="go3" data-i="${k}"${me().full ? "" : " disabled"}>対戦する</button></div></div>`;
     }
 
     function render() {
-      const M = me(), on = M.on;
+      const M = me(), on = M.on, ic = ctx.icon || (() => ""), at = board.findIndex(r => r.me);
       let body = "";
       if (state === "load") body = `<div class="pres pvw">サーバーにつないでいる…</div>`;
-      else if (state === "err") body = `<div class="bnr">${esc(msg)}</div><div class="btns one"><button type="button" id="pvR">もう一度</button></div>`;
+      else if (state === "err") body = `<div class="bnr">${esc(msg)}</div><button type="button" class="pvb" id="pvR">もう一度</button>`;
       else {
-        body = `<div class="pvme"><div><small>${on ? "登録中の自分のチーム" : "自分のチーム（まだ登録していない）"}</small><b>${esc(M.name)}</b><span>チーム力 ${M.sc}・対人 ${M.w}勝${M.l}敗${M.bst > 1 ? `・最高${M.bst}連勝` : ""}</span></div>${on ? "" : `<button type="button" class="y" id="pvJ"${M.full ? "" : " disabled"}>${M.full ? "登録する" : "スタメン5人で登録"}</button>`}</div>`;
-        if (!on) body += `<p class="nt">登録すると、ほかのプレイヤーの対人戦の一覧に自分のチームが出る。選手を入れ替えると、登録も自動で新しくなる。登録しなくても、登録している人とは戦える。</p>`;
+        body = `<div class="pvme"><div><small>${at >= 0 ? "今月の順位" : "自分のチーム"}</small><b>${at >= 0 ? `${at + 1}<i>位 / ${board.length}チーム</i>` : esc(M.name)}</b></div><div class="r"><span>対人 ${M.w}勝${M.l}敗</span>${M.bst > 1 ? `<span>最高${M.bst}連勝</span>` : ""}</div></div>`;
+        if (!on) body += `<button type="button" class="pvb y" id="pvJ"${M.full ? "" : " disabled"}>${M.full ? "自分のチームを登録する" : "スタメンが5人そろうと登録できる"}</button><p class="nt">登録すると順位に入り、ほかのプレイヤーから挑まれるようになる。登録しなくても、下のチームとは戦える。</p>`;
         if (news) body += news;
-        /* v1.6.47: the ranking sits on top and is always shown, every registered team in rating order */
-        body += legacy ? `<div class="pres pvw">今月のランキングと防衛の記録は準備中（サーバーの決まりの更新待ち）</div>` : board.length ? `<div class="pvrk"><h3>今月のランキング（レート順）</h3>${board.map((r, i) => `<div class="${r.me ? "me" : ""}${r.g ? "" : " z"}"><em>${i + 1}</em><span>${esc(r.name)}${r.me ? "（自分）" : ""}</span><b>${r.rt}</b><small>${r.g}試合</small></div>`).join("")}<p>レートは毎月1000から始まり、勝つと上がり、負けると下がる。予想勝率の高い相手に勝っても少ししか上がらず、格上に負けても少ししか下がらない。同じ相手に同じ日に勝つたびに、その相手に次に勝ったときの上がり方は半分になる。月の終わりに、その月に1試合以上したチームの中の1位にはレインボーバッジとチケット、2位にゴールドバッジ2個、3位にゴールドバッジ1個。</p></div>` : "";
-        body += teams.length ? `<h3 class="pvh">挑戦する（ランキング順）</h3>` : "";
-        body += teams.length ? `<div class="opl">${teams.map(card).join("")}</div>` : `<div class="pres pvw">まだほかに登録している人がいない</div>`;
-        body += `<div class="btns pvf"><button type="button" id="pvR">一覧を新しくする</button>${on ? `<button type="button" id="pvX">登録をやめる</button>` : ""}</div>`;
+        if (legacy) body += `<div class="pres pvw">自分のレートはサーバーに送れていない。ランキングは準備中（サーバーの決まりの更新待ち）</div>`;
+        body += `<div class="pvz"><small>月末の賞品</small><span>1位${ic("r", "sm")}${ic("t", "sm")}</span><span>2位${ic("g", "sm")}×2</span><span>3位${ic("g", "sm")}</span></div>`;
+        body += teams.length ? `<div class="opl pvrk">${board.map(row).join("")}</div>` : `<div class="pres pvw">まだほかに登録している人がいない</div>`;
+        body += `<details class="pvd"><summary>ルールと報酬</summary><ul><li>何度でも戦える。対戦できる回数は使わない。相手がゲームを開いていなくてもよい。</li><li>1日の最初の3勝は、ふだんの対戦と同じ表でアイテムをもらえる。</li><li>自分のチームが挑まれて守り切ると、ブロンズバッジを1日3個までもらえる。</li><li>レートは毎月1000から始まる。勝つと上がり、負けると下がる。</li><li>楽に勝てる相手に勝っても少ししか上がらず、格上に負けても少ししか下がらない。同じ相手に同じ日に勝つたびに、上がり方は半分になる。</li><li>月末の賞品は、その月に1試合以上したチームが対象。</li></ul></details>
+<div class="pvf"><button type="button" class="pvb" id="pvR">一覧を新しくする</button>${on ? `<button type="button" class="pvb q" id="pvX">登録をやめる</button>` : ""}</div>`;
       }
-      show(`<div class="pg pvp"><div class="pgh"><h2>対人戦</h2><small>対人 ${M.w}勝${M.l}敗</small></div>
+      document.querySelectorAll(".pvtoast").forEach(e => e.remove());
+      show(`<div class="pg pvp"><div class="pgh"><h2>対人戦</h2><button type="button" class="pvk" id="pvB">‹ 対戦へ</button></div>
 ${body}
-<p class="nt">登録しているプレイヤーのチームと、好きなときに何度でも戦える。相手がゲームを開いていなくてもよい。試合の計算はふだんの対戦と同じで、組み方も効く。対人戦では対戦できる回数を使わない。1日の最初の3勝は、ふだんの対戦と同じ表でアイテムをもらえる。自分のチームが挑まれて守り切ると、ブロンズバッジを1日3個までもらえる。勝ち負けは自分の対人戦績に残る。</p>
-<div class="btns one"><button type="button" id="pvB">対戦の画面へ戻る</button></div></div>`);
+${ctx.tabs ? ctx.tabs() : ""}</div>`);
       wire();
     }
 
     function wire() {
       const $ = s => document.querySelector(s), on = (s, f) => { const e = $(s); if (e) e.onclick = f; };
-      on("#pvB", () => { ac(); SFX.tick(); back(); });
+      if (ctx.tabWire) ctx.tabWire();
+      on("#pvB", () => { ac(); SFX.tick(); back(); }); on(".pvp #tab_bat", () => { ac(); SFX.tick(); back(); });
       on("#pvR", () => { ac(); SFX.tick(); load(true); });
       on("#pvJ", () => act(async () => { const d = ctx.doc(); if (!d) throw new Error("スタメンが5人そろっていない"); await register(d); ctx.setOn(true); SFX.gold(); }));
-      on("#pvX", () => act(async () => { await unregister(); ctx.setOn(false); SFX.tick(); }));
+      on("#pvX", () => { const b = $("#pvX"); if (!b.dataset.ok) { ac(); SFX.tick(); b.dataset.ok = 1; b.textContent = "もう一度押すとやめる"; return; } act(async () => { await unregister(); ctx.setOn(false); SFX.tick(); }); });
       document.querySelectorAll(".pvp .go3").forEach(b => b.onclick = e => { e.stopPropagation(); if (b.disabled) return; start(teams[+b.dataset.i]); });
-      document.querySelectorAll(".pvp .op").forEach(c => c.onclick = () => { ac(); SFX.tick(); view(teams[+c.dataset.i]); });
+      document.querySelectorAll(".pvp .op[data-i]").forEach(c => c.onclick = () => { ac(); SFX.tick(); view(teams[+c.dataset.i]); });
     }
 
     async function act(f) {
@@ -188,7 +218,8 @@ ${body}
     async function load(force) {
       state = "load"; render();
       try {
-        const r = await list(force), mine = r.me;
+        const r = await list(force), mine = r.me, ym = ctx.ym ? ctx.ym() : "";
+        if (ym) { const L = await month(ym); r.teams = r.teams.map(d => d && d.id !== mine ? settle(d, L, ym) : d); }
         teams = r.teams.filter(d => d.id !== mine).map(opOf).filter(Boolean).sort((a, b) => b.sc - a.sc);
         /* this device's own document tells whether the team is registered (a save copied to a new phone is not) */
         ctx.setOn(r.teams.some(d => d.id === mine));
@@ -197,10 +228,6 @@ ${body}
         if (ctx.defend && me().on) { try { news += ctx.defend(await defenses(ctx.lastDef())); } catch (e) {} }
         if (ctx.monthly) news += ctx.monthly(r.teams, mine);
         board = ctx.board ? ctx.board(r.teams, mine) : [];
-        /* the list follows the ranking (with the old server rules there is no ranking: strongest first, as before) */
-        const rk = new Map(board.map((b, i) => [b.id, i + 1]));
-        teams.forEach(o => { o.rk = rk.get(o.pvp) || 0; });
-        if (board.length) teams.sort((a, b) => (a.rk || 999) - (b.rk || 999) || b.sc - a.sc);
         state = "ok";
       } catch (e) { state = "err"; msg = why(e); }
       render();
