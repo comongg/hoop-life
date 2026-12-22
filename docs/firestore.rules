@@ -76,6 +76,23 @@ service cloud.firestore {
       allow create: if request.auth != null && okMatch(id, request.resource.data);
     }
 
+    // v1.9.0 今日の挑戦: one document per player per day ("<day>_<uid>"), written once and never changed.
+    function okDay(id, x) {
+      return x.keys().hasOnly(['d', 'u', 'n', 's', 'm', 'at'])
+        && x.keys().hasAll(['d', 'u', 'n', 's', 'm', 'at'])
+        && x.u == request.auth.uid
+        && x.d is string && x.d.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && id == x.d + '_' + x.u
+        && x.n is string && x.n.size() <= 24
+        && x.s is int && x.s >= 0 && x.s <= 20000
+        && x.m is int && x.m >= 0 && x.m <= 3
+        && x.at is int;
+    }
+    match /daily/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && okDay(id, request.resource.data);
+    }
+
     // v1.6.44 引き継ぎ: a save left under a short random code (8 letters, no I, O, 0 or 1). It is read by its code (get),
     // never listed, and removed by whoever takes it. The game does not take a code older than 24 hours.
     function okXfer(id, x) {

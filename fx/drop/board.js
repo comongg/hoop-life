@@ -76,10 +76,11 @@ const fill = new THREE.PointLight(0xff7a3a, 4, 9); fill.position.set(0, -2.6, 2.
 const machine = new THREE.Group(); scene.add(machine);
 const std = o => new THREE.MeshStandardMaterial(o), add = (g, m, x = 0, y = 0, z = 0, p = machine) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); p.add(o); return o; };
 const back = add(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ map: bokeh }), 0, 0, -9, scene);
+const frameM = std({ color: 0xc81e08, roughness: .2, metalness: .15 });
 const boardM = std({ map: boardT, roughness: .55, metalness: 0, emissive: 0xffffff, emissiveMap: boardT, emissiveIntensity: .3, envMapIntensity: .35 }), TEAL = col(0x0887a3), HOT = new THREE.Color();
 add(new THREE.PlaneGeometry(3.6, 5), boardM);
 {
-  const red = std({ color: 0xc81e08, roughness: .2, metalness: .15 }), br = std({ color: 0xffb545, roughness: .18, metalness: 1 });
+  const red = frameM, br = std({ color: 0xffb545, roughness: .18, metalness: 1 });
   for (const s of [-1, 1]) {
     add(new RoundedBoxGeometry(.2, 5.34, .55, 4, .07), red, s * 1.79, 0, .1); add(new THREE.BoxGeometry(.025, 5, .03), br, s * 1.685, 0, .37);
     add(new RoundedBoxGeometry(3.78, .2, .55, 4, .07), red, 0, s * 2.57, .1);
@@ -128,7 +129,7 @@ for (let i = 0; i < 9; i++) {
   hoops.push({ g, rim, net, num, gl, rm, nm, l: 0, sw: 0, pop: 0 });
 }
 const posts = inst(new THREE.SphereGeometry(.036, 14, 10), std({ color: 0xffc98a, roughness: .2, metalness: 1 }), 8);
-const guard = add(new THREE.SphereGeometry(.06, 20, 14), std({ color: 0xffffff, roughness: .1, metalness: 1, emissive: 0xffffff, emissiveIntensity: .6 }), 0, 0, .17);
+const guard = add(new THREE.SphereGeometry(.06, 20, 14), std({ color: 0xffffff, roughness: .1, metalness: 1, emissive: 0xffffff, emissiveIntensity: .6 }), 0, 0, .17), guard2 = add(guard.geometry, guard.material, 0, 0, .17); guard2.visible = false; // the 伝説のコート has two rainbows
 let VN = [0, 1, 2, 3, 6, 15]; // what the hoops pay this year
 function hoopLook(h, l) {
   h.l = l; h.rm.color.set(HC[l]); h.rm.emissive.set(HC[l]); h.nm.color.set(l ? 0xffffff : 0x4b5b60); h.nm.emissiveIntensity = l ? .15 : 0;
@@ -205,11 +206,13 @@ const bar = i => { const v = st[i], e = skE[i]; e.children[2].textContent = v; e
 const stars = () => { const n = G && G.Y ? G.Y.need : 3; [...$('#st').children].forEach((e, i) => { e.classList.toggle('on', i < life.stars); e.hidden = i >= n; }); };
 const missing = () => { const l = G && G.Y && G.Y.line; return l ? Math.max(0, Math.ceil((l.at - .5) * 8) - st.reduce((a, b) => a + b, 0)) : 0; };
 // Y: { st, yi (0..18), label, stage (0..4), sk, F, grow, V, money, need, board, last, line: { at, to } | null }
+let court = null; const RED = col(0xc81e08), wantF = col(0xc81e08);
 function lay(Y) {
-  const b = H.board(rnd, Y.board); VN = Y.V; stage = Y.stage; G = { Y, b, F: Y.F, n: Y.sk.length, sk: Y.sk, rel: 0, nt: W + .17, up: false, zero: 0, end: 0, clutch: 0, balls: [], done: false, gain: [0, 0, 0, 0, 0, 0, 0, 0], top: [0, 0, 0, 0, 0, 0, 0, 0], hits: 0, n4: 0, n5: 0 };
+  court = Y.look || null; wantF.set(court && court.frame || 0xc81e08);
+  const b = H.board(Y.seed ? H.rng(Y.seed) : rnd, Y.board); VN = Y.V; stage = Y.stage; G = { Y, b, F: Y.F, n: Y.sk.length, sk: Y.sk, rel: 0, nt: W + .17, up: false, zero: 0, end: 0, clutch: 0, balls: [], done: false, gain: [0, 0, 0, 0, 0, 0, 0, 0], top: [0, 0, 0, 0, 0, 0, 0, 0], hits: 0, n4: 0, n5: 0, rxs: [] }; guard2.visible = false;
   b.slots.forEach((q, i) => {
     const h = hoops[i], r = (q.x1 - q.x0) / 200 - .03; h.r = r; h.g.position.set(X(q.x), Y3(RIM), .17); h.rim.scale.set(r, Math.min(r, .2), r); h.num.position.set(0, -.49, .3); h.pop = -i * .025; h.sw = 0; hoopLook(h, q.l);
-    if (q.l === 5) { guard.position.set(X(q.x), Y3(RIM - H.GY), .17); guard.r0 = b.gr / 6; G.rx = q.x; } if (i) put(posts, i - 1, X(q.x0), Y3(RIM), .17);
+    if (q.l === 5) { const m = G.rxs.length ? guard2 : guard; m.visible = true; m.position.set(X(q.x), Y3(RIM - H.GY), .17); guard.r0 = b.gr / 6; G.rxs.push(q.x); G.rx = q.x; } if (i) put(posts, i - 1, X(q.x0), Y3(RIM), .17);
   }); posts.instanceMatrix.needsUpdate = true;
   gates.forEach((g, i) => { g.visible = !!b.gates[i]; if (b.gates[i]) g.position.set(X(b.gates[i].x), Y3(b.gates[i].y), 0); }); const p = PINS[b.star]; star.position.set(X(p[0]), Y3(p[1]), .24);
   PINS.forEach((q, i) => put(pins, i, X(q[0]), Y3(q[1]), 0, i === b.star ? .001 : 1)); pins.instanceMatrix.needsUpdate = true;
@@ -225,8 +228,8 @@ function release() {
     const miss = missing(), can = miss > 0 && miss <= G.Y.V[5] * G.Y.money + 12; if (can && G.balls.some(b => !b.done)) return; G.clutch = -1;
     if (miss > 0 && miss <= G.Y.V[5] * G.Y.money) { G.clutch = miss; title('last', { p: 1, d: .5 }); bq = []; S.file('kyuin', .5, .8, 1); S.kick(); shake(.25); G.nt = W + .75; return; }
   }
-  const m = G.rel === G.n - 1, k = G.sk[G.rel++]; let all = H.drop(G.b, axS, rnd);
-  if (force) { for (let q = 0; q < 6000; q++) { all = H.drop(G.b, G.rx + (rnd() - .5) * 90, rnd); if (all.some(p => G.b.slots[p.slot].l === force)) break; } force = 0; } // tests only
+  const m = G.rel === G.n - 1, k = G.sk[G.rel++]; let all = H.drop(G.b, axS, G.Y.seed ? H.rng(G.Y.seed * 31 + G.rel) : rnd, null, W);
+  if (force) { for (let q = 0; q < 6000; q++) { all = H.drop(G.b, G.rx + (rnd() - .5) * 90, rnd, null, W); if (all.some(p => G.b.slots[p.slot].l === force)) break; } force = 0; } // tests only
   all.forEach(p => G.balls.push({ p, t0: W, k, m, h: 0, q: new THREE.Quaternion() })); G.nt = W + (G.F ? RULE.feverGap : RULE.gap); noz.k = 1; if (m) S.file('hint', .35);
 }
 function land(b) {
@@ -257,7 +260,7 @@ function starHit(x, y) {
   stars(); bump($('#st'), 1.4);
 }
 
-function finish() { const g = G; g.done = true; S.fv = 0; g.res({ gain: g.gain, top: g.top, miss: g.zero, balls: g.hits, up: g.up, gold: g.n4, rainbow: g.n5, st: st.slice() }); }
+function finish() { const g = G; g.done = true; S.fv = 0; g.res({ gain: g.gain, top: g.top, miss: g.zero, balls: g.hits, up: g.up, gold: g.n4, rainbow: g.n5, combo: life.best, st: st.slice() }); }
 
 /* ---------- one frame ---------- */
 const qd = new THREE.Quaternion(), axv = new THREE.Vector3(), M4 = new THREE.Matrix4(), pos = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1); let slowOn = 0, bobA = 0;
@@ -275,7 +278,7 @@ function play(real, dt) { // the game itself: pour, follow the balls, score them
     const T = W - b.t0; if (T < b.p.t0) continue;
     for (; b.h < b.p.hits.length && b.p.hits[b.h].t <= T; b.h++) touch(b, b.p.hits[b.h]);
     if (!b.done && T >= b.p.t1) land(b);
-    if (!b.done) { const [x, y] = at(b, W); o.x += X(x); o.y += Y3(y); o.n++; const win = G.b.slots[b.p.slot].l === 5; if (y > RIM - 74 && Math.abs(x - G.rx) < 30 && (win || (b.p.near && (b.slow ??= life.slowN++ % 3 === 0)))) o.want = Math.max(o.want, win ? 2 : 1); else if (G.clutch > 0 && b.m && !b.p.split && y > 96) { o.want = Math.max(o.want, 3); o.fx = X(x); o.fy = Y3(y); } }
+    if (!b.done) { const [x, y] = at(b, W); o.x += X(x); o.y += Y3(y); o.n++; const win = G.b.slots[b.p.slot].l === 5, rx = G.rxs.length > 1 && Math.abs(x - G.rxs[0]) < Math.abs(x - G.rxs[1]) ? G.rxs[0] : G.rxs[G.rxs.length - 1]; if (y > RIM - 74 && Math.abs(x - rx) < 30 && (win || (b.p.near && (b.slow ??= life.slowN++ % 3 === 0)))) { o.want = Math.max(o.want, win ? 2 : 1); G.rx = rx; } else if (G.clutch > 0 && b.m && !b.p.split && y > 96) { o.want = Math.max(o.want, 3); o.fx = X(x); o.fy = Y3(y); } }
   }
   G.balls = G.balls.filter(b => !(b.done && W - b.done > .16));
   if (G.rel >= G.n && !G.end && G.balls.every(b => b.done)) { G.end = W + (G.hit5 ? .75 : .02); G.hit5 = 0; if (!G.zero) { title('full', { d: .5 }); S.file('coin', .5, 1, 1); } }
@@ -283,7 +286,7 @@ function play(real, dt) { // the game itself: pour, follow the balls, score them
   return o;
 }
 function tick(real) {
-  clock += real; let dt = real; if (freeze > 0) { freeze -= real; dt = real * .03; } warp += (wT - warp) * Math.min(1, real * (wT < warp ? 22 : 9)); dt *= warp * 1.08; W += dt; axS += (ax - axS) * Math.min(1, real * 28);
+  clock += real; let dt = real; if (freeze > 0) { freeze -= real; dt = real * .03; } warp += (wT - warp) * Math.min(1, real * (wT < warp ? 22 : 9)); dt *= warp * 1.08 * (G && G.Y.rate || 1); W += dt; axS += (ax - axS) * Math.min(1, real * 28);
   const o = play(real, dt), want = o.want;
   if (want && !slowOn) { slowOn = want; S.slow(true, want === 3 ? 2 : want > 1 ? .95 : .7); } else if (!want && slowOn) { if (slowOn === 1) { title('nc', { d: .4, y: -.6, w: .45 }); S.file('miss', .35, 1, 1); } slowOn = 0; S.slow(false); }
   wT = want === 3 ? .5 : want ? .13 : 1; zoomT = want === 3 ? .36 : want ? 1 : 0; zoom += (zoomT - zoom) * Math.min(1, real * (want ? 9 : 5)); if (want === 3) focus = [lerp(focus[0], o.fx, Math.min(1, real * 9)), lerp(focus[1], lerp(o.fy, -1.7, .55), Math.min(1, real * 9))]; else if (want) focus = [X(G.rx), Y3(RIM - 8)];
@@ -303,11 +306,13 @@ function tick(real) {
   for (let i = 0; i < PINS.length; i++) { pinHot[i] *= Math.exp(-real * 9); const k = pinHot[i]; pins.setColorAt(i, C.setRGB(1 + k * 4, 1 + k * 3, 1 + k * 1.6)); } pins.instanceColor.needsUpdate = true;
   const F = G && G.F ? 1 : 0, bt = S.beatPos(); feverK += (F - feverK) * Math.min(1, real * 5);
   for (let i = 0; i < BULB.length; i++) { const w = (Math.sin(i * .56 - clock * (F ? 13 : 5)) + 1) / 2, e = .35 + w * w * (2 + zoom); if (feverK > .5) C.setHSL((i / BULB.length * 2 + clock * .9) % 1, 1, .5).multiplyScalar(.5 + e * 1.4); else C.setRGB(1.3 * e, .8 * e, .34 * e); bulbs.setColorAt(i, C); } bulbs.instanceColor.needsUpdate = true;
-  HOT.setHSL((.86 + Math.sin(clock * 1.3) * .1) % 1, 1, .42); TEAL.lerp(C.set(TINT[stage]), Math.min(1, real * 3)); boardM.color.copy(TEAL).lerp(HOT, feverK); boardM.emissive.copy(boardM.color); boardM.emissiveIntensity = .55 + feverK * .7 * (1 - bt) ** 2 - zoom * .3; back.material.color.setScalar(1 + feverK * 1.2 - zoom * .6); fill.color.setHSL(feverK > .5 ? (clock * .5) % 1 : .05, 1, .6); fill.intensity = 4 + feverK * 7;
+  HOT.setHSL((.86 + Math.sin(clock * 1.3) * .1) % 1, 1, .42); TEAL.lerp(C.set(court && court.board || TINT[stage]), Math.min(1, real * 3)); frameM.color.lerp(wantF, Math.min(1, real * 4)); if (court && court.board) C.set(TINT[stage]), TEAL.lerp(C, .012); boardM.color.copy(TEAL).lerp(HOT, feverK); boardM.emissive.copy(boardM.color); boardM.emissiveIntensity = .55 + feverK * .7 * (1 - bt) ** 2 - zoom * .3; back.material.color.setScalar(1 + feverK * 1.2 - zoom * .6); fill.color.setHSL(feverK > .5 ? (clock * .5) % 1 : .05, 1, .6); fill.intensity = 4 + feverK * 7;
   /* star, gate, guard, hoops */
+  if (G && G.b.env && G.b.env.mv) gates.forEach((g, i) => { if (G.b.gates[i]) g.position.x = X(H.gateX(G.b, G.b.gates[i], W)); });
+  wind(real, dt);
   star.k = (star.k || 0) * Math.exp(-real * 6); star.rotation.y = Math.sin(clock * 2.6) * .7; star.scale.setScalar(1 + star.k * 1.1 + Math.sin(clock * 5) * .06); starM.emissiveIntensity = 1 + star.k * 7;
   for (const g of gates) { g.k *= Math.exp(-real * 7); if (g.tx) { const q = .2 * (1 + g.k * .7 + Math.sin(clock * 6) * .05); g.tx.scale.set(q * g.tx.userData.a, q, 1); } g.gl.material.opacity = .45 + g.k * .9; }
-  guard.k = (guard.k || 0) * Math.exp(-real * 8); guard.scale.setScalar((guard.r0 || 1) * (1 + guard.k * .5)); guard.material.emissive.setHSL((clock * .6) % 1, 1, .55); guard.material.emissiveIntensity = .8 + guard.k * 5;
+  guard.k = (guard.k || 0) * Math.exp(-real * 8); guard.scale.setScalar((guard.r0 || 1) * (1 + guard.k * .5)); guard2.scale.copy(guard.scale); guard.material.emissive.setHSL((clock * .6) % 1, 1, .55); guard.material.emissiveIntensity = .8 + guard.k * 5;
   for (const h of hoops) {
     if (h.pop < 1) h.pop = Math.min(1, h.pop + real * 4.2); const k = clamp(h.pop, 0, 1) - 1, w = Math.sin(h.sw * 16) * h.sw; h.g.scale.setScalar(Math.max(.001, 1 + 2.4 * k ** 3 + 1.4 * k ** 2)); h.sw *= Math.exp(-real * 5);
     if (h.r) h.net.scale.set(h.r * (1 - w * .35), .36 * (1 + w * .4), h.r * (1 - w * .35)); if (h.nh) { const q = h.nh * (1 + h.sw * .7 + (h.l > 3 ? Math.sin(clock * 6) * .06 : 0)); h.num.scale.set(q * h.num.userData.a, q, 1); }
@@ -316,6 +321,9 @@ function tick(real) {
   }
   bits(real, dt); letters(real); camera(real, o, bt); board();
 }
+// the side wind, as streaks across the board
+const WN = 22, streaks = Array.from({ length: WN }, () => { const m = glow(0xbfe0ff, 1, 0, 0, .3, machine); m.scale.set(.5, .016, 1); m.visible = false; m.p = [rnd() * 3.4 - 1.7, rnd() * 4.6 - 2.1, .6 + rnd() * .8]; return m; });
+function wind(real, dt) { const w = G && G.b.env ? G.b.env.wind : 0; for (const m of streaks) { m.visible = !!w; if (!w) continue; m.p[0] += Math.sign(w) * m.p[2] * dt * 3.4; if (Math.abs(m.p[0]) > 1.75) m.p[0] = -Math.sign(w) * 1.74; m.position.set(m.p[0], m.p[1], .34); m.material.opacity = .5 * (1 - (m.p[0] / 1.75) ** 2); } $('#wd').textContent = w ? (w > 0 ? '風 →' : '← 風') : ''; }
 function bits(real, dt) {
   for (let i = 0; i < PN; i++) if (pl[i] > 0) { pl[i] -= dt; const k = Math.max(0, pl[i] / pm[i]), j = i * 3; pv[j + 1] -= 5 * dt; for (let q = 0; q < 3; q++) { pp[j + q] += pv[j + q] * dt; pc[j + q] = pb[j + q] * k; } if (!k) ps[i] = 0; }
   for (const k of ['position', 'tint', 'size']) pg.attributes[k].needsUpdate = true;
@@ -345,7 +353,7 @@ function camera(real, o, bt) {
   aimCam.aspect = cam.aspect; aimCam.position.set(0, offY + .55, dist); aimCam.lookAt(0, offY, .1); aimCam.updateProjectionMatrix(); aimCam.updateMatrixWorld(); ptM.uniforms.k.value = innerHeight * pr / (2 * Math.tan(cam.fov * PI / 360));
 }
 function board() {
-  if (!G) return; const o = ovr(), Y = G.Y, d = Y.line ? Y.line.at - Math.round(o) : 0; ovS += (o - ovS) * .2; const t = String(Math.round(ovS)), cl = !G.done && G.clutch > 0 ? `+${Math.ceil(G.clutch / Y.money)} 以上のリングで${Y.line.to}` : '', s = !Y.line ? '最後の舞台' : d > 0 ? `${Y.line.nm}まであと${d}` : `${Y.line.nm}に届いた`;
+  if (!G) return; const o = ovr(), Y = G.Y, d = Y.line ? Y.line.at - Math.round(o) : 0; ovS += (o - ovS) * .2; const t = String(Math.round(ovS)), cl = !G.done && G.clutch > 0 ? `+${Math.ceil(G.clutch / Y.money)} 以上のリングで${Y.line.to}` : '', s = Y.score != null ? `スコア ${Y.score + G.gain.reduce((a, b) => a + b, 0)}` : !Y.line ? '最後の舞台' : d > 0 ? `${Y.line.nm}まであと${d}` : `${Y.line.nm}に届いた`;
   if ($('#cl').textContent !== cl) { $('#cl').textContent = cl; if (cl) bump($('#cl'), 1.5); }
   if ($('#on').textContent !== t) { $('#ov').classList.toggle('w3', t.length > 2); $('#on').textContent = t; bump($('#ov'), 1.08); } if ($('#ln').textContent !== s) $('#ln').textContent = s;
 }

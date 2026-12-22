@@ -12,7 +12,7 @@
    written in the v1 shape and the ranking and the defense record wait (legacy). */
 (function () {
   "use strict";
-  const VER = "13.5.1", CDN = "https://www.gstatic.com/firebasejs/" + VER + "/", COL = "teams", MCOL = "matches", XCOL = "xfer";
+  const VER = "13.5.1", CDN = "https://www.gstatic.com/firebasejs/" + VER + "/", COL = "teams", MCOL = "matches", XCOL = "xfer", DCOL = "daily";
   const LK = "hoop_pvp_last"; // the last team written, so an unchanged team is not written twice
   const cfg = () => window.HOOP_PVP_CONFIG || null;
   let fb = null, booting = null, cache = null, cacheAt = 0, timer = 0, legacy = false;
@@ -48,6 +48,9 @@
         xput: (id, doc) => F.setDoc(F.doc(db, XCOL, id), doc),
         xget: async id => { const d = await F.getDoc(F.doc(db, XCOL, id)); return d.exists() ? d.data() : null; },
         xdel: id => F.deleteDoc(F.doc(db, XCOL, id)),
+        /* v1.9.0 今日の挑戦: one score a player a day; written once, read by the day */
+        dput: (id, doc) => F.setDoc(F.doc(db, DCOL, id), doc),
+        dlist: async d => (await F.getDocs(F.query(F.collection(db, DCOL), F.where("d", "==", d), F.limit(100)))).docs.map(x => x.data()),
         defs: async after => (await F.getDocs(F.query(F.collection(db, MCOL), F.where(F.documentId(), ">", after || uid + "_"), F.where(F.documentId(), "<", uid + "_~"), F.limit(50)))).docs.map(d => Object.assign({}, d.data(), { id: d.id }))
       };
       return fb;
@@ -126,7 +129,10 @@
     return { d: x.d, z: x.z || "", id };
   }
   async function xferDone(id) { try { await (await boot()).xdel(xnorm(id)); } catch (e) {} }
-  window.HoopPvp = { ready, list, register, unregister, changed, why, report, defenses, xferPut, xferGet, xferDone, xnorm, denied, legacy: () => legacy, uid: async () => (await boot()).uid(), registeredHere: () => !!lastGet() };
+  /* today's score: sent once (the rules refuse a second one); the list of the day, best first. "" when the rules do not know it yet */
+  async function dayPut(r) { try { const b = await boot(), u = b.uid(); await b.dput(r.d + "_" + u, { d: r.d, u, n: String(r.n).slice(0, 24), s: r.s | 0, m: r.m | 0, at: Date.now() }); return true; } catch (e) { return denied(e) ? "" : false; } }
+  async function dayList(d) { try { const b = await boot(), u = b.uid(); return (await b.dlist(d)).filter(x => x && typeof x.n === "string" && Number.isFinite(x.s)).map(x => ({ n: x.n.slice(0, 24), s: x.s | 0, m: x.m | 0, me: x.u === u })).sort((a, c) => c.s - a.s); } catch (e) { return denied(e) ? "" : null; } }
+  window.HoopPvp = { dayPut, dayList, ready, list, register, unregister, changed, why, report, defenses, xferPut, xferGet, xferDone, xnorm, denied, legacy: () => legacy, uid: async () => (await boot()).uid(), registeredHere: () => !!lastGet() };
 
   /* ---------- the screen ---------- */
   function open(ctx) {
