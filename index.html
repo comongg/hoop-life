@@ -155,7 +155,7 @@ body.calm.rushm #stage,body.calm.rushm #bgv::after{animation:none}
 .demo button:disabled{opacity:.4}
 .crd div{display:block;font-size:12px;line-height:1.6;color:#b8c2d6}.crd p{margin:4px 0}.crd ul{margin:4px 0;padding-left:18px}.crd li{margin:3px 0}.crd a{color:#8fc1ff;word-break:break-all}
 .rcmp{position:fixed;inset:0;z-index:9000;background:#000}.rcmp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.rcmpx{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:1;height:40px;padding:0 16px;border:1px solid #fff6;border-radius:20px;background:#000a;color:#fff;font-weight:700;font-size:14px}
-.ov{position:fixed;inset:0;z-index:20;display:none;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(40,40,60,.9),rgba(6,6,10,.97));transition:background .4s}
+.ov{position:fixed;inset:0;z-index:20;display:none;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px;overflow:hidden;overflow:clip;background:radial-gradient(circle at 50% 30%,rgba(40,40,60,.9),rgba(6,6,10,.97));transition:background .4s}
 .ov.show{display:grid;animation:ovIn .28s ease-out}
 /* screen change: the panel rises in and a thin band of light crosses the screen once */
 .ov.show>#ovi.ovin{animation:oviIn .42s cubic-bezier(.2,.9,.25,1)}
@@ -207,12 +207,12 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 /* the stage behind the screens (the page of the old roulette) is drawn only for the owner's demos */
 body:not(.oldp) #app{visibility:hidden}
 /* waiting for the board, and a year on a device without 3D */
-.ldw{display:grid;justify-items:center;gap:14px;width:min(100%,360px);margin:auto;text-align:center}.ldw h2{margin:0;font:900 25px/1.35 "Noto Sans JP",sans-serif;color:#fff}.ldw p{margin:0;font:700 15px/1.6 "Noto Sans JP",sans-serif;color:#d5dded}
+.ldw{display:grid;justify-items:center;gap:14px;padding-top:26px;width:min(100%,360px);margin:auto;text-align:center}.ldw h2{margin:0;font:900 25px/1.35 "Noto Sans JP",sans-serif;color:#fff}.ldw p{margin:0;font:700 15px/1.6 "Noto Sans JP",sans-serif;color:#d5dded}
 .ldi{width:76px;height:76px;background:url(img/ball.webp) center/contain no-repeat;animation:ldi .62s cubic-bezier(.3,0,.7,1) infinite alternate}@keyframes ldi{from{transform:translateY(-22px) rotate(-30deg)}to{transform:translateY(10px) rotate(30deg)}}body.calm .ldi{animation:none}
 .ldb{display:block;width:100%;height:12px;border-radius:99px;background:#0a2c35;overflow:hidden}.ldb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8a2a,#ffd23c);transition:width .3s}
 .ldn{display:grid;gap:12px;width:100%;margin-top:8px}.ldh{width:100%;min-height:50px;padding:8px 12px;border:1px solid rgba(160,180,220,.4);border-radius:14px;background:rgba(18,26,46,.95);color:#fff;font:900 17px/1.3 "Noto Sans JP",sans-serif}.ldh small{display:block;font:700 12px/1.3 "Noto Sans JP",sans-serif;color:#aab6cf}.ldn [hidden]{display:none}
 .blg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.blg div{display:grid;justify-items:center;gap:2px;padding:8px 2px 7px;border-radius:12px;background:rgba(14,20,38,.95);border:2px solid #dfe9ec}.blg .z{border-color:#39474c}.blg .b{border-color:#2a86ff}.blg .r{border-color:#ff3a1c}.blg .g{border-color:#ffb21e}.blg .rb{border-color:#ff7be0}.blg small{font:700 12px/1.2 "Noto Sans JP",sans-serif;color:#b9c4d8;white-space:nowrap}.blg b{font:400 25px/1 Anton,sans-serif;color:#fff}.blg em{font:900 14px/1.1 "Noto Sans JP",sans-serif;font-style:normal;color:#ffd23c}.blg .z em{color:#8b97ad}
-.ble{display:grid;gap:4px;justify-items:center}.ble span{padding:3px 12px;border-radius:99px;background:rgba(8,12,24,.9);border:1px solid rgba(255,255,255,.3);font:700 13px/1.4 "Noto Sans JP",sans-serif;color:#fff}
+.bly .nt{color:#d5dded;margin:0}.ble{display:grid;gap:4px;justify-items:center}.ble span{padding:3px 12px;border-radius:99px;background:rgba(8,12,24,.9);border:1px solid rgba(255,255,255,.3);font:700 13px/1.4 "Noto Sans JP",sans-serif;color:#fff}
 @media(max-width:359px){.hch{padding:7px 8px 9px}.hch b{font-size:12.5px;line-height:1.6}.hch small{font-size:11px}}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1.45fr);gap:7px}.hch.dy.new{background:linear-gradient(160deg,#0f6f8e,#07344a);border-color:#4fd8ff}.hch.dy.new b{color:#aef0ff}.hch{position:relative;overflow:hidden;text-align:left;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:linear-gradient(160deg,rgba(24,34,58,.96),rgba(8,12,24,.96));color:#fff;padding:7px 10px 9px;min-height:48px}
 .hch small{display:block;font:700 12px/1.2 "Noto Sans JP",sans-serif;color:#9fb2d6}.hch b{display:block;font:900 15px/1.35 "Noto Sans JP",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hch u{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}.hch u i{display:block;height:100%;background:#ffb020}
@@ -950,7 +950,7 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .tsel2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-height:58px;padding:8px 10px;border-radius:14px;background:linear-gradient(180deg,rgba(22,28,48,.94),rgba(10,14,26,.94));border:1px solid rgba(160,180,220,.22)}
 .tsel2>img{height:24px;width:auto}
 .tsel2 .fit{display:block;font:900 16px/1.3 "Noto Sans JP",sans-serif;white-space:nowrap;overflow:hidden}
-.tsel2 small{display:block;font-size:11.5px;line-height:1.4;color:#aab2c4}.tsel2 small span{display:inline-block}
+.tsel2 small{display:block;font-size:11.5px;line-height:1.4;color:#aab2c4}.tsel2 small.bd{letter-spacing:-.02em;font-feature-settings:"halt"}.tsel2 small.bd em{display:inline-block;margin-left:0}.tsel2 small.bd span{display:block}
 .tsel2 .acts{display:flex;gap:6px}
 .tsel2 .acts button{height:38px;padding:0 11px;border-radius:10px;border:1px solid rgba(160,180,220,.35);background:rgba(30,40,64,.92);color:#e9eef7;font:700 13px "Noto Sans JP",sans-serif}
 .tsel2 .acts .rm{border-color:rgba(255,120,100,.35);background:rgba(60,22,22,.88);color:#ffb3a3}
@@ -1948,7 +1948,7 @@ function render(){homeVis();document.body.classList.toggle("rushm",!!(S&&S.rush>
 }
 function setBtn(){let t;if(tapRes)t="次へ";else if(busy)t="スキップ";else if(!S||S.phase==="done")t="もう\n一人";else t="続ける";const g=$("#go");g.textContent=t;g.style.whiteSpace="pre-line";g.classList.toggle("busy",busy&&!tapRes);const w=$("#gow"),show=!busy&&!tapRes&&S&&(S.phase==="youth"||S.phase==="college"||S.phase==="nba")&&S.plan;w.className="gow"+(show?" h"+S.plan.hold:"")+(!busy?" ready":tapRes?"":" busy");document.querySelectorAll(".demo button").forEach(b=>{b.disabled=busy})}
 /* a new screen starts at its top; the same one drawn again (a player put in, a goal taken) stays where it was */
-function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],y=ovShow.k===k?oi.scrollTop:0;ovShow.k=k;oi.innerHTML=h;oi.scrollTop=y;oi.classList.remove("ovin");void oi.offsetWidth;oi.classList.add("ovin");const o=$("#ov");o.style.backgroundColor=solid||"";o.style.backgroundImage=bg?`linear-gradient(rgba(6,6,10,.45),rgba(6,6,10,.8)),url(img/${bg}.jpg)`:"";o.classList.add("show")}
+function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],y=ovShow.k===k?oi.scrollTop:0;ovShow.k=k;oi.innerHTML=h;oi.scrollTop=y;$("#ov").scrollTop=0;oi.classList.remove("ovin");void oi.offsetWidth;oi.classList.add("ovin");const o=$("#ov");o.style.backgroundColor=solid||"";o.style.backgroundImage=bg?`linear-gradient(rgba(6,6,10,.45),rgba(6,6,10,.8)),url(img/${bg}.jpg)`:"";o.classList.add("show")}
 function ovHide(){ovShow.k="";$("#ov").classList.remove("show","lo");$("#ovi").innerHTML=""}
 
 /* reels */
@@ -3101,7 +3101,7 @@ ${homeRow()}<div class="court2"><div class="flr">${homeFloor()}</div><div class=
 <div class="gorow">${TEAM.inv.t||TEAM.inv.u?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質確定チケットを使う（4以上 ${TEAM.inv.t}枚・5以上 ${TEAM.inv.u}枚）">${icon(TEAM.inv.t?"t":"u")}<span>使わない<b>×${TEAM.inv.t+TEAM.inv.u}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
 ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */requestAnimationFrame(gorowStuck);
   let tkOn=0;const tkOrder=[0,...(TEAM.inv.t?[1]:[]),...(TEAM.inv.u?[2]:[])];const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質${tkOn===2?5:4}以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
-    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${BDG[eqLv(c)-1]}">（${c.ovr} ${ITEM[BDG[eqLv(c)-1]][1]}）</em>`:""}<span>・${esc(cardLook(c).title)}</span></small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
+    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small${eqOf(c)?` class="bd"`:""}>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${BDG[eqLv(c)-1]}">（${c.ovr} ${ITEM[BDG[eqLv(c)-1]][1]}）</em>`:""}<span>${eqOf(c)?"":"・"}${esc(cardLook(c).title)}</span></small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
       :`<img src="img/ui/pos_${k}.webp" alt="${k}"><p>${k}は空き。${k}の選手を育てると、人生の最後にこの枠に入る</p>`;
     fitText($("#tsel"));
     const o=$("#tout");if(o)o.onclick=()=>{ac();keepInColl(c);delete TEAM.slots[k];saveTeam();SFX.whoosh();showPick()};
