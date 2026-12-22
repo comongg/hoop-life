@@ -17,6 +17,8 @@
   const cfg = () => window.HOOP_PVP_CONFIG || null;
   let fb = null, booting = null, cache = null, cacheAt = 0, timer = 0, legacy = false;
   const denied = e => /permission-denied|insufficient/.test(String(e && (e.code || e.message) || ""));
+  const cap99 = d => { const m = v => Math.min(99, v), P = Object.fromEntries(Object.entries(d.P).map(([k, p]) => [k, Object.assign({}, p, { ovr: m(p.ovr) }, p.st ? { st: Object.fromEntries(Object.entries(p.st).map(([a, v]) => [a, m(v)])) } : {})]));
+    return Object.assign({}, d, { P, sc: Object.values(P).reduce((a, p) => a + p.ovr + p.e, 0) }); };
   /* the v1 shape the old rules accept */
   const v1 = d => ({ v: 1, name: d.name, sc: d.sc, P: Object.fromEntries(Object.entries(d.P).map(([k, p]) => [k, { name: p.name, ovr: p.ovr, face: p.face, title: p.title, e: p.e }])), rec: d.rec, at: d.at });
 
@@ -65,7 +67,13 @@
   async function register(doc) {
     const b = await boot();
     try { await b.put(doc); legacy = false; }
-    catch (e) { if (!denied(e) || doc.v !== 2) throw e; await b.put(v1(doc)); legacy = true; }
+    catch (e) {
+      if (!denied(e) || doc.v !== 2) throw e;
+      /* v1.7.0: rules from before the ceiling of 99 was lifted refuse anything above it, so it is sent as 99 until they are updated */
+      const c = cap99(doc); let ok = false;
+      if (JSON.stringify(c) !== JSON.stringify(doc)) { try { await b.put(c); ok = true; legacy = false; } catch (e2) { if (!denied(e2)) throw e2; } }
+      if (!ok) { await b.put(v1(c)); legacy = true; }
+    }
     lastSet(doc); cache = null;
   }
   /* a match the challenger played: written once; refused by the old rules (legacy) */

@@ -1,0 +1,17 @@
+/* ボール落とし: the board screen (fx/drop/board.js) */
+#dz{position:fixed;inset:0;z-index:15;background:#04171d;color:#fff;font:700 15px/1.4 "M PLUS 1","Noto Sans JP",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#dz[hidden]{display:none}#dz *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.z-gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.z-hud{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;pointer-events:none;max-width:560px;margin:auto}
+.z-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}.z-lf{display:flex;gap:7px;align-items:flex-end}.z-fc{width:40px;height:40px;border-radius:9px;object-fit:cover;object-position:50% 15%;background:#0a2c35}.z-fc[hidden]{display:none}
+.z-yr{font:400 20px/1.1 "Dela Gothic One","Noto Sans JP",sans-serif}.z-yr,.z-ov,.z-ln{white-space:nowrap}
+.z-pg{display:flex;gap:1.5px;margin-top:6px}.z-pg i{width:3.5px;height:6px;border-radius:2px;background:#1c4650}.z-pg i.g{margin-left:3px}.z-pg i.on{background:#ff8a2a}.z-pg i.fv{background:#ff4fd0}
+.z-mid{display:grid;justify-items:center;gap:3px}.z-ta{font:400 14px/1 "Dela Gothic One","Noto Sans JP",sans-serif;color:#9fd0d8;min-height:14px}.z-ta[data-t="4"]{color:#ff6a3a}.z-ta[data-t="5"]{color:#ffd23c}.z-ta[data-t="6"]{color:#ff7be0}
+.z-st{display:flex;gap:3px;margin-bottom:2px}.z-st i{width:20px;height:20px;background:#17434d;clip-path:polygon(50% 0,62% 35%,98% 35%,69% 57%,80% 92%,50% 71%,20% 92%,31% 57%,2% 35%,38% 35%)}.z-st i.on{background:#ffd23c}.z-st i[hidden]{display:none}
+.z-ov{text-align:right;font:400 42px/.9 "Dela Gothic One","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}.z-ov.w3{font-size:35px}.z-ov small{font:800 13px/1 "M PLUS 1","Noto Sans JP",sans-serif;margin-right:5px;color:#9fd0d8}.z-ln{font-size:13px;color:#9fd0d8;text-align:right;margin-top:3px}
+.z-sk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}.z-sk div{position:relative;height:40px;border-radius:7px;background:#0a2c35;overflow:hidden;text-align:center;padding-top:3px;font-size:13px;line-height:1.2}.z-sk .mx{background:#6b4a00;box-shadow:inset 0 0 0 2px #ffd23c}
+.z-sk b{display:block;font:400 16px/1.1 "Dela Gothic One","Noto Sans JP",sans-serif;position:relative}.z-sk span{position:relative}.z-sk i{position:absolute;left:0;right:0;bottom:0;height:0;opacity:.55;transition:height .18s}
+.z-cb{position:absolute;right:12px;margin-top:30px;padding-right:16px;font:400 22px/1.2 "Dela Gothic One","Noto Sans JP",sans-serif;color:#ffd23c;opacity:0;text-shadow:0 2px 0 #000}
+.z-cl{position:absolute;left:50%;translate:-50% 0;margin-top:40px;white-space:nowrap;font:400 18px/1 "Dela Gothic One","Noto Sans JP",sans-serif;background:#ffd23c;color:#3a1200;padding:10px 16px;border-radius:99px}.z-cl:empty{display:none}
+.z-qt{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 6px);min-width:44px;height:44px;padding:0 12px;border:0;border-radius:11px;background:#0a2c35d9;color:#cfe9ee;font:800 13px/1 "M PLUS 1","Noto Sans JP",sans-serif}
+@media (max-height:600px){.z-sk div{height:22px;padding-top:2px}.z-sk b{display:none}.z-ov{font-size:34px}.z-fc{width:32px;height:32px}}
+@media (max-width:350px){.z-ov small,.z-fc{display:none}.z-yr{font-size:17px}.z-ov{font-size:35px}.z-ov.w3{font-size:32px}.z-st i{width:16px;height:16px}.z-top{gap:5px}}

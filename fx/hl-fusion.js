@@ -12,7 +12,7 @@
   const heights = [186, 193, 200, 205, 211];
   const id = c => String(c.id || (c.name + "|" + c.pos + "|" + c.ovr));
   const clamp = (v, min, max) => Math.max(min, Math.min(max, Math.round(v)));
-  const skill = (c, k) => clamp(Number.isFinite(+c.st?.[k]) ? +c.st[k] : +c.ovr, 0, 99);
+  const skill = (c, k) => clamp(Number.isFinite(+c.st?.[k]) ? +c.st[k] : +c.ovr, 0, TOP);
   const sum = st => skills.reduce((s, k) => s + st[k], 0);
   const generation = c => c.title === "FUSION" ? clamp(+c.fusion?.generation || 1, 1, 999) : 0;
   const fail = code => { throw Object.assign(Error(code), {code}); };
@@ -37,9 +37,12 @@
   //   passes on is above the base's own value of that skill: cover = (donor's value - base's value) / COVER, 0 to 1.
   //   Its rise is x (1 + COVER_UP x cover), and one fusion may add up to MAX_STEP + the two donors' average cover (3 to 4).
   //   The caps and the ceiling stay as they are.
+  // v1.7.0 (owner: no ceiling at 99, for fusion too): from about OVR 88 on the first factor stays at TAIL^2 instead of falling to 0 at 99,
+  //   so strong players can be stacked past 99 slowly; donors far below still add almost nothing, and CEIL still holds weak ones.
+  const TOP = 999, TAIL = .35;
   const A = 3, M = 45, MAX_STEP = 3, CEIL = 25, CAP_NONE = 70, CAP_ONE = 80, COVER = 20, COVER_UP = .3;
   const PRO = ["UBA PLAYER", "UBA STARTER", "ALL-STAR", "SUPERSTAR", "MVP", "LEGEND", "MYTHIC", "GOAT"];
-  const power = c => clamp(+c.ovr, 0, 99);
+  const power = c => clamp(+c.ovr, 0, TOP);
   const pro = c => PRO.includes(c.title) || (c.title === "FUSION" && !!c.fusion?.pro);
   function trio(team, ids) {
     if (!Array.isArray(ids) || ids.length !== 3 || new Set(ids).size !== 3) fail("pair");
@@ -66,19 +69,19 @@
     let raw = base;
     order.slice(1).forEach((d, i) => {
       const near = Math.max(0, Math.min(1, 1 - (base - power(d)) / M));
-      raw += A * Math.pow(Math.max(0, 99 - base) / 30, 2) * near * near * (1 + COVER_UP * covers[i].cover);
+      raw += A * Math.pow(Math.max(TAIL, (99 - base) / 30), 2) * near * near * (1 + COVER_UP * covers[i].cover);
     });
     const cover = (covers[0].cover + covers[1].cover) / 2;
-    const cap = !pros ? Math.max(base, CAP_NONE) : pros < 2 && base <= CAP_ONE ? CAP_ONE : 99;
+    const cap = !pros ? Math.max(base, CAP_NONE) : pros < 2 && base <= CAP_ONE ? CAP_ONE : TOP;
     const ceil = Math.max(base, Math.floor((power(order[1]) + power(order[2])) / 2) + CEIL);
-    return {order, base, raw: Math.min(raw, base + MAX_STEP + cover, ceil, 99), cap, ceil, pros, kept, covers, cover};
+    return {order, base, raw: Math.min(raw, base + MAX_STEP + cover, ceil, TOP), cap, ceil, pros, kept, covers, cover};
   }
   // v1.6.41 (owner: show the chance of the rise when fusing): the OVR after fusion is one of two values, the whole part of the
   // computed value or one more, with the chance of its fraction (plan() draws it the same way); both are held by the cap and
   // the ceiling and never fall below the base. Returns the base and each possible OVR with its chance (0 to 1).
   function odds(cards) {
     const R = reach(cards), whole = Math.floor(R.raw), frac = R.raw - whole;
-    const at = v => clamp(Math.min(R.cap, R.ceil, v), R.base, 99);
+    const at = v => clamp(Math.min(R.cap, R.ceil, v), R.base, TOP);
     const list = [];
     for (const [ovr, p] of [[at(whole), 1 - frac], [at(whole + 1), frac]]) {
       if (p <= 0) continue;
@@ -139,7 +142,7 @@
     const R = reach(cards), [a, b, c] = R.order;
     // a fraction of an OVR point is kept as a chance of one more point, so small gains still add up
     const whole = Math.floor(R.raw), frac = R.raw - whole;
-    const target = clamp(Math.min(R.cap, R.ceil, whole + (random(1000) < frac * 1000 ? 1 : 0)), R.base, 99);
+    const target = clamp(Math.min(R.cap, R.ceil, whole + (random(1000) < frac * 1000 ? 1 : 0)), R.base, TOP);
     // stats: the base's own stats, each card's best skill kept (three different skills), the rest moved to the target
     const st = Object.fromEntries(skills.map(k => [k, skill(a, k)]));
     const kept = [];
@@ -158,13 +161,13 @@
     for (const pool of difference > 0 ? [skills] : [free, kept]) {
       for (let i = 0; difference && i < 1600; i++) {
         const x = pool[(offset + i) % pool.length], d = Math.sign(difference);
-        if (st[x] + d < 0 || st[x] + d > 99 || (d < 0 && kept.includes(x) && st[x] + d < parents[kept.indexOf(x)].value)) continue;
+        if (st[x] + d < 0 || st[x] + d > TOP || (d < 0 && kept.includes(x) && st[x] + d < parents[kept.indexOf(x)].value)) continue;
         st[x] += d;
         difference -= d;
       }
     }
     const ovr = Math.round(sum(st) / 8);
-    if (ovr > 99 || ovr > Math.max(R.cap, R.base)) fail("invalid");
+    if (ovr > TOP || ovr > Math.max(R.cap, R.base)) fail("invalid");
     const pick = (pool, blocked) => {
       const n = random(pool.length);
       for (let i = 0; i < pool.length; i++) {

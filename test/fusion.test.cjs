@@ -74,7 +74,7 @@ test("caps: no UBA player stays at 70, one UBA player stops at 80 until the base
   const tt=[["COLLEGE PLAYER","HIGH SCHOOL PLAYER","YOUTH PLAYER"],["UBA PLAYER","COLLEGE PLAYER","SEMI-PRO"],["UBA STARTER","ALL-STAR","COLLEGE PLAYER"]][i%3];
   const cards=[plain("x"+i,o(1),tt[0]),plain("y"+i,o(2),tt[1]),plain("z"+i,o(3),tt[2])];
   const c=fuse(cards),top=Math.max(...cards.map(x=>x.ovr)),pros=i%3;
-  assert(Object.values(c.st).every(v=>Number.isInteger(v)&&v>=0&&v<=99));
+  assert(Object.values(c.st).every(v=>Number.isInteger(v)&&v>=0&&v<=999));
   assert.equal(c.ovr,avg(c.st));
   assert(c.ovr>=top,`${c.ovr} < ${top}`);
   if(pros===0)assert(c.ovr<=Math.max(70,top));
@@ -123,7 +123,7 @@ test("reach() reports the base, the cap and the number of UBA players",()=>{
  const r=reach([plain("m",75,"UBA PLAYER"),plain("n",60),plain("o",60)]);
  assert.equal(r.base,75);assert.equal(r.cap,80);assert.equal(r.pros,1);assert(r.raw>75&&r.raw<80);
  assert.equal(reach([plain("m",60),plain("n",60),plain("o",60)]).cap,70);
- assert.equal(reach([plain("m",75,"UBA PLAYER"),plain("n",75,"UBA PLAYER"),plain("o",60)]).cap,99);
+ assert.equal(reach([plain("m",75,"UBA PLAYER"),plain("n",75,"UBA PLAYER"),plain("o",60)]).cap,999);
 });
 test("the two strongest players pass on a given name and a surname",()=>{
  const t=team();t.coll[1].name="マーカス・リード";t.coll[2].name="レオン・カーター";t.coll[3].name="ノア・グラント";
@@ -165,7 +165,7 @@ test("odds() gives the OVR values a fusion can give and their chances, matching 
   const mk=i=>[plain("x"+x+"-"+i,x,t),plain("y"+x+"-"+i,y,t==="UBA PLAYER"?"COLLEGE PLAYER":t),plain("z"+x+"-"+i,z,t==="ALL-STAR"?"UBA STARTER":"COLLEGE PLAYER")];
   const o=odds(mk(0));
   assert(Math.abs(o.list.reduce((s,v)=>s+v.p,0)-1)<1e-9,JSON.stringify(o));
-  assert(o.list.every(v=>v.ovr>=o.base&&v.ovr<=99));
+  assert(o.list.every(v=>v.ovr>=o.base&&v.ovr<=999));
   assert.equal(new Set(o.list.map(v=>v.ovr)).size,o.list.length);
   const seen={},N=2000;
   for(let i=0;i<N;i++){const c=fuse(mk(i));seen[c.ovr]=(seen[c.ovr]||0)+1}

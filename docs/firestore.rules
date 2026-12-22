@@ -4,24 +4,25 @@ service cloud.firestore {
     // HOOP LIFE 対人戦: one team per anonymous sign-in. Everyone signed in can read the teams;
     // only the owner can write or delete their own, and only in the shape the game sends.
     // v1.6.43: the team may also carry the starters' skills (st) and the month's rating (rt, rm, rg, pr, pm, pg).
+    // v1.7.0: OVR and skills may pass 99 (up to 999).
     // Teams written by older versions of the game (without those fields) are still accepted.
     function okSt(s) {
       return s is map
         && s.keys().hasOnly(['fin', 'sht', 'hdl', 'pas', 'def', 'reb', 'ath', 'iq'])
         && s.keys().hasAll(['fin', 'sht', 'hdl', 'pas', 'def', 'reb', 'ath', 'iq'])
-        && s.fin is int && s.fin >= 1 && s.fin <= 99
-        && s.sht is int && s.sht >= 1 && s.sht <= 99
-        && s.hdl is int && s.hdl >= 1 && s.hdl <= 99
-        && s.pas is int && s.pas >= 1 && s.pas <= 99
-        && s.def is int && s.def >= 1 && s.def <= 99
-        && s.reb is int && s.reb >= 1 && s.reb <= 99
-        && s.ath is int && s.ath >= 1 && s.ath <= 99
-        && s.iq is int && s.iq >= 1 && s.iq <= 99;
+        && s.fin is int && s.fin >= 1 && s.fin <= 999
+        && s.sht is int && s.sht >= 1 && s.sht <= 999
+        && s.hdl is int && s.hdl >= 1 && s.hdl <= 999
+        && s.pas is int && s.pas >= 1 && s.pas <= 999
+        && s.def is int && s.def >= 1 && s.def <= 999
+        && s.reb is int && s.reb >= 1 && s.reb <= 999
+        && s.ath is int && s.ath >= 1 && s.ath <= 999
+        && s.iq is int && s.iq >= 1 && s.iq <= 999;
     }
     function okP(p) {
       return p is map && p.keys().hasOnly(['name', 'ovr', 'face', 'title', 'e', 'st'])
         && p.name is string && p.name.size() <= 30
-        && p.ovr is int && p.ovr >= 1 && p.ovr <= 99
+        && p.ovr is int && p.ovr >= 1 && p.ovr <= 999
         && p.face is int && p.face >= 1 && p.face <= 9999
         && p.title is string && p.title.size() <= 20
         && p.e is int && p.e >= 0 && p.e <= 5
