@@ -169,7 +169,7 @@
     /* v2.0.4 (owner: hard to read, buttons of another make, some players' results missing): one list in rating order with this player in it, in
        place of a table and then the same teams again; the long rules are folded away and the menu stays below */
     function row(r, i) {
-      const no = `<em class="no n${i + 1}">${i + 1}</em>`, rate = `<span class="pvr">レート <b>${r.rt}</b><small>${r.g ? r.g + "試合" : "今月はまだ試合なし"}</small></span>`;
+      const no = `<em class="no n${i + 1}">${i + 1}</em>`, rate = `<span class="pvr">レート <b>${r.rt}</b><small>${r.g ? r.g + "試合" : r.nr ? "本人が開くと届く" : "今月はまだ試合なし"}</small></span>`;
       if (r.me) return `<div class="op pvt me">${no}<div class="pvn"><div class="nm">${esc(r.name)}<i>自分</i></div>${rate}<span class="pvs">チーム力 ${r.sc}</span></div></div>`;
       const k = teams.findIndex(o => o.pvp === r.id), o = teams[k]; if (!o) return "";
       const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), d = ctx.rd ? ctx.rd(o) : null;

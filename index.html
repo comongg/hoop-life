@@ -1452,7 +1452,7 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/drop/sound.js?v=1"></script>
 <script src="fx/hl-fusion.js?v=7"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=8"></script>
+<script src="fx/hl-pvp.js?v=9"></script>
 <script src="fx/hl-fusion-ui.js?v=6"></script>
 <script>
 {
@@ -1778,7 +1778,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.0.5";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.0.6";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -3304,7 +3304,7 @@ function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return
   for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;const ovr=Math.max(1,Math.min(OMAX,n(p.ovr))),e=Math.min(5,n(p.e));
     P[k]={pos:k,ovr,e,face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:d.rec&&d.rec.s&&Array.isArray(d.rec.s[k])?Object.fromEntries(AB.map(([a],i)=>[a,Math.max(1,Math.min(OMAX,n(d.rec.s[k][i])||ovr))])):p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(OMAX,n(p.st[a])||ovr))])):null};sc+=ovr+e}
   const id=String(d.id||""),h=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=d.rec&&typeof d.rec==="object"?d.rec:{};
-  const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0}}
+  const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0,/* v2.0.6: this team's phone has not sent a rating yet, which is not the same as no matches */nr:d.rt===undefined}}
 /* v1.6.43 (owner: a ranking among friends, rewards and the defense record; the numbers are mine, owner-approved). The rating starts at
    1000 every month and moves by Elo (K 32) on the challenger's device; the match goes to the server with the change, and the
    defender takes the opposite change when they next open the game. Last month's top three get their prize once */
@@ -3342,7 +3342,7 @@ function pvpMonthly(docs,mine){const V=TEAM.pvp,pm=ymPrev();pvpRoll(V);if(V.mc==
 /* v1.6.47 (owner: the ranking always in rating order): every registered team, with this month's rating (1000 before its first game), and
    this player when registered or after a match this month; ties go to more games, then the stronger team */
 function pvpBoard(docs,mine){const cur=ymKey(),V=TEAM.pvp;pvpRoll(V);
-  const rows=(docs||[]).filter(d=>d&&d.id&&d.id!==mine).map(d=>{const o=pvpOp(d);return o&&{id:String(d.id),name:o.name,rt:o.rt,g:o.rg,sc:o.sc}}).filter(Boolean);
+  const rows=(docs||[]).filter(d=>d&&d.id&&d.id!==mine).map(d=>{const o=pvpOp(d);return o&&{id:String(d.id),name:o.name,rt:o.rt,g:o.rg,sc:o.sc,nr:o.nr}}).filter(Boolean);
   if(V.on||V.rg>0)rows.push({id:mine||"me",name:TEAM.name,rt:V.rt,g:V.rg,sc:teamScore(),me:1});return rows.sort((a,b)=>b.rt-a.rt||b.g-a.g||b.sc-a.sc).slice(0,50)}
 /* a registered team looks for the matches against it a moment after the game opens, and shows them on top */
 function pvpWake(){if(!TEAM.pvp.on||!window.HoopPvp||!HoopPvp.ready())return;setTimeout(()=>{HoopPvp.defenses(TEAM.pvp.dl).then(L=>{const h=pvpDefend(L);/* v2.0.4: a team the server holds in an older shape is sent again */HoopPvp.changed(pvpDoc());if(!h||document.querySelector(".pvp"))return;
