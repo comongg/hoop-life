@@ -116,16 +116,19 @@ const gates = [0, 1].map(() => {
 });
 
 /* ---------- hoops ---------- */
-const netG = (() => {
-  const a = [], N = 7;
-  for (const d of [-1, 1]) for (let j = 0; j < N; j++) { const p = []; for (let q = 0; q <= 6; q++) { const f = q / 6, t = j / N * 2 * PI + d * f * 1.3, r = 1 - .42 * f ** .8; p.push(new THREE.Vector3(r * Math.cos(t), -f, r * Math.sin(t))); } a.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 8, .035, 3)); }
-  return mergeGeometries(a);
-})();
+// v2.0.4 (owner: the hoops looked rough): each hoop is built at its own width, so the net's strands keep one thickness (a narrow hoop has
+// fewer) and the rim is round; both are kept shallow, or the back of a wide rim sinks into the board and looks broken
+const HZ = .15, geos = new Map(), hoopG = r => {
+  const k = Math.round(r * 100); if (geos.has(k)) return geos.get(k);
+  const a = [], N = Math.max(4, Math.min(9, Math.round(r * 26))), z = Math.min(1, HZ / r);
+  for (const d of [-1, 1]) for (let j = 0; j < N; j++) { const p = []; for (let q = 0; q <= 8; q++) { const f = q / 8, t = (j + .25) / N * 2 * PI + d * f * 1.3, w = r * (1 - .42 * f ** .8); p.push(new THREE.Vector3(w * Math.cos(t), -.36 * f, w * Math.sin(t) * z)); } a.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 16, .0085, 6)); }
+  const o = { net: mergeGeometries(a), rim: new THREE.TorusGeometry(r, Math.min(.021, .008 + r * .055), 14, 64).rotateX(PI / 2).scale(1, 1, z) }; geos.set(k, o); return o;
+};
 const hoops = [];
 for (let i = 0; i < 9; i++) {
   const g = new THREE.Group(); machine.add(g);
-  const rm = std({ roughness: .2, metalness: .5 }), rim = add(new THREE.TorusGeometry(1, .1, 10, 36).rotateX(PI / 2), rm, 0, 0, 0, g);
-  const nm = std({ color: 0xffffff, roughness: .8, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: .12 }), net = add(netG, nm, 0, 0, 0, g);
+  const rm = std({ roughness: .2, metalness: .5 }), rim = add(hoopG(.2).rim, rm, 0, 0, 0, g);
+  const nm = std({ color: 0xffffff, roughness: .8, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: .12 }), net = add(hoopG(.2).net, nm, 0, 0, 0, g);
   const num = flat(null, 0, .3, g), gl = glow(0xffffff, 1, 0, -.1, -.1, g); num.renderOrder = 4;
   hoops.push({ g, rim, net, num, gl, rm, nm, l: 0, sw: 0, pop: 0 });
 }
@@ -212,7 +215,7 @@ function lay(Y) {
   court = Y.look || null; wantF.set(court && court.frame || 0xc81e08);
   const b = H.board(Y.seed ? H.rng(Y.seed) : rnd, Y.board); VN = Y.V; stage = Y.stage; G = { Y, b, F: Y.F, n: Y.sk.length, sk: Y.sk, rel: 0, nt: W + .17, up: false, zero: 0, end: 0, clutch: 0, balls: [], done: false, gain: [0, 0, 0, 0, 0, 0, 0, 0], top: [0, 0, 0, 0, 0, 0, 0, 0], hits: 0, n4: 0, n5: 0, rxs: [] }; guard2.visible = false;
   b.slots.forEach((q, i) => {
-    const h = hoops[i], r = (q.x1 - q.x0) / 200 - .03; h.r = r; h.g.position.set(X(q.x), Y3(RIM), .17); h.rim.scale.set(r, Math.min(r, .2), r); h.num.position.set(0, -.49, .3); h.pop = -i * .025; h.sw = 0; hoopLook(h, q.l);
+    const h = hoops[i], r = (q.x1 - q.x0) / 200 - .03; h.r = r; h.g.position.set(X(q.x), Y3(RIM), .17); { const q = hoopG(r); h.rim.geometry = q.rim; h.net.geometry = q.net; } h.num.position.set(0, -.49, .3); h.pop = -i * .025; h.sw = 0; hoopLook(h, q.l);
     if (q.l === 5) { const m = G.rxs.length ? guard2 : guard; m.visible = true; m.position.set(X(q.x), Y3(RIM - H.GY), .17); guard.r0 = b.gr / 6; G.rxs.push(q.x); G.rx = q.x; } if (i) put(posts, i - 1, X(q.x0), Y3(RIM), .17);
   }); posts.instanceMatrix.needsUpdate = true;
   gates.forEach((g, i) => { g.scale.x = b.gates[i] ? b.gates[i].w / 56 : 1; if (g.tx) { g.tx.userData.k = 1 / g.scale.x; dress(g.tx, b.tri ? 'x3' : 'x2', .2); } g.visible = !!b.gates[i]; if (b.gates[i]) g.position.set(X(b.gates[i].x), Y3(b.gates[i].y), 0); }); const p = PINS[b.star]; star.position.set(X(p[0]), Y3(p[1]), .24);
@@ -324,7 +327,7 @@ function tick(real) {
   guard.k = (guard.k || 0) * Math.exp(-real * 8); guard.scale.setScalar((guard.r0 || 1) * (1 + guard.k * .5)); guard2.scale.copy(guard.scale); guard.material.emissive.setHSL((clock * .6) % 1, 1, .55); guard.material.emissiveIntensity = .8 + guard.k * 5;
   for (const h of hoops) {
     if (h.pop < 1) h.pop = Math.min(1, h.pop + real * 4.2); const k = clamp(h.pop, 0, 1) - 1, w = Math.sin(h.sw * 16) * h.sw; h.g.scale.setScalar(Math.max(.001, 1 + 2.4 * k ** 3 + 1.4 * k ** 2)); h.sw *= Math.exp(-real * 5);
-    if (h.r) h.net.scale.set(h.r * (1 - w * .35), .36 * (1 + w * .4), h.r * (1 - w * .35)); if (h.nh) { const q = h.nh * (1 + h.sw * .7 + (h.l > 3 ? Math.sin(clock * 6) * .06 : 0)); h.num.scale.set(q * h.num.userData.a, q, 1); }
+    if (h.r) h.net.scale.set(1 - w * .35, 1 + w * .4, 1 - w * .35); if (h.nh) { const q = h.nh * (1 + h.sw * .7 + (h.l > 3 ? Math.sin(clock * 6) * .06 : 0)); h.num.scale.set(q * h.num.userData.a, q, 1); }
     if (h.l === 5) { h.rm.color.setHSL((clock * .7) % 1, 1, .55); h.rm.emissive.copy(h.rm.color); h.gl.material.color.copy(h.rm.color); }
     h.gl.scale.setScalar((h.r || .2) * 4.6 * (1 + h.sw + (h.l > 3 ? .12 * Math.sin(clock * 7) : 0))); h.rm.emissiveIntensity = [0, .1, .35, .7, 1.4, 2.2][h.l] + h.sw * 3;
   }
@@ -369,10 +372,21 @@ function board() {
 // a slow phone first loses sharpness, then the bloom
 // nobody is pressing and balls are waiting: after a moment, say how to play (sooner for someone who never has)
 let idle = 0, played = false; const hint = real => { const w = !!G && !G.done && !held && G.rel < G.n; if (held) played = true; idle = w ? idle + real : 0; const on = w && idle > (played ? 4 : .9); if ($('#ht').hidden === on) $('#ht').hidden = !on; };
-let last = 0, acc = 0, fr = 0, bad = 0, useB = true; const Q = { ms: 0, step: 0 };
+// Picture quality. A slow picture is first tried once at the lowest setting: when that is no faster, the phone itself holds the frame rate
+// (iPhone 省電力モード gives 30 a second) and the full picture stays; otherwise it steps down only as far as it helps. Before v2.0.4 such a
+// phone was led to the roughest picture for nothing. The edges stay smoothed at every setting: only the glow and the resolution go
+const PR0 = pr, QL = [[2, 1], [1.5, 1], [1.5, 0], [1.25, 0], [1, 0]], Q = { ms: 0, step: 0, probe: 0, from: 0, goal: 21, lock: false };
+let last = 0, acc = 0, fr = 0, bad = 0, useB = true;
+function quality(n) { Q.step = n; pr = Math.min(PR0, QL[n][0]); useB = bloom.enabled = !!QL[n][1]; size(); acc = 0; fr = -8; }
+function judge() {
+  Q.ms = acc * 1000 / fr; acc = fr = 0;
+  if (Q.probe) { Q.probe = 0; if (Q.ms > Q.from * .85) { Q.lock = true; quality(0); } else { Q.goal = Math.max(21, Q.ms * 1.12); quality(1); } return; }
+  bad = !Q.lock && !document.hidden && G && G.Y.yi > 0 && Q.ms > Q.goal ? bad + 1 : 0;
+  if (bad > 1 && Q.step < 4) { bad = 0; if (Q.step) quality(Q.step + 1); else { Q.probe = 1; Q.from = Q.ms; quality(4); } }
+}
 function frame(now) {
-  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; if (paused) { last = now; return; } const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); hint(real); if (useB) comp.render(); else R.render(scene, cam);
-  acc += real; if (++fr === 50) { Q.ms = acc * 20; bad = !document.hidden && G && G.Y.yi > 0 && Q.ms > 21 ? bad + 1 : 0; if (bad > 1 && Q.step < 4) { bad = 0; Q.step++; if (Q.step === 1) pr = Math.min(pr, 1.5); if (Q.step === 2) pr = Math.min(pr, 1.2); if (Q.step === 3) useB = false; if (Q.step === 4) pr = 1; size(); } acc = fr = 0; }
+  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; if (paused) { last = now; return; } const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); hint(real); comp.render();
+  if (fr >= 0) acc += real; if (++fr === (Q.probe ? 24 : 50)) judge();
 }
 /* ---------- what the game calls ---------- */
 const PLAIN = { st: [10, 10, 10, 10, 10, 10, 10, 10], yi: 0, label: '小1', stage: 0, sk: [0, 1, 2, 3, 4, 5, 6, 7], F: false, V: [0, 1, 2, 3, 6, 15], money: 2, need: 3, board: {}, last: false, line: null };

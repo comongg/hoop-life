@@ -105,7 +105,7 @@
     let playing = false, driven = false, cur = 0, t0 = 0, rate = 1, raf = 0;
     const key = src.split(/[?#]/)[0].split('/').pop().replace(/\.mp4$/i, '');
     let ready = !REAL07.test(key); /* the #07 keys build their scene only after the add-ons are in */
-    const c = { name, src, three: true };
+    const c = { name, src, three: true, started: false };
     /* the MP4 clip, when Three.js cannot draw */
     const fallback = w => { if (alt) return; why = w; alt = videoClip(src, name); alt.load(); };
     Object.defineProperties(c, {
@@ -223,7 +223,7 @@
     return true;
   }
   /* asking for one of the four clips starts its loading: only the old roulette's scenes show them */
-  const want = {}; for (const k of Object.keys(clips)) Object.defineProperty(want, k, { enumerable: true, get: () => { clips[k].load(); return clips[k]; } });
+  const want = {}; for (const k of Object.keys(clips)) Object.defineProperty(want, k, { enumerable: true, get: () => { if (!clips[k].started) { clips[k].load(); FX.pics?.('old', {}); } return clips[k]; } });
   S.clip = {
     clips: want, three,
     rush: sc => use(sc, clips.rush, { until: .9 }),

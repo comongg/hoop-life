@@ -28,7 +28,7 @@
     /* the pictures load when `ready` is first read (only the old roulette's scenes show them) */
     let all = null;
     const load = () => {
-    globalThis.MultiGrowth?.load?.();
+    globalThis.MultiGrowth?.load?.(); FX.pics?.('old', {});
     const required = encoreKeys.map(k =>
       globalThis.Encore?.load?.(k, baseEncore) ?? Promise.resolve(false));
     const spotlightKeys = [...new Set(Object.values(LOGO_KEYS).concat(['height', 'draft', 'step']))];

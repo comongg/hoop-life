@@ -6,8 +6,8 @@
  const direct=['goat','legend','freeze','gekiatsu','allspin']; /* v1.6.14: allspin (全開花確定) too */
 
  const routes=[...direct,...Object.values(titles),'superstar','allstar'];
- /* the pictures load when __routes is first read; the matches' own ones are loaded by index.html (MATCH_ENC) */
- let all=null;Object.defineProperty(FX,'__routes',{get:()=>all=all||(plate.src='img/spotlight/career.webp',plate.decode().then(()=>{plateOk=true},()=>{}),Promise.all([Spotlight.load('mvp','img/spotlight/'),...routes.map(k=>Encore.load(k,'img/encore/'))]))});
+ /* the pictures load when __routes is first read; the matches' and the card's own ones are loaded by index.html (FX_ENC) */
+ let all=null;Object.defineProperty(FX,'__routes',{get:()=>all=all||(FX.pics?.('old',{}),plate.src='img/spotlight/career.webp',plate.decode().then(()=>{plateOk=true},()=>{}),Promise.all([Spotlight.load('mvp','img/spotlight/'),...routes.map(k=>Encore.load(k,'img/encore/'))]))});
  /* v1.6.15 (owner's request: STEP climbs in order as before): STEP keeps the old climb of fx/scenes2.js (the chevrons lit one by
     one from the bottom, each STEP word slammed in while the one before flies up, the rising tones and shakes) over Codex's STEP
     picture as its background. Only the picture is drawn (img/spotlight/career.webp, top right), not Spotlight's own chevrons or medal. */
