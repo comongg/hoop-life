@@ -20,7 +20,7 @@
     const star = pick(byRow[3 + Math.floor(rnd() * 3)].filter(i => PINS[i][0] > 50 && PINS[i][0] < 310), rnd);
     // env (fx/hl-courts.js): g gravity, e bounce, wind sideways (its side is drawn with the board), mv and mw how far and how fast the ×2 ring swings
     const e = o.env || {}, env = { g: e.g || 1, e: e.e || 0, wind: e.wind ? e.wind * (rnd() < .5 ? -1 : 1) : 0, mv: e.mv || 0, mw: e.mw || 0 };
-    return { slots, gates, star, gr: o.gr || GR, env, gear: o.gear || null };
+    return { slots, gates, star, gr: o.gr || GR, env, gear: o.gear || null, tri: o.tri ? 1 : 0 };
   }
   // one ball from (x,y): returns its path at 120 Hz, what it touched and where it went in; a ball through the gate also returns its twin
   const gateX = (b, g, T) => { const m = b.env && b.env.mv; return m ? Math.max(L + 32, Math.min(R - 32, g.x + Math.sin(T * b.env.mw) * m)) : g.x; };
@@ -40,7 +40,7 @@
       const r = Math.round((py - Y0) / ROW);
       if (t - t0 < 3.2) for (let q = r - 1; q <= r + 1; q++) if (byRow[q] && q >= (gx.prc || 0)) for (const i of byRow[q]) { const p = PINS[i]; if (Math.abs(p[0] - px) < 18) { const h = hits.length; bump(p[0], p[1], i === b.star ? 6 : PR, i === b.star ? 'star' : 'pin', i); if (i === b.star && star < 0 && hits.length > h) star = t; } }
       if (py > RIM - 60 && t - t0 < 3.4) for (const s of b.slots) { if (s.l === 5) { bump(s.x, RIM - GY, b.gr, 'guard', 0); } if (s.x0 > L + 1) bump(s.x0, RIM, RR, 'rim', 0); if (s.l === 5 && Math.abs(px - s.x) < 15 && py > RIM - 13) near ||= t; }
-      if (!split) for (const [gi, g] of b.gates.entries()) if (oy < g.y && py >= g.y && Math.abs(px - gateX(b, g, T0 + t)) < g.w / 2) { split = true; const k = 90 + rnd() * 70; kids.push({ x: px, y: py, vx: vx - k, vy: vy * .7, t }); vx += k; vy *= .7; hits.push({ t, x: px, y: py, kind: 'gate', id: gi }); break; }
+      if (!split) for (const [gi, g] of b.gates.entries()) if (oy < g.y && py >= g.y && Math.abs(px - gateX(b, g, T0 + t)) < g.w / 2) { split = true; const k = 90 + rnd() * 70; kids.push({ x: px, y: py, vx: vx - k, vy: vy * .7, t }); if (b.tri) kids.push({ x: px, y: py, vx: vx + (rnd() - .5) * 40, vy: vy * .55, t }); vx += k; vy *= .7; hits.push({ t, x: px, y: py, kind: 'gate', id: gi }); break; }
       if (py > sy + 4) { sy = py; st = t; } else if (t - st > .3) { st = t; sy = py; vx = (rnd() < .5 ? -1 : 1) * (170 + rnd() * 120); vy = -150; } // wedged or balancing: a nudge sends it on
       if (py > RIM + 5) {
         const s = gx.rub && !thrown && b.slots.find(s => px >= s.x0 && px < s.x1); if (!s || s.l || rnd() >= gx.rub) break;

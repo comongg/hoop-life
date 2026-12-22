@@ -1,8 +1,8 @@
 // HOOP LIFE ボール落とし. Sound: pins ring up a pentatonic scale as a ball falls, landings answer in the same key, slow motion closes a filter, fever adds a beat.
 (() => {
-  const A = { on: true, ctx: null, buf: {}, fv: 0, play: 0 }, F = ['bounce1', 'swish1', 'swish2', 'swish3', 'fan_gold', 'fan_rb', 'kakutei', 'impact', 'coin', 'crowd', 'boom', 'star', 'kyuin', 'miss', 'hint'];
+  const A = { key: 0, on: true, ctx: null, buf: {}, fv: 0, play: 0 }, F = ['bounce1', 'swish1', 'swish2', 'swish3', 'fan_gold', 'fan_rb', 'kakutei', 'impact', 'coin', 'crowd', 'boom', 'star', 'kyuin', 'miss', 'hint'];
   let raw = null; const get = () => raw ||= Promise.all(F.map(f => fetch(`snd/${f}.mp3`).then(r => r.arrayBuffer()).then(b => [f, b]).catch(() => null)));
-  const SC = [0, 3, 5, 7, 10], note = i => 220 * 2 ** ((SC[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5)) / 12); let voices = 0, last = 0, next = 0, step = 0;
+  const SC = [0, 3, 5, 7, 10], note = i => 220 * 2 ** ((A.key * 2 + SC[((i % 5) + 5) % 5] + 12 * Math.floor(i / 5)) / 12); let voices = 0, last = 0, next = 0, step = 0;
   // c: the game's AudioContext, out: its volume node
   A.start = (c, out) => { if (A.ctx || !c) return; A.ctx = c;
     A.lp = c.createBiquadFilter(); A.lp.type = 'lowpass'; A.lp.frequency.value = 18000; A.lp.Q.value = .8; A.out = c.createGain(); A.out.gain.value = .8; const k = c.createDynamicsCompressor(); k.threshold.value = -14; k.ratio.value = 6; k.attack.value = .003; k.release.value = .16;

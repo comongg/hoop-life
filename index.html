@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
 <title>HOOP LIFE</title>
 <meta name="claude:search" content="アメリカのバスケ選手の人生を育てるゲーム。3Dの盤面を押している間ボールが落ち、入ったリングの分だけ8つの能力が伸びる。節目で特訓を選び、中学、高校、大学、UBA を目指す。育てた選手でチームを組み、対戦や合成ができるスマホ向けの画面。">
-<link rel="stylesheet" href="fx/drop/drop.css?v=3">
+<link rel="stylesheet" href="fx/drop/drop.css?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=DotGothic16&family=Graduate&family=M+PLUS+1:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
@@ -218,7 +218,7 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 .dyr{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px}.dyr small{font:700 14px/1 "Noto Sans JP",sans-serif;color:#9fb2d6}.dyr b{font:400 44px/1 Anton,sans-serif}.go2.sub{background:linear-gradient(180deg,#2b5ec9,#183a86);box-shadow:0 5px 0 #0c1f4c}
 .dyh{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.dyh>div{flex:none;display:grid;justify-items:center;gap:3px;width:52px;padding:7px 0;border-radius:11px;background:rgba(14,20,38,.92)}.dyh small{font:700 12px/1 "Noto Sans JP",sans-serif;color:#9fb2d6}.dyh b{font:400 15px/1 Anton,sans-serif}.dyk>div{grid-template-columns:26px minmax(0,1fr) auto 52px;min-height:32px}.dyk b{text-align:right}
 .pg.dye{justify-content:center;text-align:center}.trg.two{grid-template-columns:1fr 1fr}.dys{font:400 min(34vw,150px)/1 Anton,sans-serif;color:#fff;text-shadow:0 6px 0 #0009}.dyb{display:flex;align-items:center;justify-content:center;gap:10px}.dyb b{font:900 22px/1.2 "Noto Sans JP",sans-serif}.dyb .mdl{width:44px;height:44px;font-size:20px}.dym{font:900 17px/1.3 "Noto Sans JP",sans-serif!important}
-.grp{position:relative;display:inline-block;margin-right:3px}.grp img{border-radius:8px;background:rgba(255,255,255,.07);vertical-align:middle}.grp i{position:absolute;right:-2px;bottom:-2px;background:#ffd23c;color:#3a1500;font:900 11px/15px "Noto Sans JP",sans-serif;font-style:normal;min-width:15px;text-align:center;border-radius:99px}.ger .tcd{border-color:rgba(125,240,255,.5);background:linear-gradient(120deg,rgba(9,66,84,.97),rgba(6,20,34,.97))}.ger .tcd i{color:#bdf3ff}
+.grp{position:relative;display:inline-block;margin-right:3px}.grp img{border-radius:8px;background:rgba(255,255,255,.07);vertical-align:middle}.grp i{position:absolute;right:-2px;bottom:-2px;background:#ffd23c;color:#3a1500;font:900 11px/15px "Noto Sans JP",sans-serif;font-style:normal;min-width:15px;text-align:center;border-radius:99px}.ger .tcd{border-color:rgba(125,240,255,.5);background:linear-gradient(120deg,rgba(9,66,84,.97),rgba(6,20,34,.97))}.ger .tcd i{color:#bdf3ff}.ger .tcd.leg{border:2px solid transparent;background:linear-gradient(#1a0f33,#1a0f33) padding-box,linear-gradient(90deg,#ff5a5a,#ffd23c,#5ee08a,#4fb8ff,#c06bff) border-box;animation:hrdy .8s ease-in-out infinite alternate}.ger .tcd.leg em{background:#ffd23c;color:#3a1500}.ger .tcd.grr{min-height:0;grid-template-columns:1fr;display:block;text-align:center;padding:9px 12px;background:rgba(20,26,46,.95);border:1px solid rgba(255,255,255,.2)}.ger .grr b{font-size:16px}.ger .grr i{color:#ffd23a}.ger .grr:disabled{opacity:.45}
 #agn{position:sticky;bottom:10px;z-index:5;display:block;width:min(320px,88vw);margin:14px auto 6px;border:0;border-radius:15px;padding:13px 0 12px;background:linear-gradient(180deg,#ff6a2a,#d63a08);box-shadow:0 5px 0 #7c1c00;color:#fff;font:900 21px/1.2 "Noto Sans JP",sans-serif}#agn small{display:block;font:700 13px/1.3 "Noto Sans JP",sans-serif;opacity:.9}#agn:active{transform:translateY(4px);box-shadow:0 1px 0 #7c1c00}
 .nmr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin:16px 0 12px;font-size:14px}
 .nmr input{height:44px;font-size:16px;border-radius:10px;border:2px solid #2a3650;background:#05080f;color:#fff;padding:0 10px;width:100%}
@@ -1410,7 +1410,7 @@ body.calm .tile.hit::after{display:none}
 </div>
 <div id="dz" hidden><canvas class="z-gl" aria-label="ボールを落とす盤面。押している間、ボールが落ちる"></canvas>
 <div class="z-hud"><div class="z-top"><div class="z-lf"><img class="z-fc" alt="" hidden><div><div class="z-yr"></div><div class="z-pg"></div></div></div><div class="z-mid"><div class="z-ta"></div><div class="z-st"><i></i><i></i><i></i></div></div><div><div class="z-ov"><small>OVR</small><span class="z-on">0</span></div><div class="z-ln"></div></div></div><div class="z-sk"></div><div class="z-gg" hidden><div class="z-gb"></div><span>ギア <b class="z-gc"></b></span></div><div class="z-cb"></div><div class="z-wd"></div><div class="z-cl"></div></div>
-<div class="z-gr"></div><button type="button" class="z-qt">中断</button></div>
+<div class="z-ht" hidden><i></i><b>押している間、ボールが落ちる</b><span>指を左右に動かして狙う</span></div><div class="z-gr"></div><button type="button" class="z-qt">中断</button></div>
 <div id="ov" class="ov"><div class="spot"></div><div id="ovi"></div></div>
 <div id="reach"><div class="rcsbg" id="rcsbg"></div><div class="rcs" id="rcs"></div><div class="rtt" id="rtt"></div><div class="rres" id="rres"></div></div>
 <div id="bk"></div>
@@ -1719,18 +1719,21 @@ function tbFlush(){if(!S)return;const z=tbSeen||{p:0,t:0,q:0,lb:0};
   tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:q.length,lb:S.lb?1:0}}
 /* v1.7.0 ボール落とし (owner: the roulette was the same every time; every friend played the fast mode only): a life is one run of years on the
    board (fx/drop/board.js, three.js). The player holds to pour and slides to aim. What the balls hit is what the skills gain. */
-let BRD=null;const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=4").then(m=>m.default.ready).then(b=>{BRD=b;b.onpress=()=>ac();const q=document.querySelector("#dz .z-qt");q.onclick=()=>{TBstop=true;q.textContent="この年で中断"};return b}).catch(e=>{console.error("board",e);return null});
+let BRD=null;const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=5").then(m=>m.default.ready).then(b=>{BRD=b;b.onpress=()=>ac();const q=document.querySelector("#dz .z-qt");q.onclick=()=>{TBstop=true;q.textContent="この年で中断"};return b}).catch(e=>{console.error("board",e);return null});
 setTimeout(dropLoad,700);
 const DLINE={es:{nm:"中学",to:"中学へ"},ms:{nm:"高校",to:"高校へ"},hs:{nm:"大学",to:"大学へ"},col:{nm:"UBA",to:"UBA へ"}};
 const yearIx=()=>S.ny?15+S.ny:S.cy?11+S.cy:S.grade-1;
 /* without the board (no WebGL): the same balls, dropped from the middle and not shown */
 function blindYear(Y){const D=HoopDrop,b=D.board(Math.random,Y.board),n=Y.sk.length,r={gain:Array(8).fill(0),top:Array(8).fill(0),miss:0,balls:0,gold:0,rainbow:0};let up=false;S.bst=S.bst||0;
   Y.sk.forEach((k,i)=>{for(const q of D.drop(b,180,Math.random)){for(const h of q.hits)if(h.kind==="star"&&++S.bst>=Y.need){S.bst=0;up=true}let l=b.slots[q.slot].l;if(up)l=D.up(l);r.gain[k]+=Y.V[l]*(i===n-1?Y.money:1);r.top[k]=Math.max(r.top[k],l);r.balls++;if(!l)r.miss++;if(l===4)r.gold++;if(l===5)r.rainbow++}});r.up=up;return r}
+/* another three gears for practice points; dearer each time in a row */
+const GEAR_RR=3;
 const gearPics=(G,n)=>[...new Set(G)].map(k=>`<span class="grp" title="${HoopGear.GEARS[k].nm}"><img src="img/gear/${k}.webp" alt="${HoopGear.GEARS[k].nm}" width="${n||30}" height="${n||30}">${HoopGear.count(G,k)>1?`<i>${HoopGear.count(G,k)}</i>`:""}</span>`).join("");
 /* g: { G gears, gq waiting }; asks once for every gauge filled */
-async function gearAsk(g,where,R,talent){while(g.gq>0){const cs=HoopGear.offer(g.G,where,R(),talent());g.gq--;if(!cs.length)continue;
-    ovShow(`<div class="trn ger" id="trn"><div class="trt"><h2>ギアを選ぶ</h2><span>${g.G.length+1}<b>個目</b></span></div>${g.G.length?`<div class="trh"><small>いまのギア</small>${gearPics(g.G)}</div>`:`<p class="nt">リングに入るとゲージがたまり、満タンになるたびに1つ選べる。この人生の最後まで効く。</p>`}<div class="trs">${cs.map(k=>{const c=HoopGear.GEARS[k],n=HoopGear.count(g.G,k);return `<button type="button" class="tcd gcd" data-t="${k}" aria-pressed="false"><img src="img/gear/${k}.webp" alt="" width="72" height="72"><span><b>${c.nm}${n?`<em>${n+1}個目</em>`:""}</b><i>${c.d}</i></span></button>`}).join("")}</div></div>`,"bg_zone");
-    const k=await trainWait();g.G.push(k);if(!TEAM.gl.gr.includes(k)){TEAM.gl.gr.push(k);HoopGoals.add(TEAM.gl,"gear",TEAM.gl.gr.length)}HoopGoals.add(TEAM.gl,"gears",g.G.length);if(g.pick)g.pick(k)}}
+async function gearAsk(g,where,R,talent){let rr=0;while(g.gq>0){const cs=HoopGear.offer(g.G,where,R(),talent()),lg=cs.some(k=>HoopGear.GEARS[k].rar),re=where!=="day"&&TEAM.pp>=GEAR_RR+rr;if(!cs.length){g.gq--;continue}
+    ovShow(`<div class="trn ger" id="trn"><div class="trt"><h2>ギアを選ぶ</h2><span><b>${g.G.length+1}</b>個目</span></div>${g.G.length?`<div class="trh"><small>いまのギア</small>${gearPics(g.G)}</div>`:`<p class="nt">リングに入るとゲージがたまり、満タンになるたびに1つ選べる。この人生の最後まで効く。</p>`}<div class="trs">${cs.map(k=>{const c=HoopGear.GEARS[k],n=HoopGear.count(g.G,k);return `<button type="button" class="tcd gcd${c.rar?" leg":""}" data-t="${k}" aria-pressed="false"><img src="img/gear/${k}.webp" alt="" width="72" height="72"><span><b>${c.nm}${c.rar?`<em>伝説</em>`:n?`<em>${n+1}個目</em>`:""}</b><i>${c.d}</i></span></button>`}).join("")}${where!=="day"?`<button type="button" class="tcd grr" data-t="_re"${re?"":" disabled"}><span><b>引き直す</b><i>練習 ${GEAR_RR+rr}（いま ${TEAM.pp}）</i></span></button>`:""}</div></div>`,"bg_zone");
+    if(lg){SFX.rainbow();flash("rain",350);buzz([40,30,90]);const e=document.querySelector(".gcd.leg");if(e){const [x,y]=at(e);burst(x,y,60,RAINBOW,8)}}
+    const k=await trainWait();if(k==="_re"){TEAM.pp-=GEAR_RR+rr;rr+=2;saveTeam();continue}g.gq--;g.G.push(k);if(!TEAM.gl.gr.includes(k)){TEAM.gl.gr.push(k);HoopGoals.add(TEAM.gl,"gear",TEAM.gl.gr.length)}HoopGoals.add(TEAM.gl,"gears",g.G.length);if(g.pick)g.pick(k)}}
 async function dropYear(p){
   if(S.gq>0){tbFlush();await gearAsk({G:S.gr,get gq(){return S.gq},set gq(v){S.gq=v},pick:k=>{if(k==="tal"&&S.talent<6)S.talent++}},S.ny?"nba":"life",()=>Math.random,()=>S.talent)}
   tbFlush();yearOn=true;S.rush=p.rush;S.gain=0;render();if(p.rs==="done")tbLog("成長期が4年続いた","hot");
@@ -1752,7 +1755,7 @@ function turboLife(first){return run(async()=>{TB=true;TBstop=false;const q=docu
     tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:((S.rival&&S.rival.q)||"").length,lb:S.lb?1:0};setBtn();
     if(first)tbLog(first,"rb");
     try{while(S&&!TBstop){const ph=S.phase;if(ph==="youth")await yearTurn();else if(ph==="college")await collegeTurn();else if(ph==="nba")await nbaTurn();else break}tbFlush()}
-    finally{TB=false;TBstop=false;if(BRD)BRD.hide()}}).then(()=>{if(S&&S.phase==="done"&&!busy){showPick();if(AGAIN){AGAIN=0;const b=$("#tgo");if(b)b.click()}}})}
+    finally{TB=false;TBstop=false;if(BRD)BRD.hide()}}).then(()=>{if(S&&S.phase==="done"&&!busy)showPick()})}
 async function run(fn){if(busy)return;busy=true;skipping=false;setBtn();try{await fn()}catch(e){console.error(e)}finally{busy=false;skipping=false;cleanup();setBtn();render()}}
 
 /* life model (demo only) */
@@ -1766,7 +1769,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.0.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.0.1";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2269,10 +2272,9 @@ async function cardEvent(c){
      have given a higher title by the card's own rule (nearTitle), and otherwise says タップで次へ */
   {const pr=$("#ovi .pres");if(pr&&!c.demo&&S){const n=nearTitle(c,!!S.pick,!!S.cy);await wait(300);
     if(n){pr.innerHTML=`惜しい！ あと OVR <b>${n[0]}</b> で ${esc(n[1])}`;pr.classList.add("near")}else pr.textContent="タップで次へ"}}
-  if(!c.demo&&S&&TB){const b=document.createElement("button");b.type="button";b.id="agn";b.innerHTML=`もう1回<small>${esc(S.name)}で次の人生へ</small>`;b.onclick=e=>{e.stopPropagation();ac();AGAIN=1;SFX.dribble();if(tapRes)tapRes()};$("#ovi").firstElementChild.appendChild(b)}
+  if(!c.demo&&S&&TB){const b=document.createElement("button");b.type="button";b.id="agn";/* v2.0.1 (owner): it goes home; the next life starts only from there */b.textContent="ホームに戻る";b.onclick=e=>{e.stopPropagation();ac();SFX.tick();if(tapRes)tapRes()};$("#ovi").firstElementChild.appendChild(b)}
   await waitTap(true);ovHide()
 }
-let AGAIN=0;
 /* the title the card would have had with 1 to 3 more OVR, by makeCard's rule: drafted, the higher of the career title and ovrTitle; college
    only, SEMI-PRO at 55 and PRO PLAYER at 60; high school only, none. The 肩書き bonus (c.nb) is added after the title, so it is taken off */
 function nearTitle(c,pick,cy){const R=Object.keys(TITLES),me=R.indexOf(c.title),o=Math.min(99,c.ovr-(c.nb||0));if(me<0)return null;
@@ -2718,7 +2720,7 @@ async function trainEvent(age){const st=trainStage();if(S.trs===st)return;if(TB)
 const trainCards=(cs,T)=>`<div class="trs">${cs.map(k=>{const c=HoopTrain.CARDS[k],n=c.ln?HoopTrain.level(T,k)+1:0;return `<button type="button" class="tcd${c.ln?"":" sp"}" data-t="${k}" aria-pressed="false"><img src="img/train/${k}.webp" alt="" width="72" height="72"><span><b>${c.nm}${n>1?`<em>${n}回目・効果アップ</em>`:""}</b><i>▲ ${c.d}</i>${c.c?`<u>▼ ${c.c}</u>`:""}</span></button>`}).join("")}</div>`;
 async function trainWait(){
   SFX.riser(.4);let sel=null;tapRes=()=>{};setBtn();
-  await new Promise(res=>{const t0=performance.now();document.querySelectorAll("#trn .tcd").forEach(c=>c.onclick=()=>{if(sel||performance.now()-t0<260)return;ac();sel=c.dataset.t;document.querySelectorAll("#trn .tcd").forEach(x=>{x.classList.toggle("sel",x===c);x.setAttribute("aria-pressed",String(x===c))});$("#trn").classList.add("chosen");buzz(15);res()})});
+  await new Promise(res=>{const t0=performance.now();document.querySelectorAll("#trn .tcd").forEach(c=>c.onclick=()=>{if(sel||c.disabled||performance.now()-t0<260)return;ac();sel=c.dataset.t;document.querySelectorAll("#trn .tcd").forEach(x=>{x.classList.toggle("sel",x===c);x.setAttribute("aria-pressed",String(x===c))});$("#trn").classList.add("chosen");buzz(15);res()})});
   tapRes=null;setBtn();SFX.stamp();buzz(40);{const c=document.querySelector("#trn .tcd.sel");if(c){const [x,y]=at(c);burst(x,y,30,GOLD,6)}}await tsleep(260);ovHide();return sel}
 
 /* flow */

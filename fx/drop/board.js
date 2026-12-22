@@ -34,7 +34,7 @@ bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragm
 comp.addPass(new RenderPass(scene, cam)); comp.addPass(bloom); comp.addPass(new OutputPass());
 let shown = false, pr = Math.min(devicePixelRatio || 1, 2), dist = 11, offY = 0;
 function size() {
-  const w = innerWidth, h = innerHeight, top = $('#hud').offsetHeight + 4, bot = 12;
+  const w = innerWidth, h = innerHeight, top = $('#hud').offsetHeight + 4, bot = h < 600 ? 40 : 50;
   R.setPixelRatio(pr); R.setSize(w, h, false); comp.setPixelRatio(pr); comp.setSize(w, h); bloom.setSize(w * pr / 2, h * pr / 2);
   cam.aspect = w / h; cam.updateProjectionMatrix();
   const t = 2 * Math.tan(cam.fov * PI / 360);
@@ -101,7 +101,7 @@ PINS.forEach((p, i) => put(shad, i, X(p[0]) + .04, Y3(p[1]) - .055, .006, .55));
 
 /* ---------- lettering textures (rendered in Blender), star pin, gate ---------- */
 const tl = new THREE.TextureLoader(), tex = {}, VALS = [[1], [2], [3, 4], [6, 8], [15, 20]].flatMap((vs, i) => vs.flatMap(v => [1, 2, 4].map(m => `p${i + 1}_${v * m}`))).concat(['p2_3', 'p2_6', 'p2_12', 'p3_5', 'p3_10', 'p3_20', 'p4_10', 'p4_20', 'p4_40', 'p5_120']);
-const TN = ['n0', ...VALS, 'x2', 'rb', 'gd', 'fv', 'nc', 'full', 'up', 'grow', 'stay', 'quit', 'ms', 'hs', 'col', 'nba', 'lim', 'last', 'tal5', 'tal6', 'gear'];
+const TN = ['n0', ...VALS, 'x2', 'x3', 'rb', 'gd', 'fv', 'nc', 'full', 'up', 'grow', 'stay', 'quit', 'ms', 'hs', 'col', 'nba', 'lim', 'last', 'tal5', 'tal6', 'gear'];
 const load = Promise.all(TN.map(n => new Promise(r => tl.load(`img/drop/t_${n}.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex[n] = t; r(); }, undefined, r))));
 const dress = (m, n, h) => { const t = tex[n]; if (!t) return m; if (m.material.map !== t) { m.material.map = t; m.material.needsUpdate = true; } m.userData.a = t.image.width / t.image.height; m.scale.set(h * m.userData.a, h, 1); return m; };
 const flat = (n, h, z, p = machine) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })); m.position.z = z; p.add(m); if (n) dress(m, n, h); return m; };
@@ -214,11 +214,11 @@ function lay(Y) {
     const h = hoops[i], r = (q.x1 - q.x0) / 200 - .03; h.r = r; h.g.position.set(X(q.x), Y3(RIM), .17); h.rim.scale.set(r, Math.min(r, .2), r); h.num.position.set(0, -.49, .3); h.pop = -i * .025; h.sw = 0; hoopLook(h, q.l);
     if (q.l === 5) { const m = G.rxs.length ? guard2 : guard; m.visible = true; m.position.set(X(q.x), Y3(RIM - H.GY), .17); guard.r0 = b.gr / 6; G.rxs.push(q.x); G.rx = q.x; } if (i) put(posts, i - 1, X(q.x0), Y3(RIM), .17);
   }); posts.instanceMatrix.needsUpdate = true;
-  gates.forEach((g, i) => { g.scale.x = b.gates[i] ? b.gates[i].w / 56 : 1; if (g.tx) g.tx.userData.k = 1 / g.scale.x; g.visible = !!b.gates[i]; if (b.gates[i]) g.position.set(X(b.gates[i].x), Y3(b.gates[i].y), 0); }); const p = PINS[b.star]; star.position.set(X(p[0]), Y3(p[1]), .24);
+  gates.forEach((g, i) => { g.scale.x = b.gates[i] ? b.gates[i].w / 56 : 1; if (g.tx) { g.tx.userData.k = 1 / g.scale.x; dress(g.tx, b.tri ? 'x3' : 'x2', .2); } g.visible = !!b.gates[i]; if (b.gates[i]) g.position.set(X(b.gates[i].x), Y3(b.gates[i].y), 0); }); const p = PINS[b.star]; star.position.set(X(p[0]), Y3(p[1]), .24);
   PINS.forEach((q, i) => put(pins, i, X(q[0]), Y3(q[1]), 0, i === b.star ? .001 : 1)); pins.instanceMatrix.needsUpdate = true;
 }
 function year(Y) {
-  st = Y.st.slice(); lay(Y); skE.forEach((_, i) => bar(i)); if (Y.yi === 0) ovS = ovr(); S.fv = Y.F ? 1 : 0; S.play = 1;
+  st = Y.st.slice(); lay(Y); skE.forEach((_, i) => bar(i)); if (Y.yi === 0) ovS = ovr(); S.fv = Y.F ? 1 : 0; S.play = 1; S.key = Y.stage;
   if (Y.grow) { title('grow', { d: .7, rays: 1 }); S.file('fan_gold', .7, 1.1, 1); shake(.4); boom(0xff60d0, .3); G.nt = W + .75; }
   if (Y.gn) { $('#gg').hidden = false; $('#gg').classList.remove('full'); $('#gc').textContent = ''; $('#gb').style.width = Y.gx / Y.gn * 100 + '%'; } else $('#gg').hidden = true;
   if (Y.gear !== life.gear) { life.gear = Y.gear; $('#gr').innerHTML = (Y.gear || '').split(' ').filter(Boolean).map(k => `<img src="img/gear/${k}.webp" alt="" width="30" height="30">`).join(''); size(); }
@@ -364,9 +364,11 @@ function board() {
   if ($('#on').textContent !== t) { $('#ov').classList.toggle('w3', t.length > 2); $('#on').textContent = t; bump($('#ov'), 1.08); } if ($('#ln').textContent !== s) $('#ln').textContent = s;
 }
 // a slow phone first loses sharpness, then the bloom
+// nobody is pressing and balls are waiting: after a moment, say how to play (sooner for someone who never has)
+let idle = 0, played = false; const hint = real => { const w = !!G && !G.done && !held && G.rel < G.n; if (held) played = true; idle = w ? idle + real : 0; const on = w && idle > (played ? 4 : .9); if ($('#ht').hidden === on) $('#ht').hidden = !on; };
 let last = 0, acc = 0, fr = 0, bad = 0, useB = true; const Q = { ms: 0, step: 0 };
 function frame(now) {
-  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); if (useB) comp.render(); else R.render(scene, cam);
+  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); hint(real); if (useB) comp.render(); else R.render(scene, cam);
   acc += real; if (++fr === 50) { Q.ms = acc * 20; bad = !document.hidden && G && G.Y.yi > 0 && Q.ms > 21 ? bad + 1 : 0; if (bad > 1 && Q.step < 4) { bad = 0; Q.step++; if (Q.step === 1) pr = Math.min(pr, 1.5); if (Q.step === 2) pr = Math.min(pr, 1.2); if (Q.step === 3) useB = false; if (Q.step === 4) pr = 1; size(); } acc = fr = 0; }
 }
 /* ---------- what the game calls ---------- */
