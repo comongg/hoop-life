@@ -197,10 +197,11 @@ gl.addEventListener('pointerdown', e => { e.preventDefault(); try { gl.setPointe
 gl.addEventListener('pointermove', e => { if (held || e.pointerType === 'mouse') aim(e); });
 for (const n of ['pointerup', 'pointercancel']) gl.addEventListener(n, () => { held = false; });
 gl.addEventListener('contextmenu', e => e.preventDefault()); gl.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
-addEventListener('keydown', e => { if (!shown) return; if (e.code === 'Space' && G && !G.done) { e.preventDefault(); held = true; } if (e.code === 'ArrowLeft') ax = clamp(ax - 14, 20, 340); if (e.code === 'ArrowRight') ax = clamp(ax + 14, 20, 340); });
+addEventListener('keydown', e => { if (!shown || paused) return; if (e.code === 'Space' && G && !G.done) { e.preventDefault(); held = true; } if (e.code === 'ArrowLeft') ax = clamp(ax - 14, 20, 340); if (e.code === 'ArrowRight') ax = clamp(ax + 14, 20, 340); });
 addEventListener('keyup', e => { if (e.code === 'Space') held = false; });
 
 /* ---------- one year ---------- */
+let paused = false, leave = false, short = 1;
 let G = null, W = 0, warp = 1, wT = 1, zoomT = 0, freeze = 0, trauma = 0, punch = 0, zoom = 0, focus = [0, 0], feverK = 0, clock = 0, force = 0, ovS = 0, stage = 0, life = { stars: 0, combo: 0, best: 0, n4: 0, n5: 0, slowN: 0 };
 const shake = k => { trauma = Math.min(1, trauma + k * calm); }, bump = (e, k = 1.25) => e.animate([{ transform: `scale(${k})` }, { transform: 'none' }], { duration: 170, easing: 'ease-out' });
 $('#sk').innerHTML = SK.map(s => `<div><i style="background:${s[1]}"></i><span>${s[0]}</span><b>0</b></div>`).join(''); $('#pg').innerHTML = Array.from({ length: 19 }, (_, i) => `<i${ENDS.includes(i) ? ' class="g"' : ''}></i>`).join(''); const skE = [...$('#sk').children];
@@ -208,7 +209,8 @@ let st = [0, 0, 0, 0, 0, 0, 0, 0]; const ovr = () => st.reduce((a, b) => a + b, 
 const bar = i => { const v = st[i], e = skE[i]; e.children[2].textContent = v; e.children[0].style.height = Math.min(100, v) + '%'; e.classList.toggle('mx', v > 99); };
 const stars = () => { const n = G && G.Y ? G.Y.need : 3; [...$('#st').children].forEach((e, i) => { e.classList.toggle('on', i < life.stars); e.hidden = i >= n; }); };
 const missing = () => { const l = G && G.Y && G.Y.line; return l ? Math.max(0, Math.ceil((l.at - .5) * 8) - st.reduce((a, b) => a + b, 0)) : 0; };
-// Y: { st, yi (0..18), label, stage (0..4), sk, F, grow, V, money, need, board, last, line: { at, to } | null }
+// Y: { st, yi (0..18), label, stage (0..4), sk, F, grow, V, money, need, board, last, line: { at, to } | null, gx, gn, gl (the gauge: points in it, its size, times filled) }
+// 今日の挑戦 also gives log: the balls let go so far as [x, w], added to here, and onball(), called after each
 let court = null; const RED = col(0xc81e08), wantF = col(0xc81e08);
 function lay(Y) {
   court = Y.look || null; wantF.set(court && court.frame || 0xc81e08);
@@ -226,15 +228,35 @@ function year(Y) {
   if (Y.gn) { $('#gg').hidden = false; $('#gg').classList.remove('full'); $('#gc').textContent = ''; $('#gb').style.width = Y.gx / Y.gn * 100 + '%'; } else $('#gg').hidden = true;
   if (Y.gear !== life.gear) { life.gear = Y.gear; $('#gr').innerHTML = (Y.gear || '').split(' ').filter(Boolean).map(k => `<img src="img/gear/${k}.webp" alt="" width="30" height="30">`).join(''); size(); }
   $('#yr').textContent = Y.label; bump($('#yr'), 1.3); for (let i = 0; i < 19; i++) if (i >= Y.yi) dot(i, i === Y.yi ? Y.F ? 'fv' : 'on' : ''); stars();
+  if (Y.log && Y.log.length) recall(Y.log);
   return new Promise((r, no) => { G.res = r; G.no = no; if (leave) { leave = false; G.done = true; no(quitErr()); } });
+}
+const golden = i => i >= G.n - (G.Y.mn || 1);
+// the i-th ball of the year let go at x at the time w: its path (and its twins'); the same x and w fall the same way in 今日の挑戦
+function pour(i, x, w, single) {
+  const sd = G.Y.seed; let all = H.drop(G.b, x, sd ? H.rng(sd * 31 + i + 1) : rnd, null, w), twin = false;
+  if (G.Y.spl && !single) { const sr = sd ? H.rng(sd * 67 + i + 1) : rnd; if (sr() < G.Y.spl) { twin = true; all = all.concat(H.drop(G.b, x + (sr() < .5 ? -9 : 9), sr, null, w)); } }
+  return { all, twin };
+}
+// 今日の挑戦 taken up again in the middle of a year: the balls already let go ([x, w], ...) count where they fell, and only the rest is poured
+function recall(log) {
+  const q = []; let end = W;
+  log.slice(0, G.n).forEach(([x, w], i) => { G.rel = i + 1; end = Math.max(end, w); for (const p of pour(i, x, w).all) { for (const h of p.hits) if (h.kind === 'star') q.push([w + h.t]); q.push([w + p.t1, p.slot, G.sk[i], golden(i)]); } });
+  for (const [, slot, k, m] of q.sort((a, b) => a[0] - b[0])) {
+    if (slot === undefined) { if (++life.stars >= G.Y.need) { life.stars = 0; if (!G.up) { G.up = true; hoops.forEach(h => hoopLook(h, H.up(h.l))); } } continue; }
+    const l = hoops[slot].l, v = VN[l] * (m ? G.Y.money : 1); G.hits++; G.top[k] = Math.max(G.top[k], l); st[k] += v; G.gain[k] += v; if (v) gaugeUp(v);
+    if (l) { life.combo++; life.best = Math.max(life.best, life.combo); G.cmax = Math.max(G.cmax || 0, life.combo); } else { life.combo = 0; G.zero++; }
+    if (l === 4) { G.n4++; life.n4++; } if (l === 5) { G.n5++; life.n5++; }
+  }
+  W = end; G.nt = W + .4; skE.forEach((_, i) => bar(i)); ovS = ovr(); stars();
 }
 function release() {
   if (G.Y.last && G.rel === G.n - 1 && !G.clutch) { // wait for the others only when it can still matter
     const miss = missing(), can = miss > 0 && miss <= G.Y.V[5] * G.Y.money + 12; if (can && G.balls.some(b => !b.done)) return; G.clutch = -1;
     if (miss > 0 && miss <= G.Y.V[5] * G.Y.money) { G.clutch = miss; title('last', { p: 1, d: .5 }); bq = []; S.file('kyuin', .5, .8, 1); S.kick(); shake(.25); G.nt = W + .75; return; }
   }
-  const m = G.rel >= G.n - (G.Y.mn || 1), k = G.sk[G.rel++]; let all = H.drop(G.b, axS, G.Y.seed ? H.rng(G.Y.seed * 31 + G.rel) : rnd, null, W);
-  if (G.Y.spl && !force) { const sr = G.Y.seed ? H.rng(G.Y.seed * 67 + G.rel) : rnd; if (sr() < G.Y.spl) { all = all.concat(H.drop(G.b, axS + (sr() < .5 ? -9 : 9), sr, null, W)); spark(X(axS), Y3(34), .3, 14, 0x9fe8ff, 1.8, 0, .08, .35); S.file('coin', .25, 1.5); } }
+  const i = G.rel++, m = golden(i), k = G.sk[i], d = pour(i, axS, W, force); let all = d.all; if (d.twin) { spark(X(axS), Y3(34), .3, 14, 0x9fe8ff, 1.8, 0, .08, .35); S.file('coin', .25, 1.5); }
+  if (G.Y.log) { G.Y.log.push([axS, W]); G.Y.onball?.(); }
   if (force) { for (let q = 0; q < 6000; q++) { all = H.drop(G.b, G.rx + (rnd() - .5) * 90, rnd, null, W); if (all.some(p => G.b.slots[p.slot].l === force)) break; } force = 0; } // tests only
   all.forEach(p => G.balls.push({ p, t0: W, k, m, h: 0, q: new THREE.Quaternion() })); G.nt = W + (G.F ? RULE.feverGap : RULE.gap); noz.k = 1; if (m) S.file('hint', .35);
 }
@@ -256,7 +278,8 @@ function land(b) {
   }
 }
 // ギア: the gauge under the skills fills with what the hoops pay
-function gauge(v) { const Y = G.Y; if (!Y.gn) return; Y.gx += v; let up = 0; while (Y.gx >= Y.gn) { Y.gx -= Y.gn; Y.gn += 10; up++; } $('#gb').style.width = Math.min(100, Y.gx / Y.gn * 100) + '%'; if (up) { G.lv = (G.lv || 0) + up; title('gear', { d: .55, y: .05, w: .5 }); S.file('kyuin', .6, 1.2, 1); S.kick(.7); shake(.2); $('#gc').textContent = '×' + G.lv; $('#gg').classList.add('full'); bump($('#gg'), 1.12); } }
+function gaugeUp(v) { const Y = G.Y; if (!Y.gn) return 0; Y.gx += v; let up = 0; while (Y.gx >= Y.gn) { Y.gx -= Y.gn; Y.gn = window.HoopGear.need(++Y.gl); up++; } $('#gb').style.width = Math.min(100, Y.gx / Y.gn * 100) + '%'; if (up) { G.lv = (G.lv || 0) + up; $('#gc').textContent = '×' + G.lv; $('#gg').classList.add('full'); } return up; }
+function gauge(v) { if (gaugeUp(v)) { title('gear', { d: .55, y: .05, w: .5 }); S.file('kyuin', .6, 1.2, 1); S.kick(.7); shake(.2); bump($('#gg'), 1.12); } }
 function starHit(x, y) {
   life.stars++; S.file('star', .5, 1 + life.stars * .12, 1); spark(X(x), Y3(y), .35, 26, 0xffd23c, 2.6, .5, .09, .5); ring(X(x), Y3(y), 0xffd23c, .9); star.k = 1;
   if (life.stars >= G.Y.need) {
@@ -269,7 +292,7 @@ function starHit(x, y) {
 }
 
 // 中断: the board stands still under its own two buttons
-let paused = false, leave = false; const quitErr = () => Object.assign(new Error('left'), { left: 1 });
+const quitErr = () => Object.assign(new Error('left'), { left: 1 });
 function finish() { const g = G; g.done = true; S.fv = 0; g.res({ gain: g.gain, top: g.top, miss: g.zero, balls: g.hits, up: g.up, gold: g.n4, rainbow: g.n5, combo: life.best, cy: G.cmax || 0, st: st.slice() }); }
 
 /* ---------- one frame ---------- */
@@ -390,6 +413,8 @@ function frame(now) {
 /* ---------- what the game calls ---------- */
 const PLAIN = { st: [10, 10, 10, 10, 10, 10, 10, 10], yi: 0, label: '小1', stage: 0, sk: [0, 1, 2, 3, 4, 5, 6, 7], F: false, V: [0, 1, 2, 3, 6, 15], money: 2, need: 3, board: {}, last: false, line: null };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// the time of a word on the screen: it stands still with 中断, and ホームに戻る ends it at once
+const rest = ms => new Promise((r, no) => { let t = 0, l = performance.now(); const id = setInterval(() => { const n = performance.now(); if (!paused) t += n - l; l = n; if (leave) { leave = false; clearInterval(id); no(quitErr()); } else if (t >= ms) { clearInterval(id); r(); } }, 16); });
 // a word over the board between two years: the next school, holding on, giving up, the talent of this life
 const MOMENT = { ms: [1, 650], hs: [2, 800], col: [3, 950], nba: [4, 1100], stay: [0, 700], quit: [0, 900], tal5: [2, 950], tal6: [3, 1050] };
 const api = {
@@ -405,20 +430,22 @@ const api = {
   }),
   onpress: null, get on() { return shown; }, get top() { return $('#hud').offsetHeight; },
   // a new life, or the same one taken up again
-  begin(o) { leave = false; if (!o.resume) { life = { stars: 0, combo: 0, best: 0, n4: 0, n5: 0, slowN: 0 }; for (let i = 0; i < 19; i++) dot(i); $('#cb').style.opacity = 0; } calm = o.calm ? .25 : 1; flashy = o.flash ? .3 : 1; api.talent(o.talent); st = o.st.slice(); skE.forEach((_, i) => bar(i)); ovS = ovr(); bg = null; bq = []; big.visible = false; $('#fc').src = o.face || ''; $('#fc').hidden = !o.face; },
+  begin(o) { leave = false; if (!o.resume) { life = { stars: 0, combo: 0, best: 0, n4: 0, n5: 0, slowN: 0 }; for (let i = 0; i < 19; i++) dot(i); $('#cb').style.opacity = 0; } if (o.carry) Object.assign(life, o.carry); calm = o.calm ? .25 : 1; flashy = o.flash ? .3 : 1; short = o.short ? .6 : 1; api.talent(o.talent); st = o.st.slice(); skE.forEach((_, i) => bar(i)); ovS = ovr(); bg = null; bq = []; big.visible = false; $('#fc').src = o.face || ''; $('#fc').hidden = !o.face; },
   talent(t) { $('#ta').textContent = '素質' + t; $('#ta').dataset.t = t; },
   show() { if (shown) return; shown = true; root.hidden = false; size(); last = 0; requestAnimationFrame(frame); },
   pause() { if (!shown || paused) return; paused = true; held = false; S.play = 0; $('#ps').hidden = false; }, resume() { paused = false; S.play = 1; $('#ps').hidden = true; },
-  // leaves the life; or, with keep, ends this year with what has landed so far
-  quit(keep) { api.resume(); S.play = 0; if (G && !G.done) { if (keep) finish(); else { G.done = true; G.no(quitErr()); } } else if (!keep) leave = true; },
+  // back home: the year, or the word between two years, ends here and says so to the game
+  quit() { api.resume(); S.play = 0; if (G && !G.done) { G.done = true; G.no(quitErr()); } else leave = true; },
+  get carry() { const { stars, combo, best } = life; return { stars, combo, best }; },
   get paused() { return paused; },
   hide() { paused = false; $('#ps').hidden = true; shown = false; held = false; root.hidden = true; S.play = 0; S.fv = 0; },
   year,
-  async moment(k) {
-    const [n, d] = MOMENT[k]; S.play = 0;
+  // solid: nothing is left to stop or leave (the last word of 今日の挑戦)
+  async moment(k, solid) {
+    const n = MOMENT[k][0], d = MOMENT[k][1] * short; S.play = 0; if (solid) $('#qt').hidden = true;
     if (k === 'stay' || k === 'quit') { title(k, { p: 1, d: d / 1000 - .1 }); bq = []; S.file(k === 'quit' ? 'miss' : 'impact', .7, 1, 1); shake(.5); }
     else { title(k, { p: 1, d: d / 1000 - .05, rays: n > 1 }); bq = []; S.file(n > 2 ? 'fan_rb' : 'fan_gold', .8, 1, 1); if (n) S.file('crowd', .6, 1, 1); S.kick(1); shake(.3 + n * .15); boom(0xffffff, .1 + n * .1); coins(-1, -1.5, 20 + n * 25, n < 3, 6 + n * .5); coins(1, -1.5, 20 + n * 25, n < 3, 6 + n * .5); }
-    await sleep(d);
+    try { await rest(d); } finally { $('#qt').hidden = false; }
   },
   qa: { get g() { return G; }, get life() { return life; }, Q, hold: v => { held = v; }, aim: x => { ax = x; }, force: l => { force = l; }, get info() { return { pr, useB, step: Q.step, ms: Q.ms, warp, zoom, slowOn }; } }
 };
