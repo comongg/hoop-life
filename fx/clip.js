@@ -222,26 +222,27 @@
     sc.destroy = () => { v.pause(); v.style.opacity = '0'; v.remove(); d0(); };
     return true;
   }
+  /* asking for one of the four clips starts its loading: only the old roulette's scenes show them */
+  const want = {}; for (const k of Object.keys(clips)) Object.defineProperty(want, k, { enumerable: true, get: () => { clips[k].load(); return clips[k]; } });
   S.clip = {
-    clips, three,
+    clips: want, three,
     rush: sc => use(sc, clips.rush, { until: .9 }),
     rain: (sc, fail) => use(sc, clips.rain, { until: 4.4, under: true, fadeAt: 4.0, fail }),
     bloom: (sc, fail) => use(sc, clips.bloom, { from: .75, until: 3.1, under: true, fadeAt: 2.85, fail }),
     failed: null,
     /* v1.6.12: whether a scene's own clip can play now (the scene then picks the variant that uses it, not one in two) */
-    ready: name => { const c = clips[name]; return !!c && c.ok && !c.bad && !!FX.layer; },
+    ready: name => { const c = want[name]; return !!c && c.ok && !c.bad && !!FX.layer; },
     /* for other scenes' own clips (fx/gold-drive.js, the reach, the red match-up): make(src, name) gives a clip to load(),
        use(sc, clip, o) plays it in a scene */
     make: clip, use,
     /* v1.6.40: which #07 add-ons are in ('corner', 'rebound', 'dunk'), for ?clipdiag and the tests */
     get real07() { return three.got07.slice(); },
     real07Ready: () => three.real || Promise.resolve(),
-    /* loading starts once the home screen is idle, after the engine's own warm-up; the RUSH scene is put in the renderer first,
+    /* called by the page once the old scenes are wanted (index.html fxOld, fxlab.html); the RUSH scene is put in the renderer first,
        so that its shaders are built before the first RUSH */
     load() {
       clips.rush.load(); setTimeout(() => clips.rain.load(), 1500); setTimeout(() => clips.bloom.load(), 3000); setTimeout(() => clips.rewind.load(), 4500);
       if (!mode.mp4) engine().then(E => E.player.preload('media/rush-intro.mp4')).then(() => { if (three.e && !three.e.player.key) three.e.player.prepare('media/rush-intro.mp4').catch(() => { }); }, () => { });
     }
   };
-  setTimeout(() => S.clip.load(), 4000);
 })();

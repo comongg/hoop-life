@@ -126,9 +126,9 @@
     sc.dom.append(d);
     return { d, im, a, b, accent, edge };
   }
-  /* the files are fetched one after another into the browser's cache once the engine is idle (not decoded, so they take no image
+  /* cache(): the files are fetched one after another into the browser's cache when the page asks (not decoded, so they take no image
      memory); a tell then decodes only its own coach */
-  let i = 0;
+  let i = 0, asked = false;
   const next = () => { if (i < IDS.length) fetch(url(IDS[i++]), { cache: 'force-cache' }).catch(() => { }).finally(() => setTimeout(next, 150)); };
-  setTimeout(next, 2500);
+  S.coachPanel.cache = () => { if (!asked) { asked = true; next(); } };
 })();

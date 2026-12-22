@@ -201,6 +201,7 @@ body.calm .ov.show>#ovi.ovin{animation-name:ovIn}
 /* 揺れと動きを抑える: the doors fade, nothing swings or zooms */
 body.calm #chap .dl,body.calm #chap .dr{animation:chO .5s ease .3s forwards}body.calm #chap .cn{transform:none;filter:none;animation:none}
 body.calm #chap .sm{display:none}body.calm #chap .t{animation-name:chF}
+#fxw{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:8px 16px;border-radius:99px;background:rgba(8,12,20,.92);color:#fff;font-weight:700;font-size:14px;pointer-events:none}
 body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres.near{animation:none}}
 .pick{width:min(420px,100%);background:#0b1220;border:1px solid #2a3650;border-radius:16px;padding:18px;color:#fff}
 /* v1.8.0: court and goals */
@@ -1425,10 +1426,10 @@ body.calm .tile.hit::after{display:none}
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=1"></script>
 <script src="fx/hl-adapter.js?v=3"></script>
-<script src="fx/hl-multi.js?v=4"></script>
-<script src="fx/hl-encore.js?v=3"></script>
-<script src="fx/hl-live.js?v=3"></script>
-<script src="fx/hl-routes.js?v=4"></script>
+<script src="fx/hl-multi.js?v=5"></script>
+<script src="fx/hl-encore.js?v=4"></script>
+<script src="fx/hl-live.js?v=4"></script>
+<script src="fx/hl-routes.js?v=5"></script>
 <script src="fx/court-call.js?v=1"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/reach-five.js?v=1"></script>
@@ -1652,13 +1653,46 @@ function pushWait(c){if(TB)return Promise.resolve();hold();const b=$("#push");b.
 const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
 /* WebGL effect engine (fx/*.js, GSAP + PixiJS). It loads in the background. Until it is ready, or without WebGL, the CSS effects are used. */
 const FXO_K="hooplife_fx_v1";const FXO=(()=>{try{return JSON.parse(localStorage.getItem(FXO_K))||{}}catch(e){return{}}})();
-const fxOn=()=>!!(window.FX&&FX.ok&&FX.ready);
+const fxReady=()=>!!(window.FX&&FX.ok&&FX.ready);
+/* effects as they should be: the engine is ready, or still on its way (false: no WebGL, or it failed). What is drawn without the engine asks this */
+const fxNorm=()=>fxSt<2||fxReady();
+/* in a life every scene of the engine returns at once, so whether it is ready yet must not change what a life shows */
+const fxOn=()=>TB?fxNorm():fxReady();
 function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flash);document.body.classList.toggle("calm",!!FXO.calm);if(!window.FX)return;FX.opts.flashSafe=!!FXO.flash;FX.opts.reduce=!!FXO.calm||RM;FX.opts.calm=!!FXO.calm; /* v1.6.17: neither setting nor the device's reduce motion turns Codex's clips into the old scenes (calm cuts shake, distortion and particles, as its line says) */FX.opts.short=!!FXO.short;FX.opts.mute=muted;if(muted&&FX.A&&FX.A.stopBgm)FX.A.stopBgm(.2)}
-function fxLoad(){if(window.FX)return;const L=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=9"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=13"],["fx/scenes2.js?v=hl03c"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=6"],["fx/coach-panel.js?v=hl02"],["fx/coach-chain.js?v=2"],["fx/clip.js?v=17"]];let n=0;L.forEach(([u,h])=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=()=>{if(++n===L.length)fxBoot()};e.onerror=()=>console.warn("fx load failed",u);document.head.appendChild(e)})}
-async function fxBoot(){try{window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);encoreMore();FX.camEl=$("#app");fxApply();if(!await FX.init({z:45}))return;FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.ready=true;setTimeout(()=>FX.warm&&FX.warm(),400)}catch(e){console.warn("fx boot",e)}}
+/* What loads when (2026-12-23; on a first open the page froze for 2 s and had 18 MB on its way before the board). A life is played on the
+   board; only the matches, the tournaments and the owner's demo buttons draw with this engine. So: the home screen, then the board, then the
+   few pictures a life shows (lifePics), then this engine in short steps, and only while the home screen stands still: never in a life, where
+   a hitch would hit the balls. Opening the battle tab hurries it, and a match waits for it (fxNeed). The pictures and clips that only the old
+   roulette's scenes show come when the owner's panel opens or such a scene is asked for (fxOld). */
+/* While the browser still builds its own drawing of the page, the first WebGL context of the page waits for that and holds everything (2 s on
+   a PC). A worker can wait in its place: when its context answers, ours takes a few ms. Without WebGL in a worker nothing waits */
+function gpuFree(){return gpuFree.p=gpuFree.p||new Promise(r=>{let w=null,u="";const end=()=>{clearTimeout(t);try{if(w)w.terminate();if(u)URL.revokeObjectURL(u)}catch(e){}r()},t=setTimeout(end,4000);
+  try{if(!window.OffscreenCanvas){end();return}u=URL.createObjectURL(new Blob(['let g=null;try{g=new OffscreenCanvas(1,1).getContext("webgl2")}catch(e){}if(g){g.getParameter(7938);const x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext()}postMessage(1)'],{type:"text/javascript"}));w=new Worker(u);w.onmessage=w.onerror=end}catch(e){end()}})}
+let fxSt=0,fxRush=false,tapAt=-9e9; /* fxSt: 0 not asked for, 1 on its way, 2 done or impossible */
+addEventListener("pointerdown",()=>{tapAt=performance.now()},{capture:true,passive:true});
+/* the rest between two steps of the engine */
+const fxGap=async()=>{await new Promise(r=>setTimeout(r,fxRush?0:50));while(TB||!fxRush&&(busy||document.hidden||performance.now()-tapAt<500))await new Promise(r=>setTimeout(r,200))};
+const FX_JS=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=10"],["fx/fxaudio.js?v=8"],["fx/scenes.js?v=14"],["fx/scenes2.js?v=hl03c"],["fx/reveal.js?v=2"],["fx/gold-drive.js?v=7"],["fx/coach-panel.js?v=hl03"],["fx/coach-chain.js?v=2"],["fx/clip.js?v=18"]];
+const fxScript=([u,h])=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=ok;e.onerror=()=>no(Error("fx load failed "+u));document.head.appendChild(e)});
+/* Codex's pictures of the matches (fx/hl-encore.js) */
+const MATCH_ENC=["bossIntro","lastBoss","comeback","perfect_win","win","boss","clear","semi","final","champ","third"];
+function fxLoad(){return fxLoad.p=fxLoad.p||(async()=>{fxSt=1;try{await gpuFree();await fxGap();
+    {const w=[];for(const s of FX_JS){w.push(fxScript(s));if(!fxRush){await w[w.length-1];await fxGap()}}await Promise.all(w)}
+    window.HOOPLive?.install(FX);window.HOOPRoutes?.(FX);if(window.Encore?.scenes&&!Encore.scenes.quit)Encore.scenes.quit=["quit","挫折",0,"quiet"];
+    const enc=Promise.all(MATCH_ENC.map(k=>window.Encore?.load?.(k,"img/encore/")));FX.rest=fxGap;/* the words of a match need no picture beyond bg_final, and its pictures (hoopExtra) are Codex's own */FX.pics=(n,p)=>fxOld.done||n==="hoopExtra"||n==="title"&&!p.logo?null:fxOld();if(window.Encore)Encore.base="img/encore/";
+    FX.camEl=$("#app");fxApply();/* one at a time: two engines building their shaders at once hold each other up */if(dropLoad.p)await Promise.race([dropLoad.p,tsleep(8000)]);await fxGap();if(!await FX.init({z:45}))return;for(const f of FX.sceneTexs){await fxGap();f()}
+    await FX.loadImages([["bg_final","img/bg_final.jpg"]]);FX.ready=true;await FX.warm();await enc}catch(e){console.warn("fx boot",e)}finally{fxSt=2}})()}
+/* the battle tab: get it ready now, the player is about to need it */
+function fxSoon(){fxRush=true;fxLoad()}
+/* before a match: at most ms on the screen that stands there; a slow line plays the plain effects as before */
+async function fxNeed(ms){if(fxSt===2)return;fxSoon();let d=null;const t=setTimeout(()=>{d=document.createElement("div");d.id="fxw";d.setAttribute("role","status");d.textContent="試合の準備中…";document.body.appendChild(d)},400);
+  await Promise.race([fxLoad(),new Promise(r=>setTimeout(r,ms))]);clearTimeout(t);if(d)d.remove()}
+/* everything only the old roulette's scenes show: their pictures as textures, Codex's pictures, the drawn clips, the coaches */
+function fxOld(){return fxOld.p=fxOld.p||(async()=>{await fxLoad();if(!window.FX||!FX.ok)return;const S=FX.scenes;encoreMore();OLD_PICS();S.clip?.load();
+    await Promise.all([FX.loadImages(FX.sceneImages),FX.__hoopLive?.ready,FX.__routes,S.goldDrive?.preload()]);fxOld.done=true;S.coachPanel?.cache?.();FX.warm()})().catch(e=>console.warn("fx old",e))}
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
 const trect=i=>{const b=$("#t"+i).getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,w:b.width,h:b.height}};
-async function fx(name,p){if(TB)return;fxAudio();fxApply();await FX.play(name,p||{})}
+async function fx(name,p){if(TB||!fxReady())return;fxAudio();fxApply();await FX.play(name,p||{})}
 function fxFire(name,p){if(TB||!fxOn())return false;fxAudio();fxApply();FX.fire(name,p||{});return true}
 /* the play picture of a gold cut-in (the old scene shows p.cut) when its text names one skill (owner's choice, 2026-12-12): 3P = シュート, board layup = 決定力, dunk = 身体能力 */
 const SKILL_PLAY={シュート:"pl_shot",決定力:"pl_layup",身体能力:"pl_dunk",ドリブル:"pl_drib"};
@@ -1671,8 +1705,7 @@ function fxCut(kind,lg,sub){const s=(sub||"").split("\n")[0].replace(/\s+/g," ")
   if(kind==="rain")return["rainbow",{logo:lg,sub:ml}];if(kind==="red")return["red",{logo:lg,sub:s}];if(kind==="blue")return["blue",{logo:lg,sub:s}];
   if(kind==="gold"){const P=["pl_dunk","pl_drib","pl_shot"],sp=skillPlay(sub),pl=sp||pick(P);return["gold",{logo:lg,sub:ml,pl,cut:sp||pick(P.filter(x=>x!==pl)),noDrive:!!(csSkill&&s.includes(csSkill))}]}
   return null}
-fxLoad();
-setTimeout(()=>{"rapid big_growth amazing awaken super_awaken true_awaken full_bloom comeback gp_enter five nat_watch pick1 round1 draft_conf goat legend superstar allstar starter ace miracle buzzer state_champ growth_sign something talent_glimpse awaken_sign c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe legend_begin notyet freeze allspin varsity nopick gm s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list limit_break nat_champ final_mvp innate career_high hof nat_rank gp_rush genius otherdim offscale monster c_basics c_focus c_notyet c_endured s_who s_name s_data s_rank".split(" ").forEach(n=>{new Image().src=`img/logo/${n}.webp`});"hold0 hold1 hold2 hold3 hold4 hold5 push3 push4 push5 pl_shot pl_dunk pl_drib pl_layup star0 star1 star2 trophy fire cf0 cf1 cf2 cf3 cf4 cback bd0 bd1 bd2 bd3 bd4 dr0 dr1 dr2 dr3 dr4 dr5 dr6 dr7 dr8 dr9".split(" ").forEach(n=>{new Image().src=`img/ui/${n}.webp`})},1200);
+const OLD_PICS=()=>{"rapid big_growth amazing awaken super_awaken true_awaken full_bloom comeback gp_enter five nat_watch pick1 round1 draft_conf goat legend superstar allstar starter ace miracle buzzer state_champ growth_sign something talent_glimpse awaken_sign c_notbad c_keep c_good c_changed c_grab c_more c_now c_believe legend_begin notyet freeze allspin varsity nopick gm s_contact s_scholar s_rival s_real s_interest s_raise s_watch s_list limit_break nat_champ final_mvp innate career_high hof nat_rank gp_rush genius otherdim offscale monster c_basics c_focus c_notyet c_endured s_who s_name s_data s_rank".split(" ").forEach(n=>{new Image().src=`img/logo/${n}.webp`});"hold0 hold1 hold2 hold3 hold4 hold5 push3 push4 push5 pl_shot pl_dunk pl_drib pl_layup star0 star1 star2 trophy fire cf0 cf1 cf2 cf3 cf4 cback bd0 bd1 bd2 bd3 bd4 dr0 dr1 dr2 dr3 dr4 dr5 dr6 dr7 dr8 dr9".split(" ").forEach(n=>{new Image().src=`img/ui/${n}.webp`})};
 function extraStamp(t,c,ms,sub) {
   const key=({'@growth_sign':'growth_sign','@something':'something','@talent_glimpse':'talent_glimpse','@awaken_sign':'awaken_sign',
     'RUSH終了':'rush_end','@gm':'gm','@notyet':'notyet',
@@ -1719,8 +1752,11 @@ function tbFlush(){if(!S)return;const z=tbSeen||{p:0,t:0,q:0,lb:0};
   tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:q.length,lb:S.lb?1:0}}
 /* v1.7.0 ボール落とし (owner: the roulette was the same every time; every friend played the fast mode only): a life is one run of years on the
    board (fx/drop/board.js, three.js). The player holds to pour and slides to aim. What the balls hit is what the skills gain. */
-let BRD=null;const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=6").then(m=>m.default.ready).then(b=>{BRD=b;b.onpress=()=>ac();const q=document.querySelector("#dz .z-qt");/* v2.0.2 (owner: 中断 fell back to the old roulette page): the board stands still under two buttons */q.onclick=()=>{ac();SFX.tick();document.querySelector("#dz .z-hm small").textContent=S?"この人生は終わり、選手は残らない":"今の年はここまでの得点で終わり、続きはあとで遊べる";b.pause()};document.querySelector("#dz .z-go").onclick=()=>{ac();SFX.tick();b.resume()};document.querySelector("#dz .z-hm").onclick=()=>{ac();SFX.tick();if(!S)TBstop=true;b.quit(!S)};return b}).catch(e=>{console.error("board",e);return null});
-setTimeout(dropLoad,700);
+let BRD=null;const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=7").then(m=>m.default.ready).then(b=>{BRD=b;b.onpress=()=>ac();const q=document.querySelector("#dz .z-qt");/* v2.0.2 (owner: 中断 fell back to the old roulette page): the board stands still under two buttons */q.onclick=()=>{ac();SFX.tick();document.querySelector("#dz .z-hm small").textContent=S?"この人生は終わり、選手は残らない":"今の年はここまでの得点で終わり、続きはあとで遊べる";b.pause()};document.querySelector("#dz .z-go").onclick=()=>{ac();SFX.tick();b.resume()};document.querySelector("#dz .z-hm").onclick=()=>{ac();SFX.tick();if(!S)TBstop=true;b.quit(!S)};return b}).catch(e=>{console.error("board",e);return null});
+/* the pictures a life shows at once: the backs of its choices and its card */
+const lifePics=()=>{for(const b of["bg_mid.jpg","bg_high.jpg","bg_col.jpg","bg_zone.jpg","bg_card.jpg","ui/cback.webp","ui/cf0.webp","ui/cf1.webp","ui/cf2.webp","ui/cf3.webp","ui/cf4.webp"])new Image().src="img/"+b};
+/* the order of a first open: the home screen with its pictures (at most 1.5 s), the board, a life's pictures, the engine of the matches */
+(async()=>{await new Promise(r=>{if(document.readyState==="complete")r();else{addEventListener("load",r,{once:true});setTimeout(r,1500)}});await dropLoad();lifePics();await tsleep(700);fxLoad()})();
 const DLINE={es:{nm:"中学",to:"中学へ"},ms:{nm:"高校",to:"高校へ"},hs:{nm:"大学",to:"大学へ"},col:{nm:"UBA",to:"UBA へ"}};
 const yearIx=()=>S.ny?15+S.ny:S.cy?11+S.cy:S.grade-1;
 /* without the board (no WebGL): the same balls, dropped from the middle and not shown */
@@ -1927,7 +1963,7 @@ const STAFF={k1:5.0,k3:4.85,k2:4.5,k5:4.3,k4:3.9,k6:3.6,c30:3.5,c49:3.4,c7:3.35,
 const staffUrl=id=>/^k\d$/.test(id)?"img/"+id+".jpg":/^sa/.test(id)?"img/"+id+".jpg":"img/c/"+id+".webp";
 function pickStaff(l,scout){const ids=scout?SCOUTS:Object.keys(STAFF),w=ids.map(k=>Math.exp(-Math.pow(STAFF[k]-l,2)/(2*.45*.45)));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<ids.length;i++){r-=w[i];if(r<=0)return ids[i]}return ids[ids.length-1]}
 async function staffTex(id){if(window.FX&&FX.ready&&!FX.img[id])try{await Promise.race([FX.loadImages([[id,staffUrl(id)]]),wait(1500)])}catch(e){}return !!(window.FX&&FX.img&&FX.img[id])}
-async function coachFx(l,img,line){if(skipping||!l)return;img=img||pickStaff(l);if(fxOn()){const ln=line||"@"+pick(LLOGO[l]);if(ln[0]==="@"&&await staffTex(img)){await FX.scenes.coachPanel?.ready(img,350,ln.slice(1));buzz(l>=3?40:0);await fx("coach",{lv:l,img,line:ln.slice(1)});return}}const c=$("#coach");$("#cimg").src=staffUrl(img);const ln=line||"@"+pick(LLOGO[l]),cl=$("#cline");if(ln[0]==="@"){cl.className="cline img";cl.innerHTML=LG(ln.slice(1))}else{cl.className="cline";cl.innerHTML=esc(ln).replace("\n","<br>")}c.className="";void c.offsetWidth;c.className="show l"+l;SFX.whoosh();await wait(200);SFX.kick();if(l>=3){shake();buzz(40)}if(l>=4)SFX.gold();else SFX.stop(l+1);await wait(l>=4?1400:1100);c.className=""}
+async function coachFx(l,img,line){if(skipping||!l)return;if(TB&&fxNorm()){if(l>=3)buzz(40);return}img=img||pickStaff(l);if(fxOn()){const ln=line||"@"+pick(LLOGO[l]);if(ln[0]==="@"&&await staffTex(img)){await FX.scenes.coachPanel?.ready(img,350,ln.slice(1));buzz(l>=3?40:0);await fx("coach",{lv:l,img,line:ln.slice(1)});return}}const c=$("#coach");$("#cimg").src=staffUrl(img);const ln=line||"@"+pick(LLOGO[l]),cl=$("#cline");if(ln[0]==="@"){cl.className="cline img";cl.innerHTML=LG(ln.slice(1))}else{cl.className="cline";cl.innerHTML=esc(ln).replace("\n","<br>")}c.className="";void c.offsetWidth;c.className="show l"+l;SFX.whoosh();await wait(200);SFX.kick();if(l>=3){shake();buzz(40)}if(l>=4)SFX.gold();else SFX.stop(l+1);await wait(l>=4?1400:1100);c.className=""}
 async function stepUp(n){if(fxOn()&&!skipping){if(n>=4)buzz(n>=5?[40,30,40,30,120]:[30,30,60]);await fx("step",{n});return}const b=$("#stepb");for(let s=1;s<=n;s++){b.className="";void b.offsetWidth;b.className="on s"+s;b.textContent="STEP "+s;b.style.fontSize=(24+s*6)+"px";tone(392*Math.pow(1.26,s),.2,"square",.09);if(s>=3)SFX.kick();if(s>=4){shake();buzz(30)}if(s===5){flash("gold",500);SFX.gold()}await wait(s===5?900:480)}b.className=""}
 async function reelCall(options,ms){
   if(skipping)return;
@@ -1953,7 +1989,7 @@ const ENCR="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
 const ENC_MORE=["award","rivalTell","blue","versus","miracle","success","bossIntro","lastBoss","buzzer","comeback","perfect_win","quit"];
 /* v1.6.30: Codex's 挫折エンド picture (a boy leaving the gym at sunset, his ball left on the floor) is added to Encore's table here, in the quiet style of rush_end */
 function encoreMore(){if(!window.Encore?.load)return;if(Encore.scenes&&!Encore.scenes.quit)Encore.scenes.quit=["quit","挫折",0,"quiet"];for(const k of ENC_MORE)Encore.load(k,"img/encore/").catch(()=>{})}
-function encoreLayer(key,p,mode,ms,host,css){const api=window.Encore;if(!fxOn()||skipping||!api?.ready?.(key)||!host)return null;
+function encoreLayer(key,p,mode,ms,host,css){const api=window.Encore;if(TB||!fxOn()||skipping||!api?.ready?.(key)||!host)return null;
   const c=document.createElement("canvas");c.width=540;c.height=960;c.className="encl";c.setAttribute("aria-hidden","true");c.style.cssText=css||"";
   const still=!!(FX.opts.calm||FX.opts.flashSafe),{duration,key:at}=api.timing(key,p),t0=performance.now(),from=mode==="text"?Math.max(0,at-.06):0,to=Math.min(duration,at+.82);let raf=0;
   /* the words (mode 'text') start just before their impact, so they land with the game's own flash */
@@ -2156,7 +2192,6 @@ async function heightStep(fast){const nh=Math.max(S.h,Math.round(S.adult*hfrac(a
 /* v1.6.27: 中学, 高校, 大学 and UBA open like a door, in the owner's venue pictures: the one you leave (what the board showed) splits and swings away,
    the next one comes in behind it, then CHAPTER n, the title and the line below it. Without the picture in time it still plays; skipping skips it */
 const CHAP={"中学へ":[2,"bg_mid","bg_street"],"高校へ":[3,"bg_high","bg_mid"],"大学へ":[4,"bg_col","bg_high"],"UBAへ":[5,"bg_card","bg_col"]};
-setTimeout(()=>{for(const b of["bg_mid","bg_high","bg_col","bg_card"]){const i=new Image();i.src="img/"+b+".jpg"}},6000);
 async function chapterDoor(t,sub,from){
   const c=CHAP[t];if(!c||skipping)return false;
   const to="img/"+c[1]+".jpg";if(!from||from===to)from="img/"+c[2]+".jpg";
@@ -2237,13 +2272,13 @@ const POSN={PG:"ポイントガード",SG:"シューティングガード",SF:"�
    unique ones); only the card being looked at, still for short effects, less motion, fewer flashes or effects off; it stops when the
    card leaves the page */
 function showNickAura(host,c){const n=c.nkx||(c.nk&&NICKBY[c.nk]);if(!n||!host||!window.HoopCardFX?.map[n[0]])return;host.querySelector(".lr")?.classList.remove("on");
-  return HoopCardFX.attach(host,c,{level:n[3],reduce:FXO.calm||FXO.flash||RM||!fxOn(),short:FXO.short})}
+  return HoopCardFX.attach(host,c,{level:n[3],reduce:FXO.calm||FXO.flash||RM||!fxNorm(),short:FXO.short})}
 async function cardEvent(c){
   if(BRD)BRD.hide();
   if(TB)tbFlush();
   const [cap,tc]=TITLES[c.title]||["","t7"],tier=+tc.slice(1);
   ovShow(`<div>${cardBody(c)}<div class="pres">${c.demo?"演出デモ用のカードです":"人生終了。PUSHでカードをめくる"}</div></div>`,"bg_card");fitSoon($("#ov"));
-  if(fxOn()&&!skipping&&FX.scenes.reveal){const lv=[4,3,2,1][tier]??0;await fx("reveal",{hint:c.hint??revealHint(lv),pos:c.pos,posName:POSN[c.pos]||c.pos,posDesc:(POS[c.pos]||{}).d||"",st:AB.map(([k,n])=>[n,c.st[k]]),ovr:c.ovr})}
+  if(fxOn()&&!skipping&&window.FX?.scenes.reveal){const lv=[4,3,2,1][tier]??0;await fx("reveal",{hint:c.hint??revealHint(lv),pos:c.pos,posName:POSN[c.pos]||c.pos,posDesc:(POS[c.pos]||{}).d||"",st:AB.map(([k,n])=>[n,c.st[k]]),ovr:c.ovr})}
   await wait(500);
   if(tier<=3){$("#lr").classList.add("on");$("#cw").classList.add("rattle");SFX.riser(tier<=1?1.6:1);buzz(tier<=1?[30,30,30,30,30,30,60]:[30,30,30]);await wait(tier<=1?1600:1000)}
   await pushWait(tier===0?5:tier===1?4:tier<=3?3:(Math.random()<.2?3:1));
@@ -2645,7 +2680,7 @@ async function rivalIntro(stage){if(!S||!S.rival)return;if(skipping){return}cons
    exists, when a tournament starts (rvPrep), and the RIVV draw is not made early for it. If it has not loaded, its first muted play
    was refused, or the player asked for less motion or short effects, the old red screen plays. */
 let rvClip=null,qaRvv=null;
-function rvPrep(){if(rvClip||!S||!S.rival||!fxOn()||!FX.scenes?.clip?.make)return;rvClip=FX.scenes.clip.make("media/red-intro-ball.mp4","rvs");rvClip.load()}
+function rvPrep(){if(TB||rvClip||!S||!S.rival||!fxOn()||!FX.scenes?.clip?.make)return;rvClip=FX.scenes.clip.make("media/red-intro-ball.mp4","rvs");rvClip.load()}
 async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R0=S.rival,first=!R0.w&&!R0.l,v=RIVV[qaRvv??wpick(win?[15,35,50]:[55,35,10])];
   const vid=v[0]==="red"&&rvClip&&rvClip.ok&&!rvClip.bad?rvClip.v:null;
   const d=document.createElement("div");d.className="rvs "+v[0];d.innerHTML=`<div class="rvl"><i style="background-image:url(${faceUrl(R0.f)})"></i><b>${esc(R0.name)}</b></div><div class="rvr"><i style="background-image:url(${faceUrl(S.face)})"></i><b>${esc(S.name)}</b></div><div class="rvx">VS</div><div class="rvt"><small>ライバル${first?"":"・通算"+R0.w+"勝"+R0.l+"敗"}</small>${v[1]}</div><div class="rvq">${first?`「お前が噂の${esc(S.name.split("・")[0])}か」`:pick(v[2])}</div><div class="rvs2">${esc(stage)}・${esc(round)}</div>`;
@@ -3227,7 +3262,7 @@ function battleScreen(){if(TEAM.scp){scoutScreen(battleScreen);return}const sc=t
   const note=`<p class="nt">予想勝率は、両チームのチーム力の差に組み方（最大 ±10）を足して計算している。組み方は、スタメンがポジションに合った能力か（適性）と、チームの型の相性で決まる。インサイド型はアウトサイド型に、アウトサイド型はディフェンス型に、ディフェンス型はインサイド型に強い。格上・互角・格下とアイテムの表も、組み方を足した予想勝率で決まる。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。余ったバッジは店のタブで、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは5体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる（2回目からは格上の表）。ボスとの対戦も回数を1回使う。</p>`;
   /* a team plays with all five starters: one strong player alone cannot enter */
   if(n<5){ovShow(`<div class="pg">${head}<div class="pres">${n?`対戦はスタメンが5人そろってから。今は${n}人なので、空いているポジションの選手を育てる`:"スタメンがまだいない。人生を1回終えると、育てた選手がスタメンに入る。5人そろうと対戦できる"}</div>${note}${tabBar("bat")}</div>`,"bg_final");$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire();return}
-  const ops=oppChoices(sc,my),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
+  fxSoon();const ops=oppChoices(sc,my),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
   const myc=`<div class="cmy"><span>自分の型<b>${ms?STY[ms.i][0]:"-"}</b></span><span>適性<b>${sgn(mf)}</b></span></div>`;
   /* v1.6: the boss card (see BOSS): its sure item until it is beaten, then the stronger opponent's table */
   const bcard=o=>{const p=wpOf(o),ce=comp(o),nb=TEAM.boss||0,first=o.boss>nb,last=o.boss===BOSS.length;
@@ -3471,7 +3506,7 @@ async function demoLastShot(){
   try{await lastPossession({name:"ベイシティ・コメッツ"},{side:0,p,pts:2},78,79)}
   finally{if(hidden)ov.classList.remove("show")}
 }
-async function showMatch(op,res,tn){const my=teamRank(teamScore());
+async function showMatch(op,res,tn){await fxNeed(8000);const my=teamRank(teamScore());
   /* v1.6.12: the boss match opens with the siren (and a crash for the last boss); the low tone is kept for a loss or a miss */
   hold();if(op.boss){SFX.siren();if(op.boss===BOSS.length)SFX.crash();/* v1.6.21 (owner: use every material): Codex's ボス戦 / 最後のボス pictures */const be=extraScene(window.Encore,op.boss===BOSS.length?"lastBoss":"bossIntro",{sub:op.name});if(be)await be;else await stamp(op.boss===BOSS.length?"最後のボス":op.tw?"防衛戦":"ボス戦","hot",1000)}else if(tn){/* a round of a tournament rises: the final gets the kyuin and a long cheer, the other rounds the hint and a cheer (the low tone made a final sound like a loss) */if(tn.rd==="決勝"){SFX.kyuin();SFX.crowd(1.6)}else{SFX.hint();SFX.crowd(1)}await stamp(tn.rd,"hot",1000)}
   const vs=document.createElement("div");vs.className="mvs"+(op.boss?" boss":"");
@@ -3765,7 +3800,7 @@ $("#stage").onclick=e=>{if(e.target.closest("button"))return;if(busy&&!tapRes)sk
 function rushCmp(h){return new Promise(res=>{const d=document.createElement("div");d.className="rcmp";const f=document.createElement("iframe");f.title="RUSH の比較";f.src="three-pack/RUSH-compare.html?v=1#"+h;const x=document.createElement("button");x.type="button";x.className="rcmpx";x.textContent="閉じる";
   x.onclick=()=>{f.src="about:blank";d.remove();res()};d.append(f,x);document.body.append(d)})}
 DEMO.rush3=()=>rushCmp("three");DEMO.rush2=()=>rushCmp("2d");
-document.querySelectorAll(".demo button").forEach(b=>{b.onclick=()=>{ac();$("#setp").classList.remove("show");run(DEMO[b.dataset.d])}});
+document.querySelectorAll(".demo button").forEach(b=>{b.onclick=()=>{ac();$("#setp").classList.remove("show");run(async()=>{if(fxSt<2)await fxNeed(8000);if(fxReady()&&!fxOld.done&&!/^(boss|clutch|match|drop)/.test(b.dataset.d))await Promise.race([fxOld(),tsleep(8000)]);return DEMO[b.dataset.d]()})}});
 const updMute=()=>{const m=$("#mute");m.textContent=muted?"消音中":"音あり";m.setAttribute("aria-pressed",String(muted));fxApply()};
 const updSet=()=>{const vi=$("#vol");if(vi){const v=Math.round(volOf()*100);vi.value=v;$("#volV").textContent=v}document.querySelectorAll("#setp .tg").forEach(b=>{const on=!!FXO[b.dataset.k];b.setAttribute("aria-pressed",String(on));b.textContent=on?"オン":"オフ"});fxApply()};
 {let n=0,t0=0;$("#setH").addEventListener("click",()=>{const t=performance.now();n=t-t0<700?n+1:1;t0=t;if(n>=5&&!FXO.admin){FXO.admin=true;try{localStorage.setItem(FXO_K,JSON.stringify(FXO))}catch(e){}$("#adm").hidden=false;SFX.hint()}})}
@@ -3864,7 +3899,7 @@ function homeVis(){const b=$("#homeb");if(b)b.hidden=!(S&&S.phase!=="done")}
 $("#homeb").onclick=e=>{e.stopPropagation();ac();SFX.tick();$("#quitp").classList.add("show");$("#quitN").focus()};
 $("#quitN").onclick=e=>{e.stopPropagation();ac();$("#quitp").classList.remove("show")};
 $("#quitY").onclick=e=>{e.stopPropagation();ac();$("#quitp").classList.remove("show");if(busy||tapRes){location.reload();return}cleanup();ovHide();showPick()};
-$("#setb").onclick=()=>{$("#adm").hidden=!FXO.admin;updSet();admSync();$("#setp").classList.add("show");$("#setX").focus()};
+$("#setb").onclick=()=>{$("#adm").hidden=!FXO.admin;if(FXO.admin)fxOld();updSet();admSync();$("#setp").classList.add("show");$("#setX").focus()};
 updSet();fpsMeter();
 $("#setX").onclick=()=>{$("#setp").classList.remove("show");$("#setb").focus()};
 $("#setp").onclick=e=>{if(e.target.id==="setp")$("#setX").click()};

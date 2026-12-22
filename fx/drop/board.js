@@ -18,6 +18,7 @@ const X = x => (x - 180) / 100, Y3 = y => (250 - y) / 100, col = h => new THREE.
 const HC = [0x39474c, 0xdfe9ec, 0x2a86ff, 0xff3a1c, 0xffb21e, 0xffffff];
 
 /* ---------- renderer ---------- */
+if (window.gpuFree) await window.gpuFree(); // index.html: a first context made too early holds the page for seconds
 const R = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: false, powerPreference: 'high-performance' });
 R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.12;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60);

@@ -36,16 +36,16 @@ button:focus-visible{outline:2px solid #6cf}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js" integrity="sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js" integrity="sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js" integrity="sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="fx/fxengine.js?v=9"></script>
+<script src="fx/fxengine.js?v=10"></script>
 <script src="fx/fxaudio.js?v=8"></script>
 <script src="fx/court-call.js?v=1"></script>
-<script src="fx/scenes.js?v=13"></script>
+<script src="fx/scenes.js?v=14"></script>
 <script src="fx/scenes2.js?v=hl03c"></script>
 <script src="fx/reveal.js?v=2"></script>
-<script src="fx/gold-drive.js?v=6"></script>
-<script src="fx/coach-panel.js?v=hl02"></script>
+<script src="fx/gold-drive.js?v=7"></script>
+<script src="fx/coach-panel.js?v=hl03"></script>
 <script src="fx/coach-chain.js?v=2"></script>
-<script src="fx/clip.js?v=16"></script>
+<script src="fx/clip.js?v=18"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -83,7 +83,7 @@ $("#board").addEventListener("click",()=>{});
 // fps hud
 let fr=0,lt=performance.now(),fps=0,worst=0,prev=performance.now();(function tk(){const n=performance.now();worst=Math.max(worst,n-prev);prev=n;fr++;if(n-lt>500){fps=fr*1000/(n-lt);fr=0;lt=n;$("#hud").textContent=`${fps.toFixed(0)}fps  worst ${worst.toFixed(0)}ms  ${FX.cur?("t="+FX.cur.tl.time().toFixed(2)):""}  ${$("#hud").dataset.last||""}`;worst=0}requestAnimationFrame(tk)})();
 window.fxStats=()=>({fps,parts:FX.app?FX.app.stage.children.length:0});
-(async()=>{FX.camEl=$("#board");const ok=await FX.init({z:80});if(ok){FX.sceneTex();await FX.loadImages(FX.sceneImages);FX.warm()}$("#hud").dataset.last=ok?"ready":"WebGL なし";window.labReady=ok})();
+(async()=>{FX.camEl=$("#board");const ok=await FX.init({z:80});if(ok){FX.sceneTex();FX.scenes.goldDrive.preload();FX.scenes.clip.load();FX.scenes.coachPanel.cache();await FX.loadImages(FX.sceneImages);FX.warm()}$("#hud").dataset.last=ok?"ready":"WebGL なし";window.labReady=ok})();
 }
 </script>
 </body>
