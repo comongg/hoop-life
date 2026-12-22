@@ -223,7 +223,7 @@ function year(Y) {
   if (Y.gn) { $('#gg').hidden = false; $('#gg').classList.remove('full'); $('#gc').textContent = ''; $('#gb').style.width = Y.gx / Y.gn * 100 + '%'; } else $('#gg').hidden = true;
   if (Y.gear !== life.gear) { life.gear = Y.gear; $('#gr').innerHTML = (Y.gear || '').split(' ').filter(Boolean).map(k => `<img src="img/gear/${k}.webp" alt="" width="30" height="30">`).join(''); size(); }
   $('#yr').textContent = Y.label; bump($('#yr'), 1.3); for (let i = 0; i < 19; i++) if (i >= Y.yi) dot(i, i === Y.yi ? Y.F ? 'fv' : 'on' : ''); stars();
-  return new Promise(r => { G.res = r; });
+  return new Promise((r, no) => { G.res = r; G.no = no; if (leave) { leave = false; G.done = true; no(quitErr()); } });
 }
 function release() {
   if (G.Y.last && G.rel === G.n - 1 && !G.clutch) { // wait for the others only when it can still matter
@@ -265,6 +265,8 @@ function starHit(x, y) {
   stars(); bump($('#st'), 1.4);
 }
 
+// 中断: the board stands still under its own two buttons
+let paused = false, leave = false; const quitErr = () => Object.assign(new Error('left'), { left: 1 });
 function finish() { const g = G; g.done = true; S.fv = 0; g.res({ gain: g.gain, top: g.top, miss: g.zero, balls: g.hits, up: g.up, gold: g.n4, rainbow: g.n5, combo: life.best, cy: G.cmax || 0, st: st.slice() }); }
 
 /* ---------- one frame ---------- */
@@ -368,7 +370,7 @@ function board() {
 let idle = 0, played = false; const hint = real => { const w = !!G && !G.done && !held && G.rel < G.n; if (held) played = true; idle = w ? idle + real : 0; const on = w && idle > (played ? 4 : .9); if ($('#ht').hidden === on) $('#ht').hidden = !on; };
 let last = 0, acc = 0, fr = 0, bad = 0, useB = true; const Q = { ms: 0, step: 0 };
 function frame(now) {
-  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); hint(real); if (useB) comp.render(); else R.render(scene, cam);
+  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; if (paused) { last = now; return; } const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); hint(real); if (useB) comp.render(); else R.render(scene, cam);
   acc += real; if (++fr === 50) { Q.ms = acc * 20; bad = !document.hidden && G && G.Y.yi > 0 && Q.ms > 21 ? bad + 1 : 0; if (bad > 1 && Q.step < 4) { bad = 0; Q.step++; if (Q.step === 1) pr = Math.min(pr, 1.5); if (Q.step === 2) pr = Math.min(pr, 1.2); if (Q.step === 3) useB = false; if (Q.step === 4) pr = 1; size(); } acc = fr = 0; }
 }
 /* ---------- what the game calls ---------- */
@@ -389,10 +391,14 @@ const api = {
   }),
   onpress: null, get on() { return shown; }, get top() { return $('#hud').offsetHeight; },
   // a new life, or the same one taken up again
-  begin(o) { if (!o.resume) { life = { stars: 0, combo: 0, best: 0, n4: 0, n5: 0, slowN: 0 }; for (let i = 0; i < 19; i++) dot(i); $('#cb').style.opacity = 0; } calm = o.calm ? .25 : 1; flashy = o.flash ? .3 : 1; api.talent(o.talent); st = o.st.slice(); skE.forEach((_, i) => bar(i)); ovS = ovr(); bg = null; bq = []; big.visible = false; $('#fc').src = o.face || ''; $('#fc').hidden = !o.face; },
+  begin(o) { leave = false; if (!o.resume) { life = { stars: 0, combo: 0, best: 0, n4: 0, n5: 0, slowN: 0 }; for (let i = 0; i < 19; i++) dot(i); $('#cb').style.opacity = 0; } calm = o.calm ? .25 : 1; flashy = o.flash ? .3 : 1; api.talent(o.talent); st = o.st.slice(); skE.forEach((_, i) => bar(i)); ovS = ovr(); bg = null; bq = []; big.visible = false; $('#fc').src = o.face || ''; $('#fc').hidden = !o.face; },
   talent(t) { $('#ta').textContent = '素質' + t; $('#ta').dataset.t = t; },
   show() { if (shown) return; shown = true; root.hidden = false; size(); last = 0; requestAnimationFrame(frame); },
-  hide() { shown = false; held = false; root.hidden = true; S.play = 0; S.fv = 0; },
+  pause() { if (!shown || paused) return; paused = true; held = false; S.play = 0; $('#ps').hidden = false; }, resume() { paused = false; S.play = 1; $('#ps').hidden = true; },
+  // leaves the life; or, with keep, ends this year with what has landed so far
+  quit(keep) { api.resume(); S.play = 0; if (G && !G.done) { if (keep) finish(); else { G.done = true; G.no(quitErr()); } } else if (!keep) leave = true; },
+  get paused() { return paused; },
+  hide() { paused = false; $('#ps').hidden = true; shown = false; held = false; root.hidden = true; S.play = 0; S.fv = 0; },
   year,
   async moment(k) {
     const [n, d] = MOMENT[k]; S.play = 0;

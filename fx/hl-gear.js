@@ -30,7 +30,7 @@
   const LEGEND = .03; // for each of the three places
   const ids = Object.keys(GEARS), own = k => Object.prototype.hasOwnProperty.call(GEARS, k), has = (G, k) => (G || []).includes(k), count = (G, k) => (G || []).filter(x => x === k).length;
   /* points to fill the gauge the n-th time (from 0) */
-  const T = { first: 32, step: 1.5 };
+  const T = { first: 46, step: 1.7 };
   const need = n => Math.round(T.first * Math.pow(T.step, n));
   /* adds a year's points to g { gx, gl, gq }: points in the gauge, times filled, gears waiting to be picked */
   function fill(g, points) { g.gx = (g.gx || 0) + points; g.gl = g.gl || 0; g.gq = g.gq || 0; while (g.gx >= need(g.gl)) { g.gx -= need(g.gl); g.gl++; g.gq++; } return g; }
