@@ -1,0 +1,165 @@
+/* HOOP LIFE ▸ one look for every screen (v2.4.0). Loaded last. Colours have one meaning each: orange = go, gold = something you won, blue = other
+   players, mint = practice points. The rules of the game are not touched here. */
+:root{--u-card:rgba(19,25,45,.93);--u-card2:rgba(30,38,64,.9);--u-line:rgba(170,190,230,.16);--u-mut:#a9b4c9;--u-gold:#ffd23a;--u-mint:#7dffb5;--u-r:16px;--u-f:"Noto Sans JP",sans-serif}
+
+/* ---- the frame: pages reach the edges of the phone and the tab bar is docked to the bottom ---- */
+.ov:has(>#ovi>.hub),.ov:has(>#ovi>.pg){padding:0}
+.hub,.pg{box-sizing:border-box;width:min(472px,100%);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0;gap:12px}
+.pg:not(:has(>.tabs)){padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.tabs{margin:auto -16px 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-radius:0;border:0;border-top:1px solid var(--u-line);background:#090d1a;box-shadow:0 -14px 22px rgba(5,8,16,.55)}
+@media(min-width:473px){.tabs{border-radius:18px 18px 0 0;border:1px solid var(--u-line);border-bottom:0}}
+.tabs button{gap:4px;min-height:48px;align-content:center;padding:4px 0;border-radius:12px;color:#8e9ab2;transition:color .15s}
+.tabs svg{position:relative;width:24px;height:24px;transition:transform .2s cubic-bezier(.2,.9,.3,1.5)}
+.tabs .on{color:#fff;background:none}
+.tabs .on svg{color:#ff8a4d;transform:translateY(-1px) scale(1.12)}
+.tabs .on::before{top:-7px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:#ff6a3d;box-shadow:0 2px 12px #ff6a3d}
+.tabs em{left:56%;top:0;min-width:17px;box-shadow:0 0 0 2px #090d1a}
+
+/* ---- page header: back (only where there is somewhere to go back to), title, one fact ---- */
+.pgh{align-items:center;gap:10px;min-height:44px;margin:0}
+.pgh h2{margin-right:auto;font-size:25px;line-height:1.15;letter-spacing:.01em;min-width:0}
+.pgh small{font-size:13px;font-weight:700;color:var(--u-mut)}
+.bk{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-6px;padding:0;border:1px solid var(--u-line);border-radius:14px;background:var(--u-card2);color:#fff}
+.bk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- surfaces ---- */
+.op,.tnc,.glr,.mls,.bsx,.shop .shw,.crow,.crt,.pvp .pvme,.rr,.pod>div{border-radius:var(--u-r);border:1px solid var(--u-line);background:var(--u-card);box-shadow:none}
+.op{padding:14px;gap:10px 12px}.op::before{content:none}
+.tnc{padding:14px;gap:10px}
+.nt,.shn{font-size:12.5px;color:var(--u-mut)}
+details.rule{border-radius:var(--u-r);border:1px solid var(--u-line);background:var(--u-card)}
+details.rule summary{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 14px;font:700 13.5px/1.3 var(--u-f);color:#d5ddec;cursor:pointer;list-style:none}
+details.rule summary::-webkit-details-marker{display:none}
+details.rule summary::after{content:"";width:8px;height:8px;margin-right:3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.rule[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+details.rule .nt{margin:0;padding:0 14px 14px;line-height:1.75}
+
+/* ---- buttons: one shape, three colours ---- */
+.go2,.op .go3,.tgo,.shi em,.opv .btns .y,.mres .btns .y{border-radius:14px;background:linear-gradient(180deg,#ff7443,#e2431f);box-shadow:0 4px 0 #8e220b,inset 0 1px 0 rgba(255,255,255,.35);color:#fff}
+.op .go3,.tnc .tgo{height:44px;padding:0 18px;border:0;border-radius:13px;font:900 15px/1 var(--u-f);text-shadow:none}
+.tnc .tvw{height:44px;border-radius:13px;border:1px solid var(--u-line);background:var(--u-card2);color:#e6ecf8}
+.op .go3[disabled],.tnc .tgo[disabled]{background:#262e46;box-shadow:none;color:#94a0b8}
+.shi em{box-shadow:none;border-radius:10px}
+.go2:active,.go3:active,.tgo:active{transform:translateY(3px);box-shadow:0 1px 0 #8e220b}
+.hch,.bk,.hset,.tnbtn,.crow,.glr.rdy,.crt,.shi,.tkb,.cbest,.ppb,.tsel2 .acts button,.pod .vw,.rr.vw{transition:transform .12s}
+.hch:active,.bk:active,.hset:active,.tnbtn:active,.crow:active,.glr.rdy:active,.crt:active,.shi:not([disabled]):active,.tkb:active,.cbest:active,.ppb:active,.tsel2 .acts button:active,.pod .vw:active,.rr.vw:active{transform:scale(.965)}
+#ovi button:focus-visible,#ovi [role=button]:focus-visible,#ovi summary:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+
+/* ---- home: the court is the picture, the numbers stand over it like a scoreboard ---- */
+.hub .tnm{margin:0;gap:8px;min-height:44px}
+.hub .tnm input{height:44px;border:0;font-size:22px;padding:0;text-overflow:ellipsis}
+.hub .tnm .ppb{flex:none;height:40px;margin:0;padding:0 13px;border-radius:13px;font-size:13px}.hub .tnm .ppb b{font-size:18px}
+.hset{margin:0;justify-content:center;width:44px;height:40px;padding:0;border:1px solid var(--u-line);border-radius:13px;background:var(--u-card2)}.hset svg{width:21px;height:21px}
+.hero{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px var(--u-line)}
+.hero .tpw2{position:absolute;inset:0 0 auto;z-index:4;padding:14px 16px 26px;gap:0 12px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,rgba(6,9,19,.96),rgba(6,9,19,.8) 62%,rgba(6,9,19,0));pointer-events:none;overflow:visible}
+.hero .tpw2::before{left:-20%;top:-130%;width:78%;opacity:.42}
+.hero .tpw2>*{position:relative}
+.hero .grd{font-size:clamp(50px,16vw,68px)}
+.hero .tpv small,.hero .trk2 small{letter-spacing:.04em;font-size:12px;font-weight:700;color:#c3cde0}
+.hero .tpv b{font-size:clamp(36px,11.4vw,48px)}.hero .trk2 b{font-size:clamp(28px,8.6vw,36px)}
+.hero .tbar{margin-top:5px}
+.hero .court2{height:clamp(400px,calc(100vh - 418px),500px);height:clamp(400px,calc(100dvh - 418px),500px);border-radius:0;box-shadow:none}
+.hero .court2 .flr{height:128%}
+.hero .court2 .slot.tok{width:clamp(56px,19vw,76px)}
+.hero .court2 .tok b{font-size:18px;min-width:34px;border-radius:9px}
+.hero .cbest{bottom:14px;min-height:46px;border-radius:13px;padding:7px 12px}
+.tsel2{min-height:62px;padding:9px 12px;border-radius:0;border:0;border-top:1px solid var(--u-line);background:#0f1526}
+.tsel2 .fit{font-size:17px}.tsel2 small{font-size:12.5px;color:var(--u-mut)}
+.tsel2 .acts button{height:42px;padding:0 12px;border-radius:12px;border-color:var(--u-line);background:var(--u-card2)}
+.tsel2 .acts .eqb{border-color:rgba(255,210,58,.5);background:rgba(66,50,8,.9);color:var(--u-gold)}
+.tsel2 .acts .rm{border-color:transparent;background:none;color:#ffab9c;padding:0 6px}
+.hrow{gap:8px}.hch{min-height:56px;padding:9px 11px 10px;border-radius:14px;border-color:var(--u-line);background:var(--u-card)}
+.hch small{font-size:12px;color:var(--u-mut)}
+.hch.dy.new{background:linear-gradient(160deg,#0d6786,#0a3b54);border-color:rgba(120,220,255,.55)}.hch.dy.new small{color:#c5ecfa}
+.hch.rdy{background:linear-gradient(160deg,#b06a06,#7c3c04);border-color:rgba(255,214,90,.75)}.hch.rdy small{color:#ffe6b0}
+.hub .nmr input{border:1px solid var(--u-line);border-radius:13px;background:rgba(8,12,24,.9);height:46px;font-weight:700}
+.hub .nmr button{height:46px;border-radius:13px;border:1px solid var(--u-line);background:var(--u-card2);font-weight:700}
+.hub .nmr label{font-weight:700;color:var(--u-mut)}
+.gorow .go2{height:68px;border-radius:18px;font-size:28px;box-shadow:0 6px 0 #8e220b,0 14px 30px rgba(226,67,31,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+.tkb{height:68px;border-radius:18px}
+.hub>.gorow{bottom:calc(61px + env(safe-area-inset-bottom,0px));padding-bottom:12px;margin-bottom:-4px}
+.hub>.gorow.stuck{background:linear-gradient(180deg,rgba(9,13,26,0),#090d1a 14px);box-shadow:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+/* a tall narrow window (a phone) keeps everything above the tab bar; a short one shortens the court first */
+@media(max-width:360px){.hub .tnm input{font-size:19px}.tsel2{gap:8px}.tsel2 .acts{gap:4px}.tsel2 .acts button{padding:0 9px}.hero .court2{height:364px}}
+
+/* ---- battle ---- */
+.bsx{padding:12px 14px;gap:11px}.bsx small{font-size:12.5px;color:var(--u-mut)}
+.bsx .bag{gap:6px 7px}.bsx .bag>small{display:none}.bsx .bag span{gap:3px}.bsx .bag:has(span:not(.z)) span.z{display:none}.bag .bxb{height:44px;padding:0 11px;margin-top:-4px;margin-bottom:-4px;border-radius:13px;border-color:var(--u-line);background:var(--u-card2);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.modes .tnbtn{display:grid;align-content:end;min-height:112px;padding:12px 14px;border-radius:18px;border:1px solid rgba(255,210,90,.45);text-align:left;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0,rgba(255,196,60,.5),transparent 62%),linear-gradient(170deg,#5a3c06,#201503)}
+.modes .pvbtn{border-color:rgba(120,200,255,.45);background:radial-gradient(120% 90% at 100% 0,rgba(80,180,255,.5),transparent 62%),linear-gradient(170deg,#0c3a62,#07182c)}
+.modes .tnbtn b{display:block;font:900 19px/1.25 var(--u-f);color:#fff}.modes .tnbtn small{display:block;margin-top:3px;font:700 12px/1.45 var(--u-f);color:#f0e0b8}.modes .pvbtn small{color:#c6e2f5}
+.modes .tnbtn em{display:none}.modes svg{position:absolute;right:10px;top:9px;width:34px;height:34px;fill:none;stroke:#ffe09a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.modes .pvbtn svg{stroke:#b9e2ff}
+.op .tg,.op.boss .tg{font-size:12px;line-height:1.3;letter-spacing:0}
+.op .nm{font-size:17.5px;line-height:1.3;margin-top:2px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}.op .mt2,.op .rd{font-size:12.5px;color:var(--u-mut)}
+.op .wp small,.op .wp .cm{font-size:12px;color:var(--u-mut);font-weight:700}.op .wp b{font-size:36px;color:#fff}
+.op.up .wp b{color:#ff8d73}.op.eq .wp b{color:var(--u-gold)}.op.dn .wp b{color:#7fe3a8}
+.op.boss{background:linear-gradient(165deg,rgba(104,18,52,.96),rgba(30,9,30,.96));border-color:rgba(255,110,150,.4);box-shadow:none}.op.boss .tg{color:#ff9dba}
+.op .drw,.tpz{border-top:1px solid var(--u-line)}
+.op .fc5 i{border:0;border-radius:9px;width:clamp(28px,8.4vw,36px)}
+.tnh b{font-size:19px}.tnh small,.tnme,.tnf small{font-size:12.5px;color:var(--u-mut)}.tnme b{font-size:18px}
+.tnc.t3{border-left:1px solid rgba(255,90,220,.45);border-color:rgba(255,90,220,.45)}
+.tnh b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px;background:var(--tc);transform:rotate(45deg) translateY(-1px)}
+.pvt .fc5 i{width:clamp(22px,6.5vw,30px)}.pvt .fc5 .vw{display:none}.pvt .fc5{gap:3px}
+.tnc .tnf{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px}.tnc .tnf small{grid-column:1/-1;white-space:normal}.tnc .tnf button{width:100%;margin:0}
+.op.pvt.me{border-color:rgba(255,210,58,.7)}
+.pvp .pvb,.pvp .pvb.y{border-radius:14px}
+
+.tnb .btns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.tnb .btns button,.opv .btns button{height:58px;margin:0;border-radius:15px;border-color:var(--u-line);background:var(--u-card2)}
+.tnb .btns .y{background:linear-gradient(180deg,#ff7443,#e2431f);box-shadow:0 4px 0 #8e220b,inset 0 1px 0 rgba(255,255,255,.35);color:#fff}.opv .btns .y{background:linear-gradient(180deg,#ff7443,#e2431f)}
+.tnb .btns .y[disabled],.opv .btns .y[disabled]{background:#262e46;box-shadow:none;color:#94a0b8}
+.egg{margin:0;font-size:22px;height:60px}
+
+/* ---- ranking ---- */
+.pod{gap:8px}.pod b{font-size:11.5px}.pod span:last-child{font-size:19px;color:#fff}
+.pod .p1{background:linear-gradient(180deg,rgba(112,82,10,.95),rgba(26,20,8,.95));border-color:rgba(255,210,58,.65)}
+.pod .me{outline:2px solid var(--u-gold);outline-offset:-1px}
+.rl{gap:0;border-radius:var(--u-r);border:1px solid var(--u-line);background:var(--u-card);overflow:hidden}
+.rl .rr{border:0;border-radius:0;background:none;padding:12px 14px}.rl .rr+.rr{border-top:1px solid var(--u-line)}.rl .rr.me{background:linear-gradient(90deg,rgba(255,201,40,.28),rgba(255,201,40,.07));box-shadow:none}
+.rl .rr{grid-template-columns:3.1em auto minmax(0,1fr) auto}.rr .t{font-size:14px;letter-spacing:-.01em;font-weight:700}.rr .n,.rr .p{font-size:18px}
+.mls{padding:14px;gap:10px}.mls h3{font-size:15px}.ml{font-size:14px}.ml b{font-size:15px}
+
+/* ---- cards ---- */
+.coll .clist{max-height:none;overflow:visible;padding:0;gap:8px}
+.coll .fusionTools .nbo{border:1px solid rgba(255,210,58,.4);border-radius:14px;background:rgba(58,44,8,.88);min-height:50px}
+.crow{grid-template-columns:46px 28px 42px minmax(0,1fr) auto;gap:7px;padding:8px 10px 8px 8px}
+.crow .fc{width:46px;height:46px;border-radius:12px}.crow b{font:400 27px/1 Anton,sans-serif}
+.crow span{font-size:14.5px}.crow .cp{width:28px;height:auto}.crow span small{font-size:12px;font-weight:700;color:var(--u-mut)}
+.coll .crow.on{border-color:rgba(255,210,58,.5);background:linear-gradient(90deg,rgba(74,56,8,.92),var(--u-card) 60%)}
+.crow em{padding:0;background:none;color:var(--u-gold);font-size:12.5px}
+.crow .cin{height:44px;padding:0 9px;border:1px solid var(--u-line);border-radius:12px;background:var(--u-card2);color:#fff;font:900 12.5px/1 var(--u-f);box-shadow:none}
+.crow b.t0{color:#ff9df0}.crow b.t1{color:#ffd23a}.crow b.t2{color:#ff8a66}.crow b.t3{color:#8abaff}
+@media(max-width:360px){.crow{grid-template-columns:40px 28px 38px minmax(0,1fr) auto;gap:6px}.crow .fc{width:40px;height:40px}.crow b{font-size:22px}.crow .cin{padding:0 8px;font-size:12px}}
+
+/* ---- sheets: badges and settings ---- */
+.eqs .btns{display:grid;grid-template-columns:1fr}.eqs .eqi{border-radius:14px;border-color:var(--u-line)}.eqs .eqi em{border-radius:11px}
+#setp .cls{height:50px;border-radius:14px;border:1px solid var(--u-line);background:var(--u-card2)}
+
+/* ---- fusion: the same header as every page ---- */
+.fuHeader.root small{display:none}.fuHeader.root{min-height:44px}.fuHeader.root h2{font-size:25px;line-height:1.15;letter-spacing:.01em}
+.fus{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
+
+/* ---- shop ---- */
+.shop .shtop{top:0;margin:0 -16px;padding:8px 16px 10px;border-radius:0;background:rgba(9,13,26,.96)}
+.shh{font-size:16px;color:#fff;margin-top:8px}
+.shi{border-radius:var(--u-r);border-color:var(--u-line);background:var(--u-card);padding:12px 10px 10px}
+.shi small{font-size:12.5px;color:var(--u-mut)}
+.sht button{height:44px}.sht{border-color:var(--u-line)}
+
+/* ---- goals: only the button is loud ---- */
+.glr{padding:13px 14px;min-height:66px}.glr b{font-size:15.5px}
+.glr.rdy{background:linear-gradient(90deg,rgba(98,64,6,.95),var(--u-card) 75%);border-color:rgba(255,210,58,.5)}
+.glr.rdy em{background:var(--u-gold);color:#251800}
+.glall{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;border-radius:var(--u-r);background:linear-gradient(180deg,#ffdc5c,#f0ab12);box-shadow:0 4px 0 #8a5a00;color:#241700;font:900 17px/1.2 var(--u-f)}.glall small{font:700 13px/1.2 var(--u-f)}.glall:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a00}
+.crt.on{border-color:var(--u-gold)}.crt.lk:not(.got){opacity:.72}
+
+/* ---- coming in: rows follow each other, once, only when the page changes ---- */
+@keyframes uRow{from{opacity:0;transform:translateY(14px)}}
+#ovi.ovin>.pg>*:not(.tabs):not(.pgh){animation:uRow .34s cubic-bezier(.2,.9,.3,1) both}
+#ovi.ovin>.pg>*:nth-child(3){animation-delay:.04s}#ovi.ovin>.pg>*:nth-child(4){animation-delay:.08s}#ovi.ovin>.pg>*:nth-child(5){animation-delay:.12s}#ovi.ovin>.pg>*:nth-child(n+6){animation-delay:.16s}
+body.calm #ovi.ovin>.pg>*{animation:none}
+@media(prefers-reduced-motion:reduce){#ovi.ovin>.pg>*{animation:none!important}.tabs svg,.hch,.crow{transition:none}}
+
+/* ---- the narrowest phones ---- */
+@media(max-width:360px){.pgh h2,.fuHeader.root h2{font-size:21px;white-space:nowrap}.pgh small{font-size:12px}.pgh{gap:7px}.modes .tnbtn{padding:11px}.modes .tnbtn b{font-size:16px;white-space:nowrap}.modes .tnbtn small{font-size:11.5px;letter-spacing:-.03em}.modes svg{width:28px;height:28px}
+.shi{padding:11px 6px 9px}.shi .shi-t{font-size:12.5px;letter-spacing:-.02em}.op .nm{font-size:15.5px}.op .wp b{font-size:32px}.bsx{padding:12px 11px}.bsx .bag{gap:6px 4px}.bag .bxb{padding:0 7px;font-size:12px}.bsx .bag .itm{zoom:.88}}

@@ -196,7 +196,7 @@
 <div class="pvf"><button type="button" class="pvb" id="pvR">一覧を新しくする</button>${on ? `<button type="button" class="pvb q" id="pvX">登録をやめる</button>` : ""}</div>`;
       }
       document.querySelectorAll(".pvtoast").forEach(e => e.remove());
-      show(`<div class="pg pvp"><div class="pgh"><h2>対人戦</h2><button type="button" class="pvk" id="pvB">‹ 対戦へ</button></div>
+      show(`<div class="pg pvp"><div class="pgh"><button type="button" class="bk" id="pvB" aria-label="対戦の画面へ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><h2>対人戦</h2></div>
 ${body}
 ${ctx.tabs ? ctx.tabs() : ""}</div>`);
       wire();
