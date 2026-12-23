@@ -1119,7 +1119,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <script src="fx/hl-train.js?v=4"></script>
 <script src="fx/hl-courts.js?v=1"></script>
 <script src="fx/hl-goals.js?v=2"></script>
-<script src="fx/hl-equip.js?v=2"></script>
+<script src="fx/hl-equip.js?v=3"></script>
 <script src="fx/hl-daily.js?v=3"></script>
 <script src="fx/hl-gear.js?v=2"></script>
 <script src="fx/drop/physics.js?v=3"></script>
@@ -1476,7 +1476,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.5.1";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.5.2";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2700,7 +2700,7 @@ function icon(k,c){
 }
 /* the marks of what is worn, on a card of a court: the badge above on the left, the shoes below it, the wristband below on the right */
 const bagSum=q=>HoopEquip.KIND[q].keys.reduce((t,k)=>t+(TEAM.inv[k]||0),0),bagGear=()=>["h","w","j"].map(q=>[q,bagSum(q)]).filter(([,n])=>n).map(([q,n])=>`<span role="img" aria-label="${HoopEquip.KIND[q].nm} ${n}個">${icon(q+"2","sm")}${n}</span>`).join("");
-function uniRule(){const R=HoopEquip.LIFE,f=g=>[["高校まで","hs"],["大学まで","col"],["UBA","uba"],["UBA で ALL-STAR 以上","star"]].map(([n,k])=>n+"は"+g(R[k])+"%").join("、");return `ユニフォームは対戦では出ない。選手が1人完成するたびに抽選し、出る確率は${f(r=>r.p)}。激レアの永久欠番のユニフォーム（OVR +12%）は${f(r=>r.l)}。`}
+function uniRule(){const R=HoopEquip.LIFE,f=g=>[["高校まで","hs"],["大学まで","col"],["UBA","uba"],["UBA で ALL-STAR 以上","star"]].map(([n,k])=>n+"は"+g(R[k])+"%").join("、");return `ユニフォームは対戦では出ない。選手が1人完成するたびに抽選し、出る確率は${f(r=>r.p)}。激レアの永久欠番のユニフォーム（OVR ${ITEM.j4[1]}）は${f(r=>r.l)}。`}
 const bandSay=L=>L?"（"+ITEM[HoopEquip.keyOf("w",L)][0]+"）":"";
 const gearTok=L=>(L[0]?icon(HoopEquip.keyOf("b",L[0]),"tq"):"")+(L[1]?icon(HoopEquip.keyOf("h",L[1]),"tq th"):"")+(L[2]?icon(HoopEquip.keyOf("w",L[2]),"tq tw"):"")+(L[3]?icon(HoopEquip.keyOf("j",L[3]),"tq tj"):"");
 const gch=t=>{const p=HoopEquip.chance(t,luckOf());return `<span class="dc gx" role="img" aria-label="シューズかリストバンド ${p}%">${icon("h2","sm")}${p}%</span>`};

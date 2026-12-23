@@ -10,21 +10,21 @@
     b: { nm: "バッジ", keys: ["b", "s", "g", "r", "d"], val: [1, 2, 3, 5, 10] },
     h: { nm: "シューズ", keys: ["h1", "h2", "h3", "h4"], val: [1, 2, 4, 8] },
     w: { nm: "リストバンド", keys: ["w1", "w2", "w3", "w4"], val: [1, 2, 3, 10] },
-    j: { nm: "ユニフォーム", keys: ["j1", "j2", "j3", "j4"], val: [2, 3, 5, 12] }
+    j: { nm: "ユニフォーム", keys: ["j1", "j2", "j3", "j4"], val: [3, 5, 8, 20] }
   };
   const kinds = Object.keys(KIND), LEGEND = ["d", "h4", "w4", "j4"], WINL = LEGEND.slice(0, 3);
   const ITEM = {
     d: ["ダイヤモンドバッジ", "+10", 10],
     h1: ["練習用シューズ", "+1", 1], h2: ["試合用シューズ", "+2", 2], h3: ["シグネチャーシューズ", "+4", 4], h4: ["天翔ける伝説の一足", "+8", 8],
     w1: ["コットンバンド", "+1%", 1], w2: ["勝負のバンド", "+2%", 2], w3: ["王者のバンド", "+3%", 3], w4: ["勝利の女神のバンド", "+10%", 10],
-    j1: ["練習用ユニフォーム", "+2%", 2], j2: ["試合用ユニフォーム", "+3%", 3], j3: ["エースのユニフォーム", "+5%", 5], j4: ["永久欠番のユニフォーム", "+12%", 12]
+    j1: ["練習用ユニフォーム", "+3%", 3], j2: ["試合用ユニフォーム", "+5%", 5], j3: ["エースのユニフォーム", "+8%", 8], j4: ["永久欠番のユニフォーム", "+20%", 20]
   };
   const PIC = { d: "badge5", h1: "shoe1", h2: "shoe2", h3: "shoe3", h4: "shoe4", w1: "band1", w2: "band2", w3: "band3", w4: "band4", j1: "uni1", j2: "uni2", j3: "uni3", j4: "uni4" };
   /* percent for one win: p shoes or a wristband (the wristbands worn add to it), l each of the three legends a win can give */
   const ROLL = { dn: { p: 10, l: .1, lv: [80, 18, 2] }, eq: { p: 18, l: .15, lv: [60, 32, 8] }, up: { p: 28, l: .3, lv: [40, 40, 20] } };
   /* percent for one finished player, by how far the life went: hs up to 高校 (one who gave up as well), col 大学, uba, star UBA with ALL-STAR or higher.
-     p a uniform of level 1 to 3, l the legend. Wristbands do not count here */
-  const LIFE = { hs: { p: 8, l: .15, lv: [90, 10, 0] }, col: { p: 15, l: .5, lv: [75, 22, 3] }, uba: { p: 30, l: 1.5, lv: [50, 38, 12] }, star: { p: 50, l: 4, lv: [30, 45, 25] } };
+     p a uniform of level 1 to 3, l the legend. Wristbands do not count here. v2.5.2 (owner): rarer and stronger than in v2.5.1 */
+  const LIFE = { hs: { p: 5, l: .1, lv: [90, 10, 0] }, col: { p: 10, l: .3, lv: [75, 22, 3] }, uba: { p: 20, l: 1, lv: [50, 38, 12] }, star: { p: 35, l: 2.5, lv: [30, 45, 25] } };
   const STAR = ["ALL-STAR", "SUPERSTAR", "MVP", "LEGEND", "MYTHIC", "GOAT"], lifeTier = (title, uba, col) => uba ? (STAR.includes(title) ? "star" : "uba") : col ? "col" : "hs";
   const level = (T, y) => { for (let i = 0; i < 3; i++) { if (y < T.lv[i]) return i; y -= T.lv[i]; } return 0; };
   function lifeRoll(tier, R) { const T = LIFE[tier]; if (!T) return ""; const x = R() * 100; return x < T.l ? "j4" : x < T.l + T.p ? KIND.j.keys[level(T, R() * 100)] : ""; }
