@@ -1,9 +1,9 @@
-/* HOOP LIFE FX audio: layered procedural SFX with bus compression + reverb, scheduled BGM. FX.A.play(name, opts) */
+/* HOOP LIFE FX audio: layered procedural SFX with bus compression + reverb. FX.A.play(name, opts) */
 (() => {
   'use strict';
   const FX = window.FX = window.FX || {};
   const A = FX.A = { ctx: null, muted: false, vol: .9 };
-  let C, master, comp, rev, revIn, dry, noiseBuf, bgm = null, duckG;
+  let C, master, comp, rev, revIn, dry, noiseBuf, duckG;
   const R = (a, b) => a + Math.random() * (b - a);
 
   A.init = function (ctx) {
@@ -32,8 +32,6 @@
   const NOTE = n => 440 * Math.pow(2, (n - 69) / 12);
 
   const S = {
-    tick(t) { osc('square', 1800, t, .03, .05, { wet: 0 }); },
-    click(t, o) { noise(t, .04, .25, { f: 3500, q: 2, wet: .05 }); osc('sine', 900 * (o.p || 1), t, .05, .12, { to: 500, wet: .05 }); },
     stop(t, o) { const p = o.p || 1; noise(t, .06, .35, { type: 'lowpass', f: 1400 * p, wet: .1 }); osc('triangle', 220 * p, t, .09, .25, { to: 110 * p, wet: .1 }); },
     whoosh(t, o) { const d = o.d || .45, up = o.up !== false; noise(t, d, o.v || .45, { f: up ? 300 : 3000, to: up ? 3500 : 250, q: 1.4, a: d * .55, wet: .2, pan: o.pan || 0 }); },
     impact(t, o) { const v = o.v || 1; osc('sine', 150, t, .55 * v + .2, .9 * v, { to: 38, glide: .35, wet: .15 }); noise(t, .25, .7 * v, { type: 'lowpass', f: 900, to: 120, wet: .35 }); noise(t, .08, .45 * v, { f: 4200, q: .8, wet: .4 }); osc('square', 70, t, .2, .2 * v, { to: 40, lp: 400, wet: .1 }); },
@@ -45,9 +43,7 @@
     shimmer(t, o) { const n = o.n || 10; for (let i = 0; i < n; i++) osc('sine', NOTE(84 + [0, 4, 7, 11, 12, 16, 19][i % 7]) * (i > 6 ? 2 : 1), t + i * .045, .7, .05, { wet: .7, pan: R(-.8, .8) }); },
     glass(t, o) { const v = o.v || 1; noise(t, .25, .7 * v, { type: 'highpass', f: 2500, wet: .4 }); for (let i = 0; i < 22; i++) { const tt = t + R(0, .55) * Math.pow(Math.random(), 1.5); osc('sine', R(2500, 7800), tt, R(.05, .25), R(.03, .09) * v, { wet: .6, pan: R(-.9, .9) }); noise(tt, .02, .2 * v, { f: R(3000, 8000), q: 5, wet: .3 }); } S.impact(t, { v: .6 * v }); },
     metal(t, o) { const f = o.f || 220, v = o.v || 1; for (const [r, a] of [[1, .5], [2.76, .3], [5.4, .18], [8.93, .1], [13.3, .06]]) osc('sine', f * r, t, 1.6 / Math.sqrt(r), a * .4 * v, { wet: .45 }); noise(t, .03, .5 * v, { f: 5000, q: 1, wet: .2 }); },
-    thunder(t, o) { const v = o.v || 1; noise(t, .12, .9 * v, { type: 'highpass', f: 1500, wet: .3 }); for (let i = 0; i < 9; i++) noise(t + R(0, .25), .015, .6 * v, { f: R(2000, 6000), q: 3, wet: .2 }); noise(t + .05, 2.2, .7 * v, { type: 'lowpass', f: 380, to: 70, a: .15, wet: .6 }); osc('sine', 48, t + .05, 1.8, .5 * v, { to: 32, wet: .3 }); },
     zap(t) { for (let i = 0; i < 6; i++) noise(t + i * .03, .025, .4, { f: R(1500, 5000), q: 6, wet: .15 }); osc('sawtooth', 1200, t, .2, .08, { to: 200, lp: 3000, wet: .2 }); },
-    fire(t, o) { const d = o.d || 1.2; noise(t, d, .45, { type: 'lowpass', f: 600, to: 1800, a: .08, hold: d * .3, wet: .3 }); for (let i = 0; i < 18; i++) noise(t + R(0, d), .02, .25, { f: R(1500, 4000), q: 4, wet: .1 }); },
     crowd(t, o) { const d = o.d || 2.5, v = o.v || .5; for (const f of [500, 900, 1500]) noise(t, d * .7, v * .35, { f, q: .6, a: d * .3, hold: d * .2, wet: .5 }); },
     silence(t, o) { const d = o.d || 1; duckG.gain.cancelScheduledValues(t); duckG.gain.setValueAtTime(duckG.gain.value, t); duckG.gain.linearRampToValueAtTime(.0001, t + .05); duckG.gain.setValueAtTime(.0001, t + d); duckG.gain.linearRampToValueAtTime(1, t + d + .02); },
     chord(t, o) { // brass-like stinger. kind: red | gold | rainbow | premium
@@ -61,7 +57,6 @@
     reel(t, o) { const d = o.d || 1; for (let i = 0; i < d * 18; i++) noise(t + i / 18, .02, .12, { f: 2200, q: 3, wet: 0 }); },
     swish(t) { noise(t, .35, .35, { f: 5000, to: 1500, q: 1, wet: .2 }); },
     stamp(t) { S.impact(t, { v: .55 }); noise(t, .05, .4, { f: 2500, q: 1, wet: .1 }); },
-    card(t) { noise(t, .18, .3, { f: 2000, to: 5000, q: 1.2, wet: .2 }); },
     /* card reveal (fx/reveal.js) */
     rumble(t, o) { const d = o.d || 1.5; noise(t, d, .55, { type: 'lowpass', f: 140, to: 260, a: d * .6, wet: .45 }); osc('sine', 46, t, d, .32, { a: d * .5, wet: .2 }); },
     doors(t) { S.metal(t, { f: 98, v: .45 }); noise(t + .04, .9, .4, { type: 'lowpass', f: 700, to: 180, a: .25, wet: .45 }); S.whoosh(t + .12, { d: .7, v: .3 }); },
@@ -77,8 +72,7 @@
       if (lv >= 3) S.glint(t + .08, { f: 2600 });
       if (lv >= 4) { S.shimmer(t + .1, { n: 14 }); S.chord(t, { kind: 'rainbow', d: 1.2 }); } },
   };
-  /* the same sound with the same settings started again within 35 ms (two tiles of the same colour stopping together,
-     two scenes on the same beat) only doubles the loudness, so the second one is dropped */
+  /* the same sound with the same settings started again within 35 ms (two scenes on the same beat) only doubles the loudness, so the second one is dropped */
   const recent = new Map(); A.stats = { played: 0, dropped: 0 };
   A.play = function (name, o = {}) {
     if (!C || A.muted || FX.opts?.mute) return; A.resume(); const t = C.currentTime + (o.at || 0) + .005;
@@ -90,31 +84,4 @@
     const f = S[name]; if (f) try { f(t, o); } catch (e) { console.warn(e); }
   };
   A.dur = { silence: 0 };
-
-  /* scheduled BGM loop (premium / RUSH). style: 'premium' | 'rush' */
-  A.bgm = function (style = 'premium', bpm) {
-    if (!C || A.muted || FX.opts?.mute) return; A.stopBgm(); const b = { on: true, style, g: C.createGain() }; b.g.gain.value = .0001; b.g.connect(duckG); b.g.gain.exponentialRampToValueAtTime(.8, C.currentTime + .4);
-    const bp = bpm || (style === 'rush' ? 150 : 132), q = 60 / bp / 4; let step = 0, next = C.currentTime + .05;
-    const prog = style === 'rush' ? [[45, 52, 57], [43, 50, 55], [41, 48, 53], [43, 50, 55]] : [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [40, 47, 52, 56]];
-    const lead = style === 'rush' ? [69, 72, 76, 72, 74, 72, 69, 67] : [81, 79, 76, 79, 81, 84, 83, 79];
-    const v = (n, t, d, type, peak, o = {}) => { const s = C.createOscillator(), g = C.createGain(); s.type = type; s.frequency.value = NOTE(n); env(g, t, .005, peak, 0, d); s.connect(g); if (o.lp) { const f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; g.connect(f); f.connect(b.g); } else g.connect(b.g); s.start(t); s.stop(t + d + .05); };
-    const nz = (t, d, peak, f, type = 'highpass') => { const s = C.createBufferSource(); s.buffer = noiseBuf; const fl = C.createBiquadFilter(); fl.type = type; fl.frequency.value = f; const g = C.createGain(); env(g, t, .002, peak, 0, d); s.connect(fl); fl.connect(g); g.connect(b.g); s.start(t, R(0, 1)); s.stop(t + d + .05); };
-    const sched = () => {
-      if (!b.on) return;
-      while (next < C.currentTime + .2) {
-        const s16 = step % 16, bar = Math.floor(step / 16) % 4, ch = prog[bar];
-        if (s16 % 4 === 0) { const s = C.createOscillator(), g = C.createGain(); s.frequency.setValueAtTime(150, next); s.frequency.exponentialRampToValueAtTime(40, next + .12); env(g, next, .002, .9, 0, .18); s.connect(g); g.connect(b.g); s.start(next); s.stop(next + .25); }
-        if (s16 === 4 || s16 === 12) nz(next, .16, .35, 1800, 'bandpass');
-        if (s16 % 2 === 1) nz(next, .04, .12, 7000);
-        if (s16 % 2 === 0) v(ch[0] - 12, next, q * 1.6, 'sawtooth', .12, { lp: 500 });
-        if (s16 % 4 === 2) for (const n of ch) v(n + 12, next, q * 1.5, 'square', .025, { lp: 2400 });
-        if (style === 'premium' ? s16 % 2 === 0 : s16 % 4 === 0) v(lead[(step / (style === 'premium' ? 2 : 4) | 0) % 8], next, q * 1.8, 'square', .04, { lp: 3200 });
-        step++; next += q;
-      }
-      b.timer = setTimeout(sched, 50);
-    };
-    sched(); bgm = b;
-  };
-  A.stopBgm = function (fade = .6) { if (!bgm) return; const b = bgm; bgm = null; b.on = false; clearTimeout(b.timer); try { b.g.gain.cancelScheduledValues(C.currentTime); b.g.gain.setValueAtTime(b.g.gain.value, C.currentTime); b.g.gain.exponentialRampToValueAtTime(.0001, C.currentTime + fade); setTimeout(() => b.g.disconnect(), fade * 1000 + 200); } catch (e) { } };
-  A.bgmOn = () => !!bgm;
 })();

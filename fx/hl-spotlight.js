@@ -2,16 +2,12 @@
 ((root)=>{
 'use strict';
 const scenes={
- awaken:[0,'覚醒','AWAKENING','#59dfff',1.25,4.4],
- super_awaken:[1,'超覚醒','OVERDRIVE','#d07aff',1.25,4.4],
- true_awaken:[2,'真の覚醒','TRANSCENDENCE','#ffca43',1.25,4.4],
  limit:[3,'限界突破','BEYOND THE LIMIT','#ff4223',.5,3.6],
  national:[4,'全米制覇','NATIONAL CHAMPIONS','#ffb62a',.5,3.6],
  rookie:[5,'新人王','ROOKIE OF THE YEAR','#8acaff',.5,3.6],
  mvp:[6,'MVP','MOST VALUABLE PLAYER','#ffb52c',.5,3.6],
  finals:[7,'ファイナルMVP','FINALS MVP','#53ffdc',.5,3.6],
  height:[8,'身長急成長','GROWTH SPURT','#ffbd49',.35,1.4],
- step:[9,'STEP','MOMENTUM','#81cdff',2.26,3.53333333],
  draft:[10,'ドラフト指名','DRAFT NIGHT','#ffd468',1.3,4.2],
  uba:[11,'UBA優勝','UBA CHAMPIONS','#ffd150',.5,3.6]
 };
@@ -20,11 +16,7 @@ const {PI,sin,cos,exp,max,min,abs}=Math,TAU=2*PI;
 const clamp=x=>min(1,max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),fast=x=>1-(1-clamp(x))**3;
 const fract=x=>x-Math.floor(x),rnd=n=>fract(955.37*sin(81.77*n+25));
 const bits=Array.from({length:210},(_,i)=>Array.from({length:6},(_,j)=>rnd(i*6+j)));
-const tints=['#d4edff','#349aff','#41ed95','#ff4025','#ffca26'];
-function timing(k,p={}){
- const s=scenes[k],n=min(5,max(1,Math.round(+p.n||5))),key=k==='step'?.18+.52*(n-1):s[4];
- return {n,key,duration:k==='step'?key+(n===5?1.25:.62):s[5]}
-}
+function timing(k){const s=scenes[k];return {key:s[4],duration:s[5]}}
 function file(k){return atlas[scenes[k][0]>>2]}
 function load(k,base='art/'){
  const name=file(k);
@@ -35,30 +27,21 @@ function load(k,base='art/'){
  return loads[name]
 }
 function cues(k,p={}){
- const [id]=scenes[k],{n,key}=timing(k,p),q=[];
- if(id===9){
-  for(let i=0;i<n;i++){let t=.18+i*.52;q.push([t,'stop',{p:1.12+.12*i}]);if(i>=2)q.push([t,'impact',{v:.37+i*.1}])}
-  if(n===5)q.push([key,'boom',{v:.8}],[key+.02,'chord',{kind:'gold',d:1.1}]);return q
- }
+ const [id]=scenes[k],{key}=timing(k),q=[];
  if(id===8)return [[0,'swish'],[.34,'impact',{v:.62}],[.47,'glint']];
- if(id<3){
-   q.push([0,'drop'],[.27,'heart']);
-   if(id===0)q.push([.6,'riser',{d:.6}]);
-   if(id===1)q.push([.57,'zap'],[.88,'thunder',{v:.55}]);
-   if(id===2)q.push([.59,'heart'],[.82,'silence',{d:.28}],[1.21,'glass',{v:.58}]);
- }else if(id===3)q.push([0,'rumble',{d:.5}],[.48,'glass']);
+ if(id===3)q.push([0,'rumble',{d:.5}],[.48,'glass']);
  else if(id===10)q.push([0,'crowd',{v:.3,d:1.15}],[.33,'heart'],[.79,'heart'],[.9,'riser',{d:.4}]);
  else q.push([0,'riser',{d:.5}],[.1,'crowd',{d:3,v:.44}]);
- const premium=id===2||id===3||id===4||id===11||id===7||id===10&&p.pick===1;
+ const premium=id===3||id===4||id===11||id===7||id===10&&p.pick===1;
  q.push([key,'boom',{v:premium?1:.78}],[key+.05,'chord',{kind:premium?'rainbow':'gold',d:1.75}],[key+.54,'shimmer']);
  if(id>3)q.push([key+.15,'crowd',{d:2.55,v:.82}]);
  if(id===5||id===6)q.push([key+.35,'glint'],[key+1.25,'glint']);
  return q
 }
 function draw(canvas,k,t,p={},mode='full'){
- const [id,title,en,tint]=scenes[k],{key,n,duration}=timing(k,p),g=canvas.getContext('2d');
- const still=!!p.still,d=t-key,step=id===9,stage=step?min(n,1+Math.floor(max(0,t-.18)/.52)):1,beat=step?t-(.18+.52*(stage-1)):d;
- const color=step?tints[stage-1]:tint,impact=still?0:beat<0?0:exp(-7*beat);
+ const [id,title,en,tint]=scenes[k],{key,duration}=timing(k),g=canvas.getContext('2d');
+ const still=!!p.still,d=t-key,beat=d;
+ const color=tint,impact=still?0:beat<0?0:exp(-7*beat);
  g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);if(mode!=='overlay')g.clearRect(0,0,W,H);g.save();
  const rect=(x,y,w,h,c,a=1)=>{g.globalAlpha=clamp(a);g.fillStyle=c;g.fillRect(x,y,w,h)};
  function grad(x,y,u,v,...cs){let f=g.createLinearGradient(x,y,u,v);cs.forEach((c,i)=>f.addColorStop(i/(cs.length-1),c));return f}
@@ -76,7 +59,7 @@ function draw(canvas,k,t,p={},mode='full'){
    if(age<0)return;
    g.save();const z=1+.36*exp(-11*age)*cos(18*age);
    g.translate(270,y);g.scale(z,z);g.transform(1,-.042,-.09,1,0,0);
-   const a=fast(age/.1),s=size*.48,ice=id===0||id===5||id===7||id===9;
+   const a=fast(age/.1),s=size*.48,ice=id===5||id===7;
    let f=grad(0,-s,0,s,'#fff',ice?'#e0ffff':'#fffbc7',ice?color:'#ffc837','#fff',ice?'#aad9ff':'#ffe698',ice?color:'#ff9f1f');
    let latin=/^[A-Z0-9 +.a-z]+$/.test(text),font=latin?'italic 400':'900';
    lettering(text,0,7,size,cap,'#160d1b',a,font,13);
@@ -130,42 +113,16 @@ function draw(canvas,k,t,p={},mode='full'){
   g.drawImage(im,size*(id%2)+2,size*(id%4>>1)+2,size-4,size-4,W/2-side*offset,top,side,side);
   rect(0,0,W,H,grad(0,top,0,top+side,'#050816','#06091208','#04071900','#04072100','#05081844','#060919ed','#060814'));
   rect(0,0,W,H,grad(0,0,W,0,'#02061166','#02061100','#02061100','#02061166'));
-  const cover=step?0:1-smooth((d+.12)/.32);
-  rect(0,0,W,H,'#010313',cover*(id===2?.96:id===10?.93:.8));
+  const cover=1-smooth((d+.12)/.32);
+  rect(0,0,W,H,'#010313',cover*(id===10?.93:.8));
   g.globalCompositeOperation='lighter';
-  if(id===0||id===2){
-    let x=id===0?428:274,y=id===0?405:225;
-    if(id===2){
-     for(let j=0;j<4;j++){const r=154+j*13+47*max(0,-d);ring(x,y,r,1,0,j===2?'#fff':color,clamp(.94-abs(d)*.59)*(.82-j*.12),j===0?3:1)}
-     if(d<0)glow(x,y,108*clamp(-d),color,.65);
-     for(let j=0;j<7;j++)ring(x,y,170+11*j+max(0,d)*220,.94,0,'hsl('+j*50+',95%,67%)',impact*.86,4)
-    }
-    const pulse=clamp(.43+.53*cos(5*t));
-    for(const cx of id===2?[256,312]:[x,104]){
-     glow(cx,y,57,id===2?'#fffdd9':color,.67+pulse, .38);
-     glow(cx,y,255,color,pulse*.53+impact,.025)
-    }
-    if(d>0)shards(d,id===0?'#60deff':'#ffc433',72,y)
-  }else if(id===1){
-    if(!still)for(let j=0;j<3;j++){
-     const seed=Math.floor(t*7+j)*37;
-     if(j===2||sin(t*6+j*2)>.1)bolt(j===0?510:5,160+j*85,j===0?442:122,590+j*22,seed)
-    }
-    glow(67,390,245,color,.72+impact);glow(454,574,180,color,.8)
-  }else if(id===3){
+  if(id===3){
     for(let j=0;j<11&&d<.25;j++){let a=j*TAU/11;path([270,339,270+97*cos(a),339+102*sin(a),267+141*cos(a+.16),340+141*sin(a+.16),270+560*cos(a),339+560*sin(a)],color,2,clamp(t*3)*(1-clamp(d*4)))}
     shards(d,'#ff3029',164,343)
   }else if(id===8){
     const u=fast(t/.52),y=551-342*u;
     for(let j=0;j<=26;j++){let Y=568-j*14;path([50,Y,50+(j%5?16:38),Y],Y>=y?color:'#fff',j%5?2:4,Y>=y?1:.42)}
     path([42,568,42,y],color,4);path([37,y,193,y],color,2);glow(55,y,102,color,1,.34);glint(141,y,29,color,.95)
-  }else if(step){
-    const y=708-58*(stage-1);
-    rect(0,0,W,H,grad(0,380,0,805,'#03061100',color+'25'));
-    for(let j=0;j<5;j++){let yy=708-j*58,dx=110-j*8;
-     path([270-dx,yy,270,yy-26,270+dx,yy,270+dx-12,yy+18,270,yy-5,282-dx,yy+18],j<stage?tints[j]:'#7189b6',0,j<stage?.88:.19);
-    }
-    glow(270,y,258,color,.35+impact,.24);shards(beat,color,41,y)
   }else{
     for(const sign of [-1,1])for(let j=0;j<2;j++){
      const x=270+sign*(182+64*j),u=270+sign*232*cos(t*1.55+j);
@@ -187,7 +144,7 @@ function draw(canvas,k,t,p={},mode='full'){
     glint(id===10?270:316,id===10?217:id===6?162:184,87,color,clamp(.5+.5*sin(t*5))*(1-cover))
   }
   for(const [a,b,z,u,v] of bits.slice(0,103)){
-    const s=id===2&&t<key?0:t, x=W*a+sin(s*2+u*9)*18,y=H*fract(b-s*(.025+v*.12)),r=.5+z*2.3;
+    const s=t, x=W*a+sin(s*2+u*9)*18,y=H*fract(b-s*(.025+v*.12)),r=.5+z*2.3;
     const o=.28+.48*abs(sin(s*3+u*7));
     rect(x,y,r,r*(1+impact*9),v>.64?'#fff':color,o)
   }
@@ -195,19 +152,18 @@ function draw(canvas,k,t,p={},mode='full'){
   g.globalCompositeOperation='source-over';
   if([4,5,6,7,10,11].includes(id))confetti(d);
   rect(0,0,W,H,grad(0,434,0,883,'#05061700','#05051655','#030517ec','#040612'));
-  if(id===9)rect(0,0,W,H,'#020a2044');
  }
 
  if(mode!=='bg'&&beat>=0){
-  const y=step?331:614, a=fast(beat/.17),cap=step?390:465;
-  const label=step?'STEP '+stage:id===8?'+'+p.inc+' cm':id===10&&p.pick?'全体'+p.pick+'位指名':title;
+  const y=614, a=fast(beat/.17),cap=465;
+  const label=id===8?'+'+p.inc+' cm':id===10&&p.pick?'全体'+p.pick+'位指名':title;
   const kicker=id===8?title:en.split('').join(' ');
   const w=min(175,kicker.length*4.4+18);
   for(const side of [-1,1])path([270+side*w,y-93,270+side*(w+(224-w)*a),y-93],color,2,a);
   lettering(kicker,270,y-93,id===8?25:17,w*2-18,color,a,'900',4);
-  medal(label,y,step?126:id===6?135:id===7?78:105,cap,beat);
+  medal(label,y,id===6?135:id===7?78:105,cap,beat);
   if(beat<.87)glint(39+beat*552,y+32,44,color,sin(beat*3.61));
-  if(!step){
+  {
    const lines=[p.name,p.team,p.sub].filter(Boolean).join('\n').split('\n').filter(Boolean);
    if(id===3&&p.stats){
     p.stats.slice(0,8).forEach(([nm,val],i)=>{

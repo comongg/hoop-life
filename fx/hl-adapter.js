@@ -3,7 +3,6 @@
  S.titleKeys=Object.freeze({'全米制覇':'national','UBA優勝':'uba','新人王':'rookie','MVP':'mvp','ファイナルMVP':'finals','限界突破':'limit'});
  S.attach=function(sc,k,p={}){
   if(!Object.hasOwn(S.scenes,k)||!S.ready(k))return false;
-  if(k==='step'&&!(Number.isInteger(p.n)&&p.n>=1&&p.n<=5))return false;
   if(k==='height'&&!(Number.isFinite(p.inc)&&p.inc>0))return false;
   if(k==='draft'&&!(Number.isInteger(p.pick)&&p.pick>=1&&p.pick<=60))return false;
   const c=document.createElement('canvas'),{key,duration}=S.timing(k,p),clock={t:0};
