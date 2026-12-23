@@ -135,6 +135,37 @@ details.rule .nt{margin:0;padding:0 14px 14px;line-height:1.75}
 .eqs .btns{display:grid;grid-template-columns:1fr}.eqs .eqi{border-radius:14px;border-color:var(--u-line)}.eqs .eqi em{border-radius:11px}
 #setp .cls{height:50px;border-radius:14px;border:1px solid var(--u-line);background:var(--u-card2)}
 
+/* ---- equipment: pictures (img/equip, made in Blender), marks on the court, the sheet ---- */
+.itm.im{display:inline-grid;place-items:center;width:44px;height:auto;aspect-ratio:1;border-radius:0;background:none;box-shadow:none;filter:none}
+.itm.im img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.itm.im.sm{width:26px;margin:-4px -1px}.itm.im.lg{width:78px}.itm.im.xl{width:min(56vw,28vh,230px)}@media(min-height:481px){.itm.im.xl{width:min(56vw,230px)}}
+.itm.im.lg0 img{filter:drop-shadow(0 0 5px rgba(150,225,255,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.court2 .tok .tq.im{width:32px;left:-13px;top:-13px}
+.court2 .tok .tq.th{width:32px;top:auto;bottom:10px;left:-14px}
+.court2 .tok .tq.tw{width:27px;top:auto;bottom:12px;left:auto;right:-11px}
+.court2 .tok .tq.bd~.tq.th{left:-14px}
+.eqs{max-height:100%}.eqp{max-height:100dvh;overflow:auto;overscroll-behavior:contain}
+.eqt{grid-template-columns:repeat(3,minmax(0,1fr))}.eqt button{display:flex;align-items:center;justify-content:center;gap:5px;height:46px;padding:0 2px;font-size:13px}.eqt .itm.sm{margin:0}
+.eqi>.itm{width:44px}.eqi>.itm.bd{width:40px;margin:0 2px}
+.eqi.lgi{border-color:transparent;background:linear-gradient(#141230,#0d1024) padding-box,linear-gradient(110deg,#7fe9ff,#b79bff,#ff9be0,#ffe28a,#7fe9ff) border-box;border:1.5px solid transparent}
+.eqi.lgi[disabled]{opacity:.62}.eqv.h{color:#7fe3a8}.eqv.d{color:#a9ecff}
+.court2 .tok b.up{color:#fff}
+.gx .itm.im.sm{width:27px}
+.mres .drop.gear{border-color:rgba(130,220,175,.55);background:linear-gradient(160deg,rgba(12,44,34,.96),rgba(6,14,14,.96));box-shadow:0 0 20px rgba(90,220,160,.18)}.mres .drop.gear small{color:#8debb8}
+.mres .drop .itm.im::after{content:none}.mres .drop .itm.im.lg{width:66px}
+.mres .drop.lgi{border:1.5px solid transparent;background:linear-gradient(160deg,#1b1640,#0a0a1c) padding-box,linear-gradient(110deg,#7fe9ff,#b79bff,#ff9be0,#ffe28a,#7fe9ff) border-box;box-shadow:0 0 34px rgba(150,190,255,.5)}.mres .drop.lgi small{color:#a9ecff}
+.shi .itm.im{width:56px;margin:-4px 0}.shi .shi-x .itm.im{width:46px}.shi-c4 .itm.im{width:44px}
+/* the moment of a legend */
+.lgd{position:fixed;inset:0;z-index:95;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(54,44,120,.94),rgba(5,6,16,.985) 68%);animation:ovIn .25s ease-out}
+.lgr{position:absolute;left:50%;top:42%;width:170vmax;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(150,225,255,.20) 0 7deg,transparent 7deg 18deg,rgba(255,190,240,.16) 18deg 25deg,transparent 25deg 36deg);-webkit-mask:radial-gradient(circle,#000,transparent 52%);mask:radial-gradient(circle,#000,transparent 52%);animation:lgSpin 26s linear infinite}
+@keyframes lgSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.lgb{position:relative;display:grid;justify-items:center;gap:10px;width:min(400px,100%);padding:20px;text-align:center;color:#fff}
+.lgb>small{font:900 18px/1.2 var(--u-f);color:#a9ecff}
+.lgb>.itm{animation:lgIn .7s cubic-bezier(.2,1.5,.35,1) both}@keyframes lgIn{from{transform:scale(.1) rotate(-25deg);opacity:0}}
+.lgb>b{font:900 26px/1.3 var(--u-f);text-wrap:balance}.lgb p{margin:0;font:900 17px/1.4 var(--u-f);color:var(--u-gold)}
+.lgb button{width:min(300px,100%);height:58px;margin-top:10px;border:0;border-radius:16px;background:linear-gradient(180deg,#ff7443,#e2431f);box-shadow:0 5px 0 #8e220b,inset 0 1px 0 rgba(255,255,255,.35);color:#fff;font:900 20px/1 var(--u-f)}
+body.calm .lgr,body.calm .lgb>.itm{animation:none}@media(prefers-reduced-motion:reduce){.lgr,.lgb>.itm,.lgd{animation:none}}
+
 /* ---- fusion: the same header as every page ---- */
 .fuHeader.root small{display:none}.fuHeader.root{min-height:44px}.fuHeader.root h2{font-size:25px;line-height:1.15;letter-spacing:.01em}
 .fus{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}
@@ -163,3 +194,13 @@ body.calm #ovi.ovin>.pg>*{animation:none}
 /* ---- the narrowest phones ---- */
 @media(max-width:360px){.pgh h2,.fuHeader.root h2{font-size:21px;white-space:nowrap}.pgh small{font-size:12px}.pgh{gap:7px}.modes .tnbtn{padding:11px}.modes .tnbtn b{font-size:16px;white-space:nowrap}.modes .tnbtn small{font-size:11.5px;letter-spacing:-.03em}.modes svg{width:28px;height:28px}
 .shi{padding:11px 6px 9px}.shi .shi-t{font-size:12.5px;letter-spacing:-.02em}.op .nm{font-size:15.5px}.op .wp b{font-size:32px}.bsx{padding:12px 11px}.bsx .bag{gap:6px 4px}.bag .bxb{padding:0 7px;font-size:12px}.bsx .bag .itm{zoom:.88}}
+
+/* v2.5.0 the bag row: one line of items, the shop beside the battles left */
+.btl{grid-template-columns:auto minmax(0,1fr) auto auto}.btl .bxb{height:44px;margin:-6px 0;padding:0 11px;border:1px solid var(--u-line);border-radius:13px;background:var(--u-card2);color:#fff;font:900 13px/1 var(--u-f)}
+.bsx .bag .itm.im.sm{width:25px;margin:-4px -1px}
+.eqt button{white-space:nowrap}@media(max-width:360px){.eqt button{font-size:11.5px;gap:2px;letter-spacing:-.03em}.eqt .itm.sm{width:18px}.btl{gap:6px}.btl .pips{gap:2px}}
+.eqs.still .eqp{animation:none}
+.lgb{max-height:100vh;max-height:100dvh;overflow:auto}
+/* the flash and the sparks of a legend are in front of its screen */
+body:has(.lgd) #fxc,body:has(.lgd) #fl{z-index:96}
+@media(max-height:480px){.lgb{gap:5px;padding:10px 20px}.lgb>b{font-size:21px}.lgb button{height:48px;margin-top:4px}}

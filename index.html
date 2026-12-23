@@ -1100,7 +1100,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <link rel="stylesheet" href="fx/hl-fusion.css?v=7">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=1">
-<link rel="stylesheet" href="fx/hl-ui.css?v=1">
+<link rel="stylesheet" href="fx/hl-ui.css?v=2">
 </head>
 <body>
 <div id="dz" hidden><canvas class="z-gl" aria-label="ボールを落とす盤面。押している間、ボールが落ちる"></canvas>
@@ -1110,7 +1110,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <button id="push" class="push" type="button">PUSH</button>
 <div id="cut" class="cut"><div class="bg"></div><div class="rays"></div><canvas id="sl"></canvas><img id="cpl" class="cpl" alt="" hidden><div class="band" id="band"><div id="ct"></div><div id="cs"></div></div></div>
 <div id="tnmp" role="dialog" aria-modal="true" aria-labelledby="tnmH"><div class="box"><h2 id="tnmH">チーム名を決めよう</h2><p id="tnmT">対人戦のランキングや、ほかのプレイヤーの画面に出る名前です。あとから変えるときは、店で交換できる名前変更権を使います。</p><input id="tnmIn" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="チーム名" placeholder="チーム名（14文字まで）"><small id="tnmM"></small><div class="tnb"><button type="button" id="tnmN" hidden>やめる</button><button type="button" class="y" id="tnmY" disabled>この名前にする</button></div></div></div>
-<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。盤面の大きな文字も短くなります。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari、別のスマホでは、保存データが別々です。元の画面で「引き継ぎコードを発行」を押し、新しい画面の下の欄にそのコードを入れてください。コードは24時間使えて、1回使うと消えます。</small><button type="button" class="xb" id="xfOut">引き継ぎコードを発行</button><div class="xfc" id="xfCode" hidden><b id="xfShow"></b><button type="button" class="xb" id="xfCp">コピー</button></div><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを入れる"></textarea><button type="button" class="xb" id="xfIn">このコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><ul><li>盤面の描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r180（MIT License）</li></ul></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button></div><small>次の1年の最初の球が、選んだ色のリングに入ります。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><details class="admf" id="admF"><summary>自由操作（合言葉がいる）</summary><div id="admB"></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><button type="button" id="admUndo" hidden>消したデータを戻す</button><small id="admRs">2回押すと消えます。控えを1つ残すので、すぐ上に出るボタンで戻せます。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
+<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。盤面の大きな文字も短くなります。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari、別のスマホでは、保存データが別々です。元の画面で「引き継ぎコードを発行」を押し、新しい画面の下の欄にそのコードを入れてください。コードは24時間使えて、1回使うと消えます。</small><button type="button" class="xb" id="xfOut">引き継ぎコードを発行</button><div class="xfc" id="xfCode" hidden><b id="xfShow"></b><button type="button" class="xb" id="xfCp">コピー</button></div><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを入れる"></textarea><button type="button" class="xb" id="xfIn">このコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><ul><li>盤面の描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r180（MIT License）</li></ul></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button></div><small>次の1年の最初の球が、選んだ色のリングに入ります。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="dropl">対戦の報酬（激レア装備）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><details class="admf" id="admF"><summary>自由操作（合言葉がいる）</summary><div id="admB"></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><button type="button" id="admUndo" hidden>消したデータを戻す</button><small id="admRs">2回押すと消えます。控えを1つ残すので、すぐ上に出るボタンで戻せます。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=2"></script>
 <script src="fx/hl-adapter.js?v=4"></script>
@@ -1119,13 +1119,14 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <script src="fx/hl-train.js?v=4"></script>
 <script src="fx/hl-courts.js?v=1"></script>
 <script src="fx/hl-goals.js?v=2"></script>
+<script src="fx/hl-equip.js?v=1"></script>
 <script src="fx/hl-daily.js?v=3"></script>
 <script src="fx/hl-gear.js?v=2"></script>
 <script src="fx/drop/physics.js?v=3"></script>
 <script src="fx/drop/sound.js?v=1"></script>
-<script src="fx/hl-fusion.js?v=7"></script>
+<script src="fx/hl-fusion.js?v=8"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=13"></script>
+<script src="fx/hl-pvp.js?v=14"></script>
 <script src="fx/hl-fusion-ui.js?v=6"></script>
 <script>
 {
@@ -1475,7 +1476,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.4.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.5.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2196,9 +2197,9 @@ async function nbaTurn(){
   if(S.ny<3){S.plan=planYear(23+S.ny);return}
   {const cd=makeCard();await cardEvent(cd);await bestFx(cd);await teamAdd(cd)}S.phase="done"
 }
-const TK="hooplife_team_v1",SLOTS=["PF","C","SF","SG","PG"],ITEMS=["b","s","g","r","t","u"],BDG=["b","s","g","r"];
+const TK="hooplife_team_v1",SLOTS=["PF","C","SF","SG","PG"],BAGS=["b","s","g","r","d","t","u"],ITEMS=BAGS.concat(HoopEquip.KIND.h.keys,HoopEquip.KIND.w.keys),BDG=["b","s","g","r"];
 /* v1.5 battle rewards: a badge adds its OVR to the one starter wearing it; the ticket makes the next life's setting (talent) 4, 5 or 6 */
-const ITEM={b:["ブロンズバッジ","+1",1],s:["シルバーバッジ","+2",2],g:["ゴールドバッジ","+3",3],r:["レインボーバッジ","+5",5],t:["素質4以上確定チケット","4+",0],u:["素質5以上確定チケット","5+",0]},ICOL={b:["#f2b583","#b5672e","#ffe0c2","#fff"],s:["#ffffff","#c9d2df","#8b97ad"]};
+const ITEM={b:["ブロンズバッジ","+1",1],s:["シルバーバッジ","+2",2],g:["ゴールドバッジ","+3",3],r:["レインボーバッジ","+5",5],t:["素質4以上確定チケット","4+",0],u:["素質5以上確定チケット","5+",0],...HoopEquip.ITEM},ICOL={b:["#f2b583","#b5672e","#ffe0c2","#fff"],s:["#ffffff","#c9d2df","#8b97ad"]};
 /* the saved team is checked on load: broken cards are dropped, missing fields filled, and the raw save is kept aside first
    whenever something had to be dropped, so nothing the player owns is lost silently */
 /* v1.6 トーナメント: eight teams play quarterfinals, semifinals, a final and a third-place game; entering uses three battles.
@@ -2232,7 +2233,7 @@ function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>
 /* a team from before the goals starts with what it already did */
 const PRO_T=["UBA PLAYER","UBA STARTER","ALL-STAR","SUPERSTAR","MVP","LEGEND","MYTHIC","GOAT"];
 function glNorm(T,slots,coll,lives){const g=HoopGoals.norm(T.gl);if(!g.v){const A=HoopGoals.add,cs=[...new Map([...coll,...Object.values(slots)].filter(Boolean).map(c=>[c.id||c.name+c.ovr,c])).values()].filter(c=>c.title!=="FUSION"),pro=cs.filter(c=>PRO_T.includes(c.title));A(g,"lives",lives);A(g,"uba",pro.length);A(g,"col",cs.filter(c=>PRO_T.includes(c.title)||["COLLEGE PLAYER","SEMI-PRO","PRO PLAYER"].includes(c.title)).length);A(g,"ovr",Math.max(0,...cs.map(c=>+c.ovr||0)));A(g,"win",T.rec&&T.rec.w);A(g,"boss",T.boss);A(g,"quit",cs.filter(c=>c.title==="YOUTH PLAYER").length);g.v=1}return{gl:g,crt:crtNorm(T.crt,g.d)}}
-function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:{b:0,s:0,g:0,r:0,t:0,u:0},eq:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:"",scp:null,r1:0,pp:0,pq:{sc:0,rv:0},pku:null,nmt:0,pnt:0,cos:cosNorm(null),ubd:"",gl:HoopGoals.norm(null),crt:crtNorm(null,[]),dy:HoopDaily.norm(null)};if(!T||typeof T!=="object"||Array.isArray(T))return D;
+function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:Object.fromEntries(ITEMS.map(k=>[k,0])),eq:{},eh:{},ew:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:"",scp:null,r1:0,pp:0,pq:{sc:0,rv:0},pku:null,nmt:0,pnt:0,cos:cosNorm(null),ubd:"",btd:{d:"",n:0},gl:HoopGoals.norm(null),crt:crtNorm(null,[]),dy:HoopDaily.norm(null)};if(!T||typeof T!=="object"||Array.isArray(T))return D;
   /* v1.4 renamed the leagues to fictional ones (the real NBA and NCAA names are trademarks), and v1.5.1 the college rounds
      (the NCAA round names are marks too). Cards saved before keep the old names in their title, path, awards
      and tournament log, so every text inside a saved card is renamed on load. Nothing is dropped */
@@ -2244,24 +2245,29 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
   if(T.slots&&typeof T.slots==="object"&&!Array.isArray(T.slots))for(const k of SLOTS){const c=T.slots[k];if(ok(c)){fix(c);if(c.pos===k)slots[k]=c}}
   /* v1.5: the bag, the badges the starters wear and the battles left. A save from before gets 3 battles for every life already
      played (at most 9). A badge on a player who is no longer a starter goes back to the bag, so no item is lost */
-  const n=x=>Math.max(0,Math.min(99,Math.floor(+x||0))),lives=Math.max(0,Math.floor(+T.lives||0)),I=T.inv&&typeof T.inv==="object"&&!Array.isArray(T.inv)?T.inv:{},inv={},eq={};
+  const n=x=>Math.max(0,Math.min(99,Math.floor(+x||0))),lives=Math.max(0,Math.floor(+T.lives||0)),I=T.inv&&typeof T.inv==="object"&&!Array.isArray(T.inv)?T.inv:{},inv={};
   ITEMS.forEach(k=>{inv[k]=n(I[k])});
   const ids=new Set(Object.values(slots).map(c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr)));
-  if(T.eq&&typeof T.eq==="object"&&!Array.isArray(T.eq))for(const [id,v] of Object.entries(T.eq)){const L=Math.floor(+v);if(!(L>=1&&L<=4))continue;if(ids.has(id))eq[id]=L;else inv[BDG[L-1]]=Math.min(99,inv[BDG[L-1]]+1)}
-  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,tk:T.tk===2?2:T.tk?1:0,boss:Math.max(0,Math.min(9999,Math.floor(+T.boss||0))),dy:HoopDaily.norm(T.dy),...glNorm(T,slots,coll,lives),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):"",nmd:T.nmd?1:0,
-    scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),ubd:typeof T.ubd==="string"?T.ubd.slice(0,10):"",pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
+  /* what is worn: a level by the card's id for each kind. Anything on a card that is not a starter goes back to the bag */
+  const worn=(v,q)=>{const o={};if(v&&typeof v==="object"&&!Array.isArray(v))for(const [id,x] of Object.entries(v)){const L=Math.floor(+x),k=L>=1&&HoopEquip.keyOf(q,L);if(!k)continue;if(ids.has(id))o[id]=L;else inv[k]=Math.min(99,inv[k]+1)}return o},eq=worn(T.eq,"b"),eh=worn(T.eh,"h"),ew=worn(T.ew,"w");
+  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,eh,ew,tk:T.tk===2?2:T.tk?1:0,boss:Math.max(0,Math.min(9999,Math.floor(+T.boss||0))),dy:HoopDaily.norm(T.dy),...glNorm(T,slots,coll,lives),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):"",nmd:T.nmd?1:0,
+    scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),ubd:typeof T.ubd==="string"?T.ubd.slice(0,10):"",btd:T.btd&&typeof T.btd==="object"&&typeof T.btd.d==="string"?{d:T.btd.d.slice(0,10),n:n(T.btd.n)}:{d:"",n:0},pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
 let teamSaved=null;
 /* v1.6.46: the team name colours bought in the 店 (own: bought, on: shown) */
 /* own, on: the team name's colours. fo, fn: the home court's floors (v1.6.49, rendered with Blender: blender/court-floors) */
 function cosNorm(c){const pick=(L,K)=>Array.isArray(L)?[...new Set(L.filter(k=>K.includes(k)))]:[],own=pick(c&&c.own,["gold","neon","fire","rainbow"]),fo=pick(c&&c.fo,["street","ice","neon","gold"]);
   return{own,on:c&&own.includes(c.on)?c.on:"",fo,fn:c&&fo.includes(c.fn)?c.fn:""}}
 /* v1.6.43 練習ポイント: the table (see shopScreen), before the save is read */
-const PP={win:{dn:1,eq:2,up:3},boss:5,place:[0,5,3,2,0,0],sc:10,rv:15,tk:25,nm:10,pn:5,bt:8,ub:50,u:60,buy:{b:5,s:15,g:40},sell:{b:1,s:3,g:8,r:20},deco:{gold:15,neon:15,fire:15,rainbow:30},floor:{street:15,ice:20,neon:20,gold:30}};
+const PP={win:{dn:1,eq:2,up:3},boss:5,place:[0,5,3,2,0,0],sc:10,rv:15,tk:25,nm:10,pn:5,bt:8,ub:50,u:60,buy:{b:5,s:15,g:40},sell:{b:1,s:3,g:8,r:20,h1:1,h2:3,h3:8,w1:1,w2:3,w3:8},deco:{gold:15,neon:15,fire:15,rainbow:30},floor:{street:15,ice:20,neon:20,gold:30}};
 let TEAM=(()=>{const raw=(()=>{try{return teamSaved=localStorage.getItem(TK)}catch(e){return null}})();if(!raw)return normTeam(null);let T=null;try{T=JSON.parse(raw)}catch(e){}
   const N=normTeam(T),lost=!T||typeof T!=="object"||(Array.isArray(T.coll)?T.coll.length:0)>N.coll.length||Object.keys(T.slots&&typeof T.slots==="object"?T.slots:{}).length>Object.keys(N.slots).length;
   if(lost)try{localStorage.setItem(TK+"_backup",raw)}catch(e){}return N})();
 /* a badge stays only on a starter: one left on a benched player goes back to the bag before every save */
-function syncEq(){const on=new Set(SLOTS.filter(k=>TEAM.slots[k]).map(k=>recId(TEAM.slots[k])));for(const id of Object.keys(TEAM.eq))if(!on.has(id)){const k=BDG[TEAM.eq[id]-1];TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);delete TEAM.eq[id]}}
+const WORN={b:"eq",h:"eh",w:"ew"},toBag=k=>{TEAM.inv[k]=Math.min(99,(TEAM.inv[k]||0)+1)};
+function syncEq(){const on=new Set(SLOTS.filter(k=>TEAM.slots[k]).map(k=>recId(TEAM.slots[k])));for(const q of HoopEquip.kinds){const M=TEAM[WORN[q]];for(const id of Object.keys(M))if(!on.has(id)){toBag(HoopEquip.keyOf(q,M[id]));delete M[id]}}}
+/* a card gets a new id (renamed, changed by the admin) or leaves: what it wears follows it, or goes back to the bag */
+function moveEq(a,b){if(a!==b)for(const q of HoopEquip.kinds){const M=TEAM[WORN[q]];if(M[a]){M[b]=M[a];delete M[a]}}}
+function stripEq(id){for(const q of HoopEquip.kinds){const M=TEAM[WORN[q]];if(M[id]){toBag(HoopEquip.keyOf(q,M[id]));delete M[id]}}}
 function saveTeam(){syncEq();try{
   // Do not let a stale tab resurrect a pair that another tab has already fused.
   if(localStorage.getItem(TK)!==teamSaved){outdatedTeam();return}
@@ -2273,11 +2279,15 @@ function outdatedTeam(){
   box.innerHTML='<div><strong>保存データが更新された</strong><p>別の画面で変更があった。上書きを防ぐため、最新のチームを読み込んでください。</p><button type="button">最新のチームに戻る</button></div>';
   document.body.appendChild(box);const reload=box.querySelector("button");reload.onclick=()=>location.reload();reload.focus()
 }
-/* eqLv: which badge a starter wears (1 bronze .. 4 rainbow, 0 none); eqOf: the OVR it adds */
+/* wears: the level of a kind a starter wears (0 none); eqLv: the badge (1 bronze .. 4 rainbow, 5 diamond); eqOf: the OVR the badge and the shoes add.
+   luckOf: what the wristbands add to the chance of equipment, in points of percent; ppx: a legend wristband doubles the points of a match */
+const wears=(c,q)=>c&&TEAM[WORN[q]][recId(c)]||0,gearOf=c=>HoopEquip.kinds.map(q=>wears(c,q));
+function luckOf(){return SLOTS.reduce((t,k)=>t+HoopEquip.val("w",wears(TEAM.slots[k],"w")),0)}
+function ppx(){return SLOTS.some(k=>wears(TEAM.slots[k],"w")===4)?2:1}
 function eqLv(c){return c&&TEAM.eq[recId(c)]||0}
-function eqOf(c){const L=eqLv(c);return L?ITEM[BDG[L-1]][2]:0}
+function eqOf(c){return c?HoopEquip.ovr(gearOf(c)):0}
 /* when a new player takes a starter's place, the badge moves over to him */
-function passEq(from,to){if(!from||!to)return;const L=TEAM.eq[recId(from)];if(L){delete TEAM.eq[recId(from)];TEAM.eq[recId(to)]=L}}
+function passEq(from,to){if(from&&to)moveEq(recId(from),recId(to))}
 const recId=c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr);
 /* v1.6.45 最強スタメン: each position takes the highest-OVR card of that position from the collection; a badge stays on the spot, as in a
    swap by hand, and a tie keeps the starter. Returns the swaps without making them */
@@ -2340,7 +2350,7 @@ const TOP1P={
    (height by position, skills around the OVR, the same every time for the same team) */
 /* v1.6.50 (owner: another player's cards would not open): a registered player's card, with only what the server holds. No career is made up for it */
 function pvpCard(o,k){const p=o&&o.P&&o.P[k];if(!p)return null;const st=p.st&&Object.keys(p.st).length?p.st:null;
-  return{name:p.name,pos:k,ovr:p.ovr,face:p.face,title:p.title,st:st?Object.assign({},st):{},note:o.name+"の選手",path:[(p.e?"バッジ +"+p.e+"をつけている":""),st?"経歴は、本人の端末にだけある":"能力は、本人が次にゲームを開いて登録が新しくなると見られる"].filter(Boolean),tour:[],awards:[]}}
+  return{name:p.name,pos:k,ovr:p.ovr,face:p.face,title:p.title,st:st?Object.assign({},st):{},note:o.name+"の選手",path:[(p.e?"装備で +"+p.e:""),st?"経歴は、本人の端末にだけある":"能力は、本人が次にゲームを開いて登録が新しくなると見られる"].filter(Boolean),tour:[],awards:[]}}
 function oppCard(o,k){const p=o&&o.P&&o.P[k];if(!p)return null;
   if(p.no1)return Object.assign({},p,{pos:k,talent:6});
   const R=srng((o.boss?900000+o.boss:o.id||o.rank)*131+SLOTS.indexOf(k)*17+5),rn=(a,b)=>a+Math.floor(R()*(b-a+1)),pk=a=>a[Math.floor(R()*a.length)],
@@ -2367,7 +2377,7 @@ function oppCard(o,k){const p=o&&o.P&&o.P[k];if(!p)return null;
   return{face:p.face,name:p.name,pos:k,ovr:o2,title:p.title||ovrTitle(o2),h:rn(H[0],H[1]),st,path,tour,awards:aw,
     talent:o2>=90?6:o2>=80?5:o2>=70?4:o2>=58?3:o2>=45?2:1,type:pk(TYPES),note:o.boss?`${bossLb(o.boss)}・${o.name}`:`全国${o.rank.toLocaleString()}位・${o.name}`}}
 /* another team's starters on the same court as the home screen; a tap opens the card */
-function oppCourt(o){const g=gradeOf(o.sc),tk=(k,i)=>{const c=o.P[k],look=c&&cardLook(c),[x,y,z]=SPOT[k],bk=c&&c.e&&BDG[(BDL[c.e]||0)-1],ov=c?c.ovr+(c.e||0):0;return c?`<button type="button" class="slot tok has ${look.tc}${c.no1?" no1":""}" data-k="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${esc(c.name)} OVR ${ov}${c.e?"（バッジ+"+c.e+"込み）":""}のカードを見る"><span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${bk?` class="up ${bk}"`:""}>${ov}</b>${bk?icon(bk,"tq"):""}</button>`:""};
+function oppCourt(o){const g=gradeOf(o.sc),tk=(k,i)=>{const c=o.P[k],look=c&&cardLook(c),[x,y,z]=SPOT[k],gL=c?c.g||[BDL[c.e]||0,0,0]:null,bk=gL&&HoopEquip.keyOf("b",gL[0]),ov=c?c.ovr+(c.e||0):0;return c?`<button type="button" class="slot tok has ${look.tc}${c.no1?" no1":""}" data-k="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${esc(c.name)} OVR ${ov}${c.e?"（装備+"+c.e+"込み）":""}${bandSay(gL[2])}のカードを見る"><span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${bk?` class="up ${bk}"`:""}>${ov}</b>${gearTok(gL)}</button>`:""};
   return `<div class="tpw2 opw" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${o.sc}</b></div><div class="trk2"><small>${o.tw?"防衛戦":o.boss?"ボス":"全国順位"}</small><b>${o.tw?"Lv"+o.tw:o.boss?o.boss+"/"+BOSS.length:o.rank.toLocaleString()}</b><em>${o.boss?"":"位"}</em></div><div class="tmeta"><span class="opn">${esc(o.name)}</span></div></div>
 <div class="court2 opc"><div class="flr">${COURT_SVG}</div><div class="lgt"></div><span class="ctag">STARTING 5</span><span class="ctag2">タップでカード</span>${["C","PF","SF","SG","PG"].map(tk).join("")}</div>`}
 /* v1.6: the fictional league is fixed. Team i always has the same name, players and team power; once the player's team has passed it,
@@ -2496,7 +2506,7 @@ function homeRow(){const G=TEAM.gl,rd=HoopGoals.ready(G),nx=HoopGoals.next(G,1)[
   return `<div class="hrow"><button type="button" class="hch" id="hcr"><small>コート</small><b>${c.nm}</b></button><button type="button" class="hch dy${dyOpen()?" new":""}" id="hdy"><small>今日の挑戦</small><b>${dyOpen()?dyMid()?"途中から":"挑戦できる":`${TEAM.dy.s}点${dyMedal()?`・${HoopDaily.MEDAL[dyMedal()]}`:""}`}</b></button><button type="button" class="hch gl${rd.length?" rdy":""}" id="hgl"><small>${rd.length?"目標を達成":`目標 ${G.d.length}/${HoopGoals.GOALS.length}`}</small><b>${rd.length?`${rd.length}個 受け取る`:nx?`${nx.t}`:"全部達成"}</b>${!rd.length&&nx?`<u><i style="width:${Math.round(HoopGoals.val(G,nx)/nx.need*100)}%"></i></u>`:""}</button></div>`}
 function showPick(){S=null;if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
-  const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y0,z]=SPOT[k],y=y0<50?47:y0<80?70:y0;/* the numbers stand over the top of this court, so the back rows are lower */return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（バッジ"+ITEM[BDG[eqLv(c)-1]][1]+"込み）":""):"空き"}">${c?`<span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${BDG[eqLv(c)-1]}"`:""}>${c.ovr+eqOf(c)}</b>${eqLv(c)?icon(BDG[eqLv(c)-1],"tq"):""}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
+  const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y0,z]=SPOT[k],y=y0<50?47:y0<80?70:y0;/* the numbers stand over the top of this court, so the back rows are lower */return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（装備+"+eqOf(c)+"込み）":"")+bandSay(wears(c,"w")):"空き"}">${c?`<span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${HoopEquip.keyOf("b",eqLv(c))}"`:eqOf(c)?` class="up"`:""}>${c.ovr+eqOf(c)}</b>${gearTok(gearOf(c))}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}"${TEAM.cos.on?` class="dc-${TEAM.cos.on}"`:""} aria-label="チーム名${TEAM.nmd?"（押すと名前を変える）":""}"${TEAM.nmd?" readonly":""}><button type="button" class="ppb${ppLabel(TEAM.pq)?" on":""}" id="ppb" aria-label="練習ポイント ${TEAM.pp}${ppLabel(TEAM.pq)?"・次の人生で "+ppLabel(TEAM.pq):"・店を開く"}">練習<b>${TEAM.pp}</b></button><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
 <div class="hero"><div class="tpw2" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${sc}</b></div><div class="trk2"><small>全国順位</small><b>${teamRank(sc).toLocaleString()}</b><em>位</em></div>
 <div class="tbar"><i style="--pc:${pc}%"></i>${nx?`<span><b>${nx[0]}</b> まであと ${nx[1]-sc}</span>`:"<span>最高ランク</span>"}</div></div>
@@ -2506,7 +2516,7 @@ ${homeRow()}<div class="nmr"><label for="nmIn">名前</label><input id="nmIn" ma
 <div class="gorow">${TEAM.inv.t||TEAM.inv.u?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質確定チケットを使う（4以上 ${TEAM.inv.t}枚・5以上 ${TEAM.inv.u}枚）">${icon(TEAM.inv.t?"t":"u")}<span>使わない<b>×${TEAM.inv.t+TEAM.inv.u}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
 ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */requestAnimationFrame(gorowStuck);
   let tkOn=0;const tkOrder=[0,...(TEAM.inv.t?[1]:[]),...(TEAM.inv.u?[2]:[])];const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質${tkOn===2?5:4}以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
-    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small${eqOf(c)?` class="bd"`:""}>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${BDG[eqLv(c)-1]}">（${c.ovr} ${ITEM[BDG[eqLv(c)-1]][1]}）</em>`:""}<span>${eqOf(c)?"":"・"}${esc(cardLook(c).title)}</span></small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
+    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small${eqOf(c)?` class="bd"`:""}>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${eqLv(c)?HoopEquip.keyOf("b",eqLv(c)):"h"}">（${c.ovr} +${eqOf(c)}）</em>`:""}<span>${eqOf(c)?"":"・"}${esc(cardLook(c).title)}</span></small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
       :`<img src="img/ui/pos_${k}.webp" alt="${k}"><p>${k}は空き。${k}の選手を育てると、人生の最後にこの枠に入る</p>`;
     fitText($("#tsel"));
     const o=$("#tout");if(o)o.onclick=()=>{ac();keepInColl(c);delete TEAM.slots[k];saveTeam();SFX.whoosh();showPick()};
@@ -2530,26 +2540,36 @@ ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands 
     saveTeam();ovHide();turboLife(tk===2?"素質5以上 確定":tk?"素質4以上 確定":"")};
   tabWire()}
 /* the badge of one starter: put one on (the old one goes back to the bag), or take it off */
-function eqSheet(k){const c=TEAM.slots[k];if(!c)return;const cur=eqLv(c),id=recId(c);
-  const close=()=>{const e=$("#eqs");if(e)e.remove();removeEventListener("keydown",esc1)},esc1=e=>{if(e.key==="Escape")close()};
-  const opt=(it,i)=>{const L=i+1,on=cur===L,n=TEAM.inv[it];return `<button type="button" class="eqi${on?" on":""}" data-k="${it}"${!on&&!n?" disabled":""}>${icon(it)}<span>${ITEM[it][0]}<small>OVR ${ITEM[it][1]}・持っている数 ${n}個</small></span><em>${on?"装備中":n?"つける":"なし"}</em></button>`};
-  const el=document.createElement("div");el.className="eqs";el.id="eqs";
-  el.innerHTML=`<div class="eqp" role="dialog" aria-modal="true" aria-label="${k}の装備"><small class="eqk">バッジの装備</small><h3>${k}・${esc(c.name)}</h3><p>バッジは1人に1個。つけた分だけチーム力が上がり、全国順位と対戦の予想勝率に入る。選手を交代するとバッジは新しい選手に移り、外すと持ち物に戻る</p>${BDG.map(opt).join("")}<div class="eqb2">${cur?`<button type="button" class="rm" id="equn">外す</button>`:"<span></span>"}<button type="button" id="eqx">閉じる</button></div></div>`;
+let eqTab="b";
+function eqSheet(k,tab){const c=TEAM.slots[k];if(!c)return;const H=HoopEquip,q=eqTab=H.KIND[tab]?tab:eqTab,M=TEAM[WORN[q]],id=recId(c),cur=M[id]||0,old=$("#eqs");if(old)old.remove();
+  const close=()=>{const e=$("#eqs");if(e)e.remove();removeEventListener("keydown",esc1)},esc1=e=>{if(e.key==="Escape")close()};if(eqSheet.off)eqSheet.off();eqSheet.off=()=>removeEventListener("keydown",esc1);
+  const say={b:"つけた分だけ OVR が上がる。チーム力、全国順位、対戦の勝率に入る",h:"バッジと重ねて OVR が上がる。チーム力、全国順位、対戦の勝率に入る",w:"対戦で勝ったとき、シューズとリストバンドが出る確率が上がる。5人の分を足す"}[q];
+  const opt=(it,i)=>{const L=i+1,on=cur===L,n=TEAM.inv[it],lg=H.LEGEND.includes(it),none=lg&&!on&&!n;return `<button type="button" class="eqi${on?" on":""}${lg?" lgi":""}" data-k="${it}"${!on&&!n?" disabled":""}>${icon(it)}<span>${ITEM[it][0]}<small>${none?"対戦で勝つと、ごくまれに出る":`${q==="w"?`出る確率 ${ITEM[it][1]}${it==="w4"?"・練習ポイント2倍":""}`:`OVR ${ITEM[it][1]}`}・持っている数 ${n}個`}</small></span><em>${on?"装備中":n?"つける":"なし"}</em></button>`};
+  const el=document.createElement("div");el.className="eqs"+(old?" still":"");el.id="eqs";
+  el.innerHTML=`<div class="eqp" role="dialog" aria-modal="true" aria-label="${k}の装備"><h3>${k}・${esc(c.name)}</h3><div class="sht eqt" role="tablist" aria-label="装備の種類">${H.kinds.map(x=>{const L=wears(c,x);return `<button type="button" role="tab" data-q="${x}" aria-selected="${x===q}"${x===q?' class="on"':""}>${L?icon(H.keyOf(x,L),"sm"):""}${H.KIND[x].nm}</button>`}).join("")}</div><p>${say}。選手を交代すると新しい選手に移り、外すと持ち物に戻る</p>${H.KIND[q].keys.map(opt).join("")}<div class="eqb2">${cur?`<button type="button" class="rm" id="equn">外す</button>`:"<span></span>"}<button type="button" id="eqx">閉じる</button></div></div>`;
   document.body.appendChild(el);addEventListener("keydown",esc1);
   el.onclick=e=>{if(e.target===el)close()};$("#eqx").onclick=()=>{ac();SFX.tick();close()};
-  const done=L=>{saveTeam();close();showPick();const t=document.querySelector(`.tok[data-p="${k}"]`);if(!t||!L)return;const [x,y]=at(t);
-    if(L===4){SFX.rainbow();burst(x,y,56,RAINBOW,7)}else if(L===3){SFX.gold();burst(x,y,40,GOLD,6)}else{SFX.star(L+1);burst(x,y,24,ICOL[BDG[L-1]],5)}};
-  const u=$("#equn");if(u)u.onclick=()=>{ac();delete TEAM.eq[id];TEAM.inv[BDG[cur-1]]=Math.min(99,TEAM.inv[BDG[cur-1]]+1);SFX.whoosh();done(0)};
-  el.querySelectorAll(".eqi").forEach(b=>b.onclick=()=>{ac();const it=b.dataset.k,L=BDG.indexOf(it)+1;if(L===cur||!TEAM.inv[it])return;
-    if(cur)TEAM.inv[BDG[cur-1]]=Math.min(99,TEAM.inv[BDG[cur-1]]+1);TEAM.inv[it]--;TEAM.eq[id]=L;done(L)});
-  const f=el.querySelector(".eqi:not([disabled])")||$("#eqx");if(f)f.focus()}
+  el.querySelectorAll(".eqt button").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;ac();SFX.tick();eqSheet(k,b.dataset.q)});
+  const done=it=>{saveTeam();close();showPick();const t=document.querySelector(`.tok[data-p="${k}"]`);if(!t||!it)return;const [x,y]=at(t);itemFx(it,x,y)};
+  const u=$("#equn");if(u)u.onclick=()=>{ac();toBag(H.keyOf(q,cur));delete M[id];SFX.whoosh();done("")};
+  el.querySelectorAll(".eqi").forEach(b=>b.onclick=()=>{ac();const it=b.dataset.k,L=H.levelOf(it);if(L===cur||!TEAM.inv[it])return;
+    if(cur)toBag(H.keyOf(q,cur));TEAM.inv[it]--;M[id]=L;done(it)});
+  const f=old?el.querySelector(".eqt .on"):el.querySelector(".eqi:not([disabled])")||$("#eqx");if(f)f.focus({preventScroll:true})}
+/* sound and sparks for an item, by how good it is */
+function itemFx(k,x,y){const q=HoopEquip.kindOf(k),L=HoopEquip.levelOf(k);if(HoopEquip.LEGEND.includes(k)){SFX.rainbow();flash("rain",500);burst(x,y,110,RAINBOW,10)}else if(k==="t"||k==="u"||k==="r"){SFX.rainbow();burst(x,y,60,RAINBOW,8)}else if(L===3){SFX.gold();burst(x,y,42,GOLD,6)}else{SFX.star(L===2?3:1);burst(x,y,24,q==="b"&&ICOL[k]||ICOL.s,5)}}
+/* a legend has its own moment: the whole screen, once, until it is tapped */
+function legendShow(k,demo){return new Promise(res=>{const I=ITEM[k],e=document.createElement("div");e.className="lgd";e.id="lgd";e.innerHTML=`<div class="lgr" aria-hidden="true"></div><div class="lgb" role="dialog" aria-modal="true" aria-label="激レア装備 ${I[0]}"><small>激レア装備</small>${icon(k,"xl")}<b>${I[0]}</b><p>${k==="w4"?"装備が出る確率 +10%、練習ポイント2倍":`OVR ${I[1]}`}</p>${demo?"<p>開発用のデモなので、持ち物には入らない</p>":""}<button type="button" id="lgX">${demo?"閉じる":"受け取る"}</button></div>`;
+  document.body.appendChild(e);SFX.rainbow();SFX.crowd(3);flash("rain",700);buzz([60,40,60,40,220]);setTimeout(()=>{if(e.isConnected)burst(innerWidth/2,innerHeight*.42,130,RAINBOW,11)},180);
+  const b=$("#lgX"),t0=performance.now();b.focus({preventScroll:true});b.onclick=()=>{if(performance.now()-t0<800)return;ac();SFX.gold();e.remove();res()}})}
 /* v1.6.35: spare badges trade up (3 of one for 1 of the next) and a rainbow trades for a 素質4以上 ticket, so badges keep a use after all five wear rainbows */
-const XCH=[["b","s",3],["s","g",3],["g","r",3],["r","t",1]];const XN=k=>k==="t"?"チケット":ITEM[k][0].replace("バッジ","");
+const XCH=[["b","s",3],["s","g",3],["g","r",3],["r","t",1],["h1","h2",3],["h2","h3",3],["w1","w2",3],["w2","w3",3]];const XNG={h1:"練習用",h2:"試合用",h3:"シグネチャー",w1:"コットン",w2:"勝負のバンド",w3:"王者のバンド"},XN=k=>k==="t"?"チケット":XNG[k]||ITEM[k][0].replace("バッジ","");
 /* v1.6.45: 店. Everything traded sits in one tab. v1.6.46 fills it: three shelves (品物, バッジ, 見た目). 練習ポイント buys the two rename
    rights, a battle, a UBA player, the two tickets and the next-life helps; badges are bought, traded up and sold back for less than they
    cost (so buying and selling never makes points); the team name can be coloured. The prices are Claude's (owner chose the goods) */
-const SHOP_TABS=[["item","品物"],["bdg","バッジ"],["look","見た目"]];
+const SHOP_TABS=[["item","品物"],["bdg","装備"],["look","見た目"]];
 const DECO=[["gold","金の文字"],["neon","ネオン"],["fire","炎"],["rainbow","虹"]];
+/* v2.5.0: battles bought in a day. Without a limit a strong team could buy battles with what they pay, over and over */
+const BTD=5,btLeft=()=>TEAM.btd&&TEAM.btd.d===ymdKey()?Math.max(0,BTD-TEAM.btd.n):BTD;
 function shopScreen(focusSel,shelf){const q=TEAM.pq,left=TEAM.pp-ppCost(q),inv=TEAM.inv;let tab="item";try{if(shelf){sessionStorage.setItem("hl_shopTab",shelf);sessionStorage.setItem("hl_shopY","0")}tab=sessionStorage.getItem("hl_shopTab")||"item"}catch(e){}if(!SHOP_TABS.some(([k])=>k===tab))tab="item";
   /* v1.6.49 (owner: the shop was hard to read): tiles with a picture, one short line and the price on the button. An unaffordable tile says how
      many points are missing. The pictures are rendered with Blender (blender/shop-icons) */
@@ -2558,18 +2578,18 @@ function shopScreen(focusSel,shelf){const q=TEAM.pq,left=TEAM.pp-ppCost(q),inv=T
   const im=k=>`<img class="shi-p" src="img/shop/${k}.webp" alt="" width="64" height="64">`;
   const tg=(k,pic,nm,d)=>{const on=!!q[k],ok=on||left>=PP[k];return tile(`data-k="${k}"`,im(pic),nm,d,on?"<em>予約中</em>":price(PP[k],ok),{c:"ppi",on,ok,p:on})};
   const buy=(id,pic,c,nm,d,n,full)=>{const ok=left>=c&&!full;return tile(`id="${id}"`,pic,nm,d,full?`<em>${full===true?"上限":full}</em>`:price(c,ok),{ok,n})};
-  const wal=[["b",inv.b,"個"],["s",inv.s,"個"],["g",inv.g,"個"],["r",inv.r,"個"],["t",inv.t,"枚"],["u",inv.u,"枚"]].filter(([,n])=>n>0).map(([k,n,u])=>`<span role="img" aria-label="${ITEM[k][0]} ${n}${u}">${icon(k,"sm")}${n}</span>`).join("");
+  const wal=[["b",inv.b,"個"],["s",inv.s,"個"],["g",inv.g,"個"],["r",inv.r,"個"],["d",inv.d,"個"],["t",inv.t,"枚"],["u",inv.u,"枚"]].filter(([,n])=>n>0).map(([k,n,u])=>`<span role="img" aria-label="${ITEM[k][0]} ${n}${u}">${icon(k,"sm")}${n}</span>`).join("")+bagGear();
   const bt=TEAM.bt||0,grid=(h,c,x)=>`<h3 class="shh">${h}</h3><div class="shi-g ${c}">${x}</div>`;let body="";
   if(tab==="item")body=grid("次の人生を強くする","",
     buy("ppT",im("tk4"),PP.tk,"素質4以上チケット","次の素質が4〜6に",inv.t,inv.t>=99)+buy("shT5",im("tk5"),PP.u,"素質5以上チケット","次の素質が5か6に",inv.u,inv.u>=99)
     +tg("sc","invite","強豪の誘い確定","強豪クラブと名門校から必ず誘いが来る")+tg("rv","rival","ライバル確定","必ず出て、素質が1段階上がる"))
 +`<p class="shn">チケットは育成の画面で使う。誘いとライバルは次の人生だけに効き、始めたときに pt が減る</p>`
-+grid("チームを強くする","",buy("shB",im("battle"),PP.bt,"対戦の回数+1",`いま ${bt}/9回`,0,bt>=9)+buy("shU",im("scout"),PP.ub,"UBA選手スカウト","OVR 72〜80 が1人。1日1人",0,TEAM.ubd===ymdKey()?"今日は済み":false))
++grid("チームを強くする","",buy("shB",im("battle"),PP.bt,"対戦の回数+1",`いま ${bt}/9回。1日${BTD}回まで`,0,bt>=9||(btLeft()<1?"今日は済み":false))+buy("shU",im("scout"),PP.ub,"UBA選手スカウト","OVR 72〜80 が1人。1日1人",0,TEAM.ubd===ymdKey()?"今日は済み":false))
 +grid("名前を変える","",buy("shN",im("name"),PP.nm,"名前変更権","チーム名を1回変える",TEAM.nmt,TEAM.nmt>=99)+buy("shP",im("pname"),PP.pn,"選手名変更権","選手のカードから使う",TEAM.pnt,TEAM.pnt>=99));
   else if(tab==="bdg")body=grid("バッジを買う","shi-c3",BDG.slice(0,3).map(k=>buy("shBy"+k,icon(k),PP.buy[k],`${XN(k)} ${ITEM[k][1]}`,"",inv[k],inv[k]>=99)).join(""))
-+grid("3個を1つ上にまとめる","",XCH.map(([f,t,n],i)=>{const ok=inv[f]>=n&&inv[t]<99;return tile(`data-x="${i}"`,`<span class="shi-x">${icon(f)}<b>×${n}</b><i>→</i>${icon(t)}</span>`,`${XN(t)}にする`,`${XN(f)}${n}個・いま${inv[f]}個`,`<em>${ok?"交換":inv[t]>=99?"上限":"足りない"}</em>`,{c:"xch",ok})}).join(""))
-+grid("バッジを pt に替える","shi-c4",BDG.map(k=>{const ok=inv[k]>0&&TEAM.pp<9999;return tile(`data-b="${k}"`,icon(k),XN(k),"",`<em>${ok?"+"+PP.sell[k]+"pt":"なし"}</em>`,{c:"sel",ok,n:inv[k]})}).join(""))
-+`<p class="shn">レインボーは売っていない。スタメンにつけているバッジは替えられない</p>`;
++(()=>{const X=([f,t,n],i)=>{const ok=inv[f]>=n&&inv[t]<99;return tile(`data-x="${i}"`,`<span class="shi-x">${icon(f)}<b>×${n}</b><i>→</i>${icon(t)}</span>`,`${XN(t)}にする`,`${XN(f)}${n}個・いま${inv[f]}個`,`<em>${ok?"交換":inv[t]>=99?"上限":"足りない"}</em>`,{c:"xch",ok})},G=(h,a,b)=>grid(h,"",XCH.map((x,i)=>i>=a&&i<b?X(x,i):"").join(""));return G("バッジを3個で1つ上に",0,4)+G("シューズを3個で1つ上に",4,6)+G("リストバンドを3個で1つ上に",6,8)})()
++grid("余りを pt に替える","shi-c4",Object.keys(PP.sell).map(k=>{const ok=inv[k]>0&&TEAM.pp<9999;return tile(`data-b="${k}"`,icon(k),XN(k),"",`<em>${ok?"+"+PP.sell[k]+"pt":"なし"}</em>`,{c:"sel",ok,n:inv[k]})}).join(""))
++`<p class="shn">レインボーは売っていない。シューズとリストバンドは対戦で勝つと出る。スタメンがつけている物は替えられない。激レアはまとめて作ることも、替えることもできない</p>`;
   else{const cs=TEAM.cos,st=(own,on,c)=>on?"<em>使用中</em>":own?"<em>使う</em>":price(c,left>=c);
   body=grid("ホームのコートの床","",FLOORS.map(([k,nm])=>{const own=cs.fo.includes(k),on=cs.fn===k;return tile(`data-f="${k}"`,`<i class="flp" style="background-image:url(img/floor/${k}.webp)"></i>`,nm,"",st(own,on,PP.floor[k]),{c:"flo"+(own?" own":""),on,ok:own||left>=PP.floor[k],p:own?on:undefined})}).join(""))
 +(cs.fn?`<button type="button" class="shi-0" id="shF0">もとの床に戻す</button>`:"")
@@ -2592,7 +2612,7 @@ ${tabBar("shop")}</div>`,"bg_final");tabWire();
   on("#shT5",b=>{if(TEAM.inv.u>=99||!pay(PP.u))return;TEAM.inv.u++;saveTeam();fx(b,"r");again("#shT5")});
   on("#shN",b=>{if(TEAM.nmt>=99||!pay(PP.nm))return;TEAM.nmt++;saveTeam();fx(b,"g");again("#shN")});
   on("#shP",b=>{if(TEAM.pnt>=99||!pay(PP.pn))return;TEAM.pnt++;saveTeam();fx(b,"g");again("#shP")});
-  on("#shB",b=>{if((TEAM.bt||0)>=9||!pay(PP.bt))return;TEAM.bt=Math.min(9,(TEAM.bt||0)+1);saveTeam();fx(b,"s");again("#shB")});
+  on("#shB",b=>{if((TEAM.bt||0)>=9||btLeft()<1||!pay(PP.bt))return;TEAM.bt=Math.min(9,(TEAM.bt||0)+1);TEAM.btd={d:ymdKey(),n:BTD-btLeft()+1};saveTeam();fx(b,"s");again("#shB")});
   on("#shU",b=>{if(TEAM.pp-ppCost(TEAM.pq)<PP.ub||TEAM.ubd===ymdKey())return;const c=shopScout();if(!c)return;pay(PP.ub);TEAM.ubd=ymdKey();TEAM.coll.unshift(c);saveTeam();fx(b,"r");flash("gold",500);again("#shU");setTimeout(()=>viewCard(c),250)});
   BDG.slice(0,3).forEach(k=>on("#shBy"+k,b=>{if(TEAM.inv[k]>=99||!pay(PP.buy[k]))return;TEAM.inv[k]++;saveTeam();fx(b,k);again("#shBy"+k)}));
   document.querySelectorAll(".shop .xch").forEach(b=>b.onclick=()=>{ac();const [f,t,n]=XCH[+b.dataset.x];if(TEAM.inv[f]<n||TEAM.inv[t]>=99)return;
@@ -2617,7 +2637,7 @@ function rankScreen(){const sc=teamScore(),my=sc?teamRank(sc):0,me={me:1,rank:my
 ${my>8?`<div class="rgap">・・・</div>`:""}<div class="rl">${rows.map(row).join("")}</div>
 ${sc?"":`<div class="pres">まだスタメンがいない。人生を1回終えると、チームとして順位がつく</div><button type="button" class="go2 egg" id="bkH">選手を育てる</button>`}
 <div class="mls"><h3>目標<small>今のチーム力 ${sc}</small></h3>${ml}</div>
-${RULE("順位はチーム力（スタメン5人の OVR と、つけているバッジの合計）で決まる。ほかのチームと選手はすべて架空。チームをタップすると選手を見られて、そのまま挑戦もできる。")}
+${RULE("順位はチーム力（スタメン5人の OVR と、つけているバッジとシューズの合計）で決まる。ほかのチームと選手はすべて架空。チームをタップすると選手を見られて、そのまま挑戦もできる。")}
 ${tabBar("rank")}</div>`,"bg_final");tabWire();
   document.querySelectorAll("[data-r]").forEach(e=>{const go=()=>{ac();SFX.tick();oppView(leagueTeam(+e.dataset.r,my),"rank")};e.onclick=go;e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();go()}}})}
 /* three opponents near your rank; the set changes after every match */
@@ -2673,10 +2693,16 @@ function oppChoices(sc,my){const R=srng((TEAM.rec.w+TEAM.rec.l)*104729+my*31+7),
  document.body.insertAdjacentHTML('beforeend','<svg id="bdgdefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'+defs+'</defs>'+BDG.map(badge).join('')+ticket(false)+ticket(true)+'</svg>')
 }
 function icon(k,c){
+ if(HoopEquip.PIC[k])return '<i class="itm im '+(HoopEquip.LEGEND.includes(k)?'lg0 ':'')+k+(c?' '+c:'')+'" aria-hidden="true"><img src="img/equip/'+HoopEquip.PIC[k]+'.webp" alt=""></i>';
  const ticket=k==='t'||k==='u',small=c==='sm',compact=ticket&&c!=='lg',x=ticket?compact?80:66:50;
  const size=ticket?(compact?80:61):(small||c==='tq'?50:41);
  return '<i class="itm '+(ticket?'':'bd ')+(k==='u'?'t u':k)+(c?' '+c:'')+'" aria-hidden="true"><svg viewBox="0 0 '+(ticket?160:100)+' 100"><use href="#bdg_'+(k==='u'?'t':k)+(compact?'s':'')+'"/><text x="'+x+'" y="51" dy=".36em" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="'+size+'" fill="'+(ticket?'url(#hlf-face)':'white')+'" stroke="#0c0a1b" stroke-width="'+(ticket?8:6)+'" stroke-linejoin="round" paint-order="stroke">'+ITEM[k][1]+'</text></svg></i>'
 }
+/* the marks of what is worn, on a card of a court: the badge above on the left, the shoes below it, the wristband below on the right */
+const bagSum=q=>HoopEquip.KIND[q].keys.reduce((t,k)=>t+(TEAM.inv[k]||0),0),bagGear=()=>["h","w"].map(q=>[q,bagSum(q)]).filter(([,n])=>n).map(([q,n])=>`<span role="img" aria-label="${HoopEquip.KIND[q].nm} ${n}個">${icon(q+"2","sm")}${n}</span>`).join("");
+const bandSay=L=>L?"（"+ITEM[HoopEquip.keyOf("w",L)][0]+"）":"";
+const gearTok=L=>(L[0]?icon(HoopEquip.keyOf("b",L[0]),"tq"):"")+(L[1]?icon(HoopEquip.keyOf("h",L[1]),"tq th"):"")+(L[2]?icon(HoopEquip.keyOf("w",L[2]),"tq tw"):"");
+const gch=t=>{const p=HoopEquip.chance(t,luckOf());return `<span class="dc gx" role="img" aria-label="シューズかリストバンド ${p}%">${icon("h2","sm")}${p}%</span>`};
 const DROP={dn:[["b",52],["s",12],["t",.5]],eq:[["b",38],["s",30],["g",8],["t",4]],up:[["b",20],["s",35],["g",30],["r",5],["t",10]]};
 function dropTable(tier){return DROP[tier].map(x=>x.slice())}
 const tierTx=(o,p)=>o.top&&o.rank===1?"全米一位":{up:"格上",eq:"互角",dn:"格下"}[topHid(o)?"up":tierOf(p)];
@@ -2684,17 +2710,17 @@ function tierOf(p){return p<.4?"up":p<=.6?"eq":"dn"}
 function rollDrop(tier){let x=Math.random()*100;for(const [k,p] of DROP[tier]){if(x<p)return k;x-=p}return ""}
 function battleScreen(){if(TEAM.scp){scoutScreen(battleScreen);return}const sc=teamScore(),my=teamRank(sc),R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length,bt=TEAM.bt;
   const head=`<div class="pgh"><h2>対戦</h2><small>通算 ${R.w}勝${R.l}敗${R.st>1?`・${R.st}連勝中`:""}</small></div>
-<div class="bsx"><div class="btl"><small>対戦できる回数</small><span class="pips" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i${i<bt?' class="on"':""}></i>`).join("")}</span><b>${bt}<em>/9</em></b></div><div class="bag"><small>持ち物</small>${ITEMS.map(k=>`<span class="${TEAM.inv[k]?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${TEAM.inv[k]}個">${icon(k,"sm")}${TEAM.inv[k]}</span>`).join("")}<button type="button" class="bxb" id="bxO">店へ</button></div></div>`;
-  const note=RULE(`予想勝率は、両チームのチーム力の差に組み方（最大 ±10）を足して計算している。組み方は、スタメンがポジションに合った能力か（適性）と、チームの型の相性で決まる。インサイド型はアウトサイド型に、アウトサイド型はディフェンス型に、ディフェンス型はインサイド型に強い。格上・互角・格下とアイテムの表も、組み方を足した予想勝率で決まる。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。余ったバッジは店のタブで、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは${BOSS.length}体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる。全部倒したあとは防衛戦になり、勝つたびに相手が強くなって、決まったアイテムをもらえる。どちらも回数を1回使う。`);
+<div class="bsx"><div class="btl"><small>対戦できる回数</small><span class="pips" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i${i<bt?' class="on"':""}></i>`).join("")}</span><b>${bt}<em>/9</em></b><button type="button" class="bxb" id="bxO">店へ</button></div><div class="bag"><small>持ち物</small>${BAGS.map(k=>`<span class="${TEAM.inv[k]?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${TEAM.inv[k]}個">${icon(k,"sm")}${TEAM.inv[k]}</span>`).join("")}${bagGear()}</div></div>`;
+  const note=RULE(`予想勝率は、両チームのチーム力の差に組み方（最大 ±10）を足して計算している。組み方は、スタメンがポジションに合った能力か（適性）と、チームの型の相性で決まる。インサイド型はアウトサイド型に、アウトサイド型はディフェンス型に、ディフェンス型はインサイド型に強い。格上・互角・格下とアイテムの表も、組み方を足した予想勝率で決まる。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。それとは別に、シューズかリストバンドが出ることがある（対戦の札の、靴の絵の確率）。シューズはバッジと重ねて OVR が上がり、リストバンドはこの確率が上がる。さらにごくまれに、激レアのダイヤモンドバッジ（OVR +10）、天翔ける伝説の一足（OVR +8）、勝利の女神のバンド（出る確率 +10%、練習ポイント2倍）が出る。出る確率は1つにつき、格下に勝つと${HoopEquip.ROLL.dn.l}%、互角で${HoopEquip.ROLL.eq.l}%、格上で${HoopEquip.ROLL.up.l}%。余ったバッジは店のタブで、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは${BOSS.length}体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる。全部倒したあとは防衛戦になり、勝つたびに相手が強くなって、決まったアイテムをもらえる。どちらも回数を1回使う。`);
   /* a team plays with all five starters: one strong player alone cannot enter */
   if(n<5){ovShow(`<div class="pg">${head}<div class="pres">${n?`対戦はスタメンが5人そろってから。今は${n}人なので、空いているポジションの選手を育てる`:"スタメンがまだいない。人生を1回終えると、育てた選手がスタメンに入る。5人そろうと対戦できる"}</div><button type="button" class="go2 egg" id="bkH">選手を育てる</button>${note}${tabBar("bat")}</div>`,"bg_final");$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire();return}
   fxSoon();const ops=oppChoices(sc,my),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
   const myc=`<div class="cmy"><span>自分の型<b>${ms?STY[ms.i][0]:"-"}</b></span><span>適性<b>${sgn(mf)}</b></span></div>`;
   /* v1.6: the boss card (see BOSS): its sure item until it is beaten, then the stronger opponent's table */
-  const bcard=o=>{const p=wpOf(o),ce=comp(o),nb=TEAM.boss||0,first=o.boss>nb,last=o.boss===BOSS.length;
-    return `<div class="op boss" data-i="b"><div><div class="tg">${bossLb(o.boss,1)}${ce.b?`・<span class="sty">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">チーム力<b>${o.sc}</b>${o.tw?`・防衛<b>${o.tw-1}</b>回`:`・撃破<b>${nb}</b>/${BOSS.length}`}</div></div><div class="wp"><small>予想勝率</small><b>${wpTxt(o,p)}</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="b" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="b"${bt?"":" disabled"}>${bt?"挑戦する":"回数なし"}</button><div class="drw">${first?`<small>初めて倒すと</small><span class="dc" role="img" aria-label="${ITEM[o.gift][0]} 確定">${icon(o.gift,"sm")}確定</span><small>${o.tw?`防衛戦 Lv${o.tw+1} に進める`:last?"と「全ボス制覇」":"次のボスに進める"}</small>`:`<small>勝つと</small>${DROP.up.map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}`}</div></div>`};
+    const bcard=o=>{const p=wpOf(o),ce=comp(o),nb=TEAM.boss||0,first=o.boss>nb,last=o.boss===BOSS.length;
+    return `<div class="op boss" data-i="b"><div><div class="tg">${bossLb(o.boss,1)}${ce.b?`・<span class="sty">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">チーム力<b>${o.sc}</b>${o.tw?`・防衛<b>${o.tw-1}</b>回`:`・撃破<b>${nb}</b>/${BOSS.length}`}</div></div><div class="wp"><small>予想勝率</small><b>${wpTxt(o,p)}</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="b" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="b"${bt?"":" disabled"}>${bt?"挑戦する":"回数なし"}</button><div class="drw">${first?`<small>初めて倒すと</small><span class="dc" role="img" aria-label="${ITEM[o.gift][0]} 確定">${icon(o.gift,"sm")}確定</span><small>${o.tw?`防衛戦 Lv${o.tw+1} に進める`:last?"と「全ボス制覇」":"次のボスに進める"}</small>`:`<small>勝つと</small>${DROP.up.map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}`}${gch("up")}</div></div>`};
   const card=(o,i)=>{const p=wpOf(o),t=o.top?"up":tierOf(p),ce=comp(o);
-    return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${tierTx(o,p)}${ce.b?`・<span class="sty">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">全国<b>${o.rank.toLocaleString()}</b>位・チーム力<b>${o.sc}</b></div></div><div class="wp"><small>予想勝率</small><b>${wpTxt(o,p)}</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${bt?"":" disabled"}>${bt?"対戦する":"回数なし"}</button><div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}</div></div>`};
+    return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${tierTx(o,p)}${ce.b?`・<span class="sty">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${esc(o.name)}</div><div class="mt2">全国<b>${o.rank.toLocaleString()}</b>位・チーム力<b>${o.sc}</b></div></div><div class="wp"><small>予想勝率</small><b>${wpTxt(o,p)}</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${bt?"":" disabled"}>${bt?"対戦する":"回数なし"}</button><div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}${gch(t)}</div></div>`};
   ovShow(`<div class="pg">${head}
 ${bt?"":`<div class="bnr">対戦できる回数がない。人生を1回終えると3回ふえる</div>`}
 <div class="modes"><button type="button" class="tnbtn" id="tnO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v1a4 4 0 0 0 3.4 4M17 5h3v1a4 4 0 0 1-3.4 4M12 14v4M8.5 20.5h7M10 18h4v2.5h-4z"/></svg><span><b>トーナメント</b><small>8チームの勝ち抜き戦<br>回数を3回使う</small></span></button>
@@ -2714,8 +2740,8 @@ function oppView(o,from){const rk=from==="rank",sc=teamScore(),my=teamRank(sc),p
 ${oppCourt(o)}
 <div class="ovt"><div><small>自分</small><b>${esc(TEAM.name)}</b><span>全国${my.toLocaleString()}位</span><span>チーム力 ${sc}</span></div><div><small>相手</small><b>${esc(o.name)}</b><span>${o.boss?bossLb(o.boss):o.pvp?`対人 ${o.rec.w}勝${o.rec.l}敗`:`全国${o.rank.toLocaleString()}位`}</span><span>チーム力 ${o.sc}</span></div></div>
 ${sc?compText(o):""}<div class="mul">${rows}</div>
-<p class="nt">コートと右の列の選手をタップすると、その選手のカードを見られる。下はポジションごとに、左に自分のスタメン、右に相手のスタメンを並べている。数字はバッジ込みの OVR で、高いほうに色がつく。黄色の +の数字は、そのうちバッジの分。</p>
-${o.boss||o.pvp?"":`<div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}</div>`}
+<p class="nt">コートと右の列の選手をタップすると、その選手のカードを見られる。下はポジションごとに、左に自分のスタメン、右に相手のスタメンを並べている。数字は装備込みの OVR で、高いほうに色がつく。黄色の +の数字は、そのうち装備の分。</p>
+${o.boss||o.pvp?"":`<div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}${gch(t)}</div>`}
 <div class="btns"><button type="button" id="opB">${rk?"ランキングへ戻る":"戻る"}</button><button type="button" class="y" id="opG"${bt&&sc?"":" disabled"}>${!sc?"スタメンがいない":o.pvp?"対戦する<small>回数を使わない</small>":bt?`${rk?"挑戦する":"対戦する"}<small>残り${bt}回</small>`:"回数なし"}</button></div></div>`,"bg_final");
   $("#opB").onclick=()=>{ac();SFX.tick();if(rk)rankScreen();else if(o.pvp)pvpScreen();else battleScreen()};
   const open=k=>{ac();SFX.tick();viewCard(o.pvp?pvpCard(o,k):oppCard(o,k))};document.querySelectorAll(".opc .tok").forEach(b=>b.onclick=()=>open(b.dataset.k));
@@ -2747,11 +2773,12 @@ async function demoMatch(mult,force){const keep=TEAM.slots;
 /* v1.6.32 対人戦 (fx/hl-pvp.js): the starters as they are sent, and a team read back from the server.
    Everything read back is checked again here: numbers are clamped, a title outside TITLES becomes the OVR title */
 function pvpDoc(){if(SLOTS.some(k=>!TEAM.slots[k]))return null;const P={},s={};let sc=0;
-  SLOTS.forEach(k=>{const c=TEAM.slots[k],ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1))),e=Math.max(0,Math.min(5,eqOf(c)|0));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(+(c.st&&c.st[a])||ovr))));sc+=ovr+e});
-  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||"",sr:PVR.id,tc:V.tc|0},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
+  SLOTS.forEach(k=>{const c=TEAM.slots[k],E=eqOf(c)|0,e=Math.min(5,E),ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)+E-e));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(c.ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(+(c.st&&c.st[a])||c.ovr))));sc+=ovr+e});
+  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||"",sr:PVR.id,tc:V.tc|0,g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join("")},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
 function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return null;const P={},n=x=>Math.max(0,Math.floor(+x||0));let sc=0;
-  for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;const ovr=Math.max(1,Math.min(OMAX,n(p.ovr))),e=Math.min(5,n(p.e));
-    P[k]={pos:k,ovr,e,face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:d.rec&&d.rec.s&&Array.isArray(d.rec.s[k])?Object.fromEntries(AB.map(([a],i)=>[a,Math.max(1,Math.min(OMAX,n(d.rec.s[k][i])||ovr))])):p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(OMAX,n(p.st[a])||ovr))])):null};sc+=ovr+e}
+  for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;let ovr=Math.max(1,Math.min(OMAX,n(p.ovr))),e=Math.min(5,n(p.e));
+    /* the equipment that is told, when it fits the numbers */const g=HoopEquip.decode(String(d.rec&&d.rec.g||"").slice(SLOTS.indexOf(k)*3,SLOTS.indexOf(k)*3+3)),E=g?HoopEquip.ovr(g):0,okG=g&&Math.min(5,E)===e&&ovr-(E-e)>=1;if(okG){ovr-=E-e;e=E}
+    P[k]={pos:k,ovr,e,...(okG?{g}:{}),face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:d.rec&&d.rec.s&&Array.isArray(d.rec.s[k])?Object.fromEntries(AB.map(([a],i)=>[a,Math.max(1,Math.min(OMAX,n(d.rec.s[k][i])||ovr))])):p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(OMAX,n(p.st[a])||ovr))])):null};sc+=ovr+e}
   const id=String(d.id||""),h=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=d.rec&&typeof d.rec==="object"?d.rec:{};
   const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},tc:tcNorm(r.tc),rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0}}
 /* v1.6.43 (owner: a ranking among friends, rewards and the defense record; the numbers are mine, owner-approved). The rating starts at
@@ -2810,6 +2837,8 @@ async function playMatch(op,demo,force){const free=!!(demo&&force);let res=simMa
   res.tier=op.boss||op.top?"up":tierOf(res.pv);
   /* a boss beaten for the first time gives its own item and opens the next boss; beaten again, the stronger opponent's table */
   res.bossFirst=!!(op.boss&&res.win&&op.boss>(TEAM.boss||0));res.drop=res.win&&!op.pvp?(force&&force.drop||(res.bossFirst?op.gift:rollDrop(res.tier))):"";res.demo=!!demo;if(op.tw&&res.bossFirst)res.tw=op.tw;
+  /* v2.5.0: the second roll, for equipment. A 対人戦 win rolls with its item (the first three wins of the day) */
+  res.gd=res.win&&!op.pvp?(demo?force&&force.gear||"":HoopEquip.roll(res.tier,luckOf(),Math.random)):"";
   /* the result is saved before it is shown, so reloading the page cannot undo a loss (the developer demo saves nothing) */
   if(demo)res.newTop=false;else if(op.pvp&&!pvpLeft(op)){res.newTop=false;res.prac=1;V_prac()}else if(op.pvp){const V=TEAM.pvp;res.newTop=false;if(res.win){V.w++;V.st++;V.bst=Math.max(V.bst,V.st)}else{V.l++;V.st=0}V.h.unshift({o:op.name,s:[res.A,res.B],w:res.win?1:0});V.h.length=Math.min(V.h.length,10);
   /* v1.6.43: the rating (Elo, K 32, against the opponent's rating this month) and the first three wins of the day give an item */
@@ -2817,14 +2846,14 @@ async function playMatch(op,demo,force){const free=!!(demo&&force);let res=simMa
   const dl=pvpDelta(op,res.pv);res.rd=res.win?dl.up:-dl.dn;res.rdn=res.win?dl.n:0;V.rt=Math.max(0,Math.min(5000,V.rt+res.rd));V.rg++;
   if(res.win){const dk=ymdKey();if(V.dv.d!==dk)V.dv={d:dk,o:{}};const ks=Object.keys(V.dv.o);if(ks.length>=60&&!(op.pvp in V.dv.o))delete V.dv.o[ks[0]];V.dv.o[op.pvp]=Math.min(99,(V.dv.o[op.pvp]||0)+1)}
   {const dk=ymdKey();if(V.dn.d!==dk)V.dn={d:dk,o:{}};const ks=Object.keys(V.dn.o);if(ks.length>=60&&!(op.pvp in V.dn.o))delete V.dn.o[ks[0]];V.dn.o[op.pvp]=(V.dn.o[op.pvp]||0)+1}
-  const dk=ymdKey();if(V.wd.d!==dk)V.wd={d:dk,n:0};if(res.win&&V.wd.n<3){V.wd.n++;res.daily=V.wd.n;res.drop=rollDrop(res.tier);if(res.drop)TEAM.inv[res.drop]=Math.min(99,TEAM.inv[res.drop]+1)}else if(res.win)res.daily=-1;
+  const dk=ymdKey();if(V.wd.d!==dk)V.wd={d:dk,n:0};if(res.win&&V.wd.n<3){V.wd.n++;res.daily=V.wd.n;res.drop=rollDrop(res.tier);if(res.drop)toBag(res.drop);res.gd=HoopEquip.roll(res.tier,luckOf(),Math.random);if(res.gd)toBag(res.gd)}else if(res.win)res.daily=-1;
   if(window.HoopPvp&&HoopPvp.report)HoopPvp.report({an:TEAM.name.slice(0,24),df:String(op.pvp),w:res.win?1:0,s:[res.A,res.B],d:res.rd,m:V.rm}).catch(()=>{});saveTeam()}else{if(res.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!op.boss&&(!R.top||op.rank<R.top))R.top=op.rank}else{R.l++;R.st=0}
   res.newTop=res.win&&!op.boss&&(!top0||op.rank<top0);R.h.unshift({o:op.name,r:op.rank,s:[res.A,res.B],w:res.win?1:0});R.h.length=Math.min(R.h.length,10);
   /* the battle used and the item won are saved together with the result */
-  TEAM.bt=Math.max(0,TEAM.bt-1);if(res.drop)TEAM.inv[res.drop]=Math.min(99,TEAM.inv[res.drop]+1);if(res.bossFirst)TEAM.boss=op.boss;res.pp=res.win?(res.bossFirst?PP.boss:PP.win[res.tier]||0):0;TEAM.pp=Math.min(9999,(TEAM.pp||0)+res.pp);
+  TEAM.bt=Math.max(0,TEAM.bt-1);if(res.drop)toBag(res.drop);if(res.gd)toBag(res.gd);if(res.bossFirst)TEAM.boss=op.boss;res.pp=res.win?(res.bossFirst?PP.boss:PP.win[res.tier]||0)*ppx():0;TEAM.pp=Math.min(9999,(TEAM.pp||0)+res.pp);
   /* v1.6.43 (owner: only the sure scenes give a scout): the first win over a boss and over the No.1 team */
   const r1=res.win&&!op.boss&&op.rank===1&&!TEAM.r1;if(r1)TEAM.r1=1;HoopGoals.add(TEAM.gl,"boss",TEAM.boss);if(res.win)HoopGoals.add(TEAM.gl,"win",1);if(res.bossFirst&&!op.tw||r1)TEAM.scp=scoutPack(op,res.bossFirst?`ボス${op.boss}の${op.name}を初めて倒した`:`全米1位の${op.name}に初めて勝った`);saveTeam()}
-  await showMatch(op,res);return res}
+  await showMatch(op,res);if(HoopEquip.LEGEND.includes(res.gd)){res.lgs=1;skipping=false;await legendShow(res.gd,demo)}return res}
 /* one match on screen. tn: a tournament game, with its tournament, round and the title a win gets */
 /* The highlight reel is not a possession log. Reserve points actually shown
    by qSteps, then apportion the remaining team points without another roll. */
@@ -3015,11 +3044,11 @@ function tnScreen(){const bt=TEAM.bt,n=SLOTS.filter(k=>TEAM.slots[k]).length,ful
   const card=(T,i)=>{const f=full?tnField(i):[],sc=f.map(t=>t.sc),od=full?tnOdds(f):0,rec=(N.w[T.id]?`優勝 ${N.w[T.id]}回`:N.b[T.id]?`最高 ${TN_PL[N.b[T.id]]}`:"まだ出ていない")+(N.w[T.id]?"":"・初優勝でスカウト権");
     return `<div class="tnc t${i}"><div class="tnh"><b>${T.name}</b><small>${T.hi<=8?"全国1〜8位のチーム":`全国${T.lo.toLocaleString()}〜${T.hi.toLocaleString()}位のチーム`}</small></div>
 <div class="tnme"><span>相手のチーム力<b>${full?Math.min(...sc)+"〜"+Math.max(...sc):"-"}</b></span><span>優勝の見込み<b>${full?(f.some(topHid)?"？？":Math.round(od*100)+"%"):"-"}</b></span></div>
-${tnPaid(T)?`<div class="tpz paid">今日のアイテムは受け取り済み。練習ポイントだけもらえる</div>`:`<div class="tpz">${tnPrize(T)}</div>`}<div class="tnf"><small>${rec}</small><button type="button" class="tvw" data-i="${i}"${full?"":" disabled"}>出場チーム</button><button type="button" class="tgo" data-i="${i}"${ok?"":" disabled"}>出場する</button></div></div>`};
+${tnPaid(T)?`<div class="tpz paid">今日の順位のアイテムは受け取り済み。練習ポイントと、勝った試合の装備はもらえる</div>`:`<div class="tpz">${tnPrize(T)}</div>`}<div class="tnf"><small>${rec}</small><button type="button" class="tvw" data-i="${i}"${full?"":" disabled"}>出場チーム</button><button type="button" class="tgo" data-i="${i}"${ok?"":" disabled"}>出場する</button></div></div>`};
   ovShow(`<div class="pg tnl"><div class="pgh">${BK("tnB","対戦の画面")}<h2>トーナメント</h2><small>対戦できる回数 ${bt}/9</small></div>
 ${!full?`<div class="bnr">トーナメントはスタメンが5人そろってから</div>`:bt<TN_COST?`<div class="bnr">出場には対戦できる回数が3回いる。今は${bt}回</div>`:""}
 <div class="tnL">${TOURN.map(card).join("")}</div>
-${RULE("8チームの勝ち抜き戦で、準々決勝、準決勝、決勝と戦う。準決勝で負けると3位決定戦に回る。出場すると対戦できる回数を3回使い、3位までは表のアイテムを必ずもらえる。全国大会と全米トップ8のアイテムは、どちらも1日1回まで。それぞれの大会で初めて優勝したときだけ、決勝の相手の5人から1人をスカウトできる。相手は大会ごとに決まった順位の範囲から選ばれ、出場するたびに入れ替わる。試合の勝ち負けは通算成績にも入る。")}
+${RULE("8チームの勝ち抜き戦で、準々決勝、準決勝、決勝と戦う。準決勝で負けると3位決定戦に回る。出場すると対戦できる回数を3回使い、3位までは表のアイテムを必ずもらえる。全国大会と全米トップ8のアイテムは、どちらも1日1回まで。勝った試合ごとに、シューズかリストバンドが出ることもある。それぞれの大会で初めて優勝したときだけ、決勝の相手の5人から1人をスカウトできる。相手は大会ごとに決まった順位の範囲から選ばれ、出場するたびに入れ替わる。試合の勝ち負けは通算成績にも入る。")}
 ${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".tgo").forEach(b=>b.onclick=()=>{if(!b.disabled)tnEnter(+b.dataset.i)});
   document.querySelectorAll(".tvw").forEach(b=>b.onclick=()=>{if(b.disabled)return;ac();SFX.tick();tnPreview(+b.dataset.i)});
@@ -3035,7 +3064,7 @@ function tnPreview(i){const T=TOURN[i],ent=tnOrder(tnField(i)),ok=TEAM.bt>=TN_CO
 function tnEnter(i,C0){ac();if(TEAM.bt<TN_COST||SLOTS.some(k=>!TEAM.slots[k])){tnScreen();return}
   const C=C0||tnRun(i),R=TEAM.rec;if(C.prize.length&&tnPaid(C.T)){C.prize=[];C.paid=1}
   C.mine.forEach(g=>{const x=g.res,op=g.op;if(x.win){R.w++;R.st++;R.bst=Math.max(R.bst,R.st);if(!R.top||op.rank<R.top)R.top=op.rank}else{R.l++;R.st=0}R.h.unshift({o:op.name,r:op.rank,s:[x.A,x.B],w:x.win?1:0})});
-  R.h.length=Math.min(R.h.length,10);TEAM.bt=Math.max(0,TEAM.bt-TN_COST);C.prize.forEach(k=>{TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1)});C.pp=C.mine.filter(g=>g.res.win).reduce((t,g)=>t+(PP.win[tierOf(g.res.pv)]||0),0)+(PP.place[C.place]||0);TEAM.pp=Math.min(9999,(TEAM.pp||0)+C.pp);
+  R.h.length=Math.min(R.h.length,10);TEAM.bt=Math.max(0,TEAM.bt-TN_COST);C.prize.forEach(toBag);C.gd=C.mine.filter(g=>g.res.win).map(g=>HoopEquip.roll(g.op.top?"up":tierOf(g.res.pv),luckOf(),Math.random)).filter(Boolean);C.gd.forEach(toBag);C.pp=(C.mine.filter(g=>g.res.win).reduce((t,g)=>t+(PP.win[tierOf(g.res.pv)]||0),0)+(PP.place[C.place]||0))*ppx();TEAM.pp=Math.min(9999,(TEAM.pp||0)+C.pp);
   const N=TEAM.tn=TEAM.tn||tnNorm(null),id=C.T.id,first=C.place===1&&!N.w[id];N.n++;if(C.T.day&&C.prize.length)(N.d=N.d||{})[id]=ymdKey();N.b[id]=Math.min(N.b[id]||9,C.place);if(C.place===1)N.w[id]=(N.w[id]||0)+1;
   /* v1.6.47 (owner: winning the top 8 again and again gave an OVR 80 every time): the scout comes with the first title of each tournament only */
   if(first){const f=C.mine.find(g=>g.rd===2);if(f)TEAM.scp=scoutPack(f.op,`${C.T.name}で優勝した（決勝の相手は${f.op.name}）`)}saveTeam();
@@ -3051,22 +3080,24 @@ ${lost&&s<3?`<div class="bnr">${TN_RD[lost.rd]}で負けた</div>`:""}
 <div class="btns one"><button type="button" class="y" id="tnN">${nx?`${TN_RD[nx.rd]}を戦う`:s<3?"残りの試合の結果を見る":"結果へ"}</button></div></div>`,"bg_final");
   $("#tnN").onclick=()=>{ac();SFX.tick();if(nx){const W=[["準決勝進出","gold"],["決勝進出","gold"],["優勝","rb"],["3位","gold"]][nx.rd];
       Promise.resolve(run(async()=>{await showMatch(nx.op,nx.res,{t:T.name,rd:TN_RD[nx.rd],win:W[0],v:W[1]})})).then(()=>tnBoard(C,s+1))}
-    else if(s<3)tnBoard(C,3);else tnEnd(C)}}
+    else if(s<3)tnBoard(C,3);else{const L=(C.gd||[]).filter(k=>HoopEquip.LEGEND.includes(k));L.reduce((p,k)=>p.then(()=>legendShow(k)),Promise.resolve()).then(()=>tnEnd(C))}}}
 function tnEnd(C){const T=C.T,R=TEAM.rec,pl=C.place,N=TEAM.tn||tnNorm(null);
   ovShow(`<div class="mres tne ${pl<=3?"win":"lose"}"><div class="wl">${TN_PL[pl]}</div><div class="vs2">${T.name}・${esc(TEAM.name)}</div>
-${C.prize.length?`<div class="tpr">${C.prize.map(k=>`<div class="drop ${k}">${icon(k,"lg")}<div><small>${TN_PL[pl]}の報酬</small><b>${ITEM[k][0]}</b><span>${k==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${ITEM[k][1]}`}</span></div></div>`).join("")}</div>`:`<div class="drop none">${C.paid?`${T.name}のアイテムは1日1回まで。今日はもう受け取った`:"報酬は3位まで"}</div>`}
-${C.pp?`<div class="ppg">練習ポイント <b>+${C.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}<div class="tgl">${C.mine.map(g=>`<div class="${g.res.win?"w":"l"}"><small>${TN_RD[g.rd]}</small><span>${esc(g.op.name)}</span><b>${g.res.A}-${g.res.B}</b><em>${g.res.win?"勝ち":"負け"}</em></div>`).join("")}</div>
+${C.prize.length?`<div class="tpr">${C.prize.map(k=>`<div class="drop ${k}">${icon(k,"lg")}<div><small>${TN_PL[pl]}の報酬</small><b>${ITEM[k][0]}</b><span>${k==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${ITEM[k][1]}`}</span></div></div>`).join("")}</div>`:`<div class="drop none">${C.paid?`${T.name}の順位のアイテムは1日1回まで。今日はもう受け取った`:"順位の報酬は3位まで"}</div>`}
+${(C.gd||[]).map(k=>gearHtml(k,"")).join("")}${C.pp?`<div class="ppg">練習ポイント <b>+${C.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}<div class="tgl">${C.mine.map(g=>`<div class="${g.res.win?"w":"l"}"><small>${TN_RD[g.rd]}</small><span>${esc(g.op.name)}</span><b>${g.res.A}-${g.res.B}</b><em>${g.res.win?"勝ち":"負け"}</em></div>`).join("")}</div>
 <section class="boxscore" aria-label="個人成績"></section>
 <div class="vs2">${T.name}の優勝 ${N.w[T.id]||0}回・通算 ${R.w}勝${R.l}敗</div>
 ${TEAM.scp?scoutBanner():""}<div class="btns"><button type="button" id="mHome">チームへ</button><button type="button" class="y" id="mNext">${TEAM.scp?"スカウトへ":TEAM.bt?`対戦の画面へ<small>残り${TEAM.bt}回</small>`:"対戦の画面へ"}</button></div></div>`,"bg_final");
   fitSoon($("#ovi"));showBoxScores(C.mine);if(pl<=3){const e=$(".mres .wl");if(e){const [x,y]=at(e);burst(x,y,pl===1?70:36,pl===1?RAINBOW:GOLD,7)}}
-  document.querySelectorAll(".tne .drop .itm").forEach((e,k)=>setTimeout(()=>{if(!e.isConnected)return;const d=C.prize[k],[x,y]=at(e);if(d==="t"||d==="r"){SFX.rainbow();burst(x,y,54,RAINBOW,8)}else if(d==="g"){SFX.gold();burst(x,y,40,GOLD,7)}else{SFX.star(d==="s"?3:1);burst(x,y,24,ICOL[d],5)}},250+k*380));
+  document.querySelectorAll(".tne .drop .itm").forEach((e,k)=>setTimeout(()=>{if(!e.isConnected)return;const d=C.prize.concat(C.gd||[])[k],[x,y]=at(e);if(d&&!HoopEquip.LEGEND.includes(d))itemFx(d,x,y)},250+k*380));
   $("#mHome").onclick=()=>{ac();SFX.tick();scoutScreen(showPick)};$("#mNext").onclick=()=>{ac();SFX.tick();scoutScreen(battleScreen)}}
+/* equipment a win gave (the second roll) */
+const gearHtml=(k,dm)=>`<div class="drop gear ${k}${HoopEquip.LEGEND.includes(k)?" lgi":""}">${icon(k,"lg")}<div><small>${HoopEquip.LEGEND.includes(k)?"激レア装備":"装備を獲得"}</small><b>${ITEM[k][0]}</b><span>${HoopEquip.kindOf(k)==="w"?`つけると、装備が出る確率 ${ITEM[k][1]}${k==="w4"?"・練習ポイント2倍":""}`:`つけると OVR ${ITEM[k][1]}`}${dm}</span></div></div>`;
 /* the item a match gave, shown under the score */
 function dropHtml(res){const d=res.drop,I=d&&ITEM[d],dm=res.demo?`<em>（開発用のデモなので、持ち物には入らない）</em>`:"";
   if(!res.win)return `<div class="drop none">アイテムは勝ったときだけもらえる</div>`;
-  if(!d)return `<div class="drop none">今回はアイテムなし</div>`;
-  return `<div class="drop ${d}">${icon(d,"lg")}<div><small>${res.tw?`防衛戦 Lv${res.tw} に勝った報酬`:res.bossFirst?"ボスを初めて倒した報酬":d==="t"||d==="r"?"レアアイテム獲得":"アイテム獲得"}</small><b>${I[0]}</b><span>${d==="u"?"使うと、次の人生の素質が5か6になる":d==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${I[1]}`}${dm}</span></div></div>`}
+  const gh=res.gd?gearHtml(res.gd,dm):"";if(!d)return gh||`<div class="drop none">今回はアイテムなし</div>`;
+  return `<div class="drop ${d}">${icon(d,"lg")}<div><small>${res.tw?`防衛戦 Lv${res.tw} に勝った報酬`:res.bossFirst?"ボスを初めて倒した報酬":d==="t"||d==="r"?"レアアイテム獲得":"アイテム獲得"}</small><b>${I[0]}</b><span>${d==="u"?"使うと、次の人生の素質が5か6になる":d==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${I[1]}`}${dm}</span></div></div>`+gh}
 function matchResult(op,res){const R=op.pvp?TEAM.pvp:TEAM.rec,top=rosterLines(res,0)[0],p=top.p,bd=[];
   const sp=!!TEAM.scp&&!res.demo&&!op.pvp;if(res.bossFirst)bd.push([op.boss===BOSS.length?"全ボス制覇":op.tw?`防衛 Lv${op.tw}`:`ボス ${op.boss} 撃破`,"g"]);if(sp)bd.push(["スカウト権","g"]);if(res.upset)bd.push(["格上に勝利","g"]);if(res.newTop)bd.push([`倒した最高順位 ${op.rank.toLocaleString()}位`,"g"]);if(res.comeback)bd.push(["逆転勝ち","g"]);if(res.win&&R.st>=3)bd.push([`${R.st}連勝`,"g"]);if(res.clutch)bd.push(["接戦",""]);
   const qr=(nm,cl,q,t)=>`<tr class="${cl}"><td>${nm}</td>${q.map(x=>`<td>${x}</td>`).join("")}<td class="t">${t}</td></tr>`;
@@ -3080,8 +3111,7 @@ ${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`
 <div class="btns"><button type="button" id="mHome">チームへ</button><button type="button" class="y" id="mNext">${op.pvp?"対人戦の画面へ":sp?"スカウトへ":TEAM.bt?`次の対戦へ<small>残り${TEAM.bt}回</small>`:"対戦の画面へ"}</button></div></div>`,"bg_final");
   fitSoon($("#ovi"));showBoxScores([{op,res}]);if(res.win){const e=$(".mres .wl");if(e){const [x,y]=at(e);burst(x,y,res.upset?70:36,res.upset?RAINBOW:GOLD,7)}}
   $("#mHome").onclick=()=>{ac();SFX.tick();sp?scoutScreen(showPick):showPick()};$("#mNext").onclick=()=>{ac();SFX.tick();op.pvp?pvpScreen():sp?scoutScreen(battleScreen):battleScreen()};
-  {const d=res.drop,e=d&&$(".mres .drop .itm");if(e){const [x,y]=at(e);
-    if(d==="t"||d==="u"||d==="r"){SFX.rainbow();flash("rain",400);burst(x,y,64,RAINBOW,8)}else if(d==="g"){SFX.gold();burst(x,y,44,GOLD,7)}else{SFX.star(d==="s"?3:1);burst(x,y,24,ICOL[d],5)}}}}
+  document.querySelectorAll(".mres .drop .itm").forEach((e,i)=>{const d=[res.drop,res.gd].filter(Boolean)[i];if(d&&!(res.lgs&&d===res.gd))setTimeout(()=>{if(e.isConnected){const [x,y]=at(e);itemFx(d,x,y)}},i*420)})}
 /* v1.6.43 (owner: a beaten opponent's player can join, only in the sure scenes): the first win over a boss, a tournament won
    (the final's opponent) and the first win over the No.1 team save five candidates before anything is shown, so a reload keeps
    the choice. One of the five goes to the collection; an OVR of 72 or more counts as a UBA player in fusion */
@@ -3236,7 +3266,7 @@ const DEMO={
   cardk:async()=>{const st={};AB.forEach(([k])=>{st[k]=rnd(84,95)});await cardEvent({face:S?S.face:rnd(1,FACE_N),name:S?S.name:rname(),pos:S?S.pos:"SF",h:203,ovr:93,st,title:"GOAT",path:["中学は強豪校へ","高校は強豪校へ","2年生で1軍入り","5-star・全米1位","大学に4年通って全米制覇","ドラフト1巡目1位","UBA1年目から先発","3年続けてUBA優勝"],tour:[{k:"小5",r:"全米制覇",role:"エース",tier:6},{k:"中3",r:"全米大会 準優勝",role:"エース",tier:6},{k:"高4",r:"全米制覇",role:"エース",tier:6},{k:"大学",r:"全米制覇",role:"エース",tier:6},{k:"UBA1",r:"UBA優勝",role:"スタメン",tier:6},{k:"UBA2",r:"UBA優勝",role:"エース",tier:6},{k:"UBA3",r:"UBA優勝",role:"エース",tier:6}],awards:["シーズンMVP","シーズンMVP","UBA優勝","UBA優勝","UBA優勝","ファイナルMVP","オールUBA 1st","オールスター","オールスター","新人王","大学最優秀選手","高校オールアメリカン","中学大会MVP","小学大会MVP"],rank:1,talent:6,type:"早熟",demo:true,hint:4,nk:"k12",nks:["k12","k01","i14","a15","f05"],nb:2})},
   limit:()=>limitBreak(true),
   boss:()=>demoBoss(0),bossf:()=>demoBoss(BOSS.length-1),clutch:demoLastShot,
-  match:()=>demoMatch(1),matchup:()=>demoMatch(.35),dropg:()=>demoMatch(1,{drop:"g"}),dropt:()=>demoMatch(.35,{drop:"t"}),dropr:()=>demoMatch(.35,{drop:"r"}),
+  match:()=>demoMatch(1),matchup:()=>demoMatch(.35),dropg:()=>demoMatch(1,{drop:"g"}),dropt:()=>demoMatch(.35,{drop:"t"}),dropr:()=>demoMatch(.35,{drop:"r"}),dropl:()=>demoMatch(1,{gear:HoopEquip.LEGEND[rnd(0,2)]}),
   goat:async()=>{const st={};AB.forEach(([k])=>{st[k]=rnd(86,97)});await cardEvent({face:S?S.face:rnd(1,FACE_N),name:S?S.name:rname(),pos:S?S.pos:"SF",h:S?Math.max(S.h,201):206,ovr:91,st,title:"GOAT",path:["5-star・全米1位","大学1年でドラフト全体1位"],awards:["高校最優秀選手","高校オールアメリカン","大学最優秀選手","大学オールアメリカン","新人王","オールスター","オールスター","オールスター","シーズンMVP","シーズンMVP","オールUBA 1st","オールUBA 1st","オールUBA 1st","得点王","UBA優勝","UBA優勝","ファイナルMVP"],rank:1,talent:6,type:"晩成",demo:true})}
 };
 
@@ -3269,7 +3299,7 @@ function fpsMeter(){let el=$("#fpsm");if(!FXO.fpsm){if(el)el.remove();cancelAnim
    five taps, so this part also asks for the owner's word (only its hash is here). It keeps honest friends out, not someone who edits the page */
 const ADM_H="2de4ee9179c832db4acabd053967eb248247bd86b785c7cf0416c22d61e7bea6";
 const ADMV=[["練習ポイント",()=>TEAM.pp,v=>TEAM.pp=v,9999,[10,100,1000]],["対戦の回数",()=>TEAM.bt||0,v=>TEAM.bt=v,9,[1]],
-  ...["b","s","g","r","t","u"].map(k=>[ITEM[k][0],()=>TEAM.inv[k],v=>TEAM.inv[k]=v,99,[1,10]]),
+  ...ITEMS.map(k=>[ITEM[k][0],()=>TEAM.inv[k],v=>TEAM.inv[k]=v,99,[1,10]]),
   ["名前変更権",()=>TEAM.nmt,v=>TEAM.nmt=v,99,[1]],["選手名変更権",()=>TEAM.pnt,v=>TEAM.pnt=v,99,[1]],["倒したボスの数",()=>TEAM.boss||0,v=>TEAM.boss=v,9999,[1]]];
 function admHome(){const h=document.querySelector(".hub");if(h&&!busy)showPick();else if(document.querySelector(".shop"))shopScreen()}
 function admFree(msg){const B=$("#admB");if(!B)return;
@@ -3284,7 +3314,7 @@ ${live?`<div class="arow"><span>いまの人生</span><div class="afl"><button t
   const done=m=>{saveTeam();SFX.tick();admFree(m);admHome()};
   B.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const [n,g,set,mx]=ADMV[+b.dataset.i],v=b.dataset.v==="max"?mx:Math.max(0,Math.min(mx,g()+ +b.dataset.v));set(v);done(n+"を "+v+" にしました")});
   $("#afC").onclick=()=>{TEAM.cos.own=DECO.map(([k])=>k);TEAM.cos.fo=FLOORS.map(([k])=>k);done("チーム名の色と床を全部持ちました")};
-  $("#afD").onclick=()=>{TEAM.ubd="";if(TEAM.pvp)TEAM.pvp=pvpNorm(Object.assign({},TEAM.pvp,{dv:null,wd:null,dd:null}));done("今日の制限を戻しました")};
+  $("#afD").onclick=()=>{TEAM.ubd="";TEAM.btd={d:"",n:0};if(TEAM.pvp)TEAM.pvp=pvpNorm(Object.assign({},TEAM.pvp,{dv:null,wd:null,dd:null}));done("今日の制限を戻しました")};
   $("#afA").onclick=()=>{const k=$("#afP").value,o=Math.max(1,Math.min(OMAX,Math.round(+$("#afV").value||0)||1)),t=Date.now(),P={};P[k]={name:$("#afN").value.trim().slice(0,16)||rname(),ovr:o,face:rnd(1,FACE_N),title:ovrTitle(o)};
     const c=JSON.parse(JSON.stringify(oppCard({id:t%1e6,rank:100,sc:o*5,name:"管理者",P},k)));c.id="ad-"+t.toString(36);c.scout="管理者";c.note="管理者が作った選手";TEAM.coll.unshift(c);done(c.name+"（"+k+"・OVR "+c.ovr+"）を作りました")};
   B.querySelectorAll(".afs").forEach(b=>b.onclick=()=>{AB.forEach(([k])=>{S.st[k]=Math.max(1,Math.min(OMAX,S.st[k]+ +b.dataset.v))});SFX.tick();admFree("能力を変えました")});
@@ -3298,9 +3328,9 @@ function admCardOn(v,own,c){const B=v.querySelector(".cva");if(!B)return;B.oncli
   const all=()=>{const id=recId(own);return[...SLOTS.map(k=>TEAM.slots[k]),...TEAM.coll].filter((x,i,a)=>x&&recId(x)===id&&a.indexOf(x)===i)};
   const g=B.querySelector(".get");if(g)g.onclick=()=>{const x=JSON.parse(JSON.stringify(c));delete x.e;delete x.no1;if(!Object.keys(x.st||{}).length)x.st=Object.fromEntries(AB.map(([k])=>[k,x.ovr]));if(!x.h)x.h=POS[x.pos].h;x.id="ad-"+Date.now().toString(36);x.scout="管理者";TEAM.coll.unshift(x);saveTeam();SFX.gold();v.remove();admTab();viewCard(x)};
   B.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const d=+b.dataset.o,L=all(),old=recId(own),nid=own.id||"ad-"+Date.now().toString(36),o=Math.max(1,Math.min(OMAX,own.ovr+d)),dd=o-own.ovr;if(!dd)return;
-    if(TEAM.eq[old]&&old!==nid){TEAM.eq[nid]=TEAM.eq[old];delete TEAM.eq[old]}L.forEach(x=>{x.id=nid;x.ovr=o;x.title=ovrTitle(o);AB.forEach(([k])=>{x.st[k]=Math.max(1,Math.min(OMAX,(+x.st[k]||o)+dd))})});saveTeam();SFX.tick();v.remove();admTab();viewCard(L[0])});
+    moveEq(old,nid);L.forEach(x=>{x.id=nid;x.ovr=o;x.title=ovrTitle(o);AB.forEach(([k])=>{x.st[k]=Math.max(1,Math.min(OMAX,(+x.st[k]||o)+dd))})});saveTeam();SFX.tick();v.remove();admTab();viewCard(L[0])});
   const D=B.querySelector(".del");if(D)D.onclick=()=>{if(!D.classList.contains("arm")){D.classList.add("arm");D.textContent="もう一度押すと消える";return}
-    const id=recId(own),L=TEAM.eq[id];if(L){const k=BDG[L-1];TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);delete TEAM.eq[id]}
+    const id=recId(own);stripEq(id);
     SLOTS.forEach(k=>{if(TEAM.slots[k]&&recId(TEAM.slots[k])===id)delete TEAM.slots[k]});TEAM.coll=TEAM.coll.filter(x=>recId(x)!==id);saveTeam();SFX.whoosh();v.remove();admTab()}}
 $("#admF").addEventListener("toggle",()=>{if($("#admF").open)admFree()});
 function admSync(){if($("#admF").open)admFree();fpsMeter();$("#aver").textContent="バージョン "+APP_VER;document.querySelectorAll("#adm .seg").forEach(g=>{const k=g.dataset.g,v=k==="nx"?ADMNX:String(FXO[k]||0);g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))})}
@@ -3396,7 +3426,7 @@ function cardRename(c,done){if(!c)return;renameBox({have:TEAM.pnt,none:"選手�
 /* every copy of the card takes the new name; a card without an id gets one first, so its badge (kept by id) stays with it */
 function renameCard(c,v){const old=recId(c),nid=c.id||("rn-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6));let hit=null;
   for(const x of[...SLOTS.map(k=>TEAM.slots[k]),...TEAM.coll])if(x&&recId(x)===old){x.id=nid;x.name=v;hit=hit||x}
-  if(old!==nid&&TEAM.eq[old]!=null){TEAM.eq[nid]=TEAM.eq[old];delete TEAM.eq[old]}saveTeam();return hit}
+  moveEq(old,nid);saveTeam();return hit}
 function askTeamName(){if(TEAM.nmd)return;const p=$("#tnmp"),x=$("#tnmIn"),y=$("#tnmY"),DEF="マイチーム";$("#tnmN").hidden=true;x.hidden=false;
   x.value=TEAM.name&&TEAM.name!==DEF?TEAM.name:"";const upd=()=>{const v=x.value.trim();y.disabled=!v||v===DEF;$("#tnmM").textContent=v===DEF?"ほかの名前にしてください":""};upd();
   x.oninput=upd;x.onkeydown=e=>{if(e.key==="Enter"&&!y.disabled)y.click()};
