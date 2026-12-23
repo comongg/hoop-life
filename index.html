@@ -1454,7 +1454,7 @@ body.calm .tile.hit::after{display:none}
 <script src="fx/drop/sound.js?v=1"></script>
 <script src="fx/hl-fusion.js?v=7"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=8"></script>
+<script src="fx/hl-pvp.js?v=10"></script>
 <script src="fx/hl-fusion-ui.js?v=6"></script>
 <script>
 {
@@ -1817,7 +1817,7 @@ const gainOf=r=>rnd(RAR[r].lo,RAR[r].hi);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.0.5";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.0.7";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2853,8 +2853,12 @@ function normRec(R){R=R&&typeof R==="object"&&!Array.isArray(R)?R:{};const n=x=>
 function ymKey(t){const d=t instanceof Date?t:new Date(t||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
 function ymdKey(){const d=new Date();return ymKey(d)+"-"+String(d.getDate()).padStart(2,"0")}
 function ymPrev(){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return ymKey(d)}
+/* v2.0.7 (owner, 2026-12-23): every rating back to 1000 and played again from this moment, because the matches before it never reached the server.
+   A save, a team on the server or a match without this mark counts as before the restart; wins and losses in total are kept */
+const PVR={id:"1223",m:"2026-12",at:1797981360000};
 function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>Math.max(0,Math.floor(+x||0)),rt=x=>isFinite(+x)&&x!==""&&x!==null?Math.max(0,Math.min(5000,Math.round(+x))):1000,ym=x=>typeof x==="string"&&/^\d{4}-\d{2}$/.test(x)?x:"",dy=x=>x&&typeof x==="object"&&typeof x.d==="string"?{d:x.d.slice(0,10),n:Math.min(99,n(x.n))}:{d:"",n:0},dv=x=>x&&typeof x==="object"&&typeof x.d==="string"&&x.o&&typeof x.o==="object"&&!Array.isArray(x.o)?{d:x.d.slice(0,10),o:Object.fromEntries(Object.entries(x.o).slice(-60).map(([k,v])=>[String(k).slice(0,64),Math.min(99,n(v))]))}:{d:"",o:{}};
-  return{on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),
+  if(V.sr!==PVR.id){V=Object.assign({},V,{sr:PVR.id});if(!V.rm||V.rm===PVR.m){V.rt=1000;V.rg=0;V.dv=null}}
+  return{sr:PVR.id,on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),
     /* v1.6.43: the month's rating and games, last month's, the month whose places were given, today's rewarded wins and
        defenses, the last match read as a defense, the defense log and totals */
     rt:rt(V.rt),rm:ym(V.rm),rg:n(V.rg),pr:rt(V.pr),pm:ym(V.pm),pg:n(V.pg),mc:ym(V.mc),pz:typeof V.pz==="string"&&/^\d{4}-\d{2}\/[123]$/.test(V.pz)?V.pz:"",wd:dy(V.wd),dd:dy(V.dd),dl:typeof V.dl==="string"?V.dl.slice(0,200):"",fw:n(V.fw),fl:n(V.fl),dv:dv(V.dv),
@@ -3345,7 +3349,7 @@ async function demoMatch(mult,force){const keep=TEAM.slots;
    Everything read back is checked again here: numbers are clamped, a title outside TITLES becomes the OVR title */
 function pvpDoc(){if(SLOTS.some(k=>!TEAM.slots[k]))return null;const P={},s={};let sc=0;
   SLOTS.forEach(k=>{const c=TEAM.slots[k],ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1))),e=Math.max(0,Math.min(5,eqOf(c)|0));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(+(c.st&&c.st[a])||ovr))));sc+=ovr+e});
-  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||""},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
+  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||"",sr:PVR.id},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
 function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return null;const P={},n=x=>Math.max(0,Math.floor(+x||0));let sc=0;
   for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;const ovr=Math.max(1,Math.min(OMAX,n(p.ovr))),e=Math.min(5,n(p.e));
     P[k]={pos:k,ovr,e,face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:d.rec&&d.rec.s&&Array.isArray(d.rec.s[k])?Object.fromEntries(AB.map(([a],i)=>[a,Math.max(1,Math.min(OMAX,n(d.rec.s[k][i])||ovr))])):p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(OMAX,n(p.st[a])||ovr))])):null};sc+=ovr+e}
@@ -3363,7 +3367,7 @@ function pvpDelta(op,p){const V=TEAM.pvp;pvpRoll(V);const ex=1/(1+Math.pow(10,((
 function pvpRoll(V){const m=ymKey();if(V.rm!==m){if(V.rm){V.pm=V.rm;V.pr=V.rt;V.pg=V.rg}V.rm=m;V.rt=1000;V.rg=0}}
 function pvpDefend(L){const V=TEAM.pvp;if(!Array.isArray(L)||!L.length)return "";const dk=ymdKey();if(V.dd.d!==dk)V.dd={d:dk,n:0};let w=0,l=0,got=0;
   for(const m of L){if(!m||typeof m.id!=="string"||m.id<=V.dl)continue;V.dl=m.id.slice(0,200);const won=!m.w,d=Math.max(-40,Math.min(40,Math.round(+m.d||0)));
-    if(m.m===ymKey())pvpRoll(V);if(m.m===V.rm){V.rt=Math.max(0,Math.min(5000,V.rt-d));V.rg++}
+    if(m.m===ymKey())pvpRoll(V);if(m.m===V.rm&&+m.at>=PVR.at){V.rt=Math.max(0,Math.min(5000,V.rt-d));V.rg++}
     if(won){w++;V.fw++;if(V.dd.n<3){V.dd.n++;got++;TEAM.inv.b=Math.min(99,TEAM.inv.b+1)}}else{l++;V.fl++}
     V.dh.unshift({o:String(m.an||"チーム").slice(0,24),w:won?1:0,s:Array.isArray(m.s)?[Math.max(0,m.s[1]|0),Math.max(0,m.s[0]|0)]:[0,0]})}
   V.dh.length=Math.min(V.dh.length,10);if(!w&&!l)return "";saveTeam();
@@ -3381,7 +3385,7 @@ function prizePack(m,place){const o=PRIZE[place].o,R=srng(+m.replace("-","")*10+
 function prizeOpen(){const V=TEAM.pvp;if(!V.pz||TEAM.scp)return false;const [m,p]=V.pz.split("/");V.pz="";TEAM.scp=prizePack(m,+p);saveTeam();return true}
 function pvpMonthly(docs,mine){const V=TEAM.pvp,pm=ymPrev();pvpRoll(V);if(V.mc===pm)return "";V.mc=pm;
   if(!V.on||V.pm!==pm||!V.pg){saveTeam();return ""}
-  const rows=(docs||[]).filter(d=>d&&d.id!==mine).map(d=>d.rm===pm?[+d.rt,+d.rg]:d.pm===pm?[+d.pr,+d.pg]:null).filter(x=>x&&x[1]>=PRIZE_ALL.n&&isFinite(x[0]));
+  const rows=(docs||[]).filter(d=>d&&d.id!==mine).map(d=>pm===PVR.m&&(!d.rec||d.rec.sr!==PVR.id)?null:d.rm===pm?[+d.rt,+d.rg]:d.pm===pm?[+d.pr,+d.pg]:null).filter(x=>x&&x[1]>=PRIZE_ALL.n&&isFinite(x[0]));
   const place=1+rows.filter(x=>x[0]>V.pr).length,q=V.pg<PRIZE_ALL.n?null:PRIZE[place]||PRIZE_ALL;
   if(q){Object.entries(q.i).forEach(([k,n])=>{TEAM.inv[k]=Math.min(99,(TEAM.inv[k]||0)+n)});TEAM.pp=Math.min(9999,(TEAM.pp||0)+q.pp);if(q.o)V.pz=pm+"/"+place}saveTeam();
   return `<div class="pvnw mo"><b>先月（${+pm.slice(5)}月）の対人戦 ${place}位</b><span>レート ${V.pr}・${V.pg}試合${q?"":`（賞品は${PRIZE_ALL.n}試合以上が対象）`}</span>${q?`<span class="pzg">${prizeText(q)}</span>`:""}${q&&q.o?`<button type="button" class="pvb y" id="pvZ">OVR ${q.o} の選手を選ぶ</button>`:""}</div>`}
@@ -3394,7 +3398,7 @@ function pvpBoard(docs,mine){const cur=ymKey(),V=TEAM.pvp;pvpRoll(V);
 function pvpWake(){if(!TEAM.pvp.on||!window.HoopPvp||!HoopPvp.ready())return;setTimeout(()=>{HoopPvp.defenses(TEAM.pvp.dl).then(L=>{const h=pvpDefend(L);/* v2.0.4: a team the server holds in an older shape is sent again */HoopPvp.changed(pvpDoc());if(!h||document.querySelector(".pvp"))return;
   const e=document.createElement("div");e.className="pvtoast";e.setAttribute("role","status");e.innerHTML=h;e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}).catch(()=>{})},2500)}
 function pvpScreen(){if(!window.HoopPvpUI){battleScreen();return}const V=TEAM.pvp;
-  HoopPvpUI.open({prize:{all:PRIZE_ALL,top:PRIZE.slice(1),text:prizeText,wait:()=>TEAM.pvp.pz?PRIZE[+TEAM.pvp.pz.split("/")[1]].o:TEAM.scp?-1:0,go:()=>{prizeOpen();scoutScreen(pvpScreen)}},ym:ymKey,icon,tabs:()=>tabBar("bat"),tabWire,esc,SFX,ac,winP,faceRow,opOf:pvpOp,doc:pvpDoc,back:battleScreen,start:startMatch,view:o=>oppView(o),
+  HoopPvpUI.open({reset:PVR,prize:{all:PRIZE_ALL,top:PRIZE.slice(1),text:prizeText,wait:()=>TEAM.pvp.pz?PRIZE[+TEAM.pvp.pz.split("/")[1]].o:TEAM.scp?-1:0,go:()=>{prizeOpen();scoutScreen(pvpScreen)}},ym:ymKey,icon,tabs:()=>tabBar("bat"),tabWire,esc,SFX,ac,winP,faceRow,opOf:pvpOp,doc:pvpDoc,back:battleScreen,start:startMatch,view:o=>oppView(o),
     edge:o=>comp(o).e,rd:o=>pvpDelta(o,winP(teamScore()+comp(o).e,o.sc)),defend:pvpDefend,lastDef:()=>TEAM.pvp.dl,monthly:pvpMonthly,board:pvpBoard,
     show:h=>{ovShow(h,"bg_final");$("#ovi").scrollTop=0},
     me:()=>({name:TEAM.name,sc:teamScore(),on:!!V.on,w:V.w,l:V.l,bst:V.bst,full:SLOTS.every(k=>TEAM.slots[k])}),

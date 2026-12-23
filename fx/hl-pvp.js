@@ -100,10 +100,11 @@
     return k.L;
   }
   /* a team as it stands now: its own rating and the defenses it has not counted yet, or for a team sent without a rating every match of the month */
-  function settle(d, L, m) {
-    const own = d.rm === m, dl = own && d.rec && typeof d.rec.dl === "string" ? d.rec.dl : null; let rt = own ? +d.rt || 1000 : 1000, rg = own ? +d.rg || 0 : 0;
-    for (const [id, a, df, v, at] of L) { if (df === d.id && (!own || (dl !== null ? id > dl : at > d.at))) { rt -= v; rg++; } else if (a === d.id && !own) { rt += v; rg++; } }
-    return rg ? Object.assign({}, d, own || !d.rm ? {} : { pm: d.rm, pr: d.rt, pg: d.rg }, { rm: m, rt: Math.max(0, Math.min(5000, rt)), rg }) : d;
+  function settle(d, L, m, R) {
+    /* R: a restart of the ratings {id, m, at}. In its month only teams that already took part in it bring their own rating, and older matches do not count */
+    const cut = R && R.m === m ? R : null, own = d.rm === m && (!cut || !!d.rec && d.rec.sr === cut.id), dl = own && d.rec && typeof d.rec.dl === "string" ? d.rec.dl : null; let rt = own ? +d.rt || 1000 : 1000, rg = own ? +d.rg || 0 : 0;
+    for (const [id, a, df, v, at] of L) { if (cut && at < cut.at) continue; if (df === d.id && (!own || (dl !== null ? id > dl : at > d.at))) { rt -= v; rg++; } else if (a === d.id && !own) { rt += v; rg++; } }
+    return rg || cut && !own ? Object.assign({}, d, own || !d.rm || d.rm === m ? {} : { pm: d.rm, pr: d.rt, pg: d.rg }, { rm: m, rt: Math.max(0, Math.min(5000, rt)), rg }) : d;
   }
   /* a match the challenger played: written once; refused by the old rules (legacy) */
   async function report(m) {
@@ -222,7 +223,7 @@ ${ctx.tabs ? ctx.tabs() : ""}</div>`);
       state = "load"; render();
       try {
         const r = await list(force), mine = r.me, ym = ctx.ym ? ctx.ym() : "";
-        if (ym) { const L = await month(ym); r.teams = r.teams.map(d => d && d.id !== mine ? settle(d, L, ym) : d); }
+        if (ym) { const L = await month(ym); r.teams = r.teams.map(d => d && d.id !== mine ? settle(d, L, ym, ctx.reset) : d); }
         teams = r.teams.filter(d => d.id !== mine).map(opOf).filter(Boolean).sort((a, b) => b.sc - a.sc);
         /* this device's own document tells whether the team is registered (a save copied to a new phone is not) */
         ctx.setOn(r.teams.some(d => d.id === mine));
