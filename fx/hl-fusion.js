@@ -24,7 +24,7 @@
     for (const c of cards) if (c) counts.set(id(c), (counts.get(id(c)) || 0) + 1);
     return cards.filter(c => c && !c.demo && typeof c.name === "string" && c.name.trim() &&
       positions.includes(c.pos) && Number.isFinite(+c.ovr) && counts.get(id(c)) === 1 &&
-      !locked.has(id(c)) && ![team.eq, team.eh, team.ew].some(m => Object.hasOwn(m || {}, id(c))));
+      !locked.has(id(c)) && ![team.eq, team.eh, team.ew, team.ej].some(m => Object.hasOwn(m || {}, id(c))));
   }
   // v1.6.36 (owner's request): three bench players make one. The strongest is the base; the other two raise it.
   // v1.6.37 (owner: "adjust it", the first numbers let any card reach 98 in about 100 lives): a donor adds

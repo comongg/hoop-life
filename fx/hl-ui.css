@@ -144,14 +144,16 @@ details.rule .nt{margin:0;padding:0 14px 14px;line-height:1.75}
 .court2 .tok .tq.th{width:32px;top:auto;bottom:10px;left:-14px}
 .court2 .tok .tq.tw{width:27px;top:auto;bottom:12px;left:auto;right:-11px}
 .court2 .tok .tq.bd~.tq.th{left:-14px}
+.court2 .tok .tq.tj{width:29px;top:20px;left:auto;right:-13px}
 .eqs{max-height:100%}.eqp{max-height:100dvh;overflow:auto;overscroll-behavior:contain}
-.eqt{grid-template-columns:repeat(3,minmax(0,1fr))}.eqt button{display:flex;align-items:center;justify-content:center;gap:5px;height:46px;padding:0 2px;font-size:13px}.eqt .itm.sm{margin:0}
+.eqt{grid-template-columns:repeat(4,minmax(0,1fr))}.sht.eqt button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px;padding:0;font-size:12px}.eqt .itm.sm{margin:0}
 .eqi>.itm{width:44px}.eqi>.itm.bd{width:40px;margin:0 2px}
 .eqi.lgi{border-color:transparent;background:linear-gradient(#141230,#0d1024) padding-box,linear-gradient(110deg,#7fe9ff,#b79bff,#ff9be0,#ffe28a,#7fe9ff) border-box;border:1.5px solid transparent}
 .eqi.lgi[disabled]{opacity:.62}.eqv.h{color:#7fe3a8}.eqv.d{color:#a9ecff}
 .court2 .tok b.up{color:#fff}
 .gx .itm.im.sm{width:27px}
 .mres .drop.gear{border-color:rgba(130,220,175,.55);background:linear-gradient(160deg,rgba(12,44,34,.96),rgba(6,14,14,.96));box-shadow:0 0 20px rgba(90,220,160,.18)}.mres .drop.gear small{color:#8debb8}
+.lfg .ph{margin-bottom:4px;font-size:clamp(24px,7.6vw,32px);white-space:nowrap}.lfg .regb{width:100%;margin-top:6px}
 .mres .drop .itm.im::after{content:none}.mres .drop .itm.im.lg{width:66px}
 .mres .drop.lgi{border:1.5px solid transparent;background:linear-gradient(160deg,#1b1640,#0a0a1c) padding-box,linear-gradient(110deg,#7fe9ff,#b79bff,#ff9be0,#ffe28a,#7fe9ff) border-box;box-shadow:0 0 34px rgba(150,190,255,.5)}.mres .drop.lgi small{color:#a9ecff}
 .shi .itm.im{width:56px;margin:-4px 0}.shi .shi-x .itm.im{width:46px}.shi-c4 .itm.im{width:44px}
@@ -198,7 +200,7 @@ body.calm #ovi.ovin>.pg>*{animation:none}
 /* v2.5.0 the bag row: one line of items, the shop beside the battles left */
 .btl{grid-template-columns:auto minmax(0,1fr) auto auto}.btl .bxb{height:44px;margin:-6px 0;padding:0 11px;border:1px solid var(--u-line);border-radius:13px;background:var(--u-card2);color:#fff;font:900 13px/1 var(--u-f)}
 .bsx .bag .itm.im.sm{width:25px;margin:-4px -1px}
-.eqt button{white-space:nowrap}@media(max-width:360px){.eqt button{font-size:11.5px;gap:2px;letter-spacing:-.03em}.eqt .itm.sm{width:18px}.btl{gap:6px}.btl .pips{gap:2px}}
+.eqt button{white-space:nowrap}@media(max-width:360px){.sht.eqt button{font-size:11px;letter-spacing:-.04em}.btl{gap:6px}.btl .pips{gap:2px}}
 .eqs.still .eqp{animation:none}
 .lgb{max-height:100vh;max-height:100dvh;overflow:auto}
 /* the flash and the sparks of a legend are in front of its screen */
