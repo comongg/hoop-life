@@ -1130,7 +1130,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-fusion.css?v=8">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=2">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=2">
-<link rel="stylesheet" href="fx/hl-ui.css?v=18">
+<link rel="stylesheet" href="fx/hl-ui.css?v=19">
 <link rel="stylesheet" href="fx/hl-wide.css?v=5">
 </head>
 <body>
@@ -1375,11 +1375,12 @@ function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flas
    a PC). A worker can wait in its place: when its context answers, ours takes a few ms. Without WebGL in a worker nothing waits */
 function gpuFree(){return gpuFree.p=gpuFree.p||new Promise(r=>{let w=null,u="";const end=()=>{clearTimeout(t);try{if(w)w.terminate();if(u)URL.revokeObjectURL(u)}catch(e){}r()},t=setTimeout(end,4000);
   try{if(!window.OffscreenCanvas){end();return}u=URL.createObjectURL(new Blob(['let g=null;try{g=new OffscreenCanvas(1,1).getContext("webgl2")}catch(e){}if(g){g.getParameter(7938);const x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext()}postMessage(1)'],{type:"text/javascript"}));w=new Worker(u);w.onmessage=w.onerror=end}catch(e){end()}})}
-let fxSt=0,fxRush=false,tapAt=-9e9,tapGap=9e9; /* fxSt: 0 not asked for, 1 on its way, 2 done or impossible */
+let fxSt=0,fxRush=0,fxFrom=0,tapAt=-9e9,tapGap=9e9,moveAt=-9e9; /* fxSt: 0 not asked for, 1 on its way, 2 done or impossible. fxRush: 0 at leisure, 1 soon (the battle page is open), 2 now (a match or a card waits) */
+addEventListener("scroll",()=>{moveAt=performance.now()},{capture:true,passive:true});
 addEventListener("pointerdown",()=>{const t=performance.now();tapGap=t-tapAt;tapAt=t},{capture:true,passive:true}); /* tapGap: how long after the tap before it */
 /* the rest between two steps of the engine, until the screen stands still (in a life: a training, a gear or a school to choose) */
-const fxStill=()=>TB?!!document.querySelector("#ov.show #trn:not(.chosen),#ov.show #sch:not(.chosen)"):fxRush||!busy&&!document.hidden&&performance.now()-tapAt>=500;
-const fxGap=async()=>{const z=ms=>new Promise(r=>setTimeout(r,ms));await z(fxRush&&!TB?0:50);while(!fxStill()){do await z(100);while(!fxStill());await z(fxRush&&!TB?0:300)}};
+const fxStill=()=>TB?!!document.querySelector("#ov.show #trn:not(.chosen),#ov.show #sch:not(.chosen)"):fxRush?fxRush>1||performance.now()-fxFrom>2500||performance.now()>=fxFrom&&performance.now()-Math.max(tapAt,moveAt)>=240:!busy&&!document.hidden&&performance.now()-tapAt>=500;
+const fxGap=async()=>{const z=ms=>new Promise(r=>setTimeout(r,ms));await z(fxRush&&!TB?0:50);while(!fxStill()){do await z(fxRush&&!TB?40:100);while(!fxStill());await z(fxRush&&!TB?0:300)}};
 const FX_JS=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","sha512-VMHB/Dy1/3d+djJPdMhxbplbZgbfPNHy+yWCxB1MSrwUEcNE+gnviL/DwlGsh9wwobnRTiQc6ChK2ZoJamshXA=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.23.0/pixi.min.js","sha512-5vHJ2FO0Yg0KkO5Y2WbdbSazFhIlIS16+tx8PCqKAul9XBILt3lHg9ZzIPtCL+gUGtWC6pcn7YAzjxJVal5k+g=="],["https://cdnjs.cloudflare.com/ajax/libs/pixi-filters/6.1.5/pixi-filters.min.js","sha512-tkX2orSSefjRY42RNJF+lfJXkpzWHdC/higImxkAXzK+PguWry27CCVzeBD5ZHYJbD/yyfm7uSZcscdN2ujUow=="],["fx/fxengine.js?v=11"],["fx/fxaudio.js?v=9"],["fx/scenes.js?v=15"],["fx/reveal.js?v=5"]];
 const fxScript=([u,h])=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=ok;e.onerror=()=>no(Error("fx load failed "+u));document.head.appendChild(e)});
 /* what the matches and the card show: Codex's pictures (fx/hl-encore.js) and the engine's own (the backs, the owner's words, the shape in the reveal) */
@@ -1389,14 +1390,14 @@ const FX_IMG=[...["bg_final","bg_card"].map(k=>[k,`img/${k}.webp`]),...["pl_dunk
 function fxLoad(){return fxLoad.p=fxLoad.p||(async()=>{fxSt=1;try{await gpuFree();
     /* the bytes now, the work later */for(const [u,h] of FX_JS){const e=document.createElement("link");e.rel="preload";e.as="script";e.href=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}document.head.appendChild(e)}
     const enc=Promise.all(FX_ENC.map(k=>window.Encore?.load?.(k,"img/encore/")));await fxGap();
-    {const w=[];for(const s of FX_JS){w.push(fxScript(s));if(!fxRush){await w[w.length-1];await fxGap()}}await Promise.all(w)}
+    {const w=[];for(const s of FX_JS){w.push(fxScript(s));if(fxRush<2){await w[w.length-1];await fxGap()}}await Promise.all(w)}
         FX.rest=fxGap;/* a title with a back or a word that is not here yet waits for that picture */FX.pics=(n,p)=>{if(n!=="title")return null;const w=[];if(p.bg&&!FX.img[p.bg])w.push([p.bg,`img/${p.bg}.webp`]);if(p.logo&&!FX.img[p.logo])w.push([p.logo,`img/logo/${p.logo}.webp`]);return w.length?FX.loadImages(w):null};if(window.Encore)Encore.base="img/encore/";
     fxApply();/* one at a time: two engines building their shaders at once hold each other up */if(dropLoad.p)await Promise.race([dropLoad.p,tsleep(8000)]);await fxGap();if(!await FX.init({z:45}))return;for(const f of FX.sceneTexs){await fxGap();f()}
     await FX.loadImages(FX_IMG);FX.ready=true;await FX.warm();await enc}catch(e){console.warn("fx boot",e)}finally{fxSt=2}})()}
 /* the battle tab: get it ready now, the player is about to need it */
-function fxSoon(){fxRush=true;fxLoad()}
+function fxSoon(){if(fxRush)return;fxRush=1;fxFrom=performance.now()+560;/* then the court of the match, which took most of a second after 対戦する */fxLoad().then(fxGap).then(()=>{if(!TB)return arenaLoad()}).catch(()=>{})}
 /* before a match and the card: at most ms on the screen that stands there; a slow line plays the plain effects as before */
-async function fxNeed(ms){if(fxSt===2)return;fxSoon();let d=null;const t=setTimeout(()=>{d=document.createElement("div");d.id="fxw";d.setAttribute("role","status");d.textContent="準備中…";document.body.appendChild(d)},400);
+async function fxNeed(ms){if(fxSt===2)return;fxRush=2;fxLoad();let d=null;const t=setTimeout(()=>{d=document.createElement("div");d.id="fxw";d.setAttribute("role","status");d.textContent="準備中…";document.body.appendChild(d)},400);
   await Promise.race([fxLoad(),new Promise(r=>setTimeout(r,ms))]);clearTimeout(t);if(d)d.remove();hold()}
 
 function fxAudio(){if(window.FX&&FX.A&&AC&&!FX.A.ctx){FX.A.init(AC);FX.A.sample=fxSample}}
@@ -1451,9 +1452,9 @@ let BRD=null,noGL=false,dropTry=0;
 /* true when this device can draw in 3D at all (three.js needs WebGL 2) */
 function hasGL(){try{const g=document.createElement("canvas").getContext("webgl2");if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return true}catch(e){return false}}
 /* one load at a time; a failed one is forgotten, so the next call tries again (with another address: some browsers remember a failed module) */
-const DROP_JS=["fx/drop/board.js?v=17","vendor/three-0.180.0/three.module.min.js","vendor/three-0.180.0/three.core.min.js","vendor/three-0.180.0/geometries/RoundedBoxGeometry.js","vendor/three-0.180.0/utils/BufferGeometryUtils.js","vendor/three-0.180.0/postprocessing/EffectComposer.js","vendor/three-0.180.0/postprocessing/Pass.js","vendor/three-0.180.0/postprocessing/ShaderPass.js","vendor/three-0.180.0/postprocessing/MaskPass.js","vendor/three-0.180.0/postprocessing/RenderPass.js","vendor/three-0.180.0/postprocessing/UnrealBloomPass.js","vendor/three-0.180.0/postprocessing/OutputPass.js","vendor/three-0.180.0/shaders/CopyShader.js","vendor/three-0.180.0/shaders/LuminosityHighPassShader.js","vendor/three-0.180.0/shaders/OutputShader.js"];
+const DROP_JS=["fx/drop/board.js?v=18","vendor/three-0.180.0/three.module.min.js","vendor/three-0.180.0/three.core.min.js","vendor/three-0.180.0/geometries/RoundedBoxGeometry.js","vendor/three-0.180.0/utils/BufferGeometryUtils.js","vendor/three-0.180.0/postprocessing/EffectComposer.js","vendor/three-0.180.0/postprocessing/Pass.js","vendor/three-0.180.0/postprocessing/ShaderPass.js","vendor/three-0.180.0/postprocessing/MaskPass.js","vendor/three-0.180.0/postprocessing/RenderPass.js","vendor/three-0.180.0/postprocessing/UnrealBloomPass.js","vendor/three-0.180.0/postprocessing/OutputPass.js","vendor/three-0.180.0/shaders/CopyShader.js","vendor/three-0.180.0/shaders/LuminosityHighPassShader.js","vendor/three-0.180.0/shaders/OutputShader.js"];
 const DROP_PIC=["drop/t_n0","drop/t_x2","drop/t_rb","drop/t_gd","drop/t_fv","drop/t_nc","drop/t_full","drop/t_up","drop/t_last","drop/t_gear","drop/t_p1_1","drop/t_p1_2","drop/t_p1_4","drop/t_p2_2","drop/t_p2_4","drop/t_p2_8","drop/t_p3_3","drop/t_p3_6","drop/t_p3_12","drop/t_p4_6","drop/t_p4_12","drop/t_p4_24","drop/t_p5_15","drop/t_p5_30","drop/t_p5_60","hall/bg_street"]; /* what fx/drop/board.js waits for (its list FIRST and the first place) */
-const dropLoad=()=>dropLoad.p=dropLoad.p||(DROP_JS.forEach(u=>{const e=document.createElement("link");e.rel="modulepreload";e.href=u;document.head.appendChild(e)}),DROP_PIC.forEach(k=>{new Image().src="img/"+k+".webp"}),import("./fx/drop/board.js?v=17"+(dropTry?"&r="+dropTry:""))).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
+const dropLoad=()=>dropLoad.p=dropLoad.p||(DROP_JS.forEach(u=>{const e=document.createElement("link");e.rel="modulepreload";e.href=u;document.head.appendChild(e)}),DROP_PIC.forEach(k=>{new Image().src="img/"+k+".webp"}),import("./fx/drop/board.js?v=18"+(dropTry?"&r="+dropTry:""))).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
 /* v2.0.2: the board stands still under two buttons, which say what is kept */
 function boardWire(b){const q=s=>document.querySelector("#dz "+s),on=(e,f)=>e.onclick=()=>{ac();SFX.tick();f()};b.onpress=()=>ac();
   on(q(".z-qt"),()=>{q(".z-hm small").textContent=S?S.over?"この人生はここまで。選手はカードに残る":"この人生は終わり、選手は残らない":dyRec?"落とした球の得点は残り、続きはあとで遊べる":"この練習はここで終わる";b.pause()});on(q(".z-go"),()=>b.resume());on(q(".z-hm"),()=>b.quit())}
@@ -1539,7 +1540,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.3.5";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.3.6";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -1600,7 +1601,7 @@ function label(){if(S.ny)return"UBA "+S.ny+"年目";if(S.cy)return"大学 "+S.cy
 
 
 /* a new screen starts at its top; the same one drawn again (a player put in, a goal taken) stays where it was */
-function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],again0=ovShow.k===k,y=again0?oi.scrollTop:0;ovShow.k=k;const o=$("#ov"),same=again0&&o.classList.contains("show"),pg=/class="(?:[^"]* )?(?:pg|hub)[ "]/.test(h.slice(0,400));oi.innerHTML=h;oi.scrollTop=y;o.scrollTop=0;oi.classList.remove("ovin");void oi.offsetWidth;if(!same)oi.classList.add("ovin");o.style.backgroundColor=solid||"";if(TB)setTimeout(tbBack,0);o.style.backgroundImage=bg?`linear-gradient(${pg?"rgba(8,11,22,.66),rgba(8,11,22,.93) 46%":"rgba(6,6,10,.45),rgba(6,6,10,.8)"}),url(img/${bg}.webp)`:"";o.classList.add("show")}
+function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],again0=ovShow.k===k,y=again0?oi.scrollTop:0;ovShow.k=k;const o=$("#ov"),same=again0&&o.classList.contains("show"),pg=/class="(?:[^"]* )?(?:pg|hub)[ "]/.test(h.slice(0,400));/* v3.3.6: the entrance starts anew while the page is empty, then everything is laid out once */oi.classList.remove("ovin");oi.textContent="";void getComputedStyle(oi).animationName;if(!same)oi.classList.add("ovin");oi.innerHTML=h;oi.scrollTop=y;o.scrollTop=0;o.style.backgroundColor=solid||"";if(TB)setTimeout(tbBack,0);o.style.backgroundImage=bg?`linear-gradient(${pg?"rgba(8,11,22,.66),rgba(8,11,22,.93) 46%":"rgba(6,6,10,.45),rgba(6,6,10,.8)"}),url(img/${bg}.webp)`:"";o.classList.add("show")}
 function ovHide(){ovShow.k="";$("#ov").classList.remove("show","lo");$("#ovi").innerHTML=""}
 
 
@@ -1726,11 +1727,15 @@ async function draftEvent(p,name){
   await waitTap();ovHide()
 }
 /* names are free text: shrink the type until the whole name fits its plate or field */
-function fitText(root){(root||document).querySelectorAll(".nmc,.fit,.tnm input,#nmIn").forEach(e=>{e.style.fontSize="";const t=e.querySelector(".nmt");if(t)t.style.transform="";
-  let fs=parseFloat(getComputedStyle(e).fontSize),n=0;const w=()=>t?t.offsetWidth:e.scrollWidth,over=()=>w()>e.clientWidth+1;
-  while(over()&&fs>(t?10:12)&&n++<40){fs-=.5;e.style.fontSize=fs+"px"}
+function fitText(root){const L=[...(root||document).querySelectorAll(".nmc,.fit,.tnm input,#nmIn")].map(e=>({e,t:e.querySelector(".nmt")})),w=o=>o.t?o.t.offsetWidth:o.e.scrollWidth,low=o=>o.t?10:12;
+  /* v3.3.6: all are measured together and then all are set; one after the other laid the page out dozens of times */
+  for(const o of L){if(o.e.style.fontSize)o.e.style.fontSize="";if(o.t&&o.t.style.transform)o.t.style.transform=""}
+  for(const o of L){o.fs=parseFloat(getComputedStyle(o.e).fontSize);o.cw=o.e.clientWidth;o.w=w(o)}
+  let K=L.filter(o=>o.w>o.cw+1&&o.fs>low(o));
+  for(let n=0;n<8&&K.length;n++){for(const o of K){o.fs=Math.max(low(o),Math.floor(Math.min(o.fs-.5,o.fs*(o.cw+1)/o.w)*2)/2);o.e.style.fontSize=o.fs+"px"}
+    for(const o of K){o.cw=o.e.clientWidth;o.w=w(o)}K=K.filter(o=>o.w>o.cw+1&&o.fs>low(o))}
   /* a very long typed name: narrow the letters rather than cut the name */
-  if(t&&over())t.style.transform=`scaleX(${((e.clientWidth-2)/w()).toFixed(3)})`})}
+  for(const o of L)if(o.t&&o.w>o.cw+1)o.t.style.transform=`scaleX(${((o.cw-2)/o.w).toFixed(3)})`}
 const fitSoon=r=>{requestAnimationFrame(()=>fitText(r));if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(()=>fitText(r))};
 function cardBody(c){const {cap,tc,frame,title}=cardLook(c),tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frame} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:${faceBig(c.face)}"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${esc(title)}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}">${c.h?c.h+"cm・":""}${esc(c.note||cap)}</div>${nickList(c)}<div class="sts">${AB.map(([k,n])=>`<span>${n}</span><b>${c.st[k]??"-"}</b>`).join("")}</div>${c.tour&&c.tour.length?`<div class="car">${c.tour.map(t=>`<div><i>${esc(t.k)}</i><span class="c${t.tier}">${esc(t.r)}</span><em>${esc(t.role)}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.rank?`<div class="frk">最終 全米<b>${c.rank.toLocaleString()}</b>位<small>同学年 ${GRADE_N.toLocaleString()}人中</small></div>`:""}<div class="pth">${c.path.map(esc).join("<br>")}</div><div class="hid"><span>素質<b id="hT">?</b></span><span>成長<b id="hY">?</b></span></div></div>`}
 /* v3.2.0 自慢の画像: the card as a picture (fx/hl-share.js). Made first and shown, then sent by a tap of its own: a phone opens its sheet only from a tap */
@@ -2653,6 +2658,7 @@ async function movIn(){const m=/^#mv=([A-Za-z0-9]{8})$/.exec(location.hash);if(!
   if(TEAM.lives||TEAM.coll.length)movBox("どちらのデータを使いますか","この場所にもデータがあります（"+sum(TEAM)+"）。引っ越してきたデータは "+sum(N)+" です。使わないほうは控えに残ります。",[["引っ越してきたデータを使う",take,"y"],["今のデータのまま",()=>{clear();movEnd()}]]);else take()}
 async function verCheck(){if(document.hidden||performance.now()-verT<6e5)return;verT=performance.now();try{const j=await(await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json(),v=String(j.v||"");if(j.to)movOut(String(j.to));if(/^v\d+\.\d+\.\d+$/.test(v)&&verNum(v)>verNum(APP_VER)){verNew=v;verBar()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,6000);
+const nmS=n=>{const p=String(n).split(/[・ 　]+/).filter(Boolean);return [...String(n)].length>8&&p.length>1?p[p.length-1]:String(n)};
 const nmBr=n=>esc(n).replace(/[・」](?=.)/g,"$&<wbr>");/* Safari breaks a team name in the middle of a word; these are the good places */
 function showPick(){S=null;setTimeout(()=>{verBar();verCheck();if(!TEAM.nmd&&TEAM.lives&&!$("#ttl"))askTeamName()},0);if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
@@ -3079,7 +3085,7 @@ async function playMatch(op,demo,force){const free=!!(demo&&force);let res=simMa
    drawn the match runs in words, as before. The match itself (simMatch) and its prizes know nothing of it */
 let ARN=null,arTry=0;
 function arenaLoad(){if(noGL)return Promise.resolve(null);if(ARN&&ARN.dead){ARN=null;arenaLoad.p=null;arTry++;const c=$("#mz");c.replaceWith(c.cloneNode())}
-  return arenaLoad.p=arenaLoad.p||import("./fx/match/arena.js?v=4"+(arTry?"&r="+arTry:"")).then(m=>m.default.ready).then(a=>ARN=a).catch(e=>{console.warn("arena",e);arenaLoad.p=null;arTry++;return null})}
+  return arenaLoad.p=arenaLoad.p||import("./fx/match/arena.js?v=5"+(arTry?"&r="+arTry:"")).then(m=>m.default.ready).then(a=>ARN=a).catch(e=>{console.warn("arena",e);arenaLoad.p=null;arTry++;return null})}
 /* the colour of the team follows the look of its name (店 › 見た目); the other team is blue, a boss crimson */
 const TEAMC={"":"#ff8a2a",gold:"#ffc52e",neon:"#22d3ff",fire:"#ff4a1c",rainbow:"#ff5fd0"};
 const teamColors=op=>{const k=TEAM.cos.on||"",a=TEAMC[k]||TEAMC[""];return[a,op.boss?(k==="fire"?"#9a4dff":"#e8264f"):k==="neon"?"#ff4a7a":"#3f8cff"]};
@@ -3128,7 +3134,7 @@ function showBoxScores(games){
     host.dataset.side=String(side);
     host.querySelector('table').setAttribute('aria-label',names[side]+'の選手成績');
     host.querySelector('tbody').innerHTML=rosterLines(res,side).map(({p,pts,tp,reb,ast,stl})=>
-      '<tr><th scope="row"><div><img alt="" src="'+faceUrl(p.face)+'"><small>'+esc(p.k)+'</small><span class="fit"><span class="nmt">'+esc(p.name)+'</span></span></div></th><td>'+pts+'</td><td>'+tp+'</td><td>'+reb+'</td><td>'+ast+'</td><td>'+stl+'</td></tr>').join('');
+      '<tr><th scope="row"><div><img alt="" src="'+faceUrl(p.face)+'"><small>'+esc(p.k)+'</small><span class="fit"><span class="nmt">'+esc(nmS(p.name))+'</span></span></div></th><td>'+pts+'</td><td>'+tp+'</td><td>'+reb+'</td><td>'+ast+'</td><td>'+stl+'</td></tr>').join('');
     fitSoon(host);
   };
   if(select)select.onchange=()=>{current=Number(select.value);refresh()};

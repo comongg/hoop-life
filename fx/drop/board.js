@@ -29,7 +29,7 @@ function studio() {
   e.background = col(0x0a2730); pan(0xfff2dc, 5, 5, 2.5, -4, 6, 5); pan(0xffffff, 3, 1.2, 7, 6, 1, 4); pan(0xff6a2a, 2.2, 6, 1.6, 0, -6, 4); pan(0x39c8e0, 1.8, 1.5, 6, -7, 0, 2);
   scene.environment = p.fromScene(e, .03).texture; scene.environmentIntensity = .9; p.dispose();
 }
-studio(); R.domElement.addEventListener('webglcontextrestored', () => { try { studio(); } catch { } }); // after another app was open the reflections are made again
+await new Promise(r => setTimeout(r, 30)); studio(); R.domElement.addEventListener('webglcontextrestored', () => { try { studio(); } catch { } }); // after another app was open the reflections are made again
 const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }), comp = new EffectComposer(R, rt);
 const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .42, .35, 1);
 bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace('texture2D( tDiffuse, vUv )', 'min( texture2D( tDiffuse, vUv ), vec4( 3.0 ) )');
@@ -512,7 +512,7 @@ const api = {
     for (const o of [big, rays, flash, noz, beam, ...rings, ...pops]) o.visible = true; dress(big, 'rb', 1); await breath();
     try { // the shaders are built in the background, for the target the board is really drawn to, then the glow's own
       const quads = new THREE.Scene(), geo = new THREE.PlaneGeometry(1, 1), soft = [bloom.materialHighPassFilter, ...bloom.separableBlurMaterials, bloom.compositeMaterial, bloom.blendMaterial].filter(Boolean); soft.forEach(m => quads.add(new THREE.Mesh(geo, m)));
-      R.setRenderTarget(comp.readBuffer); const a = R.compileAsync(scene, cam), b = R.compileAsync(quads, cam); R.setRenderTarget(null); await Promise.race([Promise.all([a, b]), sleep(6000)]);
+      R.setRenderTarget(fieldRT); const f = R.compileAsync(fieldS, fieldC); R.setRenderTarget(comp.readBuffer); const a = R.compileAsync(scene, cam), b = R.compileAsync(quads, cam); R.setRenderTarget(null); await Promise.race([Promise.all([a, b, f]), sleep(6000)]);
     } catch { } await breath(); draw(); for (const o of [big, rays, flash, ...rings, ...pops]) o.visible = false; // build every shader before the first ball
     setTimeout(() => TN.forEach(texGet), 50); return api;
   }),
