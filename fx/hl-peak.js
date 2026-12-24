@@ -8,11 +8,11 @@ const K = {
   national: ['national', .30, .26, 1.20], uba: ['uba', .30, .26, 1.32], mvp: ['mvp', .30, .26, 1.15],
   finals: ['finals', .30, .26, 1.20], limit: ['limit', .30, .26, 1.45], draft: ['draft', .75, .46, 1.12]
 };
-const LOGO = { monster: 1, otherdim: 1 }, ready = {}, load = {};
+const LOGO = { monster: 1, otherdim: 1 }, RAY = k => `img/ui/ray_${k === 'otherdim' ? 'dim' : 'peak'}.webp`, ready = {}, load = {};
 /* one plate each, cut out of Codex's sheets: 60 to 120 KB instead of 600 */
 function get(k) {
   if (load[k]) return load[k];
-  const im = new Image(); im.src = LOGO[k] ? `img/logo/${k}.webp` : `img/spotlight/p_${k}.webp`;
+  const im = new Image(); im.src = LOGO[k] ? `img/logo/${k}.webp` : `img/spotlight/p_${k}.webp`; if (LOGO[k]) new Image().src = RAY(k);
   return load[k] = im.decode().then(() => { ready[k] = im; if (!LOGO[k] && root.Spotlight) root.Spotlight.ones[k] = im; return true; }, () => { delete load[k]; return false; });
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -26,7 +26,7 @@ async function play(k, p, o) {
   let paint = () => {}, lead = .26, hold = 1.30;
   if (lg) {
     const el = (t, c, s) => { const e = document.createElement(t); e.className = c; if (s) e.textContent = s; box.appendChild(e); return e; };
-    el('i', 'pkr'); el('i', 'pkf').style.backgroundImage = p.face; const w = ready[id].cloneNode(); w.className = 'pkw'; w.alt = p.text || ''; box.appendChild(w); el('b', 'pkb', p.sub); el('small', 'pks', p.sub2);
+    { const r = el('img', 'pkr'); r.alt = ''; r.src = RAY(lg); } el('i', 'pkf').style.backgroundImage = p.face; const w = ready[id].cloneNode(); w.className = 'pkw'; w.alt = p.text || ''; box.appendChild(w); el('b', 'pkb', p.sub); el('small', 'pks', p.sub2);
   } else {
     const [scene, span, l, h] = K[k], key = root.Spotlight.timing(scene).key; lead = l; hold = h;
     const c = document.createElement('canvas'); c.width = 864; c.height = 1536; c.className = 'pkc'; const bd = root.HLBackdrop && root.HLBackdrop(box, c);

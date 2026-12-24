@@ -1130,7 +1130,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-fusion.css?v=9">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=3">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=2">
-<link rel="stylesheet" href="fx/hl-ui.css?v=22">
+<link rel="stylesheet" href="fx/hl-ui.css?v=23">
 <link rel="stylesheet" href="fx/hl-wide.css?v=5">
 </head>
 <body>
@@ -1150,7 +1150,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=4"></script>
 <script src="fx/hl-adapter.js?v=5"></script>
-<script src="fx/hl-peak.js?v=2"></script>
+<script src="fx/hl-peak.js?v=3"></script>
 <script src="fx/hl-share.js?v=1"></script>
 <script src="fx/hl-encore.js?v=7"></script>
 <script src="fx/card-fx.js?v=1"></script>
@@ -1541,7 +1541,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.3.9";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.3.10";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2717,7 +2717,7 @@ function eqSheet(k,tab){const c=TEAM.slots[k];if(!c)return;const H=HoopEquip,q=e
 /* sound and sparks for an item, by how good it is */
 function itemFx(k,x,y){const q=HoopEquip.kindOf(k),L=HoopEquip.levelOf(k);if(HoopEquip.LEGEND.includes(k)){SFX.rainbow();flash("rain",500);burst(x,y,110,RAINBOW,10)}else if(k==="t"||k==="u"||k==="r"){SFX.rainbow();burst(x,y,60,RAINBOW,8)}else if(L===3){SFX.gold();burst(x,y,42,GOLD,6)}else{SFX.star(L===2?3:1);burst(x,y,24,q==="b"&&ICOL[k]||ICOL.s,5)}}
 /* a legend has its own moment: the whole screen, once, until it is tapped */
-function legendShow(k,demo){return new Promise(res=>{const I=ITEM[k],e=document.createElement("div");e.className="lgd";e.id="lgd";e.innerHTML=`<div class="lgr" aria-hidden="true"></div><div class="lgb" role="dialog" aria-modal="true" aria-label="激レア装備 ${I[0]}"><small>激レア装備</small>${icon(k,"xl")}<b>${I[0]}</b><p>${k==="w4"?"装備が出る確率 +10%、練習ポイント2倍":`OVR ${I[1]}`}</p>${demo?"<p>開発用のデモなので、持ち物には入らない</p>":""}<button type="button" id="lgX">${demo?"閉じる":"受け取る"}</button></div>`;
+function legendShow(k,demo){return new Promise(res=>{const I=ITEM[k],e=document.createElement("div");e.className="lgd";e.id="lgd";e.innerHTML=`<img class="lgr" src="img/ui/ray_lg.webp" alt=""><div class="lgb" role="dialog" aria-modal="true" aria-label="激レア装備 ${I[0]}"><small>激レア装備</small>${icon(k,"xl")}<b>${I[0]}</b><p>${k==="w4"?"装備が出る確率 +10%、練習ポイント2倍":`OVR ${I[1]}`}</p>${demo?"<p>開発用のデモなので、持ち物には入らない</p>":""}<button type="button" id="lgX">${demo?"閉じる":"受け取る"}</button></div>`;
   document.body.appendChild(e);SFX.rainbow();SFX.crowd(3);flash("rain",700);buzz([60,40,60,40,220]);setTimeout(()=>{if(e.isConnected)burst(innerWidth/2,innerHeight*.42,130,RAINBOW,11)},180);
   const b=$("#lgX"),t0=performance.now();b.focus({preventScroll:true});b.onclick=()=>{if(performance.now()-t0<800)return;ac();SFX.gold();e.remove();res()}})}
 /* v1.6.35: spare badges trade up (3 of one for 1 of the next) and a rainbow trades for a 素質4以上 ticket, so badges keep a use after all five wear rainbows */
@@ -2827,8 +2827,8 @@ const abyParty=d=>{if(d>1)burst(innerWidth/2,innerHeight*.42,d>2?150:50,d>2?RAIN
 /* v3.3.9: the player of a single ball comes as a closed card: the back falls in with the light of its depth, turns over, and the OVR climbs. A tap turns it at once, a
    second one ends the climb; after とばす, with short effects or less motion the open card stands there as before */
 function abyOpen(c,d){viewCard(c);const v=[...document.querySelectorAll(".cv")].pop();if(!v||FXO.calm||FXO.short||RM||abyOpen.fast){abyCheer(d);abyParty(d);return}
-  const q=s=>v.querySelector(s),cw=q(".cw"),card=q(".card"),ci=q(".cinfo"),plate=q(".front .ovr"),num=plate.lastChild,close=v.onclick,g=document.createElement("i"),later=(ms,f)=>setTimeout(()=>{if(v.isConnected)f()},ms);
-  g.className="opg d"+d;g.setAttribute("aria-hidden","true");cw.prepend(g);card.classList.remove("flip");ci.classList.remove("on");v.classList.add("opn");void card.offsetWidth;v.classList.add("lit");if(d)num.data="0";let st=0;
+  const q=s=>v.querySelector(s),cw=q(".cw"),card=q(".card"),ci=q(".cinfo"),plate=q(".front .ovr"),num=plate.lastChild,close=v.onclick,g=document.createElement("img"),later=(ms,f)=>setTimeout(()=>{if(v.isConnected)f()},ms);
+  g.className="opg d"+d;g.alt="";g.src="img/abyss/light"+d+".webp";cw.prepend(g);card.classList.remove("flip");ci.classList.remove("on");v.classList.add("opn");void card.offsetWidth;v.classList.add("lit");if(d)num.data="0";let st=0;
   const done=()=>{if(st>1)return;st=2;const t=performance.now();num.data=c.ovr;ci.classList.add("on");v.classList.remove("opn");v.onclick=()=>{if(performance.now()-t>350)close()}},
     turn=()=>{if(st)return;st=1;cw.classList.remove("rattle");SFX.swish();card.classList.add("flip");later(150,()=>{abyCheer(d);abyParty(d);if(d>2)shake(true)});
       const n=[0,420,640,950][d];if(!n){later(520,done);return}const t0=performance.now()+230;
