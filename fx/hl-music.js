@@ -2,11 +2,11 @@
    A song is one loop, or two of the same length that run together: the second one is laid on top when things heat up.
    Nobody calls "play" from the screens: `ask` says a few times a second what is on the screen, so no screen can forget to stop or start it. */
 (() => {
-  const DIR = 'snd/music/', TWO = { match: 'arena' }, GAIN = { home: .64, board1: .52, board2: .52, board3: .48, board4: .45, board5: .45, fever: .56, match: .62, arena: .66 }, B150 = .4;
+  const DIR = 'snd/music/', TWO = { match: 'arena' }, NEW = { home: '?v=2' }, GAIN = { home: .64, board1: .52, board2: .52, board3: .48, board4: .45, board5: .45, fever: .56, match: .62, arena: .66 }, B150 = .4;
   const M = { ctx: null, ask: null, vol: 60, now: '', soft: false, err: 0 }; let bus, low, room, meta = null, want = null, cur = null, asked = 0, off = false;
   const buf = {}, busy = {};
   const top = n => n.startsWith('board') ? 'fever' : TWO[n], names = n => [n, top(n)].filter(Boolean), base = n => GAIN[n] || .5, ready = n => names(n).every(k => buf[k]);
-  const get = k => busy[k] ||= (async () => { try { meta ||= fetch(DIR + 'music.json').then(r => r.json()); const m = await meta, r = await fetch(DIR + k + '.mp3'); if (!m[k] || !r.ok) throw Error(k); const a = await r.arrayBuffer(); buf[k] = await new Promise((y, n) => M.ctx.decodeAudioData(a, y, n)); buf[k].m = m[k]; } catch (e) { M.err++; meta = null; setTimeout(() => { delete busy[k]; }, 20000); } })();
+  const get = k => busy[k] ||= (async () => { try { meta ||= fetch(DIR + 'music.json').then(r => r.json()); const m = await meta, r = await fetch(DIR + k + '.mp3' + (NEW[k] || '')); if (!m[k] || !r.ok) throw Error(k); const a = await r.arrayBuffer(); buf[k] = await new Promise((y, n) => M.ctx.decodeAudioData(a, y, n)); buf[k].m = m[k]; } catch (e) { M.err++; meta = null; setTimeout(() => { delete busy[k]; }, 20000); } })();
   // a decoded minute of sound is 20 MB: only what is played now or next is kept
   const tidy = keep => { for (const k of Object.keys(buf)) if (!keep.includes(k)) { delete buf[k]; delete busy[k]; } };
   const glide = (p, v, t) => { const c = M.ctx.currentTime; p.cancelScheduledValues(c); p.setTargetAtTime(v, c, Math.max(.004, t / 3)); };

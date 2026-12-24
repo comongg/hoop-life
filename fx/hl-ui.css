@@ -304,3 +304,5 @@ body.calm .rhe *,body.calm .rhe::before{animation:none}@media(prefers-reduced-mo
 /* moving to a new address */
 #mov{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:18px;background:rgba(4,6,12,.86)}#mov .box{display:grid;gap:12px;width:min(100%,380px);padding:22px 20px 20px;border:1px solid rgba(125,255,181,.45);border-radius:20px;background:#101a30;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.7)}#mov h2{margin:0;font:900 21px/1.35 var(--u-f)}#mov p{margin:0 0 2px;font:500 14.5px/1.75 var(--u-f);color:#cfd8ea}#mov small{font:700 13px/1.5 var(--u-f);color:var(--u-mint)}#mov small:empty{display:none}
 #mov button{min-height:50px;border:1px solid var(--u-line);border-radius:14px;background:var(--u-card2);color:#fff;font:900 16px/1.2 var(--u-f)}#mov .y{border:0;min-height:56px;background:linear-gradient(180deg,#ff7443,#e2431f);box-shadow:0 4px 0 #8e220b;font-size:18px}#mov button:disabled{opacity:.5}
+/* v3.2.2: a team name on the board of a match breaks between its words, never inside one */
+.mt .msb .mtm span{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
