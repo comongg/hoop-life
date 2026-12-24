@@ -19,7 +19,7 @@
   const VER = "13.5.1", CDN = "https://www.gstatic.com/firebasejs/" + VER + "/", COL = "teams", MCOL = "matches", XCOL = "xfer", DCOL = "daily";
   const LK = "hoop_pvp_last"; // the last team written, so an unchanged team is not written twice
   const cfg = () => window.HOOP_PVP_CONFIG || null;
-  let fb = null, booting = null, cache = null, cacheAt = 0, timer = 0, legacy = false, tried = null;
+  let fb = null, booting = null, cache = null, cacheAt = 0, timer = 0, legacy = false, tried = null, left = false, writing = null;
   const denied = e => /permission-denied|insufficient/.test(String(e && (e.code || e.message) || ""));
   const cap99 = d => { const m = v => Math.min(99, v), P = Object.fromEntries(Object.entries(d.P).map(([k, p]) => [k, Object.assign({}, p, { ovr: m(p.ovr) }, p.st ? { st: Object.fromEntries(Object.entries(p.st).map(([a, v]) => [a, m(v)])) } : {})]));
     return Object.assign({}, d, { P, sc: Object.values(P).reduce((a, p) => a + p.ovr + p.e, 0) }); };
@@ -71,10 +71,24 @@
   async function list(force) {
     const b = await boot();
     if (force || !cache || Date.now() - cacheAt > 30000) { cache = await b.list(); cacheAt = Date.now(); }
-    return { me: b.uid(), teams: cache };
+    const me = b.uid(), own = window.HoopPvp.twins ? window.HoopPvp.twins(cache, me) : [];
+    return { me, teams: single(cache, me, own) };
   }
-  async function register(doc) {
+  /* v3.2.3 one player, one team. At another address or on another phone a player gets a new sign-in, and the team of the old one may stay on the server, where only the old
+     sign-in could delete it. It is left out of every list when the new team names it (rec.gh: "<id>|<when it was last written>", void as soon as the old one is written
+     again), and when the name and all five players are the same: then the one written last stays */
+  const five = d => d && d.P && typeof d.P === "object" ? [d.name, ...["PG", "SG", "SF", "PF", "C"].map(k => { const p = d.P[k] || {}; return [p.name, p.face, (+p.ovr || 0) + (+p.e || 0)].join("/"); })].join("|") : "";
+  function single(L, me, own) {
+    const out = new Set(), by = new Map(), at = d => +d.at || 0, all = L.filter(d => d && d.id), find = new Map(all.map(d => [d.id, d]));
+    const claim = (g, by_) => { const m = /^([\w-]{6,128})\|(\d{10,16})$/.exec(String(g)), o = m && find.get(m[1]); if (o && o.id !== by_ && o.id !== me && at(o) <= +m[2]) out.add(o.id); };
+    for (const d of all) if (d.rec && Array.isArray(d.rec.gh)) d.rec.gh.slice(0, 4).forEach(g => claim(g, d.id)); (own || []).forEach(g => claim(g, me));
+    for (const d of all) { if (out.has(d.id)) continue; const k = five(d), o = by.get(k); if (!k) continue; if (!o) { by.set(k, d); continue; } const keep = o.id === me || d.id !== me && at(o) >= at(d) ? o : d; out.add(keep === o ? d.id : o.id); by.set(k, keep); }
+    return all.filter(d => !out.has(d.id));
+  }
+  function register(doc) { if (left) return Promise.resolve(); return writing = write(doc).finally(() => { writing = null; }); }
+  async function write(doc) {
     const b = await boot(); let full = true;
+    if (left) return;
     try { await b.put(doc); legacy = false; }
     catch (e) {
       if (!denied(e) || doc.v !== 2) throw e;
@@ -115,11 +129,15 @@
     const b = await boot();
     try { return (await b.defs(after)).filter(d => d.df === b.uid() && d.a !== b.uid()).sort((x, y) => x.id < y.id ? -1 : 1); } catch (e) { if (denied(e)) { legacy = true; return []; } throw e; }
   }
-  async function unregister() { const b = await boot(); await b.del(); lastSet(null); cache = null; }
+  async function unregister() { clearTimeout(timer); const b = await boot(); await b.del(); lastSet(null); cache = null; }
+  /* the player has moved away from this address: from now on nothing is written here, a write already on its way is waited for, and then the team is taken off the server
+     (v3.2.2 and before: a write planned a moment earlier brought the team back after it had been deleted) */
+  function hold() { left = true; clearTimeout(timer); }
+  async function leave() { hold(); const b = await boot(), w = writing; if (w) await w.catch(() => {}); await b.del(); lastSet(null); cache = null; }
   /* called after every save of a registered team: an unchanged team writes nothing, a changed one is written
      a few seconds later (several saves in a row become one write) */
   function changed(doc) {
-    if (!ready() || !doc || same(doc, lastGet()) || same(doc, tried)) return;
+    if (left || !ready() || !doc || same(doc, lastGet()) || same(doc, tried)) return;
     clearTimeout(timer);
     timer = setTimeout(() => { register(doc).catch(() => {}); }, 4000);
   }
@@ -159,7 +177,7 @@
   /* today's score: sent once (the rules refuse a second one); the list of the day, best first. "" when the rules do not know it yet */
   async function dayPut(r) { try { const b = await boot(), u = b.uid(); await b.dput(r.d + "_" + u, { d: r.d, u, n: String(r.n).slice(0, 24), s: r.s | 0, m: r.m | 0, at: Date.now() }); return true; } catch (e) { return denied(e) ? "" : false; } }
   async function dayList(d) { try { const b = await boot(), u = b.uid(); return (await b.dlist(d)).filter(x => x && typeof x.n === "string" && Number.isFinite(x.s)).map(x => ({ n: x.n.slice(0, 24), s: x.s | 0, m: x.m | 0, me: x.u === u })).sort((a, c) => c.s - a.s); } catch (e) { return denied(e) ? "" : null; } }
-  window.HoopPvp = { dayPut, dayList, ready, list, register, unregister, changed, why, report, defenses, month, settle, xferPut, xferGet, xferDone, xnorm, denied, legacy: () => legacy, uid: async () => (await boot()).uid(), registeredHere: () => !!lastGet() };
+  window.HoopPvp = { dayPut, dayList, ready, list, register, unregister, hold, leave, twins: null, changed, why, report, defenses, month, settle, xferPut, xferGet, xferDone, xnorm, denied, legacy: () => legacy, uid: async () => (await boot()).uid(), registeredHere: () => !!lastGet() };
 
   /* ---------- the screen ---------- */
   function open(ctx) {

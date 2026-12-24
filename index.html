@@ -1166,7 +1166,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <script src="fx/hl-music.js?v=2"></script>
 <script src="fx/hl-fusion.js?v=11"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=16"></script>
+<script src="fx/hl-pvp.js?v=17"></script>
 <script src="fx/hl-fusion-ui.js?v=8"></script>
 <script>
 {
@@ -1539,7 +1539,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.2.2";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.2.3";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2315,7 +2315,7 @@ const PVR={id:"1223",m:"2026-12",at:1797981360000};
 function tcNorm(x){return /^[123]{3}$/.test(String(x))?+x:0}
 function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>Math.max(0,Math.floor(+x||0)),rt=x=>isFinite(+x)&&x!==""&&x!==null?Math.max(0,Math.min(5000,Math.round(+x))):1000,ym=x=>typeof x==="string"&&/^\d{4}-\d{2}$/.test(x)?x:"",dy=x=>x&&typeof x==="object"&&typeof x.d==="string"?{d:x.d.slice(0,10),n:Math.min(99,n(x.n))}:{d:"",n:0},dv=x=>x&&typeof x==="object"&&typeof x.d==="string"&&x.o&&typeof x.o==="object"&&!Array.isArray(x.o)?{d:x.d.slice(0,10),o:Object.fromEntries(Object.entries(x.o).slice(-60).map(([k,v])=>[String(k).slice(0,64),Math.min(99,n(v))]))}:{d:"",o:{}};
   if(V.sr!==PVR.id){V=Object.assign({},V,{sr:PVR.id});if(!V.rm||V.rm===PVR.m){V.rt=1000;V.rg=0;V.dv=null}}
-  return{sr:PVR.id,on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),
+  return{sr:PVR.id,/* v3.2.3: teams of this player left behind under an older sign-in */gh:Array.isArray(V.gh)?V.gh.filter(x=>typeof x==="string"&&/^[\w-]{6,128}\|\d{10,16}$/.test(x)).slice(-4):[],on:V.on?1:0,w:n(V.w),l:n(V.l),st:n(V.st),bst:n(V.bst),
     /* v1.6.43: the month's rating and games, last month's, the month whose places were given, today's rewarded wins and
        defenses, the last match read as a defense, the defense log and totals */
     rt:rt(V.rt),rm:ym(V.rm),rg:n(V.rg),pr:rt(V.pr),pm:ym(V.pm),pg:n(V.pg),mc:ym(V.mc),pz:typeof V.pz==="string"&&/^\d{4}-\d{2}\/[123]$/.test(V.pz)?V.pz:"",wd:dy(V.wd),dd:dy(V.dd),dl:typeof V.dl==="string"?V.dl.slice(0,200):"",fw:n(V.fw),fl:n(V.fl),pn:n(V.pn)%9999,dv:dv(V.dv),tc:tcNorm(V.tc),dn:dv(V.dn),
@@ -2637,7 +2637,7 @@ function movBox(h,p,B){let e=$("#mov");if(!e){e=document.createElement("div");e.
 const movSay=t=>{const m=$("#movM");if(m)m.textContent=t},movEnd=()=>{const e=$("#mov");if(e)e.remove()};
 function movOut(to){let u;try{u=new URL(to)}catch(e){return}if(u.origin===location.origin||!/^https:$/.test(u.protocol)&&u.hostname!=="127.0.0.1"||movOut.off||busy||$("#mov")||!($("#ttl")||document.querySelector("#ovi>.hub")))return;
   const send=async b=>{const all=[...document.querySelectorAll("#mov button")];all.forEach(x=>x.disabled=true);movSay("データを送っています…");
-      try{const pk=await xfer.pack();if(!window.HoopPvp||!HoopPvp.ready())throw Error("server");const code=await HoopPvp.xferPut(pk.d,pk.z);if(TEAM.pvp.on)try{await HoopPvp.unregister()}catch(e){}try{localStorage.setItem(MOVK,JSON.stringify({to:u.href,at:Date.now()}))}catch(e){}location.href=u.origin+u.pathname+"#mv="+code}
+      try{if(!window.HoopPvp||!HoopPvp.ready())throw Error("server");/* the new address knows this registration from the start, should it survive here */if(TEAM.pvp.on)try{const id=await HoopPvp.uid();TEAM.pvp.gh=[...(TEAM.pvp.gh||[]).filter(x=>!x.startsWith(id+"|")),id+"|"+(Date.now()+6e4)].slice(-4)}catch(e){}const pk=await xfer.pack(),code=await HoopPvp.xferPut(pk.d,pk.z);const mv={to:u.href,at:Date.now()};try{localStorage.setItem(MOVK,JSON.stringify(mv))}catch(e){}HoopPvp.hold();try{await Promise.race([HoopPvp.leave().then(()=>{mv.x=1;localStorage.setItem(MOVK,JSON.stringify(mv))}),new Promise(r=>setTimeout(r,6000))])}catch(e){}location.href=u.origin+u.pathname+"#mv="+code}
       catch(e){all.forEach(x=>x.disabled=false);movSay("送れませんでした。電波のよい所で、もう一度押してください。")}},
     go=()=>{location.href=u.href},later=()=>{movOut.off=1;movEnd()},done=(()=>{try{return JSON.parse(localStorage.getItem(MOVK))}catch(e){return null}})(),some=TEAM.lives||TEAM.coll.length;
   if(done)movBox("引っ越しは済んでいます","続きは新しい場所で遊べます。新しい場所にデータがないときだけ、もう一度送ってください。",[["新しい場所を開く",go,"y"],["もう一度データを送る",send]]);
@@ -2987,7 +2987,7 @@ async function demoMatch(mult,force){const keep=TEAM.slots;
    Everything read back is checked again here: numbers are clamped, a title outside TITLES becomes the OVR title */
 function pvpDoc(){if(SLOTS.some(k=>!TEAM.slots[k]))return null;const P={},s={};let sc=0;
   SLOTS.forEach(k=>{const c=TEAM.slots[k],E=eqOf(c)|0,/* badge and shoes only, so a game still open in v2.5.0 finds its three digits true */e=Math.min(5,HoopEquip.ovr(gearOf(c))),ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)+E-e));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(c.ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(c.st&&Number.isFinite(+c.st[a])?+c.st[a]:c.ovr))));sc+=ovr+e});
-  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||"",sr:PVR.id,tc:V.tc|0,aj:TEAM.aby.d[3],ab:SLOTS.map(k=>TEAM.slots[k].aby?1:0).join(""),hh:SLOTS.map(k=>Math.max(0,Math.min(250,Math.round(+TEAM.slots[k].h||0)))),rb:abyOwn().map(c=>Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)))).sort((a,b)=>b-a).slice(0,5),g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join(""),u:SLOTS.map(k=>wears(TEAM.slots[k],"j")).join("")},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
+  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,...(V.gh&&V.gh.length?{gh:V.gh}:{}),dl:V.dl||"",sr:PVR.id,tc:V.tc|0,aj:TEAM.aby.d[3],ab:SLOTS.map(k=>TEAM.slots[k].aby?1:0).join(""),hh:SLOTS.map(k=>Math.max(0,Math.min(250,Math.round(+TEAM.slots[k].h||0)))),rb:abyOwn().map(c=>Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)))).sort((a,b)=>b-a).slice(0,5),g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join(""),u:SLOTS.map(k=>wears(TEAM.slots[k],"j")).join("")},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
 function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return null;const P={},n=x=>Math.max(0,Math.floor(+x||0));let sc=0;
   for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;let ovr=Math.max(1,Math.min(OMAX,n(p.ovr))),e=Math.min(5,n(p.e));
     /* the equipment that is told, when it fits the numbers */const g=HoopEquip.decode(String(d.rec&&d.rec.g||"").slice(SLOTS.indexOf(k)*3,SLOTS.indexOf(k)*3+3),String(d.rec&&d.rec.u||"")[SLOTS.indexOf(k)]),o0=g?HoopEquip.bare(g,ovr+e):0,E=ovr+e-o0,okG=o0>0&&Math.min(5,HoopEquip.ovr(g))===e;if(okG){ovr-=E-e;e=E}
@@ -3036,7 +3036,15 @@ function pvpBoard(docs,mine){const cur=ymKey(),V=TEAM.pvp;pvpRoll(V);
   const rows=(docs||[]).filter(d=>d&&d.id&&d.id!==mine).map(d=>{const o=pvpOp(d);return o&&{id:String(d.id),name:o.name,rt:o.rt,g:o.rg,sc:o.sc}}).filter(Boolean);
   if(V.on||V.rg>0)rows.push({id:mine||"me",name:TEAM.name,rt:V.rt,g:V.rg,sc:teamScore(),me:1});return rows.sort((a,b)=>b.rt-a.rt||b.g-a.g||b.sc-a.sc).slice(0,50)}
 /* a registered team looks for the matches against it a moment after the game opens, and shows them on top */
-function pvpWake(){if(!TEAM.pvp.on||!window.HoopPvp||!HoopPvp.ready())return;setTimeout(()=>{HoopPvp.defenses(TEAM.pvp.dl).then(L=>{const h=pvpDefend(L);/* v2.0.4: a team the server holds in an older shape is sent again */HoopPvp.changed(pvpDoc());if(!h||document.querySelector(".pvp"))return;
+/* v3.2.3: teams on the server that are this player's own from before (moved to another address or phone): the same name, written earlier, no more matches than this
+   save has counted, and at least one player who is in this save. They are named in the own team, so nobody sees them any more */
+function pvpTwins(L,me){const V=TEAM.pvp;if(!V.on||!Array.isArray(L)||!L.some(d=>d&&d.id===me))return[];const nm=TEAM.name.slice(0,24),own=new Set([...TEAM.coll,...SLOTS.map(k=>TEAM.slots[k])].filter(Boolean).map(c=>c.name+"/"+c.face)),my=+(L.find(d=>d&&d.id===me)||{}).at||0,G=(V.gh||[]).slice(),had=new Set(G);
+  if(nm!=="マイチーム")for(const d of L){if(!d||d.id===me||d.name!==nm||!d.P||!(+d.at<=my))continue;const r=d.rec||{},g=d.id+"|"+Math.floor(+d.at);if(had.has(g)||+r.w>V.w||+r.l>V.l||!SLOTS.some(k=>d.P[k]&&own.has(d.P[k].name+"/"+d.P[k].face)))continue;for(let i=G.length;i--;)if(G[i].startsWith(d.id+"|"))G.splice(i,1);G.push(g)}
+  const N=G.slice(-4);if(N.join()!==(V.gh||[]).join()){V.gh=N;setTimeout(saveTeam,0)}return N}
+if(window.HoopPvp)HoopPvp.twins=pvpTwins;
+const movGone=()=>{try{return JSON.parse(localStorage.getItem(MOVK))}catch(e){return null}};
+function pvpWake(){const mv=movGone();if(mv){/* moved away from this address: nothing is registered here any more, and what is still registered goes */if(window.HoopPvp&&HoopPvp.ready()){HoopPvp.hold();if(!mv.x)setTimeout(()=>HoopPvp.leave().then(()=>{mv.x=1;localStorage.setItem(MOVK,JSON.stringify(mv))}).catch(()=>{}),1200)}return}
+  if(!TEAM.pvp.on||!window.HoopPvp||!HoopPvp.ready())return;setTimeout(()=>{HoopPvp.defenses(TEAM.pvp.dl).then(L=>{const h=pvpDefend(L);/* v2.0.4: a team the server holds in an older shape is sent again */HoopPvp.changed(pvpDoc());if(!h||document.querySelector(".pvp"))return;
   const e=document.createElement("div");e.className="pvtoast";e.setAttribute("role","status");e.innerHTML=h;e.onclick=()=>e.remove();document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}).catch(()=>{})},2500)}
 function pvpScreen(){if(!window.HoopPvpUI){battleScreen();return}const V=TEAM.pvp;
   HoopPvpUI.open({reset:PVR,prize:{all:PRIZE_ALL,top:PRIZE.slice(1),text:prizeText,wait:()=>TEAM.pvp.pz?PRIZE[+TEAM.pvp.pz.split("/")[1]].o:TEAM.scp?-1:0,go:()=>{prizeOpen();scoutScreen(pvpScreen)}},ym:ymKey,icon,tabs:()=>tabBar("bat"),tabWire,esc,SFX,ac,winP,faceRow,opOf:pvpOp,doc:pvpDoc,back:battleScreen,start:o=>{ac();SFX.tick();tacPick(o)},view:o=>oppView(o),
