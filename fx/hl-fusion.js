@@ -185,7 +185,7 @@
     const gen = Math.max(...cards.map(generation)) + 1;
     const path = parents.map(x => x.name + " から " + labels[skills.indexOf(x.skill)] + " " + x.value + " を継承");
     const nks = titles({gen, up:ovr - R.base, cover:R.cover, pros:R.pros, cards});
-    return {id:key, name, face, h, pos:positions[index], st, ovr, title:"FUSION", nk:nks[0], nks,
+    return {id:key, name, face, h, pos:positions[index], st, ovr, ...(a.aby ? {aby:1} : {}), title:"FUSION", nk:nks[0], nks,
       talent:Math.round(cards.reduce((s, x) => s + talent(x), 0) / 3), type:"合成", path, awards:[], tour:[],
       note:"合成選手・第" + gen + "世代", fusion:{parents, generation:gen, natural:ovr, pro:R.pros > 0}};
   }

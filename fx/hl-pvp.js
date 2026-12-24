@@ -169,12 +169,13 @@
 
     /* v2.0.4 (owner: hard to read, buttons of another make, some players' results missing): one list in rating order with this player in it, in
        place of a table and then the same teams again; the long rules are folded away and the menu stays below */
+    const aj = n => n ? `<i class="aj">奈落突破${n > 1 ? " ×" + n : ""}</i>` : ""; // v2.7.0: who has broken through the three bowls of 奈落スカウト
     function row(r, i) {
       const no = `<em class="no n${i + 1}">${i + 1}</em>`, rate = `<span class="pvr">レート <b>${r.rt}</b><small>${r.g ? r.g + "試合" : "今月はまだ試合なし"}</small></span>`;
-      if (r.me) return `<div class="op pvt me">${no}<div class="pvn"><div class="nm">${esc(r.name)}<i>自分</i></div>${rate}<span class="pvs">チーム力 ${r.sc}</span></div></div>`;
+      if (r.me) return `<div class="op pvt me">${no}<div class="pvn"><div class="nm">${esc(r.name)}<i>自分</i>${aj(me().aj)}</div>${rate}<span class="pvs">チーム力 ${r.sc}</span></div></div>`;
       const k = teams.findIndex(o => o.pvp === r.id), o = teams[k]; if (!o) return "";
       const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), d = ctx.rd ? ctx.rd(o) : null;
-      return `<div class="op pvt ${tier(p)}" data-i="${k}">${no}<div class="pvn"><div class="nm">${esc(o.name)}</div>${rate}<span class="pvs">チーム力 ${o.sc}${away(o.at)}</span></div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b></div>
+      return `<div class="op pvt ${tier(p)}" data-i="${k}">${no}<div class="pvn"><div class="nm">${esc(o.name)}${aj(o.aj)}</div>${rate}<span class="pvs">チーム力 ${o.sc}${away(o.at)}</span></div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b></div>
 <div class="pvg"><button type="button" class="fc5" data-i="${k}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button>${d && d.left === 0 ? `<span class="rd">今日は3回済み<br>次は練習試合</span>` : d ? `<span class="rd">勝てば <b class="u">+${d.up}</b><br>負ければ <b class="d">−${d.dn}</b></span>` : ""}<button type="button" class="go3" data-i="${k}"${me().full ? "" : " disabled"}>対戦する</button></div></div>`;
     }
 

@@ -14,6 +14,7 @@
 <title>HOOP LIFE</title>
 <meta name="claude:search" content="アメリカのバスケ選手の人生を育てるゲーム。3Dの盤面を押している間ボールが落ち、入ったリングの分だけ8つの能力が伸びる。節目で特訓を選び、中学、高校、大学、UBA を目指す。育てた選手でチームを組み、対戦や合成ができるスマホ向けの画面。">
 <link rel="stylesheet" href="fx/drop/drop.css?v=6">
+<link rel="stylesheet" href="fx/abyss/abyss.css?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=DotGothic16&family=Graduate&family=M+PLUS+1:wght@700;800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
@@ -1099,10 +1100,14 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 </style>
 <link rel="stylesheet" href="fx/hl-fusion.css?v=7">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
-<link rel="stylesheet" href="fx/hl-pvp.css?v=1">
+<link rel="stylesheet" href="fx/hl-pvp.css?v=2">
 <link rel="stylesheet" href="fx/hl-ui.css?v=4">
 </head>
 <body>
+<div id="ab" hidden role="dialog" aria-modal="true" aria-label="奈落スカウト"><canvas class="ab-gl" aria-hidden="true"></canvas><div class="ab-vg" aria-hidden="true"></div><div class="ab-ey" aria-hidden="true"></div>
+<div class="ab-rz" hidden></div>
+<div class="ab-top"><button type="button" class="ab-bk">店へ</button><div class="ab-lp" aria-hidden="true"><i></i><i></i><i></i></div><div class="ab-lv"><span aria-hidden="true"><i></i></span><small>傾き <b>0</b>　3段目 <em>20%</em></small></div></div>
+<div class="ab-ms" role="status"></div><button type="button" class="ab-sk">とばす</button><div class="ab-bt"></div><div class="ab-fl" aria-hidden="true"></div><div class="ab-ld" aria-hidden="true">台を起こしている</div></div>
 <div id="dz" hidden><canvas class="z-gl" aria-label="ボールを落とす盤面。押している間、ボールが落ちる"></canvas>
 <div class="z-hud"><div class="z-top"><div class="z-lf"><img class="z-fc" alt="" hidden><div><div class="z-yr"></div><div class="z-pg"></div></div></div><div class="z-mid"><div class="z-ta"></div><div class="z-st"><i></i><i></i><i></i></div></div><div><div class="z-ov"><small>OVR</small><span class="z-on">0</span></div><div class="z-ln"></div></div></div><div class="z-sk"></div><div class="z-gg" hidden><div class="z-gb"></div><span>ギア <b class="z-gc"></b></span></div><div class="z-cb"></div><div class="z-wd"></div><div class="z-cl"></div></div>
 <div class="z-ht" hidden><i></i><b>押している間、ボールが落ちる</b><span>指を左右に動かして狙う</span></div><div class="z-gr"></div><button type="button" class="z-qt">中断</button><div class="z-ps" hidden><b>中断中</b><button type="button" class="z-go">続ける</button><button type="button" class="z-hm">ホームに戻る<small></small></button></div></div>
@@ -1110,7 +1115,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <button id="push" class="push" type="button">PUSH</button>
 <div id="cut" class="cut"><div class="bg"></div><div class="rays"></div><canvas id="sl"></canvas><img id="cpl" class="cpl" alt="" hidden><div class="band" id="band"><div id="ct"></div><div id="cs"></div></div></div>
 <div id="tnmp" role="dialog" aria-modal="true" aria-labelledby="tnmH"><div class="box"><h2 id="tnmH">チーム名を決めよう</h2><p id="tnmT">対人戦のランキングや、ほかのプレイヤーの画面に出る名前です。あとから変えるときは、店で交換できる名前変更権を使います。</p><input id="tnmIn" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="チーム名" placeholder="チーム名（14文字まで）"><small id="tnmM"></small><div class="tnb"><button type="button" id="tnmN" hidden>やめる</button><button type="button" class="y" id="tnmY" disabled>この名前にする</button></div></div></div>
-<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。盤面の大きな文字も短くなります。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari、別のスマホでは、保存データが別々です。元の画面で「引き継ぎコードを発行」を押し、新しい画面の下の欄にそのコードを入れてください。コードは24時間使えて、1回使うと消えます。</small><button type="button" class="xb" id="xfOut">引き継ぎコードを発行</button><div class="xfc" id="xfCode" hidden><b id="xfShow"></b><button type="button" class="xb" id="xfCp">コピー</button></div><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを入れる"></textarea><button type="button" class="xb" id="xfIn">このコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><ul><li>盤面の描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r180（MIT License）</li></ul></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button></div><small>次の1年の最初の球が、選んだ色のリングに入ります。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="dropl">対戦の報酬（激レア装備）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><details class="admf" id="admF"><summary>自由操作（合言葉がいる）</summary><div id="admB"></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><button type="button" id="admUndo" hidden>消したデータを戻す</button><small id="admRs">2回押すと消えます。控えを1つ残すので、すぐ上に出るボタンで戻せます。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
+<div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。盤面の大きな文字も短くなります。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>効果音と演出の音の大きさ。0にすると音が出ません。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari、別のスマホでは、保存データが別々です。元の画面で「引き継ぎコードを発行」を押し、新しい画面の下の欄にそのコードを入れてください。コードは24時間使えて、1回使うと消えます。</small><button type="button" class="xb" id="xfOut">引き継ぎコードを発行</button><div class="xfc" id="xfCode" hidden><b id="xfShow"></b><button type="button" class="xb" id="xfCp">コピー</button></div><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを入れる"></textarea><button type="button" class="xb" id="xfIn">このコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><ul><li>盤面の描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r180（MIT License）</li></ul></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button></div><small>次の1年の最初の球が、選んだ色のリングに入ります。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="dropl">対戦の報酬（激レア装備）</button><button type="button" data-d="aby0">奈落（1段目で落下）</button><button type="button" data-d="aby1">奈落（2段目で落下）</button><button type="button" data-d="aby2">奈落（3段目で落下）</button><button type="button" data-d="aby3">奈落（三段突破）</button><button type="button" data-d="aby10">奈落（10連）</button><button type="button" data-d="abyJ">奈落（10連で三段突破）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><details class="admf" id="admF"><summary>自由操作（合言葉がいる）</summary><div id="admB"></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><button type="button" id="admUndo" hidden>消したデータを戻す</button><small id="admRs">2回押すと消えます。控えを1つ残すので、すぐ上に出るボタンで戻せます。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=2"></script>
 <script src="fx/hl-adapter.js?v=4"></script>
@@ -1120,13 +1125,14 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <script src="fx/hl-courts.js?v=1"></script>
 <script src="fx/hl-goals.js?v=2"></script>
 <script src="fx/hl-equip.js?v=3"></script>
+<script src="fx/hl-abyss.js?v=5"></script>
 <script src="fx/hl-daily.js?v=3"></script>
 <script src="fx/hl-gear.js?v=2"></script>
 <script src="fx/drop/physics.js?v=3"></script>
 <script src="fx/drop/sound.js?v=1"></script>
-<script src="fx/hl-fusion.js?v=9"></script>
+<script src="fx/hl-fusion.js?v=10"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=14"></script>
+<script src="fx/hl-pvp.js?v=15"></script>
 <script src="fx/hl-fusion-ui.js?v=7"></script>
 <script>
 {
@@ -1323,8 +1329,8 @@ function fxApply(){applyVol();document.body.classList.toggle("flsafe",!!FXO.flas
    a PC). A worker can wait in its place: when its context answers, ours takes a few ms. Without WebGL in a worker nothing waits */
 function gpuFree(){return gpuFree.p=gpuFree.p||new Promise(r=>{let w=null,u="";const end=()=>{clearTimeout(t);try{if(w)w.terminate();if(u)URL.revokeObjectURL(u)}catch(e){}r()},t=setTimeout(end,4000);
   try{if(!window.OffscreenCanvas){end();return}u=URL.createObjectURL(new Blob(['let g=null;try{g=new OffscreenCanvas(1,1).getContext("webgl2")}catch(e){}if(g){g.getParameter(7938);const x=g.getExtension("WEBGL_lose_context");if(x)x.loseContext()}postMessage(1)'],{type:"text/javascript"}));w=new Worker(u);w.onmessage=w.onerror=end}catch(e){end()}})}
-let fxSt=0,fxRush=false,tapAt=-9e9; /* fxSt: 0 not asked for, 1 on its way, 2 done or impossible */
-addEventListener("pointerdown",()=>{tapAt=performance.now()},{capture:true,passive:true});
+let fxSt=0,fxRush=false,tapAt=-9e9,tapGap=9e9; /* fxSt: 0 not asked for, 1 on its way, 2 done or impossible */
+addEventListener("pointerdown",()=>{const t=performance.now();tapGap=t-tapAt;tapAt=t},{capture:true,passive:true}); /* tapGap: how long after the tap before it */
 /* the rest between two steps of the engine, until the screen stands still (in a life: a training, a gear or a school to choose) */
 const fxStill=()=>TB?!!document.querySelector("#ov.show #trn:not(.chosen),#ov.show #sch:not(.chosen)"):fxRush||!busy&&!document.hidden&&performance.now()-tapAt>=500;
 const fxGap=async()=>{const z=ms=>new Promise(r=>setTimeout(r,ms));await z(fxRush&&!TB?0:50);while(!fxStill()){do await z(100);while(!fxStill());await z(fxRush&&!TB?0:300)}};
@@ -1391,7 +1397,7 @@ let BRD=null,noGL=false,dropTry=0;
 /* true when this device can draw in 3D at all (three.js needs WebGL 2) */
 function hasGL(){try{const g=document.createElement("canvas").getContext("webgl2");if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return true}catch(e){return false}}
 /* one load at a time; a failed one is forgotten, so the next call tries again (with another address: some browsers remember a failed module) */
-const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=9"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
+const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=10"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
 /* v2.0.2: the board stands still under two buttons, which say what is kept */
 function boardWire(b){const q=s=>document.querySelector("#dz "+s),on=(e,f)=>e.onclick=()=>{ac();SFX.tick();f()};b.onpress=()=>ac();
   on(q(".z-qt"),()=>{q(".z-hm small").textContent=S?S.over?"この人生はここまで。選手はカードに残る":"この人生は終わり、選手は残らない":dyRec?"落とした球の得点は残り、続きはあとで遊べる":"この練習はここで終わる";b.pause()});on(q(".z-go"),()=>b.resume());on(q(".z-hm"),()=>b.quit())}
@@ -1476,7 +1482,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.6.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.7.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2001,7 +2007,7 @@ const TOURS={
   nba:{k:"UBA",tag:"UBA・プレーオフ",t:"シーズンの結末",R:[["プレーオフ進出",2,"プレーオフ進出ならず"],["プレーオフ 1回戦",3],["カンファレンス準決勝",4],["カンファレンス決勝",5],["UBAファイナル",6,"UBAファイナル 準優勝"]],ms:3,mt:"UBAファイナル",msub:"進出",ct:"UBA優勝",bg:"bg_draft",fb:"bg_final",nba:1},
   col:{k:"大学",tag:"大学4年・3月",t:"最後の3月",R:[["カンファレンス 準々決勝",2],["カンファレンス 準決勝",2],["カンファレンス 決勝",3],["UCAA 1回戦",3],["UCAA 2回戦",4],["UCAA ベスト16",4],["UCAA ベスト8",5],["UCAA 準決勝",6],["UCAA 決勝",6]],ms:6,mt:"全米ベスト4",msub:"進出",ct:"全米制覇",bg:"bg_col",fb:"bg_col"}};
 /* awards, best first: [label, colour] */
-const AWD=[["シーズンMVP","rb"],["ファイナルMVP","rb"],["UBA優勝","g"],["得点王","g"],["最優秀守備選手","g"],["オールUBA 1st","g"],["オールUBA 2nd","r"],["オールUBA 3rd","r"],["オールスター","r"],["新人王","r"],
+const AWD=[["奈落突破","rb"],["シーズンMVP","rb"],["ファイナルMVP","rb"],["UBA優勝","g"],["得点王","g"],["最優秀守備選手","g"],["オールUBA 1st","g"],["オールUBA 2nd","r"],["オールUBA 3rd","r"],["オールスター","r"],["新人王","r"],
   ["大学最優秀選手","g"],["UCAA 大会MVP","r"],["大学オールアメリカン","r"],["高校最優秀選手","g"],["高校オールアメリカン","b"],["高校大会MVP","b"],["中学大会MVP","b"],["小学大会MVP","b"]];
 function giveAwards(key,champ,ppg,starter){const A=[],o=ovr(),rk=rankOf(),R=Math.random;
   if(key==="nba"){const ace=o>=94,top=(n,ps)=>rk<=n&&R()<ps[rk-1];
@@ -2233,7 +2239,7 @@ function pvpNorm(V){V=V&&typeof V==="object"&&!Array.isArray(V)?V:{};const n=x=>
 /* a team from before the goals starts with what it already did */
 const PRO_T=["UBA PLAYER","UBA STARTER","ALL-STAR","SUPERSTAR","MVP","LEGEND","MYTHIC","GOAT"];
 function glNorm(T,slots,coll,lives){const g=HoopGoals.norm(T.gl);if(!g.v){const A=HoopGoals.add,cs=[...new Map([...coll,...Object.values(slots)].filter(Boolean).map(c=>[c.id||c.name+c.ovr,c])).values()].filter(c=>c.title!=="FUSION"),pro=cs.filter(c=>PRO_T.includes(c.title));A(g,"lives",lives);A(g,"uba",pro.length);A(g,"col",cs.filter(c=>PRO_T.includes(c.title)||["COLLEGE PLAYER","SEMI-PRO","PRO PLAYER"].includes(c.title)).length);A(g,"ovr",Math.max(0,...cs.map(c=>+c.ovr||0)));A(g,"win",T.rec&&T.rec.w);A(g,"boss",T.boss);A(g,"quit",cs.filter(c=>c.title==="YOUTH PLAYER").length);g.v=1}return{gl:g,crt:crtNorm(T.crt,g.d)}}
-function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:Object.fromEntries(ITEMS.map(k=>[k,0])),eq:{},eh:{},ew:{},ej:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:"",scp:null,r1:0,pp:0,pq:{sc:0,rv:0},pku:null,nmt:0,pnt:0,cos:cosNorm(null),ubd:"",btd:{d:"",n:0},gl:HoopGoals.norm(null),crt:crtNorm(null,[]),dy:HoopDaily.norm(null)};if(!T||typeof T!=="object"||Array.isArray(T))return D;
+function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,best:0,sel:"PG",rec:normRec(null),pvp:pvpNorm(null),bt:0,inv:Object.fromEntries(ITEMS.map(k=>[k,0])),eq:{},eh:{},ew:{},ej:{},tk:0,boss:0,nkc:{},tn:tnNorm(null),pn:"",scp:null,r1:0,pp:0,pq:{sc:0,rv:0},pku:null,nmt:0,pnt:0,cos:cosNorm(null),aby:HoopAbyss.norm(null),btd:{d:"",n:0},gl:HoopGoals.norm(null),crt:crtNorm(null,[]),dy:HoopDaily.norm(null)};if(!T||typeof T!=="object"||Array.isArray(T))return D;
   /* v1.4 renamed the leagues to fictional ones (the real NBA and NCAA names are trademarks), and v1.5.1 the college rounds
      (the NCAA round names are marks too). Cards saved before keep the old names in their title, path, awards
      and tournament log, so every text inside a saved card is renamed on load. Nothing is dropped */
@@ -2251,14 +2257,14 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
   /* what is worn: a level by the card's id for each kind. Anything on a card that is not a starter goes back to the bag */
   const worn=(v,q)=>{const o={};if(v&&typeof v==="object"&&!Array.isArray(v))for(const [id,x] of Object.entries(v)){const L=Math.floor(+x),k=L>=1&&HoopEquip.keyOf(q,L);if(!k)continue;if(ids.has(id))o[id]=L;else inv[k]=Math.min(99,inv[k]+1)}return o},eq=worn(T.eq,"b"),eh=worn(T.eh,"h"),ew=worn(T.ew,"w"),ej=worn(T.ej,"j");
   return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,eh,ew,ej,tk:T.tk===2?2:T.tk?1:0,boss:Math.max(0,Math.min(9999,Math.floor(+T.boss||0))),dy:HoopDaily.norm(T.dy),...glNorm(T,slots,coll,lives),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):"",nmd:T.nmd?1:0,
-    scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),ubd:typeof T.ubd==="string"?T.ubd.slice(0,10):"",btd:T.btd&&typeof T.btd==="object"&&typeof T.btd.d==="string"?{d:T.btd.d.slice(0,10),n:n(T.btd.n)}:{d:"",n:0},pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
+    scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),aby:HoopAbyss.norm(T.aby,[T.name,T.lives,T.pp,...(Array.isArray(T.coll)?T.coll.slice(0,9):[]).map(c=>c&&(c.id||c.name))].join("|")),btd:T.btd&&typeof T.btd==="object"&&typeof T.btd.d==="string"?{d:T.btd.d.slice(0,10),n:n(T.btd.n)}:{d:"",n:0},pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
 let teamSaved=null;
 /* v1.6.46: the team name colours bought in the 店 (own: bought, on: shown) */
 /* own, on: the team name's colours. fo, fn: the home court's floors (v1.6.49, rendered with Blender: blender/court-floors) */
 function cosNorm(c){const pick=(L,K)=>Array.isArray(L)?[...new Set(L.filter(k=>K.includes(k)))]:[],own=pick(c&&c.own,["gold","neon","fire","rainbow"]),fo=pick(c&&c.fo,["street","ice","neon","gold"]);
   return{own,on:c&&own.includes(c.on)?c.on:"",fo,fn:c&&fo.includes(c.fn)?c.fn:""}}
 /* v1.6.43 練習ポイント: the table (see shopScreen), before the save is read */
-const PP={win:{dn:1,eq:2,up:3},boss:5,place:[0,5,3,2,0,0],sc:10,rv:15,tk:25,nm:10,pn:5,bt:8,ub:50,u:60,buy:{b:5,s:15,g:40},sell:{b:1,s:3,g:8,r:20,h1:1,h2:3,h3:8,w1:1,w2:3,w3:8,j1:1,j2:3,j3:8},deco:{gold:15,neon:15,fire:15,rainbow:30},floor:{street:15,ice:20,neon:20,gold:30}};
+const PP={win:{dn:1,eq:2,up:3},boss:5,place:[0,5,3,2,0,0],sc:10,rv:15,tk:25,nm:10,pn:5,bt:8,u:60,buy:{b:5,s:15,g:40},sell:{b:1,s:3,g:8,r:20,h1:1,h2:3,h3:8,w1:1,w2:3,w3:8,j1:1,j2:3,j3:8},deco:{gold:15,neon:15,fire:15,rainbow:30},floor:{street:15,ice:20,neon:20,gold:30}};
 let TEAM=(()=>{const raw=(()=>{try{return teamSaved=localStorage.getItem(TK)}catch(e){return null}})();if(!raw)return normTeam(null);let T=null;try{T=JSON.parse(raw)}catch(e){}
   const N=normTeam(T),lost=!T||typeof T!=="object"||(Array.isArray(T.coll)?T.coll.length:0)>N.coll.length||Object.keys(T.slots&&typeof T.slots==="object"?T.slots:{}).length>Object.keys(N.slots).length;
   if(lost)try{localStorage.setItem(TK+"_backup",raw)}catch(e){}return N})();
@@ -2301,7 +2307,8 @@ function planPow(P){return P.reduce((a,[k,b])=>{const c=TEAM.slots[k];return a+b
 const isStarter=c=>SLOTS.some(k=>TEAM.slots[k]&&recId(TEAM.slots[k])===recId(c));
 function keepInColl(c){if(c&&!TEAM.coll.some(x=>recId(x)===recId(c)))TEAM.coll.unshift(c)}
 /* the collection never drops a starter; beyond the cap the oldest benched players go first */
-function trimColl(){let n=0;TEAM.coll=TEAM.coll.filter(c=>isStarter(c)||n++<120)}
+/* over 120 the weakest go (up to v2.6 the oldest went, so ten new players at once could have pushed out the best one); the ten newest always stay */
+function trimColl(){const L=TEAM.coll.filter(c=>!isStarter(c));if(L.length<=120)return;const out=new Set(L.slice(10).reverse().sort((a,b)=>a.ovr-b.ovr).slice(0,L.length-120));TEAM.coll=TEAM.coll.filter(c=>!out.has(c))}
 const GRADES=[["SS",440,"#ff7ae6","#7a2bd8"],["S",400,"#ff5ad2","#8a1a7a"],["A",350,"#ffc928","#a86a00"],["B",300,"#3d8bff","#173c8a"],["C",250,"#33d17a","#13623a"],["D",150,"#c9ccd4","#5a6070"],["E",1,"#a9876a","#4a3424"],["-",0,"#6f7890","#2a3040"]];
 /* team power: the starters' OVR plus the badges they wear */
 function teamScore(){return SLOTS.reduce((a,k)=>a+(TEAM.slots[k]?TEAM.slots[k].ovr+eqOf(TEAM.slots[k]):0),0)}
@@ -2609,7 +2616,7 @@ function shopScreen(focusSel,shelf){const q=TEAM.pq,left=TEAM.pp-ppCost(q),inv=T
     buy("ppT",im("tk4"),PP.tk,"素質4以上チケット","次の素質が4〜6に",inv.t,inv.t>=99)+buy("shT5",im("tk5"),PP.u,"素質5以上チケット","次の素質が5か6に",inv.u,inv.u>=99)
     +tg("sc","invite","強豪の誘い確定","強豪クラブと名門校から必ず誘いが来る")+tg("rv","rival","ライバル確定","必ず出て、素質が1段階上がる"))
 +`<p class="shn">チケットは育成の画面で使う。誘いとライバルは次の人生だけに効き、始めたときに pt が減る</p>`
-+grid("チームを強くする","",buy("shB",im("battle"),PP.bt,"対戦の回数+1",`いま ${bt}/9回。1日${BTD}回まで`,0,bt>=9||(btLeft()<1?"今日は済み":false))+buy("shU",im("scout"),PP.ub,"UBA選手スカウト","OVR 72〜80 が1人。1日1人",0,TEAM.ubd===ymdKey()?"今日は済み":false))
++grid("チームを強くする","",buy("shB",im("battle"),PP.bt,"対戦の回数+1",`いま ${bt}/9回。1日${BTD}回まで`,0,bt>=9||(btLeft()<1?"今日は済み":false))+tile('id="shU"',im("abyss"),"奈落スカウト","三段の皿を抜けたら、サーバー最強級の選手",`<em><b class="ppc">${HoopAbyss.COST}</b>pt</em>`,{c:"aby",ok:true}))
 +grid("名前を変える","",buy("shN",im("name"),PP.nm,"名前変更権","チーム名を1回変える",TEAM.nmt,TEAM.nmt>=99)+buy("shP",im("pname"),PP.pn,"選手名変更権","選手のカードから使う",TEAM.pnt,TEAM.pnt>=99));
   else if(tab==="bdg")body=grid("バッジを買う","shi-c3",BDG.slice(0,3).map(k=>buy("shBy"+k,icon(k),PP.buy[k],`${XN(k)} ${ITEM[k][1]}`,"",inv[k],inv[k]>=99)).join(""))
 +(()=>{const X=([f,t,n],i)=>{const ok=inv[f]>=n&&inv[t]<99;return tile(`data-x="${i}"`,`<span class="shi-x">${icon(f)}<b>×${n}</b><i>→</i>${icon(t)}</span>`,`${XN(t)}にする`,`${XN(f)}${n}個・いま${inv[f]}個`,`<em>${ok?"交換":inv[t]>=99?"上限":"足りない"}</em>`,{c:"xch",ok})},G=(h,a,b)=>grid(h,"",XCH.map((x,i)=>i>=a&&i<b?X(x,i):"").join(""));return G("バッジを3個で1つ上に",0,4)+G("シューズを3個で1つ上に",4,6)+G("リストバンドを3個で1つ上に",6,8)+G("ユニフォームを3個で1つ上に",8,10)})()
@@ -2638,7 +2645,7 @@ ${tabBar("shop")}</div>`,"bg_final");tabWire();
   on("#shN",b=>{if(TEAM.nmt>=99||!pay(PP.nm))return;TEAM.nmt++;saveTeam();fx(b,"g");again("#shN")});
   on("#shP",b=>{if(TEAM.pnt>=99||!pay(PP.pn))return;TEAM.pnt++;saveTeam();fx(b,"g");again("#shP")});
   on("#shB",b=>{if((TEAM.bt||0)>=9||btLeft()<1||!pay(PP.bt))return;TEAM.bt=Math.min(9,(TEAM.bt||0)+1);TEAM.btd={d:ymdKey(),n:BTD-btLeft()+1};saveTeam();fx(b,"s");again("#shB")});
-  on("#shU",b=>{if(TEAM.pp-ppCost(TEAM.pq)<PP.ub||TEAM.ubd===ymdKey())return;const c=shopScout();if(!c)return;pay(PP.ub);TEAM.ubd=ymdKey();TEAM.coll.unshift(c);saveTeam();fx(b,"r");flash("gold",500);again("#shU");setTimeout(()=>viewCard(c),250)});
+  on("#shU",()=>abyssScreen());
   BDG.slice(0,3).forEach(k=>on("#shBy"+k,b=>{if(TEAM.inv[k]>=99||!pay(PP.buy[k]))return;TEAM.inv[k]++;saveTeam();fx(b,k);again("#shBy"+k)}));
   document.querySelectorAll(".shop .xch").forEach(b=>b.onclick=()=>{ac();const [f,t,n]=XCH[+b.dataset.x];if(TEAM.inv[f]<n||TEAM.inv[t]>=99)return;
     TEAM.inv[f]-=n;TEAM.inv[t]=Math.min(99,TEAM.inv[t]+1);saveTeam();fx(b,t==="t"?"r":t);again(`.xch[data-x="${b.dataset.x}"]`)});
@@ -2648,8 +2655,64 @@ ${tabBar("shop")}</div>`,"bg_final");tabWire();
   on("#shF0",()=>{TEAM.cos.fn="";saveTeam();SFX.tick();again(".sht .on")});
   on("#shD0",()=>{TEAM.cos.on="";saveTeam();SFX.tick();again(".sht .on")})}
 /* v1.6.46: a UBA player from the shop: a league player of OVR 72 to 80 (his card is made as an opponent's, with the career that OVR gives) */
-function shopScout(){for(let i=0;i<600;i++){const op=oppTeam(rnd(20,40000)),ks=SLOTS.filter(k=>{const p=op.P&&op.P[k];return p&&!p.no1&&p.ovr>=72&&p.ovr<=80});if(!ks.length)continue;
-    const k=ks[rnd(0,ks.length-1)],c=oppCard(op,k);if(!c)continue;const x=JSON.parse(JSON.stringify(c));x.id="sh-"+Date.now().toString(36)+"-"+i;x.scout="店";x.note="スカウト・"+(x.note||"");return x}return null}
+/* v2.7.0 奈落スカウト (owner: the UBA scout was no use any more; a gacha with the dread of a three-bowl pachinko machine). Rules: fx/hl-abyss.js, the picture:
+   fx/abyss/machine.js. The result is drawn, paid and saved before it is shown, so closing the page changes nothing */
+let ABY=null,abyTry=0;
+const abyLoad=()=>abyLoad.p=abyLoad.p||import("./fx/abyss/machine.js?v=8"+(abyTry?"&r="+abyTry:"")).then(m=>m.default.ready).then(b=>{ABY=b;b.onlost=()=>{if(!abyssBall.on&&abyDead())abyAgain()};return b}).catch(e=>{console.warn("abyss",e);abyLoad.p=null;abyTry++;return null});
+/* the players that count as raised: each once (a starter is in the collection too), not those of the abyss, not those made in the admin menu */
+const abyOwn=()=>{const M=new Map();for(const c of [...SLOTS.map(k=>TEAM.slots[k]).filter(Boolean),...TEAM.coll])if(!c.aby&&!/^ad-/.test(c.id||""))M.set(recId(c),{id:recId(c),ovr:c.ovr});return[...M.values()]},abyMeasure=()=>HoopAbyss.measure(abyOwn(),TEAM.aby.s);
+/* the best raised player of all the teams on the server (owner: the jackpot must be very strong for everybody, not only next to one's own players).
+   The number is kept in the save, so it also holds without a connection; ABT: whose player that is */
+let ABT="";
+async function abyTop(){if(!window.HoopPvp||!HoopPvp.ready())return;try{const r=await HoopPvp.list(),five=L=>L.sort((a,b)=>b-a).slice(0,5),mine=five(abyOwn().map(c=>c.ovr)),L=[];
+  // rb: the five best raised players of the whole roster. A team written before v2.7.0 tells only its starters
+  for(const t of r.teams){if(t.id===r.me)continue;const o=pvpOp(t);if(o)(o.rb||SLOTS.filter(k=>!o.P[k].aby).map(k=>o.P[k].ovr)).forEach(v=>L.push([v,o.name]))}if(!L.length)return;mine.forEach(v=>L.push([v,TEAM.name]));
+  const top=HoopAbyss.best(L.map(x=>x[0])),who=L.find(x=>x[0]===top);ABT=who?who[1]:"";const here=!$("#ab").hidden;if(top&&top!==TEAM.aby.s){TEAM.aby.s=top;/* an answer that comes after the machine was closed waits for the next save: another screen may be holding the one it knows */if(here)saveTeam()}
+  if(here&&!abyssBall.on)abyssPanel(abyssPanel.last)}catch(e){console.warn("abyss top",String(e&&e.code||e&&e.message||e))}}
+/* a ball belongs to the save (its seed and the number n of the ball): an older copy of the save gives the same balls and the same players again, one by one or ten at once */
+function abySeeded(n,f){const g=TEAM.aby,M=Math.random;Math.random=srng((g.k^Math.imul(n+1,2654435761))|0);try{return f()}finally{Math.random=M}}
+/* a player as strong as the depth says, with the career of a grown professional; his points are moved to the skills of his position until the 適性 is reached */
+function abyssCard(d){const r=HoopAbyss.range(d,abyMeasure()),o=rnd(r[0],r[1]),k=SLOTS[rnd(0,4)],id=rnd(1,9e8),c=oppCard({id,rank:1,name:"奈落",P:{[k]:{name:rname(),ovr:o,face:rnd(1,FACE_N),title:d?["","ALL-STAR","LEGEND","GOAT"][d]:o<72?ovrTitle(o):"UBA PLAYER"}}},k),need=HoopAbyss.PRIZE[d].fit,st=c.st,main=Object.keys(MW[k]).filter(a=>MW[k][a]>1),rest=AB.map(a=>a[0]).filter(a=>!main.includes(a));
+  const sum=()=>AB.reduce((t,[a])=>t+st[a],0);for(let i=0;sum()!==o*8&&i<9999;i++){const a=AB[i%8][0],w=Math.sign(o*8-sum());st[a]=Math.max(1,st[a]+w)}
+  for(let i=0;fitPct(k,st)<need&&i<9999;i++){const a=rest[i%rest.length],b=main[i%main.length];if(st[a]>o*.3){st[a]--;st[b]++}}
+  c.id="ab-"+Date.now().toString(36)+"-"+id.toString(36);c.aby=1;c.scout="奈落";c.note=d===3?"奈落の三段を抜けて現れた伝説の選手":"奈落スカウトの"+(d+1)+"段目で落ちた玉から";c.awards=c.awards.filter(a=>d>1||a!=="シーズンMVP"&&a!=="オールUBA 1st");if(d===3)c.awards.unshift("奈落突破");return c}
+/* how many of the bench must go when n more come (trimColl keeps 120) */
+const abyOut=n=>Math.max(0,Math.min(n,TEAM.coll.filter(c=>!isStarter(c)).length+n-120));
+function abyssPanel(last){abyssPanel.last=last;const A=HoopAbyss,g=TEAM.aby,m=abyMeasure(),c=A.chance(2,g.t),lv=$("#ab .ab-lv");/* the level at the top, also where the machine cannot be drawn */if(!abyssBall.on){lv.querySelector("b").textContent=g.t;lv.querySelector("em").textContent=Math.round(c*100)+"%";$("#ab").style.setProperty("--tilt",g.t)}const pc=[2/3,1/4,(1-c)/12,c/12].map(x=>(x*100).toFixed(x<.1?1:0)+"%"),left=TEAM.pp-ppCost(TEAM.pq),e=$("#ab .ab-bt"),
+    go=(n,cost,h,sm)=>`<button type="button" class="ab-go${n>1?" ten":""}" data-n="${n}"${left>=cost?"":" disabled"}>${h}<small>${left>=cost?sm:"あと "+(cost-left)+"pt"}</small></button>`;
+  e.innerHTML=`<h2><span>奈落スカウト</span><em>所持 <b>${left}</b>pt</em><small>玉が当たり穴を3回抜けたら、${m.top?"サーバーで育てられた":"育てた"}誰よりも強い選手</small></h2><p class="ab-rs"${last?"":" hidden"}>${last||""}</p>
+<div class="ab-pr">${["1段目で落下","2段目で落下","3段目で落下","三段突破"].map((n,d)=>{const r=A.range(d,m);return `<div class="p${d}"><small>${n}</small><b>${r[0]}〜${r[1]}</b><i>${pc[d]}</i></div>`}).join("")}</div>
+${m.top?`<p class="ab-nt">三段突破は、育てた選手のサーバー最強（いま ${m.top}${ABT?"・"+esc(ABT):""}）より強い</p>`:""}<details class="ab-dt"${abyssPanel.open?" open":""}><summary>くわしいルール</summary><p>数字は選手の OVR。${m.top?"三段突破はサーバー最強の1.02〜1.12倍。":""}ほかは、自分が育てた上位5人の平均（いま ${m.avg}${m.avg<m.base?"。"+m.base+" までは "+m.base+" として計算":""}）で決まる。奈落の選手は数えない。</p><p>外れるたびに台が傾いて、3段目が1%当たりやすくなる。三段突破すると0に戻る。</p></details>${abyOut(1)||abyOut(A.TEN)?`<p class="ab-wr">控えは120人まで。${abyOut(1)?"1玉で1人、":""}10連で ${abyOut(A.TEN)}人、OVR の低い選手からいなくなる。</p>`:""}
+<div class="ab-gs">${go(1,A.COST,"1玉",`<b>${A.COST}</b>pt`)}${go(A.TEN,A.COST10,"10連",`<b>${A.COST10}</b>pt<i>三段突破が出る確率 ${Math.round(A.any3(g.t,A.TEN)*100)}%</i>`)}</div>`;e.querySelector(".ab-dt").ontoggle=ev=>{abyssPanel.open=ev.target.open};e.querySelectorAll(".ab-go").forEach(b=>b.onclick=abyTap(()=>+b.dataset.n>1?abyssTen():abyssBall()))}
+async function abyssScreen(){const w=$("#ab");abyDead();ac();SFX.tick();w.hidden=false;w.classList.toggle("rdy",!!ABY&&!!TEAM.aby.s);$("#ab .ab-rz").hidden=true;abyssPanel();const top=abyTop();$("#ab .ab-bk").onclick=()=>{ac();SFX.tick();abyssClose()};$("#ab .ab-sk").onclick=()=>{ac();if(ABY&&Date.now()-abyssBall.at>450)ABY.skip()};
+  DropSnd.start(AC,ACM);if(!noGL)await abyLoad();/* the very first time the number of the server is waited for (3 s at most), or a first jackpot would be worth half */if(!TEAM.aby.s)await Promise.race([top,new Promise(r=>setTimeout(r,3000))]);if(w.hidden)return;if(abyDead())return abyAgain();w.classList.add("rdy");if(ABY&&!ABY.on)ABY.open({tilt:TEAM.aby.t,calm:FXO.calm||RM,flash:FXO.flash})}
+function abyssClose(){if(abyssBall.on)return;if(ABY&&ABY.on)ABY.close();$("#ab").hidden=true;$("#ab").classList.remove("run","gold");shopScreen("#shU")}
+const abyEyes=()=>SLOTS.map(k=>TEAM.slots[k]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr).slice(0,3).map(x=>faceUrl(x.face));
+/* the phone took the picture away (another app was opened, too little memory): that machine is given up and a new one is built on a fresh canvas */
+function abyDead(){if(!ABY||!ABY.dead)return false;ABY=null;abyLoad.p=null;abyTry++;const c=$("#ab .ab-gl");c.replaceWith(c.cloneNode());return true}
+async function abyAgain(){const w=$("#ab");if(w.hidden)return;w.classList.remove("rdy","run","gold");await abyLoad();if(w.hidden)return;w.classList.add("rdy");if(ABY&&!ABY.dead&&!ABY.on&&!abyssBall.on)ABY.open({tilt:TEAM.aby.t,calm:FXO.calm||RM,flash:FXO.flash})}
+/* a tap that follows another at once (closing the card, とばす) must not pay */
+const abyTap=f=>()=>{if(tapGap>500||performance.now()-tapAt>600)f()};
+function abyCheer(d){[()=>SFX.stop(1),()=>SFX.star(3),()=>SFX.gold(),()=>SFX.rainbow()][d]();flash(["white","blue","gold","rain"][d],[200,300,500,900][d]);if(d>1)buzz(d>2?[80,40,80,40,240]:[60,30,60])}
+const abyParty=d=>{if(d>1)burst(innerWidth/2,innerHeight*.42,d>2?150:50,d>2?RAINBOW:GOLD,d>2?12:8)};
+async function abyssBall(demo){const A=HoopAbyss,g=TEAM.aby,free=demo!==undefined;if(abyssBall.on||!free&&TEAM.pp-ppCost(TEAM.pq)<A.COST)return;abyssBall.on=1;abyssBall.at=Date.now();ac();SFX.hit();
+  const t=g.t,go=()=>{const d=free?demo:A.draw(t,Math.random);return[d,abyssCard(d)]},[d,c]=free?go():abySeeded(g.n,go),next=A.after(t,d);
+  if(!free){TEAM.pp-=A.COST;g.n=Math.min(99999,g.n+1);g.d[d]++;g.t=next;TEAM.coll.unshift(c);trimColl();saveTeam()}
+  try{if(ABY&&ABY.on)await ABY.spin({depth:d,tilt:t,next,hint:A.hint(d,Math.random),eyes:abyEyes(),short:FXO.short})}catch(e){console.error(e)}
+  abyssBall.on=0;const lost=abyDead();abyCheer(d);viewCard(c);abyParty(d);
+  abyssPanel(`${free?"見本：":""}<b>OVR ${c.ovr}</b> の ${c.pos}「${esc(c.name)}」${free?"（持ち物には入らない）":"が控えに加わった"}`);if(ABY&&ABY.on){ABY.lean(free?g.t:next);ABY.idle()}else{$("#ab").classList.remove("run","gold");if(lost)abyAgain()}}
+/* ten balls for 450 (owner). Each is drawn with the lean the one before left; all ten players are paid and saved before the first ball moves. demo: a list of depths, nothing is saved */
+async function abyssTen(demo){const A=HoopAbyss,g=TEAM.aby,free=!!demo;if(abyssBall.on||!free&&TEAM.pp-ppCost(TEAM.pq)<A.COST10)return;abyssBall.on=1;abyssBall.at=Date.now();ac();SFX.hit();$("#ab .ab-rz").hidden=true;
+  const t=g.t,r={L:[],t},cs=[];for(let i=0;i<A.TEN;i++){const go=()=>{const d=free?demo[i]:A.draw(r.t,Math.random);r.L.push({d,t:r.t});cs.push(abyssCard(d));r.t=A.after(r.t,d)};free?go():abySeeded(g.n+i,go)}const top=Math.max(...r.L.map(x=>x.d)),lost=free?0:abyOut(A.TEN);
+  if(!free){TEAM.pp-=A.COST10;g.n=Math.min(99999,g.n+cs.length);r.L.forEach(x=>g.d[x.d]++);g.t=r.t;TEAM.coll.unshift(...cs);trimColl();saveTeam()}/* lost: weak players who had to leave the full bench */
+  try{if(ABY&&ABY.on)await ABY.pour({L:r.L.map(x=>({d:x.d,t:x.t,h:A.hint(x.d,Math.random)})),tilt:t,next:r.t,eyes:abyEyes(),short:FXO.short})}catch(e){console.error(e)}
+  abyssBall.on=0;const gone=abyDead(),L=cs.map((c,i)=>({c,d:r.L[i].d})).sort((a,b)=>b.c.ovr-a.c.ovr);abyCheer(top);abyssPanel(`${free?"見本：":""}一番は <b>OVR ${L[0].c.ovr}</b> の ${L[0].c.pos}「${esc(L[0].c.name)}」${free?"（持ち物には入らない）":"。10人が控えに加わった"}`);
+  if(ABY&&ABY.on){ABY.lean(free?g.t:r.t);ABY.idle()}else{$("#ab").classList.remove("run","gold");if(gone)abyAgain()}abyssCards(L,free&&demo,lost);abyParty(top)}
+/* the ten players: the strongest large, the others beside it; a tap opens the card */
+function abyssCards(L,free,lost){const A=HoopAbyss,e=$("#ab .ab-rz"),left=TEAM.pp-ppCost(TEAM.pq),ok=left>=A.COST10,NM=["1段目","2段目","3段目","三段突破"],
+    cell=(x,i)=>`<button type="button" class="ab-c d${x.d}${i?"":" top"}" data-i="${i}" style="--k:${i};background-image:url(${faceUrl(x.c.face)})" aria-label="${esc(x.c.name)}、${x.c.pos}、OVR ${x.c.ovr}、${NM[x.d]}"><i>${NM[x.d]}</i><span><small>${x.c.pos}</small><b>${x.c.ovr}</b>${i?"":`<em>${esc(x.c.name)}</em>`}</span></button>`;
+  e.innerHTML=`<div class="ab-rb"><h2>10連の結果${free?"<small>見本。持ち物には入らない</small>":`<small>10人とも控えに加わった。タップでカードを見る${lost?`<br>控えが120人を超えたので、OVR の低い ${lost}人がいなくなった`:""}</small>`}</h2><div class="ab-gr">${L.map(cell).join("")}</div><div class="ab-gs"><button type="button" class="ab-cl">閉じる</button><button type="button" class="ab-go ten"${ok||free?"":" disabled"}>${free?"もう一度見る":"もう一度"}<small>${free?"見本":ok?`<b>${A.COST10}</b>pt<i>所持 ${left}pt</i>`:"あと "+(A.COST10-left)+"pt"}</small></button></div></div>`;const t0=Date.now();
+  e.hidden=false;e.scrollTop=0;e.querySelectorAll(".ab-c").forEach(b=>b.onclick=()=>{ac();SFX.tick();viewCard(L[+b.dataset.i].c)});e.querySelector(".ab-cl").onclick=()=>{ac();SFX.tick();e.hidden=true;e.innerHTML=""};/* it lies where とばす was: a second quick tap there must not pay again */e.querySelector(".ab-go").onclick=abyTap(()=>{if(Date.now()-t0>900)abyssTen(free||undefined)})}
 const faceRow=(P,n)=>SLOTS.map(k=>P[k]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr).slice(0,n||5).map(p=>`<i style="background-image:url(${faceUrl(p.face)})"></i>`).join("");
 function rankScreen(){const sc=teamScore(),my=sc?teamRank(sc):0,me={me:1,rank:my,sc,name:TEAM.name,P:TEAM.slots},T=r=>r===my?me:leagueTeam(r,my);
   const rows=[];if(my>8){const s0=Math.min(my-2,120000-4);for(let r=s0;r<s0+5;r++)rows.push(T(r))}else for(let r=4;r<=8;r++)rows.push(T(r));
@@ -2806,13 +2869,13 @@ async function demoMatch(mult,force){const keep=TEAM.slots;
    Everything read back is checked again here: numbers are clamped, a title outside TITLES becomes the OVR title */
 function pvpDoc(){if(SLOTS.some(k=>!TEAM.slots[k]))return null;const P={},s={};let sc=0;
   SLOTS.forEach(k=>{const c=TEAM.slots[k],E=eqOf(c)|0,/* badge and shoes only, so a game still open in v2.5.0 finds its three digits true */e=Math.min(5,HoopEquip.ovr(gearOf(c))),ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)+E-e));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(c.ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(c.st&&Number.isFinite(+c.st[a])?+c.st[a]:c.ovr))));sc+=ovr+e});
-  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||"",sr:PVR.id,tc:V.tc|0,g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join(""),u:SLOTS.map(k=>wears(TEAM.slots[k],"j")).join("")},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
+  const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||"",sr:PVR.id,tc:V.tc|0,aj:TEAM.aby.d[3],ab:SLOTS.map(k=>TEAM.slots[k].aby?1:0).join(""),rb:abyOwn().map(c=>Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)))).sort((a,b)=>b-a).slice(0,5),g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join(""),u:SLOTS.map(k=>wears(TEAM.slots[k],"j")).join("")},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
 function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return null;const P={},n=x=>Math.max(0,Math.floor(+x||0));let sc=0;
   for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;let ovr=Math.max(1,Math.min(OMAX,n(p.ovr))),e=Math.min(5,n(p.e));
     /* the equipment that is told, when it fits the numbers */const g=HoopEquip.decode(String(d.rec&&d.rec.g||"").slice(SLOTS.indexOf(k)*3,SLOTS.indexOf(k)*3+3),String(d.rec&&d.rec.u||"")[SLOTS.indexOf(k)]),o0=g?HoopEquip.bare(g,ovr+e):0,E=ovr+e-o0,okG=o0>0&&Math.min(5,HoopEquip.ovr(g))===e;if(okG){ovr-=E-e;e=E}
-    P[k]={pos:k,ovr,e,...(okG?{g}:{}),face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:d.rec&&d.rec.s&&Array.isArray(d.rec.s[k])?Object.fromEntries(AB.map(([a],i)=>[a,Math.max(1,Math.min(OMAX,n(d.rec.s[k][i])||ovr))])):p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(OMAX,n(p.st[a])||ovr))])):null};sc+=ovr+e}
+    P[k]={pos:k,ovr,e,...(String(d.rec&&d.rec.ab||"")[SLOTS.indexOf(k)]==="1"?{aby:1}:{}),...(okG?{g}:{}),face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:d.rec&&d.rec.s&&Array.isArray(d.rec.s[k])?Object.fromEntries(AB.map(([a],i)=>[a,Math.max(1,Math.min(OMAX,n(d.rec.s[k][i])||ovr))])):p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(OMAX,n(p.st[a])||ovr))])):null};sc+=ovr+e}
   const id=String(d.id||""),h=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=d.rec&&typeof d.rec==="object"?d.rec:{};
-  const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},tc:tcNorm(r.tc),rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0}}
+  const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},aj:Math.min(999,n(r.aj)),...(Array.isArray(r.rb)?{rb:r.rb.slice(0,5).map(x=>Math.min(OMAX,n(x))).filter(Boolean)}:{}),tc:tcNorm(r.tc),rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0}}
 /* v1.6.43 (owner: a ranking among friends, rewards and the defense record; the numbers are mine, owner-approved). The rating starts at
    1000 every month and moves by Elo (K 32) on the challenger's device; the match goes to the server with the change, and the
    defender takes the opposite change when they next open the game. Last month's top three get their prize once */
@@ -2861,7 +2924,7 @@ function pvpScreen(){if(!window.HoopPvpUI){battleScreen();return}const V=TEAM.pv
   HoopPvpUI.open({reset:PVR,prize:{all:PRIZE_ALL,top:PRIZE.slice(1),text:prizeText,wait:()=>TEAM.pvp.pz?PRIZE[+TEAM.pvp.pz.split("/")[1]].o:TEAM.scp?-1:0,go:()=>{prizeOpen();scoutScreen(pvpScreen)}},ym:ymKey,icon,tabs:()=>tabBar("bat"),tabWire,esc,SFX,ac,winP,faceRow,opOf:pvpOp,doc:pvpDoc,back:battleScreen,start:o=>{ac();SFX.tick();tacPick(o)},view:o=>oppView(o),
     edge:o=>comp(o).e,rd:o=>Object.assign(pvpDelta(o,winP(teamScore()+comp(o).e,o.sc)),{left:pvpLeft(o)}),defend:pvpDefend,lastDef:()=>TEAM.pvp.dl,monthly:pvpMonthly,board:pvpBoard,
     show:h=>{ovShow(h,"bg_final");$("#ovi").scrollTop=0},
-    me:()=>({name:TEAM.name,sc:teamScore(),on:!!V.on,w:V.w,l:V.l,bst:V.bst,full:SLOTS.every(k=>TEAM.slots[k])}),
+    me:()=>({name:TEAM.name,aj:TEAM.aby.d[3],sc:teamScore(),on:!!V.on,w:V.w,l:V.l,bst:V.bst,full:SLOTS.every(k=>TEAM.slots[k])}),
     setOn:on=>{if(!!V.on!==!!on){V.on=on?1:0;saveTeam()}}})}
 function startMatch(op){ac();if((!op.pvp&&!TEAM.bt)||SLOTS.some(k=>!TEAM.slots[k])){op.pvp?pvpScreen():battleScreen();return}let res=null;Promise.resolve(run(async()=>{res=await playMatch(op)})).then(()=>res?matchResult(op,res):op.pvp?pvpScreen():battleScreen())}
 /* force (developer demo only): replay until a win and hand over the given item */
@@ -3282,7 +3345,7 @@ let ADMNX="";
 function admPlan(age){if(!ADMNX)return null;const v=ADMNX;ADMNX="";if(typeof admSync==="function")admSync();
   const p=planYear(age);p.force=v==="6"?5:v==="5"?4:0;return p}
 /* tests: make the next 小学校 (es) or 中学 (ms) tournament end the life */
-HL_QA.gear=k=>lifeGear(k);HL_QA.put=c=>teamPut(c);
+HL_QA.gear=k=>lifeGear(k);HL_QA.put=c=>teamPut(c);HL_QA.aby={open:()=>abyssScreen(),ball:d=>abyssBall(d),ten:L=>abyssTen(L),top:()=>abyTop(),card:d=>abyssCard(d),get m(){return ABY}};
 HL_QA.quit={next:k=>{if(S)S.forceQuit=k;return!!S},line:()=>QUIT};
 
 /* a demo borrows a life that is not kept */
@@ -3303,6 +3366,7 @@ const DEMO={
   cardk:async()=>{const st={};AB.forEach(([k])=>{st[k]=rnd(84,95)});await cardEvent({face:S?S.face:rnd(1,FACE_N),name:S?S.name:rname(),pos:S?S.pos:"SF",h:203,ovr:93,st,title:"GOAT",path:["中学は強豪校へ","高校は強豪校へ","2年生で1軍入り","5-star・全米1位","大学に4年通って全米制覇","ドラフト1巡目1位","UBA1年目から先発","3年続けてUBA優勝"],tour:[{k:"小5",r:"全米制覇",role:"エース",tier:6},{k:"中3",r:"全米大会 準優勝",role:"エース",tier:6},{k:"高4",r:"全米制覇",role:"エース",tier:6},{k:"大学",r:"全米制覇",role:"エース",tier:6},{k:"UBA1",r:"UBA優勝",role:"スタメン",tier:6},{k:"UBA2",r:"UBA優勝",role:"エース",tier:6},{k:"UBA3",r:"UBA優勝",role:"エース",tier:6}],awards:["シーズンMVP","シーズンMVP","UBA優勝","UBA優勝","UBA優勝","ファイナルMVP","オールUBA 1st","オールスター","オールスター","新人王","大学最優秀選手","高校オールアメリカン","中学大会MVP","小学大会MVP"],rank:1,talent:6,type:"早熟",demo:true,hint:4,nk:"k12",nks:["k12","k01","i14","a15","f05"],nb:2})},
   limit:()=>limitBreak(true),
   boss:()=>demoBoss(0),bossf:()=>demoBoss(BOSS.length-1),clutch:demoLastShot,
+  ...Object.fromEntries([0,1,2,3].map(d=>["aby"+d,async()=>{await abyssScreen();await abyssBall(d)}])),aby10:async()=>{await abyssScreen();await abyssTen([0,1,0,0,2,0,1,0,0,1])},abyJ:async()=>{await abyssScreen();await abyssTen([0,1,0,2,0,3,0,1,0,0])},
   match:()=>demoMatch(1),matchup:()=>demoMatch(.35),dropg:()=>demoMatch(1,{drop:"g"}),dropt:()=>demoMatch(.35,{drop:"t"}),dropr:()=>demoMatch(.35,{drop:"r"}),dropl:()=>demoMatch(1,{gear:HoopEquip.LEGEND[rnd(0,2)]}),
   goat:async()=>{const st={};AB.forEach(([k])=>{st[k]=rnd(86,97)});await cardEvent({face:S?S.face:rnd(1,FACE_N),name:S?S.name:rname(),pos:S?S.pos:"SF",h:S?Math.max(S.h,201):206,ovr:91,st,title:"GOAT",path:["5-star・全米1位","大学1年でドラフト全体1位"],awards:["高校最優秀選手","高校オールアメリカン","大学最優秀選手","大学オールアメリカン","新人王","オールスター","オールスター","オールスター","シーズンMVP","シーズンMVP","オールUBA 1st","オールUBA 1st","オールUBA 1st","得点王","UBA優勝","UBA優勝","ファイナルMVP"],rank:1,talent:6,type:"晩成",demo:true})}
 };
@@ -3351,7 +3415,7 @@ ${live?`<div class="arow"><span>いまの人生</span><div class="afl"><button t
   const done=m=>{saveTeam();SFX.tick();admFree(m);admHome()};
   B.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const [n,g,set,mx]=ADMV[+b.dataset.i],v=b.dataset.v==="max"?mx:Math.max(0,Math.min(mx,g()+ +b.dataset.v));set(v);done(n+"を "+v+" にしました")});
   $("#afC").onclick=()=>{TEAM.cos.own=DECO.map(([k])=>k);TEAM.cos.fo=FLOORS.map(([k])=>k);done("チーム名の色と床を全部持ちました")};
-  $("#afD").onclick=()=>{TEAM.ubd="";TEAM.btd={d:"",n:0};if(TEAM.pvp)TEAM.pvp=pvpNorm(Object.assign({},TEAM.pvp,{dv:null,wd:null,dd:null}));done("今日の制限を戻しました")};
+  $("#afD").onclick=()=>{TEAM.btd={d:"",n:0};if(TEAM.pvp)TEAM.pvp=pvpNorm(Object.assign({},TEAM.pvp,{dv:null,wd:null,dd:null}));done("今日の制限を戻しました")};
   $("#afA").onclick=()=>{const k=$("#afP").value,o=Math.max(1,Math.min(OMAX,Math.round(+$("#afV").value||0)||1)),t=Date.now(),P={};P[k]={name:$("#afN").value.trim().slice(0,16)||rname(),ovr:o,face:rnd(1,FACE_N),title:ovrTitle(o)};
     const c=JSON.parse(JSON.stringify(oppCard({id:t%1e6,rank:100,sc:o*5,name:"管理者",P},k)));c.id="ad-"+t.toString(36);c.scout="管理者";c.note="管理者が作った選手";TEAM.coll.unshift(c);done(c.name+"（"+k+"・OVR "+c.ovr+"）を作りました")};
   B.querySelectorAll(".afs").forEach(b=>b.onclick=()=>{AB.forEach(([k])=>{S.st[k]=Math.max(1,Math.min(OMAX,S.st[k]+ +b.dataset.v))});SFX.tick();admFree("能力を変えました")});

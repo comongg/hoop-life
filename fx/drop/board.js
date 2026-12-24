@@ -439,7 +439,7 @@ const api = {
   quit() { api.resume(); S.play = 0; if (G && !G.done) { G.done = true; G.no(quitErr()); } else leave = true; },
   get carry() { const { stars, combo, best } = life; return { stars, combo, best }; },
   get paused() { return paused; },
-  hide() { paused = false; $('#ps').hidden = true; shown = false; held = false; root.hidden = true; S.play = 0; S.fv = 0; },
+  hide() { paused = false; $('#ps').hidden = true; shown = false; held = false; root.hidden = true; S.play = 0; S.fv = 0; R.setSize(4, 4, false); comp.setSize(4, 4); /* v2.7.0: a phone gets the memory of the hidden board back; show() sizes it again */ },
   year,
   // solid: nothing is left to stop or leave (the last word of 今日の挑戦)
   async moment(k, solid) {
