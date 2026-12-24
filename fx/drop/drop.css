@@ -32,3 +32,18 @@
 body.calm .z-ov.up,body.calm .z-sk .hit::after{animation:none}
 .z-top{text-shadow:0 1px 3px #000c,0 0 10px #0009}.z-st i:not(.on){background:#0c2a33d9}.z-pg i{background:#0b2a33e0}.z-ln{color:#c4e6ee}
 .z-ln{transform-origin:100% 50%}.z-ln.ok{color:#ffd23c;font-weight:900;animation:zok .7s ease-out}@keyframes zok{0%{text-shadow:0 0 20px #ffd23c,0 0 5px #fff}100%{text-shadow:0 1px 3px #000c}}body.calm .z-ln.ok{animation:none}
+/* v2.9.0: held sideways the numbers stand at the left of the board and the board takes the whole height. --bw is about half of its width */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+#dz{--bw:37dvh;--sd:calc(50vw - var(--bw) - 34px)}
+.z-hud{left:calc(env(safe-area-inset-left) + 14px);right:auto;top:0;bottom:0;margin:0;padding:calc(env(safe-area-inset-top) + 14px) 0 14px;width:min(330px,calc(var(--sd) - env(safe-area-inset-left)));max-width:none;display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.7dvh,16px)}
+.z-hud::before{content:"";position:absolute;inset:0 -46px 0 -80px;background:linear-gradient(90deg,#03141ae0 40%,#03141a8c 78%,#03141a00);z-index:-1}
+.z-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(4px,1.6dvh,14px) 10px;align-items:center}.z-top>:last-child{grid-area:2/1/3/3}.z-mid{justify-items:end}.z-ta{font-size:clamp(13px,2.5dvh,20px)}
+.z-ov,.z-ov.w3{display:flex;align-items:baseline;justify-content:flex-start;font-size:clamp(34px,10.5dvh,86px);line-height:.95;text-align:left;transform-origin:0 60%}.z-ov small{font-size:clamp(12px,2.4dvh,19px);margin-right:clamp(6px,1.2dvh,12px)}.z-ln{font-size:clamp(12px,2.1dvh,17px);margin:clamp(1px,.6dvh,6px) 0 0;text-align:left;transform-origin:0 50%}
+.z-yr{font-size:clamp(18px,3.8dvh,31px)}.z-fc{width:clamp(34px,8dvh,64px);height:clamp(34px,8dvh,64px);border-radius:clamp(9px,1.6dvh,14px)}.z-pg i{width:clamp(3px,.36vw,5px);height:clamp(5px,1dvh,8px)}.z-st i{width:clamp(16px,2.9dvh,24px);height:clamp(16px,2.9dvh,24px)}
+.z-sk{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,1dvh,8px);margin:0}.z-sk div{height:clamp(32px,9dvh,74px);padding:0 clamp(8px,.85vw,12px);border-radius:clamp(8px,1.5dvh,13px);display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:clamp(12px,1.95dvh,16px);white-space:nowrap}.z-sk b{font-size:clamp(18px,3.5dvh,29px);line-height:1}.z-sk div::after{border-radius:inherit}
+.z-gg{height:clamp(16px,3dvh,24px);line-height:clamp(16px,3dvh,24px);font-size:clamp(12px,1.8dvh,15px);margin:0;flex:none}
+.z-cb,.z-wd{position:fixed;margin:0;top:9dvh}.z-cb{right:auto;left:calc(50% + var(--bw) + 24px);padding:0;display:grid;justify-items:start;gap:0;font-size:clamp(15px,2.9dvh,24px);transform-origin:0 60%}.z-cb b,.z-cb[data-t="1"] b,.z-cb[data-t="2"] b,.z-cb[data-t="3"] b{font-size:clamp(34px,11dvh,90px)}
+.z-cl{position:fixed;margin:0;top:7.5dvh;font-size:clamp(15px,2.9dvh,24px)}
+.z-gr{left:auto;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 62px);justify-content:flex-end;max-width:min(250px,calc(var(--sd) - env(safe-area-inset-right)));gap:6px}.z-gr img{width:clamp(28px,6.4dvh,54px);height:clamp(28px,6.4dvh,54px);border-radius:clamp(8px,1.4dvh,13px)}
+.z-qt{right:calc(env(safe-area-inset-right) + 14px)}
+}

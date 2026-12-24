@@ -35,8 +35,10 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .42, .35, 1);
 bloom.materialHighPassFilter.fragmentShader = bloom.materialHighPassFilter.fragmentShader.replace('texture2D( tDiffuse, vUv )', 'min( texture2D( tDiffuse, vUv ), vec4( 3.0 ) )');
 comp.addPass(new RenderPass(scene, cam)); comp.addPass(bloom); comp.addPass(new OutputPass());
 let shown = false, pr = Math.min(devicePixelRatio || 1, 2), dist = 11, offY = 0;
+// held sideways the player's numbers stand beside the board (drop.css), so the board gets the whole height
+const wide = matchMedia('(orientation:landscape) and (min-aspect-ratio:5/4)');
 function size() {
-  const w = innerWidth, h = innerHeight, top = $('#hud').offsetHeight + 4, bot = h < 600 ? 40 : 50;
+  const w = innerWidth, h = innerHeight, top = wide.matches ? h * .012 : $('#hud').offsetHeight + 4, bot = wide.matches ? h * .012 : h < 600 ? 40 : 50;
   R.setPixelRatio(pr); R.setSize(w, h, false); comp.setPixelRatio(pr); comp.setSize(w, h); bloom.setSize(w * pr / 2, h * pr / 2);
   cam.aspect = w / h; cam.updateProjectionMatrix(); for (const e of skE) e.box = 0;
   const t = 2 * Math.tan(cam.fov * PI / 360);
@@ -505,7 +507,7 @@ const api = {
     } catch { } await breath(); draw(); for (const o of [big, rays, flash, ...rings, ...pops]) o.visible = false; // build every shader before the first ball
     return api;
   }),
-  onpress: null, get on() { return shown; }, get top() { return $('#hud').offsetHeight; },
+  onpress: null, get on() { return shown; }, get top() { return wide.matches ? 8 : $('#hud').offsetHeight; },
   // a new life, or the same one taken up again
   begin(o) { leave = false; if (!o.resume) { life = { stars: 0, combo: 0, best: 0, n4: 0, n5: 0, slowN: 0 }; for (let i = 0; i < 19; i++) dot(i); $('#cb').style.opacity = 0; } if (o.carry) Object.assign(life, o.carry); calm = o.calm ? .25 : 1; flashy = o.flash ? .3 : 1; short = o.short ? .6 : 1; api.talent(o.talent); st = o.st.slice(); skE.forEach((_, i) => bar(i)); ovS = ovr(); bg = null; bq = []; big.visible = false; if (!o.resume) { heatV = hitK = 0; pinLit.fill(0); } orbs.length = 0; $('#fc').src = o.face || ''; $('#fc').hidden = !o.face; },
   talent(t) { $('#ta').textContent = '素質' + t; $('#ta').dataset.t = t; },

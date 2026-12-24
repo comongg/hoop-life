@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
 <title>HOOP LIFE</title>
 <meta name="claude:search" content="アメリカのバスケ選手の人生を育てるゲーム。3Dの盤面を押している間ボールが落ち、入ったリングの分だけ8つの能力が伸びる。節目で特訓を選び、中学、高校、大学、UBA を目指す。育てた選手でチームを組み、対戦や合成ができるスマホ向けの画面。">
-<link rel="stylesheet" href="fx/drop/drop.css?v=7">
+<link rel="stylesheet" href="fx/drop/drop.css?v=8">
 <link rel="stylesheet" href="fx/abyss/abyss.css?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1035,6 +1035,22 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 .mt .mtip{display:flex;align-items:center;justify-content:center;gap:14px;color:#c4cadd}
 #artSwitch{border:1px solid #ffffff40;border-radius:8px;background:#101928;padding:7px 12px;font:700 12px "Noto Sans JP",sans-serif;color:#dae2f1}
 #artSwitch[aria-pressed=true]{color:#ffcb79;border-color:#ffb35c99}
+/* v2.9.0 the match on the court: the score above, the player of the play below, the court (canvas #mz) between and behind */
+#mz{position:absolute;inset:0;width:100%;height:100%;display:block}#mz[hidden]{display:none}.mzf{position:absolute;inset:0;opacity:0;pointer-events:none}
+#ov.arn{padding:0;background:#04070d!important}#ov.arn .spot{display:none}#ov.arn #ovi{height:100%;max-height:none;overflow:hidden!important}
+.mt.ar{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:0;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px)}
+.mt.ar .a{--sc:var(--ca)}.mt.ar .b{--sc:var(--cb)}.mt.ar>*{width:min(500px,100%)}
+.mt.ar .msb{padding:8px 10px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#0d1322f2,#070a14e0);box-shadow:inset 4px 0 0 var(--ca),inset -4px 0 0 var(--cb),0 10px 30px #0008}.mt.ar .msb .mtm i{width:40px;height:40px}.mt.ar .msc b.hit{animation:mschit .34s ease-out}@keyframes mschit{0%{transform:scale(1.45);filter:brightness(1.8)}100%{transform:none}}.mt.ar .msc b{display:inline-block}.mt.ar .msb .mtm span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:11px;line-height:1.2}
+.mt.ar .mmo{height:7px;margin:0;border-radius:0 0 8px 8px;background:var(--cb)}.mt.ar .mmo i{background:var(--ca)}
+.mt.ar .mlg{min-height:0;margin-top:auto}.mt.ar .mlg>*:nth-child(n+2){display:none}.mt.ar .mtip{width:auto;margin-top:8px;padding:0 10px;font-size:12px;color:#aab3c8;text-shadow:0 1px 3px #000}
+.mt.ar .ev{display:grid;grid-template-columns:74px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:78px;padding:0 14px 0 0;border:0;border-radius:14px;overflow:hidden;background:linear-gradient(103deg,var(--sc) 0 92px,#0a0f1cf0 93px);box-shadow:0 12px 30px #000a,inset 0 0 0 1px #ffffff1f;animation:arev .26s cubic-bezier(.2,.9,.25,1) both}@keyframes arev{from{transform:translateX(-46px);opacity:0}}.mt.ar .ev.b{animation-name:arevb}@keyframes arevb{from{transform:translateX(46px);opacity:0}}
+.mt.ar .ev i{width:74px;height:78px;border:0;border-radius:0;background-position:center 16%;background-size:cover}.mt.ar .ev span{display:grid;gap:3px;min-width:0;padding-left:20px}.mt.ar .ev span small{font:800 13px/1.2 "Noto Sans JP",sans-serif;color:#ffd9ae;white-space:nowrap}.mt.ar .ev.b span small{color:#cfe2ff}.mt.ar .ev span b{display:block;font:900 18px/1.25 "Noto Sans JP",sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt.ar .ev em{display:grid;justify-items:center;gap:1px;font-style:normal;text-align:center}.mt.ar .ev em small{font:800 12px/1.2 "Noto Sans JP",sans-serif;color:var(--k)}.mt.ar .ev em b{font:400 36px/1 Anton,sans-serif;color:#fff;text-shadow:0 0 16px var(--k)}.mt.ar .evb{box-shadow:0 0 0 2px #ffd23c,0 0 34px #ffb02eaa}
+@media (min-width:760px) and (orientation:landscape){.mt.ar>*{width:min(620px,56vw)}.mt.ar .msb .mtm{grid-auto-flow:column;justify-content:center;gap:10px}}
+@media (max-height:480px){.mt.ar .ev{min-height:58px;grid-template-columns:58px minmax(0,1fr) auto}.mt.ar .ev i{width:58px;height:58px}.mt.ar .ev em b{font-size:28px}.mt.ar .mtip{display:none}.mt.ar .msb{padding:5px 10px}}
+.mt.ar .mck{position:absolute;left:0;right:0;width:auto;bottom:calc(env(safe-area-inset-bottom) + 150px);text-align:center;font:400 clamp(76px,24vw,132px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums;color:#ffd23c;text-shadow:0 0 34px #ff8a1a,0 4px 0 #4a1c00;letter-spacing:.01em}.mt.ar .mck[hidden]{display:none}.mt.ar .mck.z{color:#ff4a2a;text-shadow:0 0 44px #ff2a10,0 4px 0 #3a0600;animation:mckz .5s ease-out}@keyframes mckz{0%{transform:scale(1.35)}100%{transform:none}}
+@media (min-width:640px) and (orientation:landscape){.mt.ar .mck{bottom:auto;top:38%;left:6%;right:auto}.mt.ar .mck[data-s="1"]{left:auto;right:6%}}
+body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animation:none}
 #mLog.withArt .ev{grid-template-columns:40px minmax(0,1fr) 54px 25px;gap:7px;padding-right:9px}
 #mLog .playText{font:inherit}
 #mLog .playLabel,#mLog.withArt .playText{display:none}
@@ -1101,7 +1117,8 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <link rel="stylesheet" href="fx/hl-fusion.css?v=7">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=2">
-<link rel="stylesheet" href="fx/hl-ui.css?v=4">
+<link rel="stylesheet" href="fx/hl-ui.css?v=5">
+<link rel="stylesheet" href="fx/hl-wide.css?v=1">
 </head>
 <body>
 <div id="ab" hidden role="dialog" aria-modal="true" aria-label="奈落スカウト"><canvas class="ab-gl" aria-hidden="true"></canvas><div class="ab-vg" aria-hidden="true"></div><div class="ab-ey" aria-hidden="true"></div>
@@ -1111,7 +1128,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <div id="dz" hidden><canvas class="z-gl" aria-label="ボールを落とす盤面。押している間、ボールが落ちる"></canvas>
 <div class="z-hud"><div class="z-top"><div class="z-lf"><img class="z-fc" alt="" hidden><div><div class="z-yr"></div><div class="z-pg"></div></div></div><div class="z-mid"><div class="z-ta"></div><div class="z-st"><i></i><i></i><i></i></div></div><div><div class="z-ov"><small>OVR</small><span class="z-on">0</span></div><div class="z-ln"></div></div></div><div class="z-sk"></div><div class="z-gg" hidden><div class="z-gb"></div><span>ギア <b class="z-gc"></b></span></div><div class="z-cb"></div><div class="z-wd"></div><div class="z-cl"></div></div>
 <div class="z-ht" hidden><i></i><b>押している間、ボールが落ちる</b><span>指を左右に動かして狙う</span></div><div class="z-gr"></div><button type="button" class="z-qt">中断</button><div class="z-ps" hidden><b>中断中</b><button type="button" class="z-go">続ける</button><button type="button" class="z-hm">ホームに戻る<small></small></button></div></div>
-<div id="ov" class="ov"><div class="spot"></div><div id="ovi"></div></div>
+<div id="ov" class="ov"><div class="spot"></div><canvas id="mz" hidden aria-hidden="true"></canvas><div class="mzf" aria-hidden="true"></div><div id="ovi"></div></div>
 <button id="push" class="push" type="button">PUSH</button>
 <div id="cut" class="cut"><div class="bg"></div><div class="rays"></div><canvas id="sl"></canvas><img id="cpl" class="cpl" alt="" hidden><div class="band" id="band"><div id="ct"></div><div id="cs"></div></div></div>
 <div id="tnmp" role="dialog" aria-modal="true" aria-labelledby="tnmH"><div class="box"><h2 id="tnmH">チーム名を決めよう</h2><p id="tnmT">対人戦のランキングや、ほかのプレイヤーの画面に出る名前です。あとから変えるときは、店で交換できる名前変更権を使います。</p><input id="tnmIn" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="チーム名" placeholder="チーム名（14文字まで）"><small id="tnmM"></small><div class="tnb"><button type="button" id="tnmN" hidden>やめる</button><button type="button" class="y" id="tnmY" disabled>この名前にする</button></div></div></div>
@@ -1308,7 +1325,7 @@ const wait=ms=>new Promise(r=>{if(skipping||TB)return r();const k=()=>{clearTime
 let skipLock=0;
 function hold(){skipping=false;skipLock=performance.now()+700}
 
-function skipNow(){if(!busy||tapRes)return;if(window.FX&&FX.cur){FX.skip();return}if(performance.now()<skipLock)return;skipping=true;const p=pend;pend=[];p.forEach(f=>f());$("#stp").innerHTML="";cutHide()}
+function skipNow(){if(!busy||tapRes)return;if(window.FX&&FX.cur){FX.skip();return}if(performance.now()<skipLock)return;skipping=true;if(ARN&&ARN.on)ARN.skip();const p=pend;pend=[];p.forEach(f=>f());$("#stp").innerHTML="";cutHide()}
 const waitTap=force=>new Promise(r=>{if(TB&&!force)return r();tapRes=()=>{tapRes=null;skipping=false;r()}});
 function pushWait(c){if(TB)return Promise.resolve();hold();const b=$("#push");b.className="push show c"+(c==null?3:c);SFX.hint();return new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(t);b.className="push";b.onclick=null;r()};const t=setTimeout(fin,5000);pend.push(fin);b.onclick=e=>{e.stopPropagation();ac();SFX.kick();buzz(70);const r=b.getBoundingClientRect();if(fxReady()){fxAudio();fxApply();FX.fire("push",{lv:c==null?3:c,x:r.left+r.width/2,y:r.top+r.height/2})}else flash("white",250);fin()}})}
 const LG=n=>`<img src="img/logo/${n}.webp" alt="">`;
@@ -1397,7 +1414,7 @@ let BRD=null,noGL=false,dropTry=0;
 /* true when this device can draw in 3D at all (three.js needs WebGL 2) */
 function hasGL(){try{const g=document.createElement("canvas").getContext("webgl2");if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return true}catch(e){return false}}
 /* one load at a time; a failed one is forgotten, so the next call tries again (with another address: some browsers remember a failed module) */
-const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=11"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
+const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=12"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
 /* v2.0.2: the board stands still under two buttons, which say what is kept */
 function boardWire(b){const q=s=>document.querySelector("#dz "+s),on=(e,f)=>e.onclick=()=>{ac();SFX.tick();f()};b.onpress=()=>ac();
   on(q(".z-qt"),()=>{q(".z-hm small").textContent=S?S.over?"この人生はここまで。選手はカードに残る":"この人生は終わり、選手は残らない":dyRec?"落とした球の得点は残り、続きはあとで遊べる":"この練習はここで終わる";b.pause()});on(q(".z-go"),()=>b.resume());on(q(".z-hm"),()=>b.quit())}
@@ -1482,7 +1499,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.8.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.9.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2949,6 +2966,17 @@ async function playMatch(op,demo,force){const free=!!(demo&&force);let res=simMa
   /* v1.6.43 (owner: only the sure scenes give a scout): the first win over a boss and over the No.1 team */
   const r1=res.win&&!op.boss&&op.rank===1&&!TEAM.r1;if(r1)TEAM.r1=1;HoopGoals.add(TEAM.gl,"boss",TEAM.boss);if(res.win)HoopGoals.add(TEAM.gl,"win",1);if(res.bossFirst&&!op.tw||r1)TEAM.scp=scoutPack(op,res.bossFirst?`ボス${op.boss}の${op.name}を初めて倒した`:`全米1位の${op.name}に初めて勝った`);saveTeam()}
   await showMatch(op,res);if(HoopEquip.LEGEND.includes(res.gd)){res.lgs=1;skipping=false;await legendShow(res.gd,demo)}return res}
+/* v2.9.0 (owner: badges of the players in the colour of the team, moving on the court): the court a match is shown on is fx/match/arena.js. Where it cannot be
+   drawn the match runs in words, as before. The match itself (simMatch) and its prizes know nothing of it */
+let ARN=null,arTry=0;
+function arenaLoad(){if(noGL)return Promise.resolve(null);if(ARN&&ARN.dead){ARN=null;arenaLoad.p=null;arTry++;const c=$("#mz");c.replaceWith(c.cloneNode())}
+  return arenaLoad.p=arenaLoad.p||import("./fx/match/arena.js?v=1"+(arTry?"&r="+arTry:"")).then(m=>m.default.ready).then(a=>ARN=a).catch(e=>{console.warn("arena",e);arenaLoad.p=null;arTry++;return null})}
+/* the colour of the team follows the look of its name (店 › 見た目); the other team is blue, a boss crimson */
+const TEAMC={"":"#ff8a2a",gold:"#ffc52e",neon:"#22d3ff",fire:"#ff4a1c",rainbow:"#ff5fd0"};
+const teamColors=op=>{const k=TEAM.cos.on||"",a=TEAMC[k]||TEAMC[""];return[a,op.boss?(k==="fire"?"#9a4dff":"#e8264f"):k==="neon"?"#ff4a7a":"#3f8cff"]};
+/* the skill that made a play, as it is shown with it */
+const PSK={"3pt":["sht","シュート","#ffb02e"],dunk:["ath","身体能力","#a184ff"],drive:["hdl","ドリブル","#ffe24a"],block:["def","守備","#35d6c0"],steal:["iq","IQ","#ff6fc4"],clutch:["iq","IQ","#ff6fc4"]};
+const lgGear=g=>!!g&&(g.b===5||g.h===4||g.w===4||g.j===4),arTeam=(T,mine)=>T.map(p=>({k:p.k,ovr:mine?p.ovr+eqOf(TEAM.slots[p.k]):p.ovr+(p.e||0),face:faceUrl(p.face),lg:lgGear(mine?gearOf(TEAM.slots[p.k]):p.g)}));
 /* one match on screen. tn: a tournament game, with its tournament, round and the title a win gets */
 /* The highlight reel is not a possession log. Reserve points actually shown
    by qSteps, then apportion the remaining team points without another roll. */
@@ -3066,20 +3094,35 @@ async function demoLastShot(){
   try{await lastPossession({name:"ベイシティ・コメッツ"},{side:0,p,pts:2},78,79)}
   finally{if(hidden)ov.classList.remove("show")}
 }
-async function showMatch(op,res,tn){await fxNeed(8000);const my=teamRank(teamScore());
+async function showMatch(op,res,tn){const arP=TB?null:arenaLoad();await fxNeed(8000);const my=teamRank(teamScore());
   /* v1.6.12: the boss match opens with the siren (and a crash for the last boss); the low tone is kept for a loss or a miss */
   hold();if(op.boss){SFX.siren();if(op.boss===BOSS.length)SFX.crash();/* v1.6.21 (owner: use every material): Codex's ボス戦 / 最後のボス pictures */const be=extraScene(window.Encore,op.boss===BOSS.length?"lastBoss":"bossIntro",{sub:op.name});if(be)await be;else await stamp(op.boss===BOSS.length?"最後のボス":op.tw?"防衛戦":"ボス戦","hot",1000)}else if(tn){/* a round of a tournament rises: the final gets the kyuin and a long cheer, the other rounds the hint and a cheer (the low tone made a final sound like a loss) */if(tn.rd==="決勝"){SFX.kyuin();SFX.crowd(1.6)}else{SFX.hint();SFX.crowd(1)}await stamp(tn.rd,"hot",1000)}
   const vs=document.createElement("div");vs.className="mvs"+(op.boss?" boss":"");
   vs.innerHTML=`<div class="sd a"><small>${tn?esc(tn.t+"・"+tn.rd):"MY TEAM"}・全国${my.toLocaleString()}位</small><h3>${esc(TEAM.name)}</h3><div class="row5">${faceRow(TEAM.slots)}</div></div><div class="x">VS</div><div class="sd b"><div class="row5">${faceRow(op.P)}</div><h3>${esc(op.name)}</h3><small>${op.boss?bossLb(op.boss,1):op.pvp?`対人戦・チーム力${op.sc}`:`全国${op.rank.toLocaleString()}位`}</small></div>`;
-  document.body.appendChild(vs);SFX.whoosh();await wait(450);SFX.hit();shake();buzz([30,40,30]);await wait(1350);vs.classList.add("out");await wait(260);vs.remove();
+  document.body.appendChild(vs);SFX.whoosh();await wait(450);SFX.hit();shake();buzz([30,40,30]);await wait(noGL?1350:900);
+  const AR=arP&&!skipping?await Promise.race([arP,new Promise(r=>setTimeout(()=>r(null),4500))]):null,CO=teamColors(op);if(AR){DropSnd.start(AC,ACM);$("#ov").classList.add("arn");await AR.open({teams:[arTeam(res.mine,1),arTeam(res.theirs)],colors:CO,rainbow:TEAM.cos.on==="rainbow"&&!RM,floor:TEAM.cos.fn||"",calm:FXO.calm||RM,flash:FXO.flash,short:FXO.short})}
+  try{vs.classList.add("out");await wait(260);vs.remove();
   const cap=t=>t.slice().sort((a,b)=>b.ovr-a.ovr)[0];
-  ovShow(`<div class="mt"><div class="msb" id="msb"><div class="mtm a"><i style="background-image:url(${faceUrl(cap(res.mine).face)})"></i><span>${esc(TEAM.name)}</span></div><div class="msc"><b id="mA">0</b><em>-</em><b id="mB" class="r">0</b></div><div class="mtm b"><i style="background-image:url(${faceUrl(cap(res.theirs).face)})"></i><span>${esc(op.name)}</span></div><div class="mq" id="mQ">1Q</div></div><div class="mmo"><i id="mMo"></i></div><div class="mlg" id="mLog"></div><div class="mtip">タップでスキップ<button type="button" id="artSwitch">挿絵あり</button></div></div>`,"bg_final");
-  matchArtSwitch();
-  for(let i=0;i<3;i++)tone(2900,.07,"square",.035,i*.1);SFX.crowd(2.2);await wait(500);
+  ovShow(`<div class="mt${AR?" ar":""}"${AR?` style="--ca:${CO[0]};--cb:${CO[1]}"`:""}><div class="msb" id="msb"><div class="mtm a"><i style="background-image:url(${faceUrl(cap(res.mine).face)})"></i><span>${esc(TEAM.name)}</span></div><div class="msc"><b id="mA">0</b><em>-</em><b id="mB" class="r">0</b></div><div class="mtm b"><i style="background-image:url(${faceUrl(cap(res.theirs).face)})"></i><span>${esc(op.name)}</span></div><div class="mq" id="mQ">1Q</div></div><div class="mmo"><i id="mMo"></i></div>${AR?`<div class="mck" id="mCk" aria-hidden="true" hidden></div>`:""}<div class="mlg" id="mLog"></div><div class="mtip">タップでスキップ${AR?"":`<button type="button" id="artSwitch">挿絵あり</button>`}</div></div>`,"bg_final");
+  if(!AR)matchArtSwitch();
+  for(let i=0;i<3;i++)tone(2900,.07,"square",.035,i*.1);SFX.crowd(2.2);await wait(AR?300:500);
   let a=0,b=0;const L=$("#mLog"),put=h=>{L.insertAdjacentHTML("afterbegin",h);while(L.children.length>5)L.lastChild.remove()};
-  const score=()=>{$("#mA").textContent=a;$("#mB").textContent=b;$("#mMo").style.width=Math.max(8,Math.min(92,50+(a-b)*2.5))+"%"};
+  const score=()=>{$("#mA").textContent=a;$("#mB").textContent=b;$("#mMo").style.width=Math.max(8,Math.min(92,50+(a-b)*2.5))+"%";if(AR)AR.lead(a-b)};
   const SND={"3pt":()=>SFX.swish(),dunk:()=>{SFX.kick();SFX.crash()},drive:()=>SFX.swish(),block:()=>SFX.stamp(),steal:()=>{SFX.whoosh();SFX.swish()}};
-  for(let q=0;q<4;q++){$("#mQ").textContent=(q+1)+"Q";const st=qSteps(q,res);let hornPlayed=false;
+  if(AR)for(let q=0;q<4;q++){/* on the court: every play is run by its players; the small baskets between fall while they take their places */
+    $("#mQ").textContent=(q+1)+"Q";if(q)await AR.quarter(q);let pre=[];
+    const st=qSteps(q,res);/* two plays are shown in a quarter, three in the last; the third one only counts, like the small baskets */if(q<3){const H=st.filter(x=>x[2]),s2=[0,1].find(k=>H.filter(x=>x[0]===k).length>1);if(H.length>2)H.filter(x=>x[0]===s2).pop()[2]=null}
+    for(const [side,p,e] of st){const basket=()=>{if(side)b+=p;else a+=p;score();if(p&&!skipping){const n=$(side?"#mB":"#mA");n.classList.remove("hit");void n.offsetWidth;n.classList.add("hit")}};
+      if(!e){if(p)pre.push(()=>{basket();AR.small(side)});continue}
+      if(e.clutch){pre.forEach(f=>f());pre=[]}
+      const lead=side?b-a:a-b,big=!!e.clutch&&q===3&&lead<=0&&lead+p>0,play=big?"clutch":e.t,sk=PSK[play];
+      const label={"3pt":"3ポイント",dunk:"ダンク",drive:"ドライブ",block:"ブロック",steal:"速攻",clutch:"ブザービーター"}[play];
+      if(!skipping)put(`<div data-play="${esc(play)}" class="ev ${side?"b":"a"}${big?" evb":""}"><i style="background-image:url(${faceUrl(e.p.face)})"></i><span><small>${e.p.k}・${label}</small><b class="pn">${esc(e.p.name)}</b></span><em style="--k:${sk[2]}"><small>${sk[1]}</small><b>${Math.round(skr(e.p,sk[0]))}</b></em></div>`);
+      if(big){SFX.heart();if(!FXO.calm&&!RM)buzz(20)}
+      await AR.play({side,t:e.t,clutch:big,k:e.p.k,pts:e.pts,pre,done:()=>{basket();if(big){$("#mQ").textContent="FINAL";$("#mCk").hidden=true;SFX.crowd(2.6);buzz([40,30,90])}else if(e.t==="dunk"&&!side)buzz(30)},clock:t=>{const c=$("#mCk");c.hidden=false;c.dataset.s=side;c.textContent=t.toFixed(1);if(!t&&!c.dataset.z){c.dataset.z=1;c.classList.add("z");SFX.buzzer()}}});pre=[]}
+    for(const f of pre){f();await wait(40)}
+    if(q<3)SFX.buzzer()}
+  else for(let q=0;q<4;q++){$("#mQ").textContent=(q+1)+"Q";const st=qSteps(q,res);let hornPlayed=false;
     for(let i=0;i<st.length;i++){const [side,p,e]=st[i];
       const basket=()=>{if(side)b+=p;else a+=p;score()};
       const lead=side?b-a:a-b;
@@ -3103,10 +3146,10 @@ async function showMatch(op,res,tn){await fxNeed(8000);const my=teamRank(teamSco
       else{if(i%3===0)SFX.tick();await wait(65)}}
     if(!hornPlayed)SFX.buzzer();
     put(`<div class="qd">${q+1}Q 終了 ${a}-${b}</div>`);await wait(q===3?300:700)}
-  $("#mQ").textContent="FINAL";SFX.crowd(3);hold();await wait(400);
+  $("#mQ").textContent="FINAL";SFX.crowd(3);hold();if(AR)await AR.finish(res.win);else await wait(400);
   if(res.win){const ws=res.comeback?"comeback":res.A-res.B>=20?"perfect_win":"";if(ws){const we=extraScene(window.Encore,ws,{sub:`${res.A}-${res.B}`});if(we)await we;else await stamp("@"+ws,"hot",1300)}
-    await bigTitle(tn?tn.win:res.bossFirst?(op.boss===BOSS.length?"全ボス制覇":op.tw?"防衛成功":"ボス撃破"):"WIN",`${res.A}-${res.B}　${op.name}に勝利`,tn?tn.v:res.upset||res.bossFirst&&op.boss===BOSS.length?"rb":"gold","bg_final")}
-  else{SFX.low();await wait(500)}}
+    if(!(AR&&ws&&!tn&&!res.bossFirst))await bigTitle(tn?tn.win:res.bossFirst?(op.boss===BOSS.length?"全ボス制覇":op.tw?"防衛成功":"ボス撃破"):"WIN",`${res.A}-${res.B}　${op.name}に勝利`,tn?tn.v:res.upset||res.bossFirst&&op.boss===BOSS.length?"rb":"gold","bg_final")}
+  else{SFX.low();await wait(500)}}finally{vs.remove();if(AR){AR.close();$("#ov").classList.remove("arn")}}}
 /* ---- v1.6 トーナメント ---- */
 /* the seven other teams: drawn from the tournament's band (spread evenly on a log scale), never the player's place, no name twice.
    The draw follows the number of tournaments entered, so looking again shows the same teams and each entry brings new ones */

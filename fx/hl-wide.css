@@ -1,0 +1,83 @@
+/* HOOP LIFE ▸ tablets and wide windows (v2.9.0). Loaded after hl-ui.css. A phone sees nothing of this file.
+   Up to v2.8 every page was one narrow column in the middle of an iPad. */
+
+/* ---- a tablet held upright: the same order, wider, lists in two columns ---- */
+@media (min-width:700px) and (min-height:700px){
+.hub,.pg{width:min(780px,calc(100% - 56px));padding-top:calc(26px + env(safe-area-inset-top,0px));gap:16px}
+.tabs{padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px))}.tabs button{min-height:58px;font-size:13px}.tabs svg{width:28px;height:28px}
+.pgh h2{font-size:32px}.pgh small{font-size:15px}
+.opl,.tnL,.glL,.crL,.coll>.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}.glL>.glh,.crL>.glh{grid-column:1/-1}
+.shop .shi-g{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero .court2{height:min(56dvh,720px)}.hero .court2 .slot.tok{width:112px}.hero .court2 .tok b{font-size:25px;min-width:46px;padding:4px 8px 3px}.court2{perspective:940px}
+.hero .tpw2{font-size:120%}.hrow .hch{min-height:74px}
+.go2{min-height:78px;font-size:30px}
+#ovi .mres{width:min(780px,calc(100% - 56px))}
+}
+
+/* ---- a tablet held sideways, a desktop: the menu stands at the left, pages use the whole width ---- */
+@media (min-width:960px) and (min-height:600px) and (orientation:landscape){
+:root{--rail:112px}
+.ov:has(>#ovi>.hub) #ovi,.ov:has(>#ovi>.pg) #ovi{justify-items:start}
+.hub,.pg{width:min(1240px,calc(100vw - var(--rail)));margin-left:calc(var(--rail) + max(0px,(100vw - var(--rail) - 1240px)/2));padding:calc(22px + env(safe-area-inset-top,0px)) 34px calc(24px + env(safe-area-inset-bottom,0px))}
+.pg:not(:has(>.tabs)){width:min(1000px,calc(100vw - 80px));margin-left:auto;margin-right:auto}
+.tabs,.hub>.tabs,.pg>.tabs{position:fixed;left:0;top:0;bottom:0;right:auto;z-index:6;width:var(--rail);margin:0;padding:calc(12px + env(safe-area-inset-top,0px)) 8px calc(12px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px));display:flex;flex-direction:column;justify-content:center;gap:8px;border:0;border-right:1px solid var(--u-line);border-radius:0;box-shadow:18px 0 40px rgba(5,8,16,.45)}
+.tabs button{flex:none;width:100%;min-height:82px;border-radius:18px}.tabs .on{background:linear-gradient(180deg,rgba(255,106,61,.20),rgba(255,106,61,.07))}.tabs svg{width:30px;height:30px}.tabs .on::before{left:-8px;right:auto;top:18%;bottom:18%;width:4px;height:auto;border-radius:0 4px 4px 0}.tabs em{left:60%;top:8px}
+
+/* home: the court fills the left, everything to press stands at the right */
+.hub{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px 26px;height:100dvh;min-height:600px}
+.hub>.hero{grid-area:1/1/5/2;display:flex;flex-direction:column;min-height:0;height:100%}.hub>.tnm{grid-area:1/2}.hub>.hrow{grid-area:2/2;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,200px);gap:14px;align-content:center}.hub>.nmr{grid-area:3/2}.hub>.gorow{grid-area:4/2;position:static;margin:0;padding:0}.hub>.gorow.stuck{background:none;box-shadow:none}
+.hero .court2{flex:1;height:auto;min-height:0;perspective:1100px}.hero .court2 .flr{height:136%}.hero .court2 .slot.tok{width:clamp(96px,10.2vw,136px)}
+.hrow .hch{min-height:78px;max-height:none;padding:14px 20px;border-radius:20px;justify-items:start;align-content:center;text-align:left}.hrow .hch small{font-size:14px;color:#d3dcee;text-shadow:0 1px 6px #000}.hrow .hch b{font-size:23px;text-shadow:0 2px 8px #000}
+.hrow #hcr{background:linear-gradient(90deg,rgba(12,17,34,.95) 24%,rgba(12,17,34,.10) 86%),url(../img/ui/m_court.webp) 50% 58%/cover}.hrow #hdy{background:linear-gradient(90deg,rgba(7,38,62,.95) 24%,rgba(7,38,62,.10) 86%),url(../img/ui/m_day.webp) 50% 60%/cover}.hrow #hgl{background:linear-gradient(90deg,rgba(66,30,4,.95) 24%,rgba(66,30,4,.10) 86%),url(../img/ui/m_goal.webp) 50% 46%/cover}
+
+/* battle: the two cups and the state at the left, the opponents beside each other */
+.pg:has(>.opl):not(.pvp){display:grid;grid-template-columns:318px minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);gap:14px 26px;align-content:start}
+.pg:has(>.opl):not(.pvp)>.pgh{grid-column:1/-1}.pg:has(>.opl):not(.pvp)>.bsx{grid-area:2/1}.pg:has(>.opl):not(.pvp)>.modes{grid-area:3/1}.pg:has(>.opl):not(.pvp)>.cmyt{grid-area:4/1}.pg:has(>.opl):not(.pvp)>details.rule{grid-area:5/1;align-self:start}.pg:has(>.opl):not(.pvp)>.opl{grid-area:2/2/6/3;align-content:start}
+.pg:has(>.opl):not(.pvp) .modes{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.pg:has(>.opl):not(.pvp) .modes .tnbtn{min-height:142px;padding:18px}.pg:has(>.opl):not(.pvp) .modes .tnbtn b{font-size:25px}.pg:has(>.opl):not(.pvp) .modes .tnbtn small{font-size:14px}
+.pg:has(>.opl):not(.pvp) .op{padding:20px;gap:16px 14px}.pg:has(>.opl):not(.pvp) .op .nm{font-size:18px}.pg:has(>.opl):not(.pvp) .op .wp b{font-size:42px}.pg:has(>.opl):not(.pvp) .op .fc5 i{width:42px;height:42px}
+
+/* ranking: the table at the left, the goals at the right */
+.pg:has(>.pod){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:16px 26px;align-content:start}.pg:has(>.pod)>.pgh{grid-column:1/-1}.pg:has(>.pod)>.pod{grid-area:2/1}.pg:has(>.pod)>.rl{grid-area:3/1/5/2;align-self:start}.pg:has(>.pod)>.mls{grid-area:2/2/4/3;align-self:start}.pg:has(>.pod)>details.rule{grid-area:4/2;align-self:start}
+
+/* cards, goals, shop: as many columns as fit */
+.coll>.clist,.glL,.crL{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.shop .shi-g{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}
+.nbk>.nbl{columns:2;column-gap:20px}.nbk>.nbl>*{break-inside:avoid}
+
+/* fusion: the three slots at the left, the players to choose from at the right */
+.pg.fuSelect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:14px 30px;height:100dvh;min-height:600px}.pg.fuSelect>.fuHeader{grid-area:1/1/2/3}.pg.fuSelect>.fuPair{grid-area:3/1/5/2;width:100%;max-width:none;align-self:start}.pg.fuSelect>.fuPair .fuSlot{height:min(48dvh,390px)}.pg.fuSelect>.fuTip{grid-area:2/1;font-size:15px;text-align:left}.pg.fuSelect>.fuFilters{grid-area:2/2/4/3;align-self:start}.pg.fuSelect>.fuFilters button{min-height:48px}.pg.fuSelect>.fuList,.pg.fuSelect>.fuEmpty{grid-area:4/2;min-height:0}.pg.fuSelect>.fuActions{grid-area:4/1;position:static;align-self:end;margin:0;padding:0}.pg.fuSelect .fuAction{min-height:64px;font-size:20px}
+
+/* the other team before a match: their court at the left, man against man at the right */
+.pg.opv:has(>.opc){width:min(1180px,calc(100vw - 80px));display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;gap:14px 28px;align-content:start}.pg.opv:has(>.opc)>*{grid-column:2;margin:0}.pg.opv:has(>.opc)>.pgh{grid-column:1/-1}.pg.opv:has(>.opc)>.opw{grid-area:2/1}.pg.opv:has(>.opc)>.court2{grid-area:3/1/7/2;height:min(60dvh,520px);align-self:start}.pg.opv:has(>.opc)>.court2 .slot.tok{width:92px}.pg.opv:has(>.opc)>.ovt{grid-row:2;align-self:stretch}.pg.opv:has(>.opc)>.cmb{grid-row:3}.pg.opv:has(>.opc)>.mul{grid-row:4}.pg.opv:has(>.opc)>.drw{grid-row:5}.pg.opv:has(>.opc)>.btns{grid-row:6;align-self:start}.pg.opv:has(>.opc)>.nt{grid-area:7/1/8/3}
+
+/* tactics: how my players fit at the left, the three plans at the right */
+.pg.tacp:has(>.tod){width:min(1180px,calc(100vw - 80px));grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:12px 28px}.pg.tacp:has(>.tod)>*{grid-column:2}.pg.tacp:has(>.tod)>.pgh,.pg.tacp:has(>.tod)>.nt{grid-column:1/-1}.pg.tacp:has(>.tod)>:nth-child(2){grid-area:2/1}.pg.tacp:has(>.tod)>:nth-child(3){grid-area:3/1/6/2;align-self:start}.pg.tacp:has(>.tod)>:nth-child(4){grid-area:6/1/8/2;align-self:start}.pg.tacp:has(>.tod)>:nth-child(5){grid-row:2}.pg.tacp:has(>.tod)>:nth-child(6){grid-row:3}.pg.tacp:has(>.tod)>:nth-child(7){grid-row:4}.pg.tacp:has(>.tod)>:nth-child(8){grid-row:5}.pg.tacp:has(>.tod)>:nth-child(9){grid-row:6}.pg.tacp:has(>.tod)>:nth-child(10){grid-row:7}.pg.tacp:has(>.tod)>.btns{grid-column:1/-1;width:min(420px,100%);justify-self:center}
+
+/* today's challenge */
+.pg.dyp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 28px;align-content:start}.pg.dyp>.pgh{grid-column:1/-1}.pg.dyp>.dyc,.pg.dyp>.dyt,.pg.dyp>.go2{grid-column:1}.pg.dyp>#dyl{grid-area:2/2/5/3}.pg.dyp>.nt{grid-column:1/-1}
+
+/* battle against other players: my team and the prizes at the left, the table at the right */
+.pg.pvp:has(>.opl){display:grid;grid-template-columns:380px minmax(0,1fr);grid-template-rows:repeat(8,auto) minmax(0,1fr);gap:14px 26px;align-content:start}.pg.pvp:has(>.opl)>*{grid-column:1}.pg.pvp:has(>.opl)>.pgh{grid-column:1/-1}.pg.pvp:has(>.opl)>.opl{grid-area:2/2/10/3;grid-template-columns:minmax(0,1fr);align-content:start}
+
+/* the result of a match: what was won at the left, the table at the right */
+#ovi .mres{width:min(1080px,calc(100% - 80px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:12px 30px;align-content:center;align-items:start}#ovi .mres>*{grid-column:1}#ovi .mres>.boxscore{grid-column:2;grid-row:1/span 9;align-self:center}#ovi .mres>.btns2{grid-column:1/-1;width:min(640px,100%);justify-self:center}
+}
+
+/* ---- training and gear: three cards side by side where there is room for them ---- */
+@media (min-width:700px) and (min-height:560px){
+#trn{width:min(1000px,calc(100vw - 56px));max-width:none;gap:18px}#trn .trt h2{font-size:32px}
+#trn .trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+#trn .tcd:not(.grr){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;align-items:start;text-align:center;gap:18px;padding:30px 18px 26px;border-radius:24px}#trn .tcd:not(.grr) img{width:clamp(104px,13vw,152px);height:auto}#trn .tcd:not(.grr) span{gap:9px;justify-items:center}#trn .tcd:not(.grr) b{font-size:24px}#trn .tcd:not(.grr) b em{display:table;margin:8px auto 0;font-size:13px}#trn .tcd:not(.grr) i{font-size:16px}#trn .tcd:not(.grr) u{font-size:15px}
+#trn .tcd.grr{grid-column:1/-1;justify-self:center;width:min(380px,100%);min-height:58px}
+}
+
+/* ---- the finished player: card and career a third larger where the screen has the height ---- */
+@media (min-width:960px) and (min-height:700px) and (orientation:landscape){
+#ovi:has(>div>.cw){height:100%;display:grid;place-content:center}#ovi>div:has(>.cw){transform:scale(1.34)}#ovi>div:has(>.cw)>.cinfo{max-height:calc((100dvh - 190px)/1.34);width:360px}
+}
+
+/* ---- battle on a smaller tablet (1024 wide): the doors in one line above, the opponents below over the whole width ---- */
+@media (min-width:960px) and (max-width:1119px) and (min-height:600px) and (orientation:landscape){
+.pg:has(>.opl):not(.pvp){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto auto auto minmax(0,1fr)}.pg:has(>.opl):not(.pvp)>.modes{grid-area:2/2;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr))}.pg:has(>.opl):not(.pvp) .modes .tnbtn{min-height:100%;padding:14px}.pg:has(>.opl):not(.pvp) .modes .tnbtn b{font-size:20px}.pg:has(>.opl):not(.pvp) .modes .tnbtn small{font-size:12px}
+.pg:has(>.opl):not(.pvp)>.cmyt{grid-area:3/1/4/3}.pg:has(>.opl):not(.pvp)>.opl{grid-area:4/1/5/3}.pg:has(>.opl):not(.pvp)>details.rule{grid-area:5/1/6/3}
+}
