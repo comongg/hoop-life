@@ -81,3 +81,13 @@
 .pg:has(>.opl):not(.pvp){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto auto auto minmax(0,1fr)}.pg:has(>.opl):not(.pvp)>.modes{grid-area:2/2;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr))}.pg:has(>.opl):not(.pvp) .modes .tnbtn{min-height:100%;padding:14px}.pg:has(>.opl):not(.pvp) .modes .tnbtn b{font-size:20px}.pg:has(>.opl):not(.pvp) .modes .tnbtn small{font-size:12px}
 .pg:has(>.opl):not(.pvp)>.cmyt{grid-area:3/1/4/3}.pg:has(>.opl):not(.pvp)>.opl{grid-area:4/1/5/3}.pg:has(>.opl):not(.pvp)>details.rule{grid-area:5/1/6/3}
 }
+
+/* ---- the shelf of cards on a tablet ---- */
+@media (min-width:700px) and (min-height:600px){.coll>.clist.g{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:26px 18px}.clist.g .crow span{font-size:14px}.clist.g .crow .apf{font-size:12.5px}.cfl{max-width:560px}.cfl button{height:46px;font-size:15px}}
+
+/* ---- the bracket of a tournament ---- */
+@media (min-width:760px) and (min-height:560px){
+.pg.tnb:has(.tnbr){width:min(1180px,calc(100vw - 56px))}.tnbr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 44px;flex:1}.tnbr .fut{display:grid}.tnbr .tns,.tnbr .r0,.tnbr .r1,.tnbr .r2{order:0;display:grid;grid-template-rows:auto minmax(0,1fr)}.tnbr .tns h3{font-size:18px;text-align:center}.tnbr .tnml{grid-auto-rows:minmax(0,1fr);gap:0}
+.tnbr .tncl{position:relative;display:grid;align-items:center;padding:7px 0}.tnbr .r0 .tncl::after,.tnbr .r1 .tncl::after{content:"";position:absolute;left:100%;width:22px;border:2px solid #45557f;border-left:0}.tnbr .tncl:nth-child(odd)::after{top:50%;bottom:0;border-bottom:0!important;border-radius:0 9px 0 0}.tnbr .tncl:nth-child(even)::after{top:0;bottom:50%;border-top:0!important;border-radius:0 0 9px 0}.tnbr .r1 .tncl::before,.tnbr .r2 .tncl:first-child::before{content:"";position:absolute;right:100%;top:50%;width:22px;height:2px;background:#45557f}
+.tnbr .r1 .tncl::after{border-color:#45557f}.tnbr .tnrw{padding:9px 12px}.tnbr .tnrw span{font-size:15px}
+}

@@ -38,3 +38,7 @@
 @media(max-width:350px){.ab-lv small{font-size:10px;white-space:nowrap;letter-spacing:-.04em}.ab-lv b,.ab-lv em{font-size:13px}.ab-top{padding-left:8px;padding-right:8px;gap:4px}.ab-pr b{font-size:15px}.ab-lv span{width:84px}.ab-lv span::before{left:28px}.ab-lv span::after{right:28px}.ab-lv span i{transform:translateX(calc(var(--tilt,0)*.35px))}.ab-go{font-size:19px}.ab-go.ten{font-size:22px}.ab-go small{font-size:11px}.ab-gr{gap:6px}.ab-rb{gap:8px}.ab-rb .ab-go,.ab-cl{min-height:58px}.ab-c.top{height:126px}.ab-c b{font-size:22px}.ab-c.top b{font-size:42px}}
 body.calm .ab-vg.b,body.calm .ab-ey.on i,body.calm .ab-lp i.on,body.calm .ab-c,body.calm .ab-rz{animation:none}
 @media(prefers-reduced-motion:reduce){.ab-vg.b,.ab-ey.on i,.ab-lp i.on,.ab-c,.ab-rz{animation:none}}
+/* v3.0.1: while nobody plays the bowls are the picture: a low sheet on a phone, and a line about the bowl the camera is at */
+#ab.tour .ab-ms{opacity:1;bottom:calc(var(--sh,270px) + 16px)}@media(min-width:760px) and (orientation:landscape){#ab.tour .ab-ms{right:420px;bottom:calc(env(safe-area-inset-bottom) + 34px)}}
+.ab-dt .ab-nt{margin:0 0 5px}
+@media(max-width:699px) and (orientation:portrait){.ab-bt{padding-top:14px;gap:9px}.ab-bt h2 small{display:none}.ab-rs{padding:7px 12px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ab-dt summary{padding:2px 0}.ab-pr div{padding:7px 2px 6px}}

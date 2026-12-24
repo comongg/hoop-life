@@ -229,3 +229,24 @@ body:has(.lgd) #fxc,body:has(.lgd) #fl{z-index:96}
 .crow span small{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:360px){.dyp>.go2{flex-direction:column;gap:0;font-size:24px}.dyp>.go2 small{padding-top:3px;font-size:13px}.hch b{font-size:12px;line-height:1.7}}
 .apr .aph{color:#c9d6ee}.apr .aph b{margin-left:4px;font:800 12px/1 var(--u-f);color:#aab6cc}.apr .aph b[data-f="1"]{color:#7dffb5}.apr .aph b[data-f="-1"]{color:#ff9a8c}
+/* v3.0.1: the collection, a shelf of cards */
+.cvw{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-4px;padding:0;border:1px solid var(--u-line);border-radius:14px;background:var(--u-card2);color:#fff}.cvw svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cfl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.cfl button{height:40px;padding:0;border:1px solid var(--u-line);border-radius:12px;background:var(--u-card);color:#c9d4ea;font:900 13.5px/1 var(--u-f)}.cfl button[aria-pressed=true]{background:#f3f6ff;border-color:#f3f6ff;color:#10182c}
+.clist.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;align-items:end}
+.clist.g .crow{content-visibility:auto;contain-intrinsic-size:auto 222px}.clist.g .crow,.clist.g .crow:has(.cov){position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:5px;padding:8px 0 0;border:0;border-radius:0;background:none}
+.clist.g .crow>.fc,.clist.g .crow>.cp,.clist.g .crow span small{display:none}.clist.g .cov{display:contents}
+.clist.g .gc{order:0;display:block;width:100%;min-height:0;padding:0;border:0;background:none;box-shadow:none}.clist.g .gc .mc{display:block;width:min(100%,150px);margin:0 auto;filter:drop-shadow(0 7px 9px rgba(0,0,0,.65))}.clist.g .gc .mc img{height:auto;width:44%;bottom:-5%}
+.clist.g .crow b{position:absolute;right:0;top:0;z-index:4;min-width:38px;padding:5px 7px 4px;border:1.5px solid #8b97ad;border-radius:10px;background:linear-gradient(180deg,#1b2338,#070a12);font:400 21px/1 Anton,sans-serif;text-align:center}
+.clist.g .crow b.t0{border-color:#ff9df0}.clist.g .crow b.t1{border-color:#ffd23a}.clist.g .crow b.t2{border-color:#ff8a66}.clist.g .crow b.t3{border-color:#8abaff}
+.clist.g .crow span{order:1;width:100%;margin-top:3px;font-size:12.5px;line-height:1.3;text-align:center;text-shadow:0 1px 4px #000}.clist.g .crow .apf{order:2;font-size:11px;text-shadow:0 1px 4px #000}
+.clist.g .crow .cin{order:3;width:100%;height:36px;padding:0;border-radius:11px;font-size:12.5px}.clist.g .crow em{order:3;display:grid;place-items:center;width:100%;height:36px;border:1px solid rgba(255,210,58,.5);border-radius:11px;background:rgba(74,56,8,.75);font-size:12.5px}
+@media(max-width:350px){.clist.g{gap:14px 8px}.clist.g .crow b{font-size:18px;min-width:32px;padding:4px 5px 3px}.cfl{gap:4px}.cfl button{font-size:12.5px}}
+/* v3.0.1: the table of a tournament: the next round on top, its button always in reach */
+.tnbr{display:flex;flex-direction:column;gap:14px}.tnbr .fut{display:none}.tnbr .r2{order:1}.tnbr .r1{order:2}.tnbr .r0{order:3}.tnbr:has(.now)>.tns:not(.now){opacity:.86}.tnbr .now .tnmm{border-color:rgba(255,150,90,.45)}.tnbr .now .tnmm.my{border-color:#ffd23a;box-shadow:0 0 18px rgba(255,196,60,.22)}.tnrw.q{opacity:.5}
+.tnb:has(.tnbr) .btns.one{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:3;margin-top:auto;padding-top:8px}
+/* v3.0.1: with the bars of a browser a phone has only 660 to 770 px of height. The court gives way there, so that コート, 今日の挑戦 and 目標 stand above はじめる (they were hidden behind it) */
+@media (max-width:480px) and (min-height:560px) and (max-height:775px) and (orientation:portrait){
+.hub{gap:9px;padding-top:calc(8px + env(safe-area-inset-top,0px))}.hero .tpw2{padding:9px 14px 18px}.hero .grd{font-size:46px}.hero .tpv b{font-size:35px}.hero .trk2 b{font-size:28px}.hero .tbar{margin-top:0}
+.hero .court2{height:clamp(282px,calc(100dvh - 372px),400px)}.hero .court2 .slot.tok{width:clamp(48px,15.4vw,62px)}.hero .court2 .tok b{min-width:30px;padding:3px 5px 2px;font-size:16px}.hero .court2 .tok[data-p="PF"],.hero .court2 .tok[data-p="C"]{top:calc(var(--y) + 17px)}.hero .court2 .tok[data-p="SF"],.hero .court2 .tok[data-p="SG"]{top:calc(var(--y) + 7px)}.hero .court2 .tok[data-p="PG"]{top:calc(var(--y) + 3px)}
+.hero .cbest{bottom:9px;min-height:42px;padding:5px 11px}.tsel2{min-height:54px;padding:6px 12px}.tsel2 .acts button{height:40px}.gorow .go2,.tkb{height:60px}.gorow .go2{font-size:25px}.hub>.gorow{padding-top:7px}
+}
