@@ -6,7 +6,7 @@
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
   const skillIcon = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M11 0L0 14h8L5 24l15-15h-9l4-9Z" fill="currentColor"/></svg>';
   function open(ctx) {
-    const {team, expected, key, normalize, options, esc, faceUrl, AB, SFX, back, view, show, accept, stale, burst, reduced, short} = ctx;
+    const {team, expected, key, normalize, options, esc, faceUrl, AB, SFX, back, view, show, fit, accept, stale, burst, reduced, short} = ctx;
     // v1.6.41: opened from its own tab, the select screen carries the tab bar and has no back arrow; done() leaves after a fusion
     const done = ctx.done || back, tabbed = typeof ctx.tabs === "function";
     const {bench,id,plan,commit,reach,odds,trio,CAP_NONE,CAP_ONE} = window.HoopFusion;
@@ -15,6 +15,9 @@
     const label = Object.fromEntries(AB);
     const selected = [];
     let filter = "", offset = 0, preview = null;
+    // v2.6.0: how well a card's skills suit a position (適性); the new player's position is random, so all five are told before the three are gone
+    const fitTag = (pos, st, word) => { if (!fit) return ""; const x = fit(pos, st); return `<i class="apf" data-f="${Math.sign(x.f)}">${word}${x.tx}</i>`; };
+    const fitBox = p => fit ? `<h3>ポジションごとの適性</h3><div class="fuFit">${["PG", "SG", "SF", "PF", "C"].map(k => `<span><b>${k}</b>${fitTag(k, p.st, "")}</span>`).join("")}</div>` : "";
     const strongest = c => AB.reduce((a, b) => +c.st[b[0]] > +c.st[a[0]] ? b : a)[0];
     const face = c => faceUrl(Math.max(1, Math.min(options.faces, Math.floor(+c.face || 1))));
     const name = c => esc(c.name);
@@ -34,7 +37,7 @@
       return `<button type="button" class="fusionPick" data-id="${esc(id(c))}" aria-pressed="false">
        <img class="fuFace" loading="lazy" alt="" src="${face(c)}">
        <span class="fuOvr"><small>OVR</small>${c.ovr}</span>
-       <span class="fuTitle"><strong>${name(c)}</strong><span><b>${esc(c.pos)}</b> ${label[k]} ${+c.st[k]}${c.fusion?' <i>合成</i>':""}</span></span>
+       <span class="fuTitle"><strong>${name(c)}</strong><span><b>${esc(c.pos)}</b> ${label[k]} ${+c.st[k]}${c.fusion?' <i>合成</i>':""} ${fitTag(c.pos, c.st, "適性")}</span></span>
        <span class="fuCheck" aria-hidden="true">＋</span></button>`;
     };
     function slot(index, card, locked) {
@@ -139,7 +142,7 @@
       const input = keys();
       screen("fuReview", `${header("合成の確認")}
        <div class="fuPair">${slots(true)}</div>
-       <section class="fuNotes"><h3>合成後の OVR と確率</h3>${oddsBox()}<h3>新選手が引き継ぐ能力</h3>${inherit(preview)}
+       <section class="fuNotes"><h3>合成後の OVR と確率</h3>${oddsBox()}<h3>新選手が引き継ぐ能力</h3>${inherit(preview)}${fitBox(preview)}
         <p>${grow()}肩書きと受賞歴は引き継がない。</p></section>
        <div class="fuWarning"><strong>選んだ3人は消えます</strong><span>新しい選手1人が控えに加わります。合成後は元に戻せません。</span></div>
        <p role="alert" id="fusionError" hidden></p>
@@ -189,7 +192,7 @@
       const priority = new Set(card.fusion.parents.map(x => x.skill));
       const stats = AB.map(([k, n]) => `<div${priority.has(k) ? ' class="focus"' : ""}><span>${n}</span><b>${card.st[k]}</b></div>`).join("");
       screen("fuResult", `<div id="fusionResult" aria-live="polite">
-        <div class="fuLead"><small>${esc(title)}　／　${card.pos}　·　${card.h} cm</small><h2>新選手誕生</h2></div>
+        <div class="fuLead"><small>${esc(title)}　／　${card.pos}　·　${card.h} cm　${fitTag(card.pos, card.st, "適性 ")}</small><h2>新選手誕生</h2></div>
         <button type="button" class="fuWinner cw ${tc}"${frame} id="fusionCard" aria-label="${name(card)}のカードを見る">
           <span class="face front"><span class="pic" style="background-image:url(${face(card)})"></span><span class="fr"></span>
             <span class="ovr"><small>OVR</small>${card.ovr}</span>${ctx.nickTag ? ctx.nickTag(card) : ""}

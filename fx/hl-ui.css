@@ -80,7 +80,7 @@ details.rule .nt{margin:0;padding:0 14px 14px;line-height:1.75}
 .hub>.gorow{bottom:calc(61px + env(safe-area-inset-bottom,0px));padding-bottom:12px;margin-bottom:-4px}
 .hub>.gorow.stuck{background:linear-gradient(180deg,rgba(9,13,26,0),#090d1a 14px);box-shadow:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
 /* a tall narrow window (a phone) keeps everything above the tab bar; a short one shortens the court first */
-@media(max-width:360px){.hub .tnm input{font-size:19px}.tsel2{gap:8px}.tsel2 .acts{gap:4px}.tsel2 .acts button{padding:0 9px}.hero .court2{height:364px}}
+@media(max-width:360px){.hub .tnm input{font-size:19px}.tsel2{gap:8px}.tsel2 .acts{gap:4px}.tsel2 .acts button{padding:0 9px}.hero .court2{height:364px}}@media(min-width:341px) and (max-width:360px){.hero .court2{height:386px}}/* v2.6.0: the header lay over the numbers of the two back players here */
 
 /* ---- battle ---- */
 .bsx{padding:12px 14px;gap:11px}.bsx small{font-size:12.5px;color:var(--u-mut)}
@@ -206,3 +206,12 @@ body.calm #ovi.ovin>.pg>*{animation:none}
 /* the flash and the sparks of a legend are in front of its screen */
 body:has(.lgd) #fxc,body:has(.lgd) #fl{z-index:96}
 @media(max-height:480px){.lgb{gap:5px;padding:10px 20px}.lgb>b{font-size:21px}.lgb button{height:48px;margin-top:4px}}
+/* v2.6.0 適性 of a player and the table of a match by skills */
+.apf{font-style:normal;font-weight:900;color:#c9ccd4;white-space:nowrap}.apf[data-f="1"]{color:#6fe3a4}.apf[data-f="-1"]{color:#ff9a8a}
+/* the 適性 stands beside the label, so neither a long number nor a long rank pushes it out or makes the header grow over the players */
+.hero .tpv{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 8px}.hero .tpv small{grid-area:1/1}.hero .tpv b{grid-area:2/1/3/3}.hero .tpv .apf{grid-area:1/2;min-width:0;overflow:hidden;font-size:12px}.apf i{font-style:normal}@media(max-width:339px){.hero .tpv .apf i{display:none}}
+.fuTitle>span .apf{background:none;padding:0;font-size:11.5px}.fuFit{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.fuFit span{display:grid;justify-items:center;gap:2px;padding:5px 0;border-radius:9px;background:#121c38;border:1px solid #4d6390;font-size:12.5px}.fuFit b{font-size:11px;color:#ffdc8b}.fuLead .apf{letter-spacing:.02em;font-size:12px}
+.crow:has(.cov){grid-template-columns:40px 30px 50px minmax(0,1fr) auto}.cov{display:grid;gap:3px;min-width:0}@media(max-width:360px){.crow:has(.cov){grid-template-columns:34px 26px 47px minmax(0,1fr) auto;gap:5px}.crow:has(.cov) .fc{width:34px;height:34px}.crow:has(.cov) .cp{height:17px}}.cov .apf{font-size:10px;line-height:1;letter-spacing:-.02em}
+.apl{gap:6px}.apr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:36px;border-top:1px solid rgba(160,180,220,.14);padding-top:6px}.apr img{width:34px}.apr span{display:flex;flex-wrap:wrap;gap:0 10px;font-size:12px;line-height:1.6;color:#aeb8cb}.apr span i{font-style:normal;white-space:nowrap}.apr span b{margin-left:4px;color:#fff;font:400 14px/1.2 Anton,sans-serif}.apr em{font-size:15px}.apr.sum{grid-template-columns:minmax(0,1fr) auto}.apr.sum em{font-size:18px}
+.abl{display:grid;padding:0 14px 8px}.abl div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:38px;padding:5px 0;border-top:1px solid rgba(160,180,220,.14);font-size:12.5px;line-height:1.45}.abl b{color:#fff}.abl span{color:#c3cde0}.abl i{font:900 11px/1.3 var(--u-f);font-style:normal;color:#ffd23a;text-align:right}
+.boxscore th:first-child{width:43%}.boxscore th:nth-child(n+2){width:11.4%}

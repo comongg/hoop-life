@@ -1100,7 +1100,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <link rel="stylesheet" href="fx/hl-fusion.css?v=7">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=1">
-<link rel="stylesheet" href="fx/hl-ui.css?v=3">
+<link rel="stylesheet" href="fx/hl-ui.css?v=4">
 </head>
 <body>
 <div id="dz" hidden><canvas class="z-gl" aria-label="ボールを落とす盤面。押している間、ボールが落ちる"></canvas>
@@ -1127,7 +1127,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <script src="fx/hl-fusion.js?v=9"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=14"></script>
-<script src="fx/hl-fusion-ui.js?v=6"></script>
+<script src="fx/hl-fusion-ui.js?v=7"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1476,7 +1476,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.5.2";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.6.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2289,10 +2289,15 @@ function eqOf(c){return c?HoopEquip.ovr(gearOf(c),c.ovr):0}
 /* when a new player takes a starter's place, the badge moves over to him */
 function passEq(from,to){if(from&&to)moveEq(recId(from),recId(to))}
 const recId=c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr);
-/* v1.6.45 最強スタメン: each position takes the highest-OVR card of that position from the collection; a badge stays on the spot, as in a
+/* v1.6.45 最強スタメン: each position takes the card of that position that is strongest in a match (v2.6.0: OVR, 適性 and the equipment of the spot); a badge stays on the spot, as in a
    swap by hand, and a tie keeps the starter. Returns the swaps without making them */
-function bestPlan(){const all=[...TEAM.coll,...SLOTS.map(k=>TEAM.slots[k]).filter(Boolean)],out=[];
-  for(const k of SLOTS){const cur=TEAM.slots[k];let b=cur;for(const c of all)if(c&&c.pos===k&&(!b||c.ovr>b.ovr))b=c;if(b&&(!cur||recId(b)!==recId(cur)))out.push([k,b])}return out}
+function bestPlan(){const all=[...TEAM.coll,...SLOTS.map(k=>TEAM.slots[k]).filter(Boolean)],plan=keep=>{const out=[];
+    for(const k of SLOTS){const cur=TEAM.slots[k];let b=cur;for(const c of all)if(c&&c.pos===k&&(!keep||!cur||c.ovr>=cur.ovr)&&(!b||spotV(k,c,cur)>spotV(k,b,cur)+1e-9))b=c;if(b&&(!cur||recId(b)!==recId(cur)&&spotV(k,b,cur)-spotV(k,cur,cur)>.5))out.push([k,b])}return out},P=plan(0);
+  /* the first place is beaten by チーム力 alone (owner), so the swaps never take a team that is above that line back under it */
+  return teamScore()>=TOP1&&teamScore()+planPow(P)<TOP1?plan(1):P}
+/* a card on a spot in a match: OVR, 適性 and the equipment worn there (it stays on the spot); and what a plan changes in チーム力 */
+function spotV(k,c,cur){return c.ovr+fitOf(k,c)+HoopEquip.ovr(gearOf(cur),c.ovr)}
+function planPow(P){return P.reduce((a,[k,b])=>{const c=TEAM.slots[k];return a+b.ovr+HoopEquip.ovr(gearOf(c),b.ovr)-(c?c.ovr+eqOf(c):0)},0)}
 const isStarter=c=>SLOTS.some(k=>TEAM.slots[k]&&recId(TEAM.slots[k])===recId(c));
 function keepInColl(c){if(c&&!TEAM.coll.some(x=>recId(x)===recId(c)))TEAM.coll.unshift(c)}
 /* the collection never drops a starter; beyond the cap the oldest benched players go first */
@@ -2427,9 +2432,8 @@ async function demoBoss(i){const keep=TEAM.slots,kb=TEAM.boss;TEAM.boss=i;
 const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),p=.3989423*Math.exp(-x*x/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 /* final margin = 1.6 x (difference in average OVR) + noise with sd 10; the shown chance uses the same numbers */
 const MK=1.6,MSD=10,winP=(a,b)=>Phi((a-b)/5*MK/MSD);
-/* v1.6.43 (owner: the team's make-up counts in a match, at most ±10 team power). Two parts, both shown before a match:
-   適性: how much each starter's skills lean toward what the position needs (POS.apt), in skill points, against a usual team
-     (the five starters average +9): (lean-9)/1.2, at most ±5. An NPC team counts as a usual team (0)
+/* v1.6.43 (owner: the team's make-up counts in a match), v2.6.0 (owner: the fit counts more). Two parts, both shown before a match:
+   適性: do the starters have the skills their positions need (MW below)? An NPC team counts as a usual team (0)
    相性: the team's style from the five starters' average skills. インサイド (fin, reb) beats アウトサイド (sht, hdl), which beats
      ディフェンス (def, ath), which beats インサイド; the edge is √(my style's strength × theirs), at most 5. NPC teams get a style
      from their name or their seed (oppCard), so every style meets every other as often.
@@ -2437,16 +2441,34 @@ const MK=1.6,MSD=10,winP=(a,b)=>Phi((a-b)/5*MK/MSD);
 const STY=[["インサイド","fin","reb"],["アウトサイド","sht","hdl"],["ディフェンス","def","ath"]];
 function styleOf(L){L=(L||[]).filter(s=>s&&typeof s==="object");if(L.length<5)return null;
   const v=STY.map(([,a,b])=>L.reduce((t,s)=>t+(+s[a]||0)+(+s[b]||0),0)/(2*L.length)),m=(v[0]+v[1]+v[2])/3,i=v.indexOf(Math.max(...v));return{i,s:Math.max(0,v[i]-m)}}
-function fitPts(pos,st){const ap=(POS[pos]||{}).apt||{},m=AB.reduce((t,[k])=>t+(+st[k]||0),0)/8;let s=0,w=0;AB.forEach(([k])=>{const d=(ap[k]||1)-1;s+=d*((+st[k]||0)-m);w+=Math.abs(d)});return w?s/w:0}
-function fitBonus(P){const L=SLOTS.map(k=>[k,P&&P[k]]).filter(([,c])=>c&&c.st&&typeof c.st==="object");if(L.length<5)return 0;
-  return Math.max(-5,Math.min(5,(L.reduce((t,[k,c])=>t+fitPts(k,c.st),0)/5-9)/1.2))}
+/* v2.6.0 (owner: the skills must mean something, and fitting the position more than before). MW: what counts at each position in a match (3 most, 1 about as
+   much as in the OVR). Each of the four schools of the training is the main one of a position: hdl+pas PG, sht+fin SG, ath+iq SF, def+reb PF and C.
+   適性 of a player: how far the weighted average of these skills stands above his plain average, a quarter of it in percent, at most ±15%.
+   A balanced player is ±0. The team's 適性 is the sum over the starters, in team power, so it counts as much on a strong team as on a weak one.
+   The training is not touched (POS.apt decides the balls there) */
+const MW={PG:{pas:3,hdl:3,iq:2,sht:1},SG:{sht:3,fin:2,hdl:2,iq:1},SF:{ath:3,iq:3,def:2,fin:1},PF:{reb:3,def:2,fin:2,ath:1},C:{reb:3,def:3,fin:2,ath:1}};
+function fitPct(pos,st){const w=MW[pos];if(!w||!st||typeof st!=="object")return 0;const m=AB.reduce((t,[k])=>t+(+st[k]||0),0)/8;if(!(m>0))return 0;
+  let s=0,n=0;for(const k in w){s+=w[k]*(+st[k]||0);n+=w[k]}return Math.max(-15,Math.min(15,Math.round((s/n/m-1)*25)))}
+function fitBonus(P){return SLOTS.reduce((t,k)=>t+fitOf(k,P&&P[k]),0)}
+const fitOf=(pos,c)=>c?c.ovr*fitPct(pos,c.st)/100:0,pctTx=n=>(n>0?"+":n<0?"−":"±")+Math.abs(n)+"%";
+/* a skill as it plays (an old card without skills plays by its OVR). skr: as it is, for the threes, so シュート 0 hits none. sk: a tenth of the OVR is
+   always there, so the same player still runs, jumps and dunks */
+const skr=(p,a)=>{const v=p.st&&p.st[a];return v===undefined||v===null||!Number.isFinite(+v)?+p.ovr:+v},sk=(p,a)=>Math.max(1,skr(p,a)*.9+p.ovr*.1);
+/* what each skill does in a match: 決定力 and 身体能力 near the rim, ドリブル the drives, シュート the threes, パス the assists, 守備 the stops, リバウンド the boards, IQ the steals and the last shot */
+const PLAY={rim:p=>sk(p,"fin")**.65*sk(p,"ath")**.2*sk(p,"hdl")**.15,"3pt":p=>Math.max(.5,skr(p,"sht")),dunk:p=>sk(p,"fin")*.4+sk(p,"ath")*.6,drive:p=>sk(p,"hdl")*.6+sk(p,"fin")*.4,block:p=>sk(p,"def")*.6+sk(p,"ath")*.4,steal:p=>sk(p,"def")*.4+sk(p,"iq")*.4+sk(p,"ath")*.2,
+  reb:p=>sk(p,"reb")*.8+sk(p,"ath")*.2,ast:p=>sk(p,"pas")*.7+sk(p,"iq")*.2+sk(p,"hdl")*.1};
+const SHOT3={PG:.35,SG:.5,SF:.4,PF:.2,C:.1};
+const ABUSE={fin:"ゴール下とダンクの得点",sht:"3ポイントの本数",hdl:"ドライブからの得点",pas:"アシスト",def:"ブロックとスティール。点の入りにくい試合にする",reb:"リバウンドの本数",ath:"ダンクとブロック",iq:"スティール、接戦の最後の1本を決める"};
+/* the player of the match: every column counts, so a passer or a defender can be it too */
+function mvOf(x){return x.pts+x.reb*1.2+x.ast*1.5+x.stl*3}
+const mvTx=x=>x.pts+"点 "+[[x.reb+"リバウンド",x.reb*1.2],[x.ast+"アシスト",x.ast*1.5],["守り"+x.stl,x.stl*3]].sort((a,b)=>b[1]-a[1]).slice(0,2).map(a=>a[0]).join(" ");
 /* an NPC team's style: the bosses by their names (鉄壁 defense, 疾風 outside, 双塔 inside), the others by their seed; the No.1 team has its own players */
 function opStyle(o){if(o.boss&&o.boss<=3)return[2,1,0][o.boss-1];return Math.floor(srng(((o.boss?900000+o.boss:o.id||o.rank)|0)*7+3)()*3)}
 function opSts(op){if(!op._st)Object.defineProperty(op,"_st",{/* 防衛戦: 組み方 counts their skills only up to 99, as it did before their cards showed more, so the win chance is unchanged */value:SLOTS.map(k=>{const t=op.pvp?op.P[k]&&op.P[k].st:(oppCard(op,k)||{}).st;return op.tw&&t?Object.fromEntries(Object.entries(t).map(([a,v])=>[a,Math.min(99,v)])):t}),enumerable:false});return op._st}
 function comp(op){if(!op||!op.P)return{e:0,fit:0,fo:0,m:0,a:null,b:null};const a=styleOf(SLOTS.map(k=>TEAM.slots[k]&&TEAM.slots[k].st)),b=styleOf(opSts(op));
   const fit=fitBonus(TEAM.slots),fo=op.pvp?fitBonus(op.P):0;let m=0;if(a&&b&&a.i!==b.i){const g=Math.min(5,Math.sqrt(a.s*b.s));m=b.i===(a.i+1)%3?g:-g}
   if(op.tw&&b)b.i=styleOf(SLOTS.map(k=>oppCard(op,k).st)).i;/* the type shown is the one their cards show */
-  return{e:Math.max(-10,Math.min(10,Math.round(fit-fo+m))),fit:Math.round(fit),fo:Math.round(fo),m:Math.round(m),a,b}}
+  return{e:Math.round(fit-fo+m),fit:Math.round(fit),fo:Math.round(fo),m:Math.round(m),a,b}}
 /* v2.3.0 作戦 (owner: 対人戦 needs something to think about, with the team's aptitude and how it fits the opponent in view; the numbers are Claude's).
    速攻 beats 3P狙い, 3P狙い beats ゴール下, ゴール下 beats 速攻. The challenger picks one for the match; the defender's comes from the
    order of three set at home (one for each rated match of the day, so a tactic seen once does not give the next one away), or, left to the team,
@@ -2473,12 +2495,15 @@ ${TAC.map(([n,,d],i)=>{const [m,w]=fit(i);return `<button type="button" class="t
   $("#tcB").onclick=()=>{ac();SFX.tick();back?back():pvpScreen()};document.querySelectorAll(".tcc").forEach(b=>b.onclick=()=>{ac();SFX.hit();op.tac=+b.dataset.t;startMatch(op)})}
 /* at home: what this team is suited to, and the tactic it defends with while its owner is away */
 function tacHome(){const V=TEAM.pvp,me=tacApt(TEAM.slots);if(!me)return;const best=tacTop(me),av=a=>Math.round(SLOTS.reduce((t,k)=>t+(+TEAM.slots[k].st[a]||0),0)/5),nm=Object.fromEntries(AB),od=V.tc?[...String(V.tc)].map(x=>x-1):null;
-  ovShow(`<div class="pg opv tacp"><div class="pgh"><h2>作戦</h2><small>対人戦で使う</small></div>
-<div class="tch2">チームの適性</div>
+  ovShow(`<div class="pg opv tacp"><div class="pgh"><h2>作戦と適性</h2><small>作戦は対人戦で使う</small></div>
+<div class="tch2">選手の適性</div>
+<div class="tcc apl"><small>ポジションに大事な能力（左ほど大事）が、その選手の平均より高いほど試合で強い。1人につき OVR の最大±15%。ただし全米1位だけは、適性では届かない。</small>${["PG","SG","SF","PF","C"].map(k=>{const f=fitPct(k,TEAM.slots[k].st);return `<div class="apr"><img src="img/ui/pos_${k}.webp" alt="${k}"><span>${Object.keys(MW[k]).filter(a=>MW[k][a]>1).map(a=>`<i>${nm[a]}<b>${Math.round(+TEAM.slots[k].st[a]||0)}</b></i>`).join("")}</span><em class="apf" data-f="${Math.sign(f)}">${pctTx(f)}</em></div>`}).join("")}<div class="apr sum"><span>5人の合計。試合のときチーム力に足される</span><em class="apf" data-f="${Math.sign(Math.round(fitBonus(TEAM.slots)))}">${sgn(Math.round(fitBonus(TEAM.slots)))}</em></div></div>
+<details class="rule abu"><summary>8つの能力の役割</summary><div class="abl">${AB.map(([k,n])=>`<div><b>${n}</b><span>${ABUSE[k]}</span><i>${["PG","SG","SF","PF","C"].filter(p=>(MW[p][k]||0)>1).join(" ")}</i></div>`).join("")}</div><p class="nt">右は、その能力が特に大事なポジション。</p></details>
+<div class="tch2">作戦の適性</div>
 ${TAC.map(([n,ks,d],i)=>`<div class="tcc"><span class="tch"><b>${n}</b><i>適性${tacBadge(me[i],n)}</i></span><small>${d}</small><span class="tcs">${ks.map(a=>`<span>${nm[a]}<b>${av(a)}</b></span>`).join("")}</span><span class="tcv"><span class="r2">${TAC[(i+1)%3][0]}に強い</span><span class="r0">${TAC[(i+2)%3][0]}に弱い</span></span></div>`).join("")}
 <div class="tch2">守りの順番</div>
 <div class="tcc tod"><small>同じ相手とレートが動くのは1日3試合。挑まれたとき、何試合目にどの作戦で守るかを決めておく。相手には見えない。${V.on?"":"対人戦に登録すると使われる。"}</small><div class="tor">${[0,1,2].map(k=>`<button type="button" data-k="${k}"${od?"":' class="au"'}><i>${k+1}試合目</i><b>${od?TAC[od[k]][0]:"おまかせ"}</b></button>`).join("")}</div><button type="button" class="toa" id="toA"${od?"":" disabled"}>${od?"おまかせに戻す":`いまはおまかせ（得意な${TAC[best][0]}を中心に毎回変える）`}</button></div>
-<p class="nt">適性は、スタメン5人の平均から見て、その作戦に使う能力がどれだけ高いか。選手を入れ替えると変わる。読み合いに勝つとチーム力+${TAC_R}、読まれると−${TAC_R}ぶん。適性は最大±4。自分から挑むときの作戦は、試合の前に選ぶ。</p>
+<p class="nt">作戦の適性は、スタメン5人の平均から見て、その作戦に使う能力がどれだけ高いか。選手を入れ替えると変わる。読み合いに勝つとチーム力+${TAC_R}、読まれると−${TAC_R}ぶん。作戦の適性は1チームにつき最大±4。自分から挑むときの作戦は、試合の前に選ぶ。</p>
 <div class="btns one"><button type="button" id="tcB">チームへ</button></div></div>`,"bg_col","#0a0e18");
   $("#tcB").onclick=()=>{ac();SFX.tick();showPick()};const set=x=>{V.tc=tcNorm(x);saveTeam();tacHome()};$("#toA").onclick=()=>{ac();SFX.tick();set(0)};
   document.querySelectorAll(".tor button").forEach(b=>b.onclick=()=>{ac();SFX.star(2);const o=od?od.slice():[best,best,best],k=+b.dataset.k;if(od)o[k]=(o[k]+1)%3;set(o.map(x=>x+1).join(""))})}
@@ -2508,15 +2533,15 @@ function showPick(){S=null;if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEA
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
   const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y0,z]=SPOT[k],y=y0<50?47:y0<80?70:y0;/* the numbers stand over the top of this court, so the back rows are lower */return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（装備+"+eqOf(c)+"込み）":"")+bandSay(wears(c,"w")):"空き"}">${c?`<span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${HoopEquip.keyOf("b",eqLv(c))}"`:eqOf(c)?` class="up"`:""}>${c.ovr+eqOf(c)}</b>${gearTok(gearOf(c))}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}"${TEAM.cos.on?` class="dc-${TEAM.cos.on}"`:""} aria-label="チーム名${TEAM.nmd?"（押すと名前を変える）":""}"${TEAM.nmd?" readonly":""}><button type="button" class="ppb${ppLabel(TEAM.pq)?" on":""}" id="ppb" aria-label="練習ポイント ${TEAM.pp}${ppLabel(TEAM.pq)?"・次の人生で "+ppLabel(TEAM.pq):"・店を開く"}">練習<b>${TEAM.pp}</b></button><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
-<div class="hero"><div class="tpw2" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${sc}</b></div><div class="trk2"><small>全国順位</small><b>${teamRank(sc).toLocaleString()}</b><em>位</em></div>
+<div class="hero"><div class="tpw2" style="--gc:${g[2]};--gc2:${g[3]}"><div class="grd">${g[0]}</div><div class="tpv"><small>チーム力</small><b>${sc}</b>${(n=>n?`<em class="apf" data-f="${Math.sign(n)}" aria-label="適性 ${sgn(n)}"><i>適性 </i>${sgn(n)}</em>`:"")(Math.round(fitBonus(TEAM.slots)))}</div><div class="trk2"><small>全国順位</small><b>${teamRank(sc).toLocaleString()}</b><em>位</em></div>
 <div class="tbar"><i style="--pc:${pc}%"></i>${nx?`<span><b>${nx[0]}</b> まであと ${nx[1]-sc}</span>`:"<span>最高ランク</span>"}</div></div>
-<div class="court2"><div class="flr">${homeFloor()}</div><div class="lgt"></div>${(()=>{const bp=bestPlan(),d=bp.reduce((a,[k,b])=>{const c=TEAM.slots[k];/* the equipment stays on the spot, and a uniform gives more on a stronger player */return a+b.ovr+HoopEquip.ovr(gearOf(c),b.ovr)-(c?c.ovr+eqOf(c):0)},0);return `<button type="button" class="cbest" id="cbest"${bp.length?"":" disabled"} aria-label="${bp.length?`最強スタメンにする（${bp.length}人入れ替え、チーム力 +${d}）`:"すでに最強スタメン"}">${bp.length?`<span>最強スタメン <b>+${d}</b></span><small>${bp.length}人を入れ替える</small>`:`<span>最強スタメン</span><small>いまが最強</small>`}</button>`})()}${(()=>{const ap=tacApt(TEAM.slots),i=ap?tacTop(ap):0;return ap?`<button type="button" class="cbest ctac" id="ctac" aria-label="作戦の適性と守りの順番を見る。得意は${TAC[i][0]}、適性${tacG(ap[i])}"><span>作戦と適性</span><small>得意 ${TAC[i][0]} ${tacG(ap[i])}</small></button>`:""})()}${["C","PF","SF","SG","PG"].map(tok).join("")}</div>
+<div class="court2"><div class="flr">${homeFloor()}</div><div class="lgt"></div>${(()=>{const bp=bestPlan(),d=bp.reduce((a,[k,b])=>{const c=TEAM.slots[k];return a+spotV(k,b,c)-(c?spotV(k,c,c):0)},0),pw=planPow(bp);return `<button type="button" class="cbest" id="cbest"${bp.length?"":" disabled"} aria-label="${bp.length?`最強スタメンにする（${bp.length}人入れ替え、試合での強さ +${Math.round(d)}${pw<0?`、チーム力 ${sgn(pw)}`:""}）`:"すでに最強スタメン"}">${bp.length?`<span>最強スタメン <b>+${Math.round(d)}</b></span><small>${pw<0?`チーム力は ${sgn(pw)}`:`${bp.length}人を入れ替える`}</small>`:`<span>最強スタメン</span><small>いまが最強</small>`}</button>`})()}${(()=>{const ap=tacApt(TEAM.slots),i=ap?tacTop(ap):0;return ap?`<button type="button" class="cbest ctac" id="ctac" aria-label="作戦と適性を見る。選手の適性、能力の役割、守りの順番。得意は${TAC[i][0]}、適性${tacG(ap[i])}"><span>作戦と適性</span><small>得意 ${TAC[i][0]} ${tacG(ap[i])}</small></button>`:""})()}${["C","PF","SF","SG","PG"].map(tok).join("")}</div>
 <div class="tsel2" id="tsel"></div></div>
 ${homeRow()}<div class="nmr"><label for="nmIn">名前</label><input id="nmIn" maxlength="16" value="${esc(TEAM.pn||rname())}"><button type="button" id="reroll">別の名前</button></div>
 <div class="gorow">${TEAM.inv.t||TEAM.inv.u?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質確定チケットを使う（4以上 ${TEAM.inv.t}枚・5以上 ${TEAM.inv.u}枚）">${icon(TEAM.inv.t?"t":"u")}<span>使わない<b>×${TEAM.inv.t+TEAM.inv.u}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
 ${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */requestAnimationFrame(gorowStuck);
   let tkOn=0;const tkOrder=[0,...(TEAM.inv.t?[1]:[]),...(TEAM.inv.u?[2]:[])];const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質${tkOn===2?5:4}以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
-    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small${eqOf(c)?` class="bd"`:""}>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${eqLv(c)?HoopEquip.keyOf("b",eqLv(c)):"h"}">（${c.ovr} +${eqOf(c)}）</em>`:""}<span>${eqOf(c)?"":"・"}${esc(cardLook(c).title)}</span></small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
+    $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small${eqOf(c)?` class="bd"`:""}>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${eqLv(c)?HoopEquip.keyOf("b",eqLv(c)):"h"}">（${c.ovr} +${eqOf(c)}）</em>`:""} <span class="apf" data-f="${Math.sign(fitPct(k,c.st))}">適性 ${pctTx(fitPct(k,c.st))}</span></small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
       :`<img src="img/ui/pos_${k}.webp" alt="${k}"><p>${k}は空き。${k}の選手を育てると、人生の最後にこの枠に入る</p>`;
     fitText($("#tsel"));
     const o=$("#tout");if(o)o.onclick=()=>{ac();keepInColl(c);delete TEAM.slots[k];saveTeam();SFX.whoosh();showPick()};
@@ -2640,9 +2665,11 @@ ${sc?"":`<div class="pres">まだスタメンがいない。人生を1回終え�
 ${RULE("順位はチーム力（スタメン5人の OVR と、つけているバッジ・シューズ・ユニフォームの合計）で決まる。ほかのチームと選手はすべて架空。チームをタップすると選手を見られて、そのまま挑戦もできる。")}
 ${tabBar("rank")}</div>`,"bg_final");tabWire();
   document.querySelectorAll("[data-r]").forEach(e=>{const go=()=>{ac();SFX.tick();oppView(leagueTeam(+e.dataset.r,my),"rank")};e.onclick=go;e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();go()}}})}
-/* three opponents near your rank; the set changes after every match */
-function oppChoices(sc,my){const R=srng((TEAM.rec.w+TEAM.rec.l)*104729+my*31+7),j=()=>.8+R()*.4,seen=new Set([my]);
-  return[my/2.6,my,my*2.4].map(x=>{let r=Math.max(1,Math.min(120000,Math.round(x*j())));while(seen.has(r))r=r<120000?r+1:r-1;seen.add(r);return leagueTeam(r,my)}).sort((a,b)=>a.rank-b.rank)}
+/* three opponents near your rank; the set changes after every match. at: the rank of the strength with 適性 (v2.6.0: it counts more now, so without this a team
+   that fits well would meet only 格下) */
+function oppNow(){const sc=teamScore();return oppChoices(sc,teamRank(sc),teamRank(Math.max(1,Math.round(sc+fitBonus(TEAM.slots)))))}
+function oppChoices(sc,my,at=my){const R=srng((TEAM.rec.w+TEAM.rec.l)*104729+my*31+7),j=()=>.8+R()*.4,seen=new Set([my]);
+  return[at/2.6,at,at*2.4].map(x=>{/* the first place cannot be beaten below TOP1, so it is no choice here then (it waits as the last boss and in the ranking) */let r=Math.max(sc<TOP1?2:1,Math.min(120000,Math.round(x*j())));while(seen.has(r))r=r<120000?r+1:r-1;seen.add(r);return leagueTeam(r,my)}).sort((a,b)=>a.rank-b.rank)}
 /* what one win gives, by how strong the opponent is (percent; the rest of 100 is nothing). The battle page shows this table as it is */
 /* Inline, resolution-independent awards. The printed values come from ITEM. */
 {
@@ -2712,10 +2739,10 @@ function rollDrop(tier){let x=Math.random()*100;for(const [k,p] of DROP[tier]){i
 function battleScreen(){if(TEAM.scp){scoutScreen(battleScreen);return}const sc=teamScore(),my=teamRank(sc),R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length,bt=TEAM.bt;
   const head=`<div class="pgh"><h2>対戦</h2><small>通算 ${R.w}勝${R.l}敗${R.st>1?`・${R.st}連勝中`:""}</small></div>
 <div class="bsx"><div class="btl"><small>対戦できる回数</small><span class="pips" aria-hidden="true">${[...Array(9)].map((_,i)=>`<i${i<bt?' class="on"':""}></i>`).join("")}</span><b>${bt}<em>/9</em></b><button type="button" class="bxb" id="bxO">店へ</button></div><div class="bag"><small>持ち物</small>${BAGS.map(k=>`<span class="${TEAM.inv[k]?"":"z"}" role="img" aria-label="${ITEM[k][0]} ${TEAM.inv[k]}個">${icon(k,"sm")}${TEAM.inv[k]}</span>`).join("")}${bagGear()}</div></div>`;
-  const note=RULE(`予想勝率は、両チームのチーム力の差に組み方（最大 ±10）を足して計算している。組み方は、スタメンがポジションに合った能力か（適性）と、チームの型の相性で決まる。インサイド型はアウトサイド型に、アウトサイド型はディフェンス型に、ディフェンス型はインサイド型に強い。格上・互角・格下とアイテムの表も、組み方を足した予想勝率で決まる。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。それとは別に、シューズかリストバンドが出ることがある（対戦の札の、靴の絵の確率）。シューズはバッジと重ねて OVR が上がり、リストバンドはこの確率が上がる。さらにごくまれに、激レアのダイヤモンドバッジ（OVR +10）、天翔ける伝説の一足（OVR +8）、勝利の女神のバンド（出る確率 +10%、練習ポイント2倍）が出る。出る確率は1つにつき、格下に勝つと${HoopEquip.ROLL.dn.l}%、互角で${HoopEquip.ROLL.eq.l}%、格上で${HoopEquip.ROLL.up.l}%。${uniRule()}余ったバッジは店のタブで、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは${BOSS.length}体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる。全部倒したあとは防衛戦になり、勝つたびに相手が強くなって、決まったアイテムをもらえる。どちらも回数を1回使う。`);
+  const note=RULE(`予想勝率は、両チームのチーム力の差に組み方を足して計算している。組み方は、スタメンがポジションに合った能力か（適性、1人につき OVR の最大±15%）と、チームの型の相性（最大±5）で決まる。インサイド型はアウトサイド型に、アウトサイド型はディフェンス型に、ディフェンス型はインサイド型に強い。格上・互角・格下とアイテムの表も、組み方を足した予想勝率で決まる。勝つと、表の確率でアイテムを1個もらえる（負けたときはもらえない）。+1〜+5 のバッジは育成の画面で選手につけると、その分チーム力が上がる。4+ のチケットは、次の人生の素質を4以上にする。それとは別に、シューズかリストバンドが出ることがある（対戦の札の、靴の絵の確率）。シューズはバッジと重ねて OVR が上がり、リストバンドはこの確率が上がる。さらにごくまれに、激レアのダイヤモンドバッジ（OVR +10）、天翔ける伝説の一足（OVR +8）、勝利の女神のバンド（出る確率 +10%、練習ポイント2倍）が出る。出る確率は1つにつき、格下に勝つと${HoopEquip.ROLL.dn.l}%、互角で${HoopEquip.ROLL.eq.l}%、格上で${HoopEquip.ROLL.up.l}%。${uniRule()}余ったバッジは店のタブで、3個を1つ上のバッジ1個に、レインボーバッジ1個をチケット1枚に替えられる。対戦できる回数は人生を1回終えるごとに3回ふえる（最大9回）。ボスは${BOSS.length}体いて、倒すと次のボスに進める。初めて倒したときは決まったアイテムをもらえる。全部倒したあとは防衛戦になり、勝つたびに相手が強くなって、決まったアイテムをもらえる。どちらも回数を1回使う。`);
   /* a team plays with all five starters: one strong player alone cannot enter */
   if(n<5){ovShow(`<div class="pg">${head}<div class="pres">${n?`対戦はスタメンが5人そろってから。今は${n}人なので、空いているポジションの選手を育てる`:"スタメンがまだいない。人生を1回終えると、育てた選手がスタメンに入る。5人そろうと対戦できる"}</div><button type="button" class="go2 egg" id="bkH">選手を育てる</button>${note}${tabBar("bat")}</div>`,"bg_final");$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire();return}
-  fxSoon();const ops=oppChoices(sc,my),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
+  fxSoon();const ops=oppNow(),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
   const myc=`<div class="cmy"><span>自分の型<b>${ms?STY[ms.i][0]:"-"}</b></span><span>適性<b>${sgn(mf)}</b></span></div>`;
   /* v1.6: the boss card (see BOSS): its sure item until it is beaten, then the stronger opponent's table */
     const bcard=o=>{const p=wpOf(o),ce=comp(o),nb=TEAM.boss||0,first=o.boss>nb,last=o.boss===BOSS.length;
@@ -2749,16 +2776,20 @@ ${o.boss||o.pvp?"":`<div class="drw"><small>勝つと</small>${DROP[t].map(([k,q
   document.querySelectorAll(".mul .mur").forEach((m,i)=>{const k=["PG","SG","SF","PF","C"][i],e=m.querySelector(".pp.b:not(.none)");if(e){e.setAttribute("role","button");e.tabIndex=0;e.setAttribute("aria-label",esc(o.P[k].name)+"のカードを見る");e.onclick=()=>open(k);e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();open(k)}}}});$("#opG").onclick=e=>{e.stopPropagation();if((!o.pvp&&!TEAM.bt)||!teamScore())return;o.pvp?tacPick(o,()=>oppView(o)):startMatch(o)}}
 const PLAYS={"3pt":[{SG:3,SF:2,PG:2.2,PF:.5,C:.25},3,n=>`${n}の3ポイント`],dunk:[{C:3,PF:3,SF:1.6,SG:.6,PG:.4},2,n=>`${n}がダンク`],drive:[{PG:3,SG:2,SF:1.4,PF:.5,C:.2},2,n=>`${n}がドライブで決めた`],block:[{C:3,PF:2,SF:1,SG:.4,PG:.3},0,n=>`${n}がブロック`],steal:[{PG:3,SG:2,SF:1.2,PF:.4,C:.2},2,n=>`${n}がスティールから速攻`]};
 function simMatch(op,free){const sc=teamScore(),ce=comp(op).e,tac=op.pvp&&[0,1,2].includes(op.tac)?tacEdge(op,op.tac):null,mu=(sc+ce+(tac?tac.e:0)-op.sc)/5*MK;let M=Math.round(mu+gauss()*MSD);if(!M)M=Math.random()<Phi(mu/MSD)?1:-1;if(op.top&&!free&&sc<=op.sc&&M>0)M=-M;
-  const base=Math.max(36,Math.round(58+((sc+op.sc)/10-55)*.5+gauss()*5)),A=base+Math.max(0,M),B=base+Math.max(0,-M);
+  /* the two fives with their skills (a team of the 防衛戦 with those on its cards) */
+  const ro=(P,st)=>SLOTS.filter(k=>P[k]).map(k=>{const p=Object.assign({k},P[k]),t=!p.st&&st&&st(k);if(t)p.st=t;return p}),mine=ro(TEAM.slots),theirs=ro(op.P,k=>op.tw?(oppCard(op,k)||{}).st:opSts(op)[SLOTS.indexOf(k)]);
+  /* strong defenses keep the score of both teams down, strong attacks lift it; who wins is not touched */
+  const all=mine.concat(theirs),rel=f=>all.reduce((t,p)=>t+f(p)/Math.max(1,p.ovr),0)/Math.max(1,all.length),dfn=Math.max(-12,Math.min(12,(rel(p=>(PLAY.rim(p)+sk(p,"sht"))/2)-rel(p=>sk(p,"def")))*20));
+  const base=Math.max(36,Math.round(58+((sc+op.sc)/10-55)*.5+dfn+gauss()*5)),A=base+Math.max(0,M),B=base+Math.max(0,-M);
   const split=T=>{const w=[0,1,2,3].map(()=>1+Math.random()*.7),t=w.reduce((x,y)=>x+y,0),q=w.map(x=>Math.floor(T*x/t));q[3]+=T-q.reduce((x,y)=>x+y,0);return q};
-  const qa=split(A),qb=split(B),ro=P=>SLOTS.filter(k=>P[k]).map(k=>Object.assign({k},P[k])),mine=ro(TEAM.slots),theirs=ro(op.P);
-  const who=(team,t)=>{const ws=team.map(p=>(PLAYS[t][0][p.k]||.3)*Math.pow(Math.max(5,p.ovr)/50,2));return team[wpick(ws)]};
-  const mkEv=(side,t)=>{const p=who(side?theirs:mine,t);return{side,t,p,pts:PLAYS[t][1],text:PLAYS[t][2](p.name)}};
-  const evs=[0,1,2,3].map(q=>{const L=[];[0,1].forEach(side=>{const won=(side?qb[q]>qa[q]:qa[q]>qb[q]);for(let i=0;i<(won?2:1);i++)L.push(mkEv(side,["3pt","dunk","drive","block","steal"][wpick([3,2,2,1,1])]))});return L});
-  const clutch=Math.abs(A-B)<=4;if(clutch){const side=A>B?0:1,e=mkEv(side,Math.abs(A-B)>=3?"3pt":"drive");e.big=e.clutch=1;e.text=`${e.p.name}のブザービーター`;evs[3].push(e)}
-  const box=(team,T)=>{const w=team.map(p=>({PG:1,SG:1.25,SF:1.15,PF:1,C:.95})[p.k]*Math.pow(Math.max(5,p.ovr)/50,2)*(.75+Math.random()*.5)),t=w.reduce((x,y)=>x+y,0)||1;return team.map((p,i)=>({p,pts:Math.round(T*w[i]/t)}))};
+  const qa=split(A),qb=split(B);
+  /* who makes a play: the skill it needs, squared, and a little of the position; the last shot goes to a cool head */const who=(team,t,cl)=>team[wpick(team.map(p=>Math.sqrt(PLAYS[t][0][p.k]||.3)*Math.pow((cl?Math.sqrt(PLAY[t](p)*sk(p,"iq")):PLAY[t](p))/50,2)))];
+  const KT=["3pt","dunk","drive","block","steal"],KW=[mine,theirs].map(T=>{const m=T.reduce((t,p)=>t+p.ovr,0)||1;return KT.map((t,i)=>[3,2,2,1,1][i]*Math.max(.05,Math.min(4,(T.reduce((x,p)=>x+PLAY[t](p),0)/m)**2)))});
+  const mkEv=(side,t,cl)=>{const p=who(side?theirs:mine,t,cl);return{side,t,p,pts:PLAYS[t][1],text:PLAYS[t][2](p.name)}};
+  const evs=[0,1,2,3].map(q=>{const L=[];[0,1].forEach(side=>{const won=(side?qb[q]>qa[q]:qa[q]>qb[q]);for(let i=0;i<(won?2:1);i++)L.push(mkEv(side,KT[wpick(KW[side])]))});return L});
+  const clutch=Math.abs(A-B)<=4;if(clutch){const side=A>B?0:1,e=mkEv(side,Math.abs(A-B)>=3?"3pt":"drive",1);e.big=e.clutch=1;e.text=`${e.p.name}のブザービーター`;evs[3].push(e)}
   const l3=qa[0]+qa[1]+qa[2]-qb[0]-qb[1]-qb[2],pv=op.top&&sc<=op.sc?0:winP(sc+ce,op.sc);
-  return{A,B,qa,qb,win:A>B,evs,clutch,comeback:A>B&&l3<0,upset:A>B&&pv<.4,pv,ce,tac,boxA:box(mine,A),mine,theirs}}
+  return{A,B,qa,qb,win:A>B,evs,clutch,comeback:A>B&&l3<0,upset:A>B&&pv<.4,pv,ce,tac,rs:Math.floor(Math.random()*1e9),mine,theirs}}
 /* one quarter as a list of baskets: the highlighted plays first claim their points, plain 2s and 3s fill the rest */
 function qSteps(q,res){const out=[];[[res.qa[q],0],[res.qb[q],1]].forEach(([T,side])=>{let left=T;res.evs[q].filter(e=>e.side===side).forEach(e=>{if(e.pts<=left){left-=e.pts;out.push([side,e.pts,e])}});
     while(left>0){const p=Math.min(left,left===1?1:(left===2||left===4)?2:Math.random()<.32?3:2);left-=p;out.push([side,p,null])}});
@@ -2774,7 +2805,7 @@ async function demoMatch(mult,force){const keep=TEAM.slots;
 /* v1.6.32 対人戦 (fx/hl-pvp.js): the starters as they are sent, and a team read back from the server.
    Everything read back is checked again here: numbers are clamped, a title outside TITLES becomes the OVR title */
 function pvpDoc(){if(SLOTS.some(k=>!TEAM.slots[k]))return null;const P={},s={};let sc=0;
-  SLOTS.forEach(k=>{const c=TEAM.slots[k],E=eqOf(c)|0,/* badge and shoes only, so a game still open in v2.5.0 finds its three digits true */e=Math.min(5,HoopEquip.ovr(gearOf(c))),ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)+E-e));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(c.ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(+(c.st&&c.st[a])||c.ovr))));sc+=ovr+e});
+  SLOTS.forEach(k=>{const c=TEAM.slots[k],E=eqOf(c)|0,/* badge and shoes only, so a game still open in v2.5.0 finds its three digits true */e=Math.min(5,HoopEquip.ovr(gearOf(c))),ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)+E-e));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(c.ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(c.st&&Number.isFinite(+c.st[a])?+c.st[a]:c.ovr))));sc+=ovr+e});
   const V=TEAM.pvp;return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,dl:V.dl||"",sr:PVR.id,tc:V.tc|0,g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join(""),u:SLOTS.map(k=>wears(TEAM.slots[k],"j")).join("")},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
 function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return null;const P={},n=x=>Math.max(0,Math.floor(+x||0));let sc=0;
   for(const k of SLOTS){const p=d.P[k];if(!p||typeof p!=="object")return null;let ovr=Math.max(1,Math.min(OMAX,n(p.ovr))),e=Math.min(5,n(p.e));
@@ -2860,29 +2891,24 @@ async function playMatch(op,demo,force){const free=!!(demo&&force);let res=simMa
    by qSteps, then apportion the remaining team points without another roll. */
 function rosterLines(res,side){
   const team=side?res.theirs:res.mine,total=side?res.B:res.A;
-  const shown=team.map(()=>0);
+  const shown=team.map(()=>0),twos=team.map(()=>0);
   res.evs.forEach((events,q)=>{
     let left=(side?res.qb:res.qa)[q];
     for(const e of events){
       if(e.side!==side||e.pts>left)continue;
       left-=e.pts;
       const i=team.findIndex(p=>p.k===e.p.k);
-      if(i>=0)shown[i]+=e.pts;
+      if(i>=0){shown[i]+=e.pts;if(e.pts===2)twos[i]+=2}
     }
   });
-  const w=team.map((p,i)=>side?({PG:1,SG:1.25,SF:1.15,PF:1,C:.95}[p.k]||1)*Math.max(5,p.ovr)**2:res.boxA[i].pts);
-  const sum=w.reduce((a,b)=>a+b,0)||1;
-  const target=w.map(x=>x*total/sum);
-  const points=shown.slice();
-  for(let left=total-shown.reduce((a,b)=>a+b,0);left>0;left--){
-    let best=0;
-    for(let i=1;i<team.length;i++)if(target[i]-points[i]>target[best]-points[best])best=i;
-    points[best]++;
-  }
-  return team.map((p,i)=>{
-    const pts=points[i],[r,a]=POSR[p.k]||[.3,.2];
-    return {p,pts,reb:Math.round(pts*r),ast:Math.round(pts*a)}
-  }).sort((a,b)=>b.pts-a.pts);
+  /* v2.6.0 (owner: a guard with no シュート scored 30 as a shooter does): points, threes, boards, assists and stops follow the skills. The same match gives the same table every time */
+  const R=srng((res.rs||0)+side*7919+13),form=team.map(()=>.8+R()*.4),out=team.map(p=>SHOT3[p.k]*PLAY["3pt"](p)**2),rim=team.map(p=>(1-SHOT3[p.k])*PLAY.rim(p)**2);
+  const share=(w,total,from)=>{const sum=w.reduce((a,b)=>a+b,0)||1,got=from.slice();for(let left=total-from.reduce((a,b)=>a+b,0);left>0;left--){let best=0;for(let i=1;i<w.length;i++)if(w[i]*total/sum-got[i]>w[best]*total/sum-got[best])best=i;got[best]++}return got};
+  const points=share(team.map((p,i)=>(out[i]+rim[i])*form[i]),total,shown),ev=t=>team.map(p=>res.evs.flat().filter(e=>e.side===side&&e.p.k===p.k&&t.includes(e.t)).length),th=ev(["3pt"]),st=ev(["block","steal"]);
+  const other=side?res.mine:res.theirs,av=(T,f)=>T.reduce((t,p)=>t+f(p),0)/Math.max(1,T.length),part=(f,n)=>{const a=av(team,f),b=av(other,f);return Math.round(n*2*Math.max(.3,Math.min(.7,a/(a+b||1))))};
+  const zero=team.map(()=>0),boards=share(team.map((p,i)=>PLAY.reb(p)**1.7*(p.k==="C"?1.3:p.k==="PF"?1.2:1)*form[i]),part(PLAY.reb,40),zero),assists=share(team.map((p,i)=>PLAY.ast(p)**1.8*form[i]),Math.round(total*.22),zero),
+    stopf=p=>(PLAY.block(p)+PLAY.steal(p))/2,evs=st.reduce((a,b)=>a+b,0),stops=share(team.map((p,i)=>stopf(p)**1.8*form[i]),Math.max(evs,part(stopf,12)),st);
+  return team.map((p,i)=>{const pts=points[i],most=Math.floor((pts-twos[i])/3);return{p,pts,tp:Math.min(most,Math.max(th[i],Math.round(pts*out[i]/(out[i]+rim[i])/3))),reb:boards[i],ast:assists[i],stl:stops[i]}}).sort((a,b)=>b.pts-a.pts);
 }
 
 function showBoxScores(games){
@@ -2891,7 +2917,7 @@ function showBoxScores(games){
   let current=games.length-1,side=0;
   const gameSelect=games.length<2?'':'<label>試合<select aria-label="試合を選択">'+games.map(({op,rd,res},i)=>
     '<option value="'+i+'" '+(i===current?'selected':'')+'>'+esc(TN_RD[rd])+'　'+esc(op.name)+'　'+res.A+'–'+res.B+'</option>').join('')+'</select></label>';
-  host.innerHTML=gameSelect+'<div class="bsSwitch"><button type="button" aria-label="自分の選手成績"></button><button type="button" aria-label="相手の選手成績"></button></div><table><thead><tr><th scope="col">選手</th><th scope="col">得点</th><th scope="col">リバウンド</th><th scope="col">アシスト</th></tr></thead><tbody></tbody></table><div class="bsNote">リバウンド・アシストは推定値</div>';
+  host.innerHTML=gameSelect+'<div class="bsSwitch"><button type="button" aria-label="自分の選手成績"></button><button type="button" aria-label="相手の選手成績"></button></div><table><thead><tr><th scope="col">選手</th><th scope="col">得点</th><th scope="col" aria-label="3ポイント">3P</th><th scope="col" aria-label="リバウンド">リバ</th><th scope="col" aria-label="アシスト">アシ</th><th scope="col" aria-label="守り。ブロックとスティールの合計">守り</th></tr></thead><tbody></tbody></table><div class="bsNote">守りは、ブロックとスティールの合計</div>';
   const buttons=host.querySelectorAll('button'),select=host.querySelector('select');
   const refresh=()=>{
     const {op,res}=games[current],names=[TEAM.name,op.name];
@@ -2901,8 +2927,8 @@ function showBoxScores(games){
     });
     host.dataset.side=String(side);
     host.querySelector('table').setAttribute('aria-label',names[side]+'の選手成績');
-    host.querySelector('tbody').innerHTML=rosterLines(res,side).map(({p,pts,reb,ast})=>
-      '<tr><th scope="row"><div><img alt="" src="'+faceUrl(p.face)+'"><small>'+esc(p.k)+'</small><span class="fit"><span class="nmt">'+esc(p.name)+'</span></span></div></th><td>'+pts+'</td><td>'+reb+'</td><td>'+ast+'</td></tr>').join('');
+    host.querySelector('tbody').innerHTML=rosterLines(res,side).map(({p,pts,tp,reb,ast,stl})=>
+      '<tr><th scope="row"><div><img alt="" src="'+faceUrl(p.face)+'"><small>'+esc(p.k)+'</small><span class="fit"><span class="nmt">'+esc(p.name)+'</span></span></div></th><td>'+pts+'</td><td>'+tp+'</td><td>'+reb+'</td><td>'+ast+'</td><td>'+stl+'</td></tr>').join('');
     fitSoon(host);
   };
   if(select)select.onchange=()=>{current=Number(select.value);refresh()};
@@ -3099,13 +3125,13 @@ function dropHtml(res){const d=res.drop,I=d&&ITEM[d],dm=res.demo?`<em>（開発�
   if(!res.win)return `<div class="drop none">アイテムは勝ったときだけもらえる</div>`;
   const gh=res.gd?gearHtml(res.gd,dm):"";if(!d)return gh||`<div class="drop none">今回はアイテムなし</div>`;
   return `<div class="drop ${d}">${icon(d,"lg")}<div><small>${res.tw?`防衛戦 Lv${res.tw} に勝った報酬`:res.bossFirst?"ボスを初めて倒した報酬":d==="t"||d==="r"?"レアアイテム獲得":"アイテム獲得"}</small><b>${I[0]}</b><span>${d==="u"?"使うと、次の人生の素質が5か6になる":d==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${I[1]}`}${dm}</span></div></div>`+gh}
-function matchResult(op,res){const R=op.pvp?TEAM.pvp:TEAM.rec,top=rosterLines(res,0)[0],p=top.p,bd=[];
+function matchResult(op,res){const R=op.pvp?TEAM.pvp:TEAM.rec,L0=rosterLines(res,0),top=res.win?L0.reduce((a,b)=>mvOf(b)>mvOf(a)?b:a):L0[0],p=top.p,bd=[];
   const sp=!!TEAM.scp&&!res.demo&&!op.pvp;if(res.bossFirst)bd.push([op.boss===BOSS.length?"全ボス制覇":op.tw?`防衛 Lv${op.tw}`:`ボス ${op.boss} 撃破`,"g"]);if(sp)bd.push(["スカウト権","g"]);if(res.upset)bd.push(["格上に勝利","g"]);if(res.newTop)bd.push([`倒した最高順位 ${op.rank.toLocaleString()}位`,"g"]);if(res.comeback)bd.push(["逆転勝ち","g"]);if(res.win&&R.st>=3)bd.push([`${R.st}連勝`,"g"]);if(res.clutch)bd.push(["接戦",""]);
   const qr=(nm,cl,q,t)=>`<tr class="${cl}"><td>${nm}</td>${q.map(x=>`<td>${x}</td>`).join("")}<td class="t">${t}</td></tr>`;
   ovShow(`<div class="mres ${res.win?"win":"lose"}"><div class="resultLine"><div class="wl">${res.win?"WIN":"LOSE"}</div><div class="fs">${res.A} - ${res.B}</div></div><div class="vs2">${esc(TEAM.name)} 対 ${esc(op.name)}（${op.boss?bossLb(op.boss,1):op.pvp?`対人戦・チーム力${op.sc}`:`全国${op.rank.toLocaleString()}位`}）</div>
-${res.tac?`<div class="tcr r${res.tac.rel+1}"><b>${["読まれた…","作戦は同じ","読み勝った！"][res.tac.rel+1]}</b><span>自分 ${TAC[res.tac.me][0]}　相手 ${TAC[res.tac.op][0]}</span><small>チーム力 ${sgn(res.tac.e)} ぶん（読み合い ${sgn(TAC_R*res.tac.rel)}・適性 ${sgn(res.tac.e-TAC_R*res.tac.rel)}）</small></div>`:""}${res.prac?`<div class="drop none">練習試合。この相手とは今日もう3回戦ったので、レートも戦績も動かない</div>`:op.pvp?(res.win&&res.daily===-1?`<div class="drop none">今日のアイテムは3勝分もらい終えた（1日3勝まで）</div>`:dropHtml(res))+(res.rd!==undefined?`<div class="ppg">レート <b>${TEAM.pvp.rt}</b><small>${sgn(res.rd)}${res.win&&res.rdn?`・今日${res.rdn+1}勝目の相手`:res.win&&res.pv>.6&&!op.top?`・予想勝率 ${Math.round(res.pv*100)}%の相手`:!res.win&&res.pv<.4?`・格上に負け`:""}</small></div>`:""):dropHtml(res)}${res.pp&&!res.demo?`<div class="ppg">練習ポイント <b>+${res.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}${sp?scoutBanner():""}
+${res.tac?`<div class="tcr r${res.tac.rel+1}"><b>${["読まれた…","作戦は同じ","読み勝った！"][res.tac.rel+1]}</b><span>自分 ${TAC[res.tac.me][0]}　相手 ${TAC[res.tac.op][0]}</span><small>チーム力 ${sgn(res.tac.e)} ぶん（読み合い ${sgn(TAC_R*res.tac.rel)}・作戦の適性 ${sgn(res.tac.e-TAC_R*res.tac.rel)}）</small></div>`:""}${res.prac?`<div class="drop none">練習試合。この相手とは今日もう3回戦ったので、レートも戦績も動かない</div>`:op.pvp?(res.win&&res.daily===-1?`<div class="drop none">今日のアイテムは3勝分もらい終えた（1日3勝まで）</div>`:dropHtml(res))+(res.rd!==undefined?`<div class="ppg">レート <b>${TEAM.pvp.rt}</b><small>${sgn(res.rd)}${res.win&&res.rdn?`・今日${res.rdn+1}勝目の相手`:res.win&&res.pv>.6&&!op.top?`・予想勝率 ${Math.round(res.pv*100)}%の相手`:!res.win&&res.pv<.4?`・格上に負け`:""}</small></div>`:""):dropHtml(res)}${res.pp&&!res.demo?`<div class="ppg">練習ポイント <b>+${res.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}${sp?scoutBanner():""}
 <table class="qt"><tr><th></th><th>1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>計</th></tr>${qr("自分","a",res.qa,res.A)}${qr("相手","b",res.qb,res.B)}</table>
-<div class="mvp"><i style="background-image:url(${faceUrl(p.face)})"></i><div><small>${res.win?"この試合の MVP":"チーム最多得点"}</small><span class="fit"><span class="nmt">${esc(p.name)}</span></span><span class="mvst">${p.k}・${top.pts}点 ${top.reb}リバウンド ${top.ast}アシスト</span></div></div>
+<div class="mvp"><i style="background-image:url(${faceUrl(p.face)})"></i><div><small>${res.win?"この試合の MVP":"チーム最多得点"}</small><span class="fit"><span class="nmt">${esc(p.name)}</span></span><span class="mvst">${p.k}・${mvTx(top)}</span></div></div>
 <section class="boxscore" aria-label="個人成績"></section>
 ${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`).join("")}</div>`:""}
 <div class="vs2">${op.pvp?"対人戦 ":""}通算 ${R.w}勝${R.l}敗${R.bst>1?`・最高 ${R.bst}連勝`:""}${R.top?`・倒した最高順位 ${R.top.toLocaleString()}位`:""}</div>
@@ -3141,7 +3167,7 @@ function scoutScreen(next){const P=TEAM.scp;if(!P||!P.cards||!P.cards.length){TE
     Promise.resolve(run(async()=>{await stamp("スカウト成功","hot",1100,c.name)})).then(()=>next())}}
 function collScreen(focusId){
   const list=TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr);
-  const row=(c,i)=>{const on=isStarter(c);return `<div class="crow${on?" on":""}" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b class="${cardLook(c).tc}">${c.ovr}</b><span>${esc(c.name)}<small>${c.nk&&NICKBY[c.nk]?`<i class="nkc ${NICK_RAR[NICKBY[c.nk][3]][1]}">${esc(NICKBY[c.nk][1])}</i>`:""}${esc(cardLook(c).title||"")}</small></span>${on?`<em>スタメン</em>`:`<button type="button" class="cin" data-i="${i}">スタメンへ</button>`}</div>`};
+  const row=(c,i)=>{const on=isStarter(c);return `<div class="crow${on?" on":""}" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><div class="cov"><b class="${cardLook(c).tc}">${c.ovr}</b><i class="apf" data-f="${Math.sign(fitPct(c.pos,c.st))}">適性${pctTx(fitPct(c.pos,c.st))}</i></div><span>${esc(c.name)}<small>${c.nk&&NICKBY[c.nk]?`<i class="nkc ${NICK_RAR[NICKBY[c.nk][3]][1]}">${esc(NICKBY[c.nk][1])}</i>`:""}${esc(cardLook(c).title||"")}</small></span>${on?`<em>スタメン</em>`:`<button type="button" class="cin" data-i="${i}">スタメンへ</button>`}</div>`};
   ovShow(`<div class="team coll pg"><div class="pgh"><h2>カード</h2><small>${list.length}人${TEAM.best?`・最高 OVR ${TEAM.best}`:""}</small></div><div class="fusionTools"><button type="button" class="nbo" id="nbo">肩書き図鑑<b>${nickGot()} / ${NICK.length}</b></button></div>${list.length?`<div class="clist">${list.map(row).join("")}</div>`:`<div class="pres">まだ選手がいない。人生を終えるとここに入る</div><button type="button" class="go2 egg" id="bkH">選手を育てる</button>`}${tabBar("col")}</div>`,"bg_street");
   document.querySelectorAll(".crow").forEach(r=>r.onclick=e=>{if(e.target.closest(".cin"))return;viewCard(list[+r.dataset.i])});
   document.querySelectorAll(".cin").forEach(b=>b.onclick=e=>{e.stopPropagation();ac();const c=list[+b.dataset.i],cur=TEAM.slots[c.pos];keepInColl(cur);passEq(cur,c);TEAM.slots[c.pos]=c;TEAM.sel=c.pos;saveTeam();SFX.gold();flash("gold",400);collScreen()});
@@ -3154,7 +3180,7 @@ function collScreen(focusId){
 function fusionScreen(){
   HoopFusionUI.open({
     team:TEAM, expected:teamSaved, key:TK, normalize:normTeam,
-    options:{faces:FACE_N}, cardLook, fitSoon, esc, faceUrl, AB, SFX, back:fusionScreen, done:collScreen, view:viewCard,
+    options:{faces:FACE_N}, fit:(pos,st)=>{const f=fitPct(pos,st);return{f,tx:pctTx(f)}}, cardLook, fitSoon, esc, faceUrl, AB, SFX, back:fusionScreen, done:collScreen, view:viewCard,
     tabs:()=>tabBar("fus"), wire:tabWire, nickTag, nickList,
     show:html=>{ovShow(html,"bg_card","#080c19");$("#ovi").scrollTop=0},
     reduced:RM||FXO.calm||FXO.flash, short:FXO.short,
@@ -3240,12 +3266,13 @@ async function teamPut(c,quiet){
   const cur=TEAM.slots[c.pos];
   if(!cur){TEAM.slots[c.pos]=rec;saveTeam();if(quiet)return;hold();if(TB)tbLog(c.pos+" スタメン入り","hot");flash("gold",500);SFX.gold();waves(2,110,GOLD);await stamp(c.pos+" スタメン入り","hot",1300);return}
   saveTeam();if(quiet)return;
-  const mini=(x,cl)=>`<div class="mini ${cl}"><img src="img/ui/pos_${x.pos}.webp" alt="${x.pos}"><b>${x.ovr}</b><span>${esc(x.name)}</span><span>${x.title}</span></div>`;
-  const up=c.ovr>cur.ovr;
-  if(TB&&!up){tbLog("コレクションに保存（今の"+c.pos+"は OVR "+cur.ovr+"）");return}
-  ovShow(`<div class="reg"><div class="ph">${up?"スタメン交代?":"コレクションに保存"}</div><div class="ps">${up?`今の${c.pos}より強い選手が育った`:`今の${c.pos}は OVR ${cur.ovr}。今回の選手はコレクションに入った`}</div><div class="vs">${mini(cur,"")}<i>VS</i>${mini(rec,"new")}</div>${up?`<div class="regb"><button type="button" id="rgN">今のまま</button><button type="button" class="y" id="rgY">入れ替える</button></div>`:`<div class="regb" style="grid-template-columns:1fr"><button type="button" id="rgN">OK</button></div>`}</div>`,"bg_card");
-  if(up)SFX.hint();
-  await new Promise(r=>{$("#rgN").onclick=e=>{e.stopPropagation();ac();r()};if(up)$("#rgY").onclick=async e=>{e.stopPropagation();ac();passEq(cur,rec);TEAM.slots[c.pos]=rec;saveTeam();flash("gold",500);SFX.gold();waves(2,110,GOLD);r()}});
+  const mini=(x,cl)=>`<div class="mini ${cl}"><img src="img/ui/pos_${x.pos}.webp" alt="${x.pos}"><b>${x.ovr}</b><span>${esc(x.name)}</span><span>${x.title}</span><span>適性 ${pctTx(fitPct(x.pos,x.st))}</span></div>`;
+  /* v2.6.0: stronger means stronger in a match, as in 最強スタメン; a higher OVR alone is asked too, with what it means */
+  const up=spotV(c.pos,rec,cur)>spotV(c.pos,cur,cur)+1e-9,hi=c.ovr>cur.ovr,ask=up||hi;
+  if(TB&&!ask){tbLog("コレクションに保存（今の"+c.pos+"は OVR "+cur.ovr+"）");return}
+  ovShow(`<div class="reg"><div class="ph">${ask?"スタメン交代?":"コレクションに保存"}</div><div class="ps">${up&&hi?`今の${c.pos}より強い選手が育った`:up?`OVR は低いが、適性を足すと試合では今の${c.pos}より強い`:hi?`OVR は高いが、適性を足すと試合では今の${c.pos}のほうが強い`:`今の${c.pos}は OVR ${cur.ovr}。今回の選手はコレクションに入った`}</div><div class="vs">${mini(cur,"")}<i>VS</i>${mini(rec,"new")}</div>${ask?`<div class="regb"><button type="button"${up?"":' class="y"'} id="rgN">今のまま</button><button type="button"${up?' class="y"':""} id="rgY">入れ替える</button></div>`:`<div class="regb" style="grid-template-columns:1fr"><button type="button" id="rgN">OK</button></div>`}</div>`,"bg_card");
+  if(ask)SFX.hint();
+  await new Promise(r=>{$("#rgN").onclick=e=>{e.stopPropagation();ac();r()};if(ask)$("#rgY").onclick=async e=>{e.stopPropagation();ac();passEq(cur,rec);TEAM.slots[c.pos]=rec;saveTeam();flash("gold",500);SFX.gold();waves(2,110,GOLD);r()}});
   if(TEAM.slots[c.pos]===rec){ovHide();hold();await stamp(c.pos+" スタメン交代","hot",1200)}
   ovHide()}
 
@@ -3255,7 +3282,7 @@ let ADMNX="";
 function admPlan(age){if(!ADMNX)return null;const v=ADMNX;ADMNX="";if(typeof admSync==="function")admSync();
   const p=planYear(age);p.force=v==="6"?5:v==="5"?4:0;return p}
 /* tests: make the next 小学校 (es) or 中学 (ms) tournament end the life */
-HL_QA.gear=k=>lifeGear(k);
+HL_QA.gear=k=>lifeGear(k);HL_QA.put=c=>teamPut(c);
 HL_QA.quit={next:k=>{if(S)S.forceQuit=k;return!!S},line:()=>QUIT};
 
 /* a demo borrows a life that is not kept */
