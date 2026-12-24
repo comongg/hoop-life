@@ -316,3 +316,5 @@ body.calm .rhe *,body.calm .rhe::before{animation:none}@media(prefers-reduced-mo
 .shop .shtop{background:linear-gradient(180deg,rgba(6,9,18,0),rgba(6,9,18,.93) 9px,rgba(6,9,18,.93) calc(100% - 14px),rgba(6,9,18,0));padding-bottom:12px}
 .pg,.trn,.eqp,.mres,.nt,.shn{}.shi small,.gx small{text-wrap:balance}
 .eqb2:not(:has(.rm)) button,.eqb2:has(.rm[hidden]) button{grid-column:1/-1}.nbr .nrr{justify-self:start;letter-spacing:.06em}
+/* v3.3.4: the title of a page never breaks; what stands beside it gets shorter */
+@media(max-width:350px){.mt.ar .msb .mtm span{-webkit-line-clamp:3}}.pgh h2{flex:none;white-space:nowrap}.pgh small{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}

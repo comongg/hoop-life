@@ -21,30 +21,34 @@
 .rvpd{position:absolute;left:6%;top:calc(15% + min(28vw,140px));font:900 min(4.4vw,19px)/1.35 "Noto Sans JP",sans-serif;color:#fff;text-shadow:0 2px 0 #000,0 0 10px #000;max-width:42vw}
 .rvpd small{display:block;font-weight:700;font-size:.78em;color:#b9c4d8}
 .rvst{position:absolute;right:4%;top:15%;width:min(44vw,210px);display:grid;gap:5px;font:800 min(3.6vw,15px)/1 "Noto Sans JP",sans-serif;color:#dfe6f2}
-.rvst>div{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:end;padding:5px 8px 6px;background:linear-gradient(90deg,rgba(6,10,20,.2),rgba(6,10,20,.78));border-right:3px solid var(--rc,#e4ecff);clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}
+.rvst>div{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:end;padding:5px 8px 6px;background:linear-gradient(90deg,rgba(6,10,20,.66),rgba(6,10,20,.84));border-right:3px solid var(--rc,#e4ecff);clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}
 .rvst b{font:400 min(5.6vw,24px)/1 Anton,sans-serif;color:#fff;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
 .rvst i{grid-column:1/-1;height:3px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
 .rvst i::after{content:"";position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--v,0));background:linear-gradient(90deg,var(--rc,#e4ecff),#fff)}
-.rvovr{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:baseline;gap:10px;color:#fff;white-space:nowrap;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 20px rgba(0,0,0,.9))}
+.rvovr{position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center;align-items:baseline;gap:10px;color:#fff;white-space:nowrap;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 20px rgba(0,0,0,.9))}
 .rvovr small{font:400 min(7vw,30px)/1 Anton,sans-serif;color:#b9c4d8;letter-spacing:.06em}
 .rvovr b{font:400 min(24vw,116px)/.9 Anton,sans-serif;font-variant-numeric:tabular-nums}
 .rvlab{position:absolute;left:50%;top:6%;transform:translateX(-50%);font:900 min(3.6vw,15px)/1 "Noto Sans JP",sans-serif;letter-spacing:.4em;color:#b9c4d8;white-space:nowrap}
-.rvhint{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);font:900 min(5vw,22px)/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 14px var(--rc,#fff)}
+/* v3.3.4: past 100 a number is gold, past 200 it has all colours */
+.rvst .h1 b,.rvovr.h1 b{background:linear-gradient(180deg,#fff6c8,#ffd23a 45%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent}.rvst .h2 b,.rvovr.h2 b{background:linear-gradient(100deg,#ff7ae0,#ffb347 28%,#fff35c 46%,#58e3a8 64%,#58b8ff 82%,#b383ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rvst .h1{--rc:#ffd23a}.rvst .h2{--rc:#ff9be8}
+.rvhint{position:absolute;left:0;right:0;bottom:24%;text-align:center;font:900 min(5vw,22px)/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 14px var(--rc,#fff)}
 body.calm .rvpos,body.calm .rvst>div{filter:none}`;
   document.head.appendChild(css);
 
   /* counting numbers and filling bars. The values are tweened on plain objects and written to the page every frame by the scene's
      updater: a skip seeks the timeline with callbacks suppressed, and the numbers must still land on their final values. */
-  const counter = (sc, pos, el, to, d, bar) => {
-    const o = { v: 0 }; let shown = -1; sc.tl.to(o, { v: to, duration: d, ease: 'power2.out' }, pos);
-    sc.kill.push({ u: () => { const r = Math.round(o.v); if (r !== shown) { shown = r; el.textContent = r; if (bar) bar.style.setProperty('--v', (o.v / 99).toFixed(3)); } } });
+  const counter = (sc, pos, el, to, d, bar, on) => {
+    const o = { v: 0 }; let shown = -1; sc.tl.to(o, { v: to, duration: d, ease: 'power2.out' }, pos); if (on) sc.tl.to(o, { v: on.to, duration: on.d, ease: 'expo.out' }, on.at);
+    sc.kill.push({ u: () => { const r = Math.round(o.v); if (r !== shown) { shown = r; el.textContent = r; if (bar) bar.style.setProperty('--v', Math.min(1, o.v / 100).toFixed(3)); } } });
   };
 
   S.reveal = {
     build(sc, p) {
       const W = sc.w, H = sc.h, cx = W / 2, hint = Math.max(0, Math.min(4, p.hint | 0)), big = hint > 0, red = FX.opts.reduce;
       const T = big ? 1 : .78; const t = x => +(x * T).toFixed(3);
-      const fy = H * .76; // floor line under the player's feet
+      const fy = H * .76, px = W < H ? cx - W * .085 : cx; // floor line under the player's feet, and where he stands: beside the list of his skills
+      const num = v => Math.max(0, Math.min(999, Math.round(+v || 0))), high = v => v >= 200 ? 'h2' : v >= 100 ? 'h1' : '';
 
       // ---------- 1) darkness ----------
       const blk = sc.rect(0x000000, 1, sc.top);
@@ -91,12 +95,12 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
       const vg = vig(sc, 0); sc.tl.to(vg, { alpha: .9, duration: .2 }, tLights);
       const beams = [[-.05, .14], [1.05, .26], [.5, .38]].map(([bx, dt], i) => {
         const b = sc.sprite('beam', { x: W * bx, y: -30, blend: 'add', tint: LADDER[0].c }, sc.bg); b.anchor.set(.5, 0);
-        const dx = cx - b.x, dy = fy - b.y; b.rotation = Math.atan2(-dx, dy); b.scale.set(i === 2 ? 3.2 : 2.1, Math.hypot(dx, dy) * 1.06 / 512); b.alpha = 0;
+        const dx = px - b.x, dy = fy - b.y; b.rotation = Math.atan2(-dx, dy); b.scale.set(i === 2 ? 3.2 : 2.1, Math.hypot(dx, dy) * 1.06 / 512); b.alpha = 0;
         sc.tl.set(b, { alpha: i === 2 ? .7 : .55 }, tLights + dt); sc.sfx(tLights + dt, 'lights', { p: 1 + i * .12 });
         sc.at(tLights + dt, () => sc.shake(red ? .05 : .16));
         return b;
       });
-      const pool = sc.sprite('glow', { x: cx, y: fy, blend: 'add', tint: LADDER[0].c }, sc.bg); pool.scale.set(W / 90, W / 420); pool.alpha = 0;
+      const pool = sc.sprite('glow', { x: px, y: fy, blend: 'add', tint: LADDER[0].c }, sc.bg); pool.scale.set(W / 90, W / 420); pool.alpha = 0;
       sc.tl.to(pool, { alpha: .85, duration: .15 }, tLights + .38);
       // haze drifting through the beams
       const haze = new P.Container(); haze.alpha = .16; sc.bg.addChild(haze);
@@ -105,8 +109,8 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
       // ---------- 4) the silhouette ----------
       const tSil = tLights + .42;
       const silKey = SIL[p.pos] || 'pl_shot', silTex = FX.img[silKey];
-      const halo = sc.sprite('glow', { x: cx, y: fy - H * .26, blend: 'add', tint: LADDER[0].c }, sc.mid); halo.scale.set(W / 70, H / 120); halo.alpha = 0;
-      const sil = sc.sprite(silKey, { x: cx, y: fy + 4, h: H * .5 }, sc.mid); sil.anchor.set(.5, 1); sil.tint = 0x000000; sil.alpha = 0;
+      const halo = sc.sprite('glow', { x: px, y: fy - H * .26, blend: 'add', tint: LADDER[0].c }, sc.mid); halo.scale.set(W / 70, H / 120); halo.alpha = 0;
+      const sil = sc.sprite(silKey, { x: px, y: fy + 4, h: H * .5 }, sc.mid); sil.anchor.set(.5, 1); sil.tint = 0x000000; sil.alpha = 0;
       if (silTex && silTex.width > silTex.height * .9) sil.scale.set(Math.min(sil.scale.x, W * .78 / silTex.width));
       let rim = null;
       if (FX.filters && FX.filters.OutlineFilter) { rim = new FX.filters.OutlineFilter({ thickness: 2.5, color: LADDER[0].c, alpha: .9, quality: .12 }); sil.filters = [rim]; }
@@ -131,7 +135,7 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
       const box = document.createElement('div'); box.className = 'rvst'; sc.dom.appendChild(box);
       (p.st || []).forEach(([label, v], i) => {
         const row = document.createElement('div'); row.innerHTML = `<span>${label}</span><b>0</b><i></i>`; box.appendChild(row);
-        const at = tSt + i * .085 * T, n = Math.max(0, Math.min(99, +v || 0));
+        const at = tSt + i * .085 * T, n = num(v); if (high(n)) row.className = high(n);
         sc.tl.fromTo(row, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .22, ease: 'power3.out' }, at);
         counter(sc, at + .05, row.querySelector('b'), n, .45, row.querySelector('i'));
         sc.sfx(at + .05, 'statTick', { p: 1 + i * .07 });
@@ -139,12 +143,19 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
       const tOvr = tSt + 8 * .085 * T + .2;
       const ov = document.createElement('div'); ov.className = 'rvovr'; ov.innerHTML = '<small>OVR</small><b>0</b>'; sc.dom.appendChild(ov);
       sc.tl.fromTo(ov, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .25, ease: 'power3.out' }, tOvr);
-      counter(sc, tOvr, ov.querySelector('b'), Math.max(0, Math.min(99, +p.ovr || 0)), .6);
+      /* past the old ceiling: the number stops at 99, trembles, and breaks through to what it really is */
+      const O = num(p.ovr), over = O > 99, tB = tOvr + .92;
+      counter(sc, tOvr, ov.querySelector('b'), over ? 99 : O, .6, null, over ? { to: O, at: tB, d: O > 199 ? .75 : .5 } : null);
+      if (over) {
+        sc.sfx(tOvr + .62, 'heart'); if (!red) sc.tl.fromTo(ov, { x: 0 }, { x: 5, duration: .035, yoyo: true, repeat: 7, ease: 'none' }, tOvr + .62).set(ov, { x: 0 }, tB - .01);
+        sc.at(tB, () => { ov.classList.add(high(O)); sc.shake(red ? .12 : .5); }); sc.flash(tB, 0xffe27a, .5, .32); sc.ring(tB, cx, H * .86, { r: 420, d: .6, color: 0xffd23a, distort: true, amp: 26 }); sc.pburst(tB, cx, H * .86, { n: O > 199 ? 80 : 46, colors: O > 199 ? RB : [0xffd23a, 0xffffff, 0xff8a3a], speed: 760, life: 1, size: .3, gravity: 300 });
+        sc.sfx(tB, 'boom'); sc.sfx(tB + .05, 'chord', { kind: O > 199 ? 'rainbow' : 'gold', d: 1 }); sc.tl.fromTo(ov, { scale: 1.42 }, { scale: 1, duration: .42, ease: 'back.out(2.2)' }, tB);
+      }
       sc.sfx(tOvr, 'reel', { d: .55 }); sc.sfx(tOvr + .6, 'coin');
-      sc.tl.fromTo(ov, { scale: 1 }, { scale: 1.12, duration: .08, yoyo: true, repeat: 1, ease: 'power2.out' }, tOvr + .6);
+      if (!over) sc.tl.fromTo(ov, { scale: 1 }, { scale: 1.12, duration: .08, yoyo: true, repeat: 1, ease: 'power2.out' }, tOvr + .6);
 
       // ---------- 7) rarity hint: the light climbs white -> blue -> red -> gold -> rainbow, up to the hint ----------
-      const tKey = tOvr + .9;
+      const tKey = over ? tB + .85 : tOvr + .9;
       sc.key(tKey - .25);
       const recolor = (pos, c) => {
         sc.at(pos, () => { [...beams, pool, halo].forEach(o => { o.tint = c; }); if (rim) rim.color = c; box.style.setProperty('--rc', LADDER.find(l => l.c === c).css); });
@@ -160,10 +171,10 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
         recolor(at, L.c);
         sc.sfx(at, 'hintUp', { lv: i });
         sc.flash(at, L.c, .35 + i * .08, .3);
-        sc.ring(at, cx, fy - H * .25, { r: 260 + i * 60, d: .55, color: L.c, distort: i >= 3, amp: 18 + i * 4 });
+        sc.ring(at, px, fy - H * .25, { r: 260 + i * 60, d: .55, color: L.c, distort: i >= 3, amp: 18 + i * 4 });
         sc.at(at, () => sc.shake(red ? .1 : .22 + i * .1));
         sc.tl.to(halo, { alpha: .55 + i * .1, duration: .15 }, at);
-        sc.pburst(at, cx, fy - H * .25, { n: 26 + i * 14, colors: i === 4 ? RB : [L.c, 0xffffff], speed: 500 + i * 120, life: .9, size: .26, gravity: 260 });
+        sc.pburst(at, px, fy - H * .25, { n: 26 + i * 14, colors: i === 4 ? RB : [L.c, 0xffffff], speed: 500 + i * 120, life: .9, size: .26, gravity: 260 });
         sc.at(at, () => { he.style.setProperty('--rc', L.css); he.textContent = WORD[i]; });
         sc.tl.fromTo(he, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .2, ease: 'back.out(2)' }, at);
       }

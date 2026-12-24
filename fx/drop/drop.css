@@ -49,3 +49,7 @@ body.calm .z-ov.up,body.calm .z-sk .hit::after{animation:none}
 }
 /* v3.0.0: the height of the player beside the school year */
 .z-yr small{margin-left:6px;font:800 12px/1 "Noto Sans JP",sans-serif;color:#c4e6ee}@media (max-width:374px){.z-yr small{display:none}}@media (orientation:landscape) and (min-aspect-ratio:5/4){.z-yr small{display:inline;font-size:clamp(12px,2.2dvh,17px)}}
+/* v3.3.4: from 100 on: smaller numbers in the skills, and room beside a big OVR */
+.z-sk .mx b{font-size:13px;letter-spacing:-.03em;line-height:1.35}.z-top:has(.w3) .z-yr{font-size:17px}.z-ov.w3 small{font-size:11px;margin-right:3px}
+@media (max-height:600px){.z-sk .mx b{font-size:11.5px}}@media (max-width:350px){.z-sk .mx b{font-size:11px;letter-spacing:-.05em}.z-top:has(.w3) .z-yr{font-size:15px}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){.z-sk .mx b{font-size:clamp(15px,3dvh,25px);line-height:1}.z-yr,.z-top:has(.w3) .z-yr{font-size:clamp(15px,2.9dvh,24px)}.z-st i{width:clamp(14px,2.5dvh,20px);height:clamp(14px,2.5dvh,20px)}.z-ov.w3 small{font-size:clamp(12px,2.4dvh,19px);margin-right:clamp(6px,1.2dvh,12px)}}
