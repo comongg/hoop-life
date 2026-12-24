@@ -221,3 +221,5 @@ body:has(.lgd) #fxc,body:has(.lgd) #fl{z-index:96}
 .op.boss{background:linear-gradient(100deg,rgba(58,10,34,.97) 38%,rgba(58,10,34,.66)),url(../img/ui/m_boss.webp) 100% 30%/cover}
 /* the hall behind every page: until v2.8 the picture lay in the corner at its own size (cut off on a phone, twice side by side on a tablet) */
 .ov{background-size:cover;background-position:50% 24%;background-repeat:no-repeat}
+/* a newer version is out (home screen only, so it never lands in a match or a life) */
+.upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:30;translate:-50% 0;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);min-height:48px;padding:6px 7px 6px 18px;border:1px solid rgba(125,255,181,.6);border-radius:99px;background:#0b2a22;color:#e7fff3;font:700 14px/1.3 var(--u-f);box-shadow:0 10px 30px rgba(0,0,0,.6);animation:updn .45s cubic-bezier(.2,1.3,.4,1)}.upd b{padding:10px 16px;border-radius:99px;background:var(--u-mint);color:#06301d;font-weight:900;white-space:nowrap}@keyframes updn{0%{transform:translateY(-90px)}}body.calm .upd{animation:none}

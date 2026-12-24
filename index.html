@@ -1117,7 +1117,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-fusion.css?v=7">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=2">
-<link rel="stylesheet" href="fx/hl-ui.css?v=5">
+<link rel="stylesheet" href="fx/hl-ui.css?v=6">
 <link rel="stylesheet" href="fx/hl-wide.css?v=1">
 </head>
 <body>
@@ -1499,7 +1499,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.9.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.9.1";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2553,7 +2553,12 @@ function gorowStuck(){const g=document.querySelector(".hub>.gorow");if(!g)return
 addEventListener("resize",gorowStuck);document.getElementById("ovi").addEventListener("scroll",gorowStuck,{passive:true});
 function homeRow(){const G=TEAM.gl,rd=HoopGoals.ready(G),nx=HoopGoals.next(G,1)[0],c=HoopCourts.COURTS[TEAM.crt.on];
   return `<div class="hrow"><button type="button" class="hch" id="hcr"><small>コート</small><b>${c.nm}</b></button><button type="button" class="hch dy${dyOpen()?" new":""}" id="hdy"><small>今日の挑戦</small><b>${dyOpen()?dyMid()?"途中から":"挑戦できる":`${TEAM.dy.s}点${dyMedal()?`・${HoopDaily.MEDAL[dyMedal()]}`:""}`}</b></button><button type="button" class="hch gl${rd.length?" rdy":""}" id="hgl"><small>${rd.length?"目標を達成":`目標 ${G.d.length}/${HoopGoals.GOALS.length}`}</small><b>${rd.length?`${rd.length}個 受け取る`:nx?`${nx.t}`:"全部達成"}</b>${!rd.length&&nx?`<u><i style="width:${Math.round(HoopGoals.val(G,nx)/nx.need*100)}%"></i></u>`:""}</button></div>`}
-function showPick(){S=null;if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
+/* a page left open for days plays by old rules and drops kinds of items it does not know: the home screen says when a newer version is out */
+let verNew="",verT=-1e9;const verNum=v=>v.slice(1).split(".").reduce((a,b)=>a*1000+ +b,0);
+function verBar(){const h=document.querySelector("#ovi>.hub");if(!verNew||!h||$("#upd"))return;const b=document.createElement("button");b.type="button";b.id="upd";b.className="upd";b.innerHTML=`<span>新しいバージョンが出ています</span><b>更新する</b>`;b.onclick=()=>{b.disabled=true;ac();SFX.tick();saveTeam();location.replace(location.pathname+"?v="+verNew.slice(1))};h.append(b)}
+async function verCheck(){if(document.hidden||performance.now()-verT<6e5)return;verT=performance.now();try{const v=(await(await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json()).v;if(/^v\d+\.\d+\.\d+$/.test(v)&&verNum(v)>verNum(APP_VER)){verNew=v;verBar()}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,6000);
+function showPick(){S=null;setTimeout(()=>{verBar();verCheck()},0);if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
   const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y0,z]=SPOT[k],y=y0<50?47:y0<80?70:y0;/* the numbers stand over the top of this court, so the back rows are lower */return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（装備+"+eqOf(c)+"込み）":"")+bandSay(wears(c,"w")):"空き"}">${c?`<span class="mc"${look.frame}><i style="background-image:url(${faceUrl(c.face)})"></i><img src="img/ui/pos_${k}.webp" alt=""></span><b${eqLv(c)?` class="up ${HoopEquip.keyOf("b",eqLv(c))}"`:eqOf(c)?` class="up"`:""}>${c.ovr+eqOf(c)}</b>${gearTok(gearOf(c))}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}"${TEAM.cos.on?` class="dc-${TEAM.cos.on}"`:""} aria-label="チーム名${TEAM.nmd?"（押すと名前を変える）":""}"${TEAM.nmd?" readonly":""}><button type="button" class="ppb${ppLabel(TEAM.pq)?" on":""}" id="ppb" aria-label="練習ポイント ${TEAM.pp}${ppLabel(TEAM.pq)?"・次の人生で "+ppLabel(TEAM.pq):"・店を開く"}">練習<b>${TEAM.pp}</b></button><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
@@ -2855,7 +2860,7 @@ ${o.boss||o.pvp?"":`<div class="drw"><small>勝つと</small>${DROP[t].map(([k,q
   const open=k=>{ac();SFX.tick();viewCard(o.pvp?pvpCard(o,k):oppCard(o,k))};document.querySelectorAll(".opc .tok").forEach(b=>b.onclick=()=>open(b.dataset.k));
   document.querySelectorAll(".mul .mur").forEach((m,i)=>{const k=["PG","SG","SF","PF","C"][i],e=m.querySelector(".pp.b:not(.none)");if(e){e.setAttribute("role","button");e.tabIndex=0;e.setAttribute("aria-label",esc(o.P[k].name)+"のカードを見る");e.onclick=()=>open(k);e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();open(k)}}}});$("#opG").onclick=e=>{e.stopPropagation();if((!o.pvp&&!TEAM.bt)||!teamScore())return;o.pvp?tacPick(o,()=>oppView(o)):startMatch(o)}}
 const PLAYS={"3pt":[{SG:3,SF:2,PG:2.2,PF:.5,C:.25},3,n=>`${n}の3ポイント`],dunk:[{C:3,PF:3,SF:1.6,SG:.6,PG:.4},2,n=>`${n}がダンク`],drive:[{PG:3,SG:2,SF:1.4,PF:.5,C:.2},2,n=>`${n}がドライブで決めた`],block:[{C:3,PF:2,SF:1,SG:.4,PG:.3},0,n=>`${n}がブロック`],steal:[{PG:3,SG:2,SF:1.2,PF:.4,C:.2},2,n=>`${n}がスティールから速攻`]};
-function simMatch(op,free){const sc=teamScore(),ce=comp(op).e,tac=op.pvp&&[0,1,2].includes(op.tac)?tacEdge(op,op.tac):null,mu=(sc+ce+(tac?tac.e:0)-op.sc)/5*MK;let M=Math.round(mu+gauss()*MSD);if(!M)M=Math.random()<Phi(mu/MSD)?1:-1;if(op.top&&!free&&sc<=op.sc&&M>0)M=-M;
+function simMatch(op,free){const sc=teamScore(),ce=comp(op).e,tac=op.pvp&&[0,1,2].includes(op.tac)?tacEdge(op,op.tac):null,mu=(sc+ce+(tac?tac.e:0)-op.sc)/5*MK;let M=Math.round(mu+gauss()*MSD);if(!M)M=Math.random()<Phi(mu/MSD)?1:-1;if(op.top&&!free&&sc<=op.sc&&M>0)M=-1-Math.floor(Math.random()*5);
   /* the two fives with their skills (a team of the 防衛戦 with those on its cards) */
   const ro=(P,st)=>SLOTS.filter(k=>P[k]).map(k=>{const p=Object.assign({k},P[k]),t=!p.st&&st&&st(k);if(t)p.st=t;return p}),mine=ro(TEAM.slots),theirs=ro(op.P,k=>op.tw?(oppCard(op,k)||{}).st:opSts(op)[SLOTS.indexOf(k)]);
   /* strong defenses keep the score of both teams down, strong attacks lift it; who wins is not touched */
