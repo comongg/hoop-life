@@ -435,8 +435,8 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 @keyframes fl{0%{opacity:.95}100%{opacity:0}}
 #stp{position:fixed;inset:0;z-index:39;pointer-events:none}
 /* the list of what happened between the years (under the overlays, .ov is 20, so it never covers a choice or the card) */
-#tbf{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 180px);transform:translateX(-50%);z-index:19;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;width:min(92vw,440px)}
-.tbl{padding:4px 12px;border-radius:999px;background:rgba(6,10,20,.86);border:1px solid rgba(255,255,255,.18);color:#fff;font:800 12.5px/1.3 "Noto Sans JP",sans-serif;text-align:center;max-width:100%;animation:tbl 2.6s ease both}
+#tbf{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 120px);transform:translateX(-50%);z-index:19;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;width:min(92vw,440px)}
+.tbl{padding:4px 14px;border-radius:999px;background:#0b1424;border:1px solid rgba(255,255,255,.34);color:#fff;font:800 13px/1.3 "Noto Sans JP",sans-serif;text-align:center;text-wrap:balance;max-width:100%;box-shadow:0 3px 12px rgba(0,0,0,.55);animation:tbl 2.1s ease both}
 .tbl.hot{border-color:#ffc928;color:#ffe9a6;box-shadow:0 0 14px rgba(255,201,40,.45)}
 .tbl.rb{border-color:#fff;background:linear-gradient(90deg,rgba(255,59,59,.55),rgba(255,230,0,.5),rgba(47,168,255,.55),rgba(255,59,210,.55));box-shadow:0 0 18px rgba(255,255,255,.5)}
 @keyframes tbl{0%{opacity:0;transform:translateY(-8px) scale(.9)}8%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
@@ -1129,8 +1129,8 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-fusion.css?v=7">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=1">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=2">
-<link rel="stylesheet" href="fx/hl-ui.css?v=10">
-<link rel="stylesheet" href="fx/hl-wide.css?v=4">
+<link rel="stylesheet" href="fx/hl-ui.css?v=11">
+<link rel="stylesheet" href="fx/hl-wide.css?v=5">
 </head>
 <body>
 <div id="ab" hidden role="dialog" aria-modal="true" aria-label="奈落スカウト"><canvas class="ab-gl" aria-hidden="true"></canvas><div class="ab-vg" aria-hidden="true"></div><div class="ab-ey" aria-hidden="true"></div>
@@ -1147,8 +1147,9 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <div id="tnmp" role="dialog" aria-modal="true" aria-labelledby="tnmH"><div class="box"><h2 id="tnmH">チーム名を決めよう</h2><p id="tnmT">対人戦のランキングや、ほかのプレイヤーの画面に出る名前です。あとから変えるときは、店で交換できる名前変更権を使います。</p><input id="tnmIn" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="チーム名" placeholder="チーム名（14文字まで）"><small id="tnmM"></small><div class="tnb"><button type="button" id="tnmN" hidden>やめる</button><button type="button" class="y" id="tnmY" disabled>この名前にする</button></div></div></div>
 <div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。盤面の大きな文字も短くなります。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>全部の音の大きさ。0にすると音が出ません。</small></div><div class="opt vol"><span>音楽</span><output id="musV" for="mus">60</output><input type="range" id="mus" min="0" max="100" step="5" value="60" aria-label="音楽"><small>曲だけの大きさ。0にすると曲が止まり、効果音だけになります。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari、別のスマホでは、保存データが別々です。元の画面で「引き継ぎコードを発行」を押し、新しい画面の下の欄にそのコードを入れてください。コードは24時間使えて、1回使うと消えます。</small><button type="button" class="xb" id="xfOut">引き継ぎコードを発行</button><div class="xfc" id="xfCode" hidden><b id="xfShow"></b><button type="button" class="xb" id="xfCp">コピー</button></div><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを入れる"></textarea><button type="button" class="xb" id="xfIn">このコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><ul><li>盤面の描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r180（MIT License）</li></ul></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button></div><small>次の1年の最初の球が、選んだ色のリングに入ります。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="dropl">対戦の報酬（激レア装備）</button><button type="button" data-d="aby0">奈落（1段目で落下）</button><button type="button" data-d="aby1">奈落（2段目で落下）</button><button type="button" data-d="aby2">奈落（3段目で落下）</button><button type="button" data-d="aby3">奈落（三段突破）</button><button type="button" data-d="aby10">奈落（10連）</button><button type="button" data-d="abyJ">奈落（10連で三段突破）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><details class="admf" id="admF"><summary>自由操作（合言葉がいる）</summary><div id="admB"></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><button type="button" id="admUndo" hidden>消したデータを戻す</button><small id="admRs">2回押すと消えます。控えを1つ残すので、すぐ上に出るボタンで戻せます。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
-<script src="fx/hl-spotlight.js?v=2"></script>
+<script src="fx/hl-spotlight.js?v=3"></script>
 <script src="fx/hl-adapter.js?v=4"></script>
+<script src="fx/hl-peak.js?v=1"></script>
 <script src="fx/hl-encore.js?v=5"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/hl-train.js?v=4"></script>
@@ -1163,7 +1164,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <script src="fx/hl-music.js?v=1"></script>
 <script src="fx/hl-fusion.js?v=11"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
-<script src="fx/hl-pvp.js?v=15"></script>
+<script src="fx/hl-pvp.js?v=16"></script>
 <script src="fx/hl-fusion-ui.js?v=8"></script>
 <script>
 {
@@ -1423,14 +1424,22 @@ async function stamp(t,c,ms,sub){if(skipping||TB)return;const extra=extraStamp(t
 function cleanup(){cutHide();$("#push").className="push";$("#ov").classList.remove("lo")}
 const tsleep=ms=>new Promise(r=>setTimeout(r,ms));
 let tbSeen=null;
-function tbLog(t,c){if(!BRD&&TB){blindLog.push(t);return}let box=$("#tbf");if(!box){box=document.createElement("div");box.id="tbf";box.setAttribute("aria-live","polite");document.body.appendChild(box)}
-  box.style.top=BRD&&BRD.on?BRD.top+/* below コンボ and the wind */62+"px":"";
-  const e=document.createElement("div");e.className="tbl"+(c?" "+c:"");e.textContent=t;box.appendChild(e);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>e.remove(),2600)}
+/* v3.1.0: one line at a time, over the gauge, where no number and no big word stands. While a page covers the board the lines wait (before, they ran out behind it unseen) */
+const tbQ=[];let tbT=0,tbC=null;
+function tbLog(t,c){if(!BRD&&TB){blindLog.push(t);return}tbQ.push([t,c||""]);if(!tbT)tbNext()}
+function tbNext(){tbT=0;if(!tbQ.length)return;if($("#ov").classList.contains("show")||window.HLPeak&&HLPeak.on){if(!TB){tbQ.length=0;return}tbT=setTimeout(tbNext,140);return}
+  let box=$("#tbf");if(!box){box=document.createElement("div");box.id="tbf";box.setAttribute("aria-live","polite");document.body.appendChild(box)}
+  box.style.top=BRD&&BRD.on&&BRD.news?BRD.news+"px":"";const [t,c]=tbQ.shift(),e=document.createElement("div"),d=tbQ.length>3?900:tbQ.length?1250:2100;e.className="tbl"+(c?" "+c:"");e.style.animationDuration=d+"ms";e.textContent=t;box.replaceChildren(e);tbC=[t,c,performance.now()];
+  tbT=setTimeout(()=>{tbC=null;e.remove();tbNext()},d)}
+/* a page or a picture comes over the line before it could be read: it comes again afterwards */
+function tbBack(){if(!tbC)return;const [t,c,at]=tbC;clearTimeout(tbT);tbC=null;const b=$("#tbf");if(b)b.replaceChildren();if(performance.now()-at<900)tbQ.unshift([t,c]);tbT=0;tbNext()}
+const tbClear=()=>{tbQ.length=0;tbC=null;const b=$("#tbf");if(b)b.replaceChildren()};
 /* what the life wrote since the last look: new path lines, tournament results with their awards, the rival games, 限界突破 */
 function tbFlush(){if(!S)return;const z=tbSeen||{p:0,t:0,q:0,lb:0};
-  (S.path||[]).slice(z.p).forEach(x=>tbLog(x));
-  (S.tour||[]).slice(z.t).forEach(x=>{tbLog(x.r,x.tier>=5?"hot":"");if(x.a&&x.a.length)tbLog("受賞 "+x.a.join("・"),"hot")});
-  const q=(S.rival&&S.rival.q)||"";q.slice(z.q).split("").forEach(r=>tbLog("ライバル "+S.rival.name+" に"+(r==="W"?"勝った":"負けた"),r==="W"?"hot":""));
+  /* the page of the next training tells the tournament, the stars, the draft and the school (storyHtml) */
+  (S.path||[]).slice(z.p).filter(x=>!/^\d-star|^ドラフト|^(中学|高校)は/.test(x)).forEach(x=>tbLog(x));
+  (S.tour||[]).slice(z.t).filter(x=>!STORY[x.k]).forEach(x=>{/* a title had its picture */const a=(x.a||[]).filter(k=>k!=="UBA優勝");if(x.w<x.n)tbLog(x.r,x.tier>=5?"hot":"");if(a.length)tbLog("受賞 "+a.join("・"),"hot")});
+  const q=(S.rival&&S.rival.q)||"";if(S.ny)q.slice(z.q).split("").forEach(r=>tbLog("ライバル "+S.rival.name+" に"+(r==="W"?"勝った":"負けた"),r==="W"?"hot":""));
   if(S.lb&&!z.lb)tbLog("限界突破 8つの能力がすべて +12","rb");
   tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:q.length,lb:S.lb?1:0}}
 /* v1.7.0 ボール落とし: a life is one run of years on the
@@ -1439,7 +1448,7 @@ let BRD=null,noGL=false,dropTry=0;
 /* true when this device can draw in 3D at all (three.js needs WebGL 2) */
 function hasGL(){try{const g=document.createElement("canvas").getContext("webgl2");if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return true}catch(e){return false}}
 /* one load at a time; a failed one is forgotten, so the next call tries again (with another address: some browsers remember a failed module) */
-const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=13"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
+const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=14"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
 /* v2.0.2: the board stands still under two buttons, which say what is kept */
 function boardWire(b){const q=s=>document.querySelector("#dz "+s),on=(e,f)=>e.onclick=()=>{ac();SFX.tick();f()};b.onpress=()=>ac();
   on(q(".z-qt"),()=>{q(".z-hm small").textContent=S?S.over?"この人生はここまで。選手はカードに残る":"この人生は終わり、選手は残らない":dyRec?"落とした球の得点は残り、続きはあとで遊べる":"この練習はここで終わる";b.pause()});on(q(".z-go"),()=>b.resume());on(q(".z-hm"),()=>b.quit())}
@@ -1509,7 +1518,7 @@ function turboLife(first){let left=false;return run(async()=>{TB=true;blindLog.l
       if(BRD){BRD.begin({resume:!fresh,talent:S.talent,st:AB.map(([k])=>S.st[k]),face:faceUrl(S.face),calm:FXO.calm,flash:FXO.flash,short:FXO.short});BRD.show();if(fresh&&S.talent>4)await BRD.moment("tal"+S.talent)}
       if(first)tbLog(first,"rb");
       while(S){const ph=S.phase;if(ph==="youth")await yearTurn();else if(ph==="college")await collegeTurn();else if(ph==="nba")await nbaTurn();else break}tbFlush()}
-    catch(e){if(!e||!e.left)throw e;left=true}finally{TB=false;tapOnly=false;if(BRD)BRD.hide()}}).then(()=>{if(busy)return;if(left){tapRes=null;cleanup()}ovHide();showPick()})}
+    catch(e){if(!e||!e.left)throw e;left=true}finally{TB=false;tapOnly=false;tbClear();if(BRD)BRD.hide()}}).then(()=>{if(busy)return;if(left){tapRes=null;cleanup()}ovHide();showPick()})}
 /* whatever ran and however it ended, an empty screen turns into the home screen */
 async function run(fn){if(busy)return;busy=true;skipping=false;try{await fn()}catch(e){console.error(e)}finally{busy=false;skipping=false;tapRes=null;cleanup();setTimeout(()=>{if(!busy&&!$("#ov").classList.contains("show")&&!(BRD&&BRD.on))showPick()},60)}}
 
@@ -1524,7 +1533,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.0.1";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.1.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -1585,7 +1594,7 @@ function label(){if(S.ny)return"UBA "+S.ny+"年目";if(S.cy)return"大学 "+S.cy
 
 
 /* a new screen starts at its top; the same one drawn again (a player put in, a goal taken) stays where it was */
-function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],again0=ovShow.k===k,y=again0?oi.scrollTop:0;ovShow.k=k;const o=$("#ov"),same=again0&&o.classList.contains("show"),pg=/class="(?:[^"]* )?(?:pg|hub)[ "]/.test(h.slice(0,400));oi.innerHTML=h;oi.scrollTop=y;o.scrollTop=0;oi.classList.remove("ovin");void oi.offsetWidth;if(!same)oi.classList.add("ovin");o.style.backgroundColor=solid||"";o.style.backgroundImage=bg?`linear-gradient(${pg?"rgba(8,11,22,.66),rgba(8,11,22,.93) 46%":"rgba(6,6,10,.45),rgba(6,6,10,.8)"}),url(img/${bg}.jpg)`:"";o.classList.add("show")}
+function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],again0=ovShow.k===k,y=again0?oi.scrollTop:0;ovShow.k=k;const o=$("#ov"),same=again0&&o.classList.contains("show"),pg=/class="(?:[^"]* )?(?:pg|hub)[ "]/.test(h.slice(0,400));oi.innerHTML=h;oi.scrollTop=y;o.scrollTop=0;oi.classList.remove("ovin");void oi.offsetWidth;if(!same)oi.classList.add("ovin");o.style.backgroundColor=solid||"";if(TB)setTimeout(tbBack,0);o.style.backgroundImage=bg?`linear-gradient(${pg?"rgba(8,11,22,.66),rgba(8,11,22,.93) 46%":"rgba(6,6,10,.45),rgba(6,6,10,.8)"}),url(img/${bg}.jpg)`:"";o.classList.add("show")}
 function ovHide(){ovShow.k="";$("#ov").classList.remove("show","lo");$("#ovi").innerHTML=""}
 
 
@@ -1643,16 +1652,20 @@ async function finishYear(p){
   const b=badgeNow();if(lastBadge>=0&&b>lastBadge)SFX.hint();lastBadge=b;
   /* v1.6.22: the first time a life reaches the top 100 of its year, the owner's 全米ランキング入り logo */
   /* v1.6.22: the first time a life is 1st of its year, the owner's 怪物誕生 logo (小学) or 異次元の才能 (later); the first skill at 99, 規格外 */
-  if(!ubaNow()&&!S.no1&&rankOf()===1){S.no1=S.top100=1;const kid=S.grade<=6;await bigTitle(kid?"怪物誕生":"異次元の才能","同学年 1位 / "+GRADE_N.toLocaleString()+"人","rb","bg_final",kid?"monster":"otherdim")}
+  if(!ubaNow()&&!S.no1&&rankOf()===1){S.no1=S.top100=1;const kid=S.grade<=6;await peak("no1",{logo:kid?"monster":"otherdim",text:kid?"怪物誕生":"異次元の才能",face:faceUrl(S.face),sub:"同学年 1位",sub2:GRADE_N.toLocaleString()+"人の頂点に立った"});await bigTitle(kid?"怪物誕生":"異次元の才能","同学年 1位 / "+GRADE_N.toLocaleString()+"人","rb","bg_final",kid?"monster":"otherdim")}
   if(!S.s99&&!S.lb){const i=AB.findIndex(([k])=>S.st[k]>=99);if(i>=0){S.s99=1;await bigTitle("規格外",AB[i][1]+" 99","gold","bg_final","offscale")}}
-  if(!ubaNow()&&!S.top100&&rankOf()<=100){S.top100=1;await bigTitle("全米ランキング入り","同学年 "+rankOf().toLocaleString()+"位 / "+GRADE_N.toLocaleString()+"人","gold","bg_final","nat_rank")}
+  if(!ubaNow()&&!S.top100&&rankOf()<=100){S.top100=1;if(TB)tbLog("全米ランキング入り 同学年 "+rankOf()+"位","hot");await bigTitle("全米ランキング入り","同学年 "+rankOf().toLocaleString()+"位 / "+GRADE_N.toLocaleString()+"人","gold","bg_final","nat_rank")}
 }
 async function tallFx(inc){SFX.swish();await wait(400);SFX.riser(.5);await wait(450);SFX.hit();buzz([40,30,60]);shake();await (extraScene(window.Spotlight,'height',{inc,sub:'身長が一気に伸びた'})??cut("tall","+"+inc+"cm","身長が一気に伸びた",1400))}
 async function heightStep(){const nh=Math.max(S.h,Math.round(S.adult*hfrac(ageOf()))),inc=nh-S.h;S.h=nh;if(inc>=8)await tallFx(inc);else await wait(300)}
 
 
 /* the next school: a word over the board */
-async function banner(t){const k=({"中学へ":"ms","高校へ":"hs","大学へ":"col","UBAへ":"nba"})[t];if(k&&BRD&&BRD.on)await BRD.moment(k)}
+async function banner(t){const k=({"中学へ":"ms","高校へ":"hs","大学へ":"col","UBAへ":"nba"})[t];if(k==="nba"&&S.pick&&await peak("draft",{pick:S.pick,name:S.name,team:S.nteam},S.pick<=5))return;if(k&&BRD&&BRD.on)await BRD.moment(k)}
+/* v3.1.0: a life runs without its old scenes, and with them went its greatest moments: a national title was one small line. About one life in twenty has one; it gets
+   its picture for a second and a half, and a tap ends it. The draft takes the place of the word UBA へ */
+function peak(k,p,big){if(!TB||!window.HLPeak||!BRD||!BRD.on)return Promise.resolve(false);const rb=big!==false;BRD.still(true);setTimeout(tbBack,0);
+  return HLPeak.play(k,p,{still:!!(FXO.calm||FXO.flash||RM),short:!!FXO.short,go:()=>SFX.riser(.3),hit:()=>{rb?SFX.rainbow():SFX.gold();SFX.crowd(2.2);buzz(rb?[70,40,140]:[60])}}).catch(()=>false).finally(()=>BRD.still(false))}
 
 /* events */
 async function rosterEvent(made,name){
@@ -2015,6 +2028,7 @@ function nickBook(){const C=TEAM.nkc||{},got=nickGot(),pc=(100*got/NICK.length).
   $("#nbB").onclick=()=>{ac();SFX.tick();collScreen()};tabWire()}
 /* 限界突破: all eight skills become 99 */
 async function limitBreak(demo){hold();if(!demo&&S){AB.forEach(([k])=>{S.st[k]+=12});S.lb=1;recYear()}
+  if(TB&&!demo&&await peak("limit",{name:S.name,sub:"8つの能力がすべて +12",stats:AB.map(([k,n])=>[n,S.st[k]])}))return;
   flash("rain",700);SFX.rainbow();buzz([90,40,90,40,200]);shake(true);waves(5,160);await bigTitle("限界突破","8つの能力がすべて +12","rb","bg_final","limit_break")}
 /* the line under the name on a card for a life that ended before the UBA: something that happened in this life when there is one,
    otherwise a line about what came after. Picked once when the card is made and stored on it */
@@ -2121,7 +2135,7 @@ async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R
   document.body.appendChild(d);SFX.whoosh();buzz([30,40,30]);await wait(380);SFX.hit();if(v[0]!=="blue")shake();if(v[0]==="gold"){SFX.kyuin();flash("gold",300)}else if(v[0]==="red")flash("red",200);
   await wait(v[0]==="gold"?1900:1500);d.classList.add("out");await wait(260);d.remove()}
 async function tourEvent(key,o){
-  o=o||{};hold();if(S&&!S.rival&&!o.demo&&S.rivalAt===key){makeRival();rivalUp();await rivalIntro(TOURS[key].t)}
+  o=o||{};hold();if(S&&!S.rival&&!o.demo&&S.rivalAt===key){makeRival();S.rival.at=key;rivalUp();await rivalIntro(TOURS[key].t)}
   if(S&&!S.rival&&o.demo&&o.rival){makeRival();await rivalIntro(TOURS[key].t)}skipping=false;const T=TOURS[key],N=T.R.length,z=zOf(),elite=envOf()==="elite",nr=T.nba?NBAROLE(ovr()):null,st=nr?nr[1]>=15:roleOf();
   let w=0;if(o.wins!=null)w=o.wins;else{const team=nr?(ovr()-NBA_TEAM0)/5+gauss()*.8:1.15*2.6*Math.tanh(z/2.6)+(elite?.5:0)+gauss()*.55;/* one player alone cannot carry a team: the strength levels off at the top */for(let i=0;i<N;i++){if(Math.random()<1/(1+Math.exp(-(team+1-.42*i))))w++;else break}}
   const meet=!S.rival?-1:w>=N?N-1:(w>=Math.min(T.ms,N-2)||Math.random()<.35)?w:-1;
@@ -2143,7 +2157,8 @@ async function tourEvent(key,o){
   if(champ)await bigTitle(T.ct,T.t+" 優勝","rb",T.fb,T.ct==="全米制覇"?"nat_champ":null);
   skipping=false;await wait(300);const e=$("#tres");e.textContent=res;e.style.fontSize=[...res].length>8?`min(${(86/[...res].length).toFixed(1)}vw,${Math.round(380/[...res].length)}px)`:"";e.classList.add("on");SFX.stamp();if(tier>=5){const [px,py]=at(e);burst(px,py,tier>=6?80:40,tier>=6?RAINBOW:GOLD,7)}
   await wait(250);$("#tst").textContent=`${nr?"シーズン82試合":games+"試合"} 平均${ppg.toFixed(1)}点 ${(ppg*pr[0]).toFixed(1)}リバウンド ${(ppg*pr[1]).toFixed(1)}アシスト`+(meet>=0?`\nライバル ${S.rival.name}に${meet<w?"勝った":"敗れた"}`:"");$("#tnx").classList.add("on");
-  if(!o.demo){const aw=giveAwards(key,champ,ppg,st);S.tour.push({k:T.nba?"UBA"+S.ny:T.k,r:res,role,tier,w,n:N,p:+ppg.toFixed(1),a:aw.slice()});if(aw.length){$("#tst").textContent+="\n受賞 "+aw.join("・");SFX.star&&SFX.star(4);if(!T.nba)await awardFx(aw)}}
+  if(!o.demo){const aw=giveAwards(key,champ,ppg,st);S.tour.push({k:T.nba?"UBA"+S.ny:T.k,r:res,role,tier,w,n:N,p:+ppg.toFixed(1),a:aw.slice()});if(aw.length){$("#tst").textContent+="\n受賞 "+aw.join("・");SFX.star&&SFX.star(4);if(!T.nba)await awardFx(aw)}
+    if(TB){ovHide();const mv=aw.includes("シーズンMVP");if(champ)await peak(T.nba?"uba":"national",{name:S.name,sub:T.nba?"UBA "+S.ny+"年目"+(mv?"・シーズンMVP":aw.includes("ファイナルMVP")?"・ファイナルMVP":""):T.t});else if(mv)await peak("mvp",{name:S.name,sub:"UBA "+S.ny+"年目"})}}
   await waitTap();ovHide()
 }
 const SCOUT={
@@ -2174,10 +2189,17 @@ const TRS={es:["小学生の特訓",5,()=>QUIT.es[0]+1,"挫折しない線"],ms:
 const TR_YEAR=2.4; /* the OVR an ordinary year adds (60,000 simulated lives: 10.6 at the start, 40.3 after 12 years) */
 function trainStage(){return S.phase==="nba"?"nba":S.phase==="college"?"col":S.grade<5?"es":S.grade<8?"ms":"hs"}
 function trainPics(T){return T.map(k=>`<img src="img/train/${k}.webp" alt="${HoopTrain.CARDS[k].nm}" width="26" height="26">`).join("")}
-async function trainEvent(age){const st=trainStage();if(S.trs===st)return;if(TB)tbFlush();
+/* v3.1.0 ここまでの人生: the last tournament, the place in the year, the stars or the draft and the rival, on the page where the player stops to choose anyway */
+const STORY={"小5":"es","中3":"ms","高4":"hs","大学":"col"};
+function storyHtml(){const t=(S.tour||[])[(S.tour||[]).length-1],k=t&&STORY[t.k];if(!k)return"";const R=S.rival,met=R&&R.at===k,q=R&&R.q||"",n=S.stars||0,rk=rankOf(),A=[];
+  if(k==="hs"&&n)A.push(`<div class="s2"><div><small>スター評価</small><b>${n}-STAR</b></div><span class="sts" role="img" aria-label="${n}つ星">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span></div>`);
+  if(k==="col"&&S.pick)A.push(`<div class="s2"><div><small>ドラフト</small><b>${S.pick<=30?1:2}巡目 ${S.pick}位</b></div><span>${nmBr(S.nteam||"")}</span></div>`);
+  if(R&&(met||q))A.push(`<div class="s2 rv"><i class="fc" style="background-image:url(${faceUrl(R.f)})"></i><div><small>${met?"ライバル出現":"ライバル"}</small><b>${nmBr(R.name)}</b></div><span>${met&&S.tup?"<em>素質が1段階上がった</em>":""}${q?`${R.w}勝${R.l}敗`:"まだ戦っていない"}</span></div>`);
+  return`<div class="sty c${Math.max(1,Math.min(6,t.tier||1))}"><div class="s1"><i class="fc" style="background-image:url(${faceUrl(S.face)})"></i><div><small>${TOURS[k].t}</small><b>${esc(t.r)}</b><span>平均${(+t.p||0).toFixed(1)}点・${esc(t.role)}</span></div><div class="rk"><small>同学年</small><b>${rk.toLocaleString()}<i>位</i></b></div></div>${A.join("")}</div>`}
+async function trainEvent(age){const st=trainStage();if(S.trs===st)return;if(TB)tbFlush();if(window.HLPeak)HLPeak.load(...(st==="es"?["national"]:st==="col"?["draft","uba","mvp","limit"]:st==="ms"?["monster","otherdim"]:[]));
   S.tr=HoopTrain.norm(S.tr);const D=TRS[st],done=S.ny?16+S.ny:S.cy?12+S.cy:S.grade,o=ovr(),pace=Math.round(o+(D[1]-done)*TR_YEAR),line=D[2](),gap=pace-line,cs=HoopTrain.offer(S.tr,st,{rival:!!S.rival},Math.random);
   ovShow(`<div class="trn" id="trn"><div class="trt"><h2>${D[0]}</h2><span>いまの OVR<b>${o}</b></span></div>
-  <div class="trg ${gap<0?"low":gap>=4?"hi":"mid"}"><div><small>ふつうに伸びた場合</small><b>${pace}</b></div><i>${gap<0?"届かない":gap>=4?"余裕がある":"ぎりぎり"}</i><div><small>${D[3]}</small><b>${line}</b></div></div>
+  ${storyHtml()}<div class="trg ${gap<0?"low":gap>=4?"hi":"mid"}"><div><small>ふつうに伸びた場合</small><b>${pace}</b></div><i>${gap<0?"届かない":gap>=4?"余裕がある":"ぎりぎり"}</i><div><small>${D[3]}</small><b>${line}</b></div></div>
   ${S.tr.length?`<div class="trh"><small>これまで</small>${trainPics(S.tr)}</div>`:""}
   ${trainCards(cs,S.tr)}
 </div>`,"bg_col");
@@ -3263,21 +3285,22 @@ ${TEAM.scp?scoutBanner():""}<div class="btns"><button type="button" id="mHome">�
   document.querySelectorAll(".tne .drop .itm").forEach((e,k)=>setTimeout(()=>{if(!e.isConnected)return;const d=C.prize.concat(C.gd||[])[k],[x,y]=at(e);if(d&&!HoopEquip.LEGEND.includes(d))itemFx(d,x,y)},250+k*380));
   $("#mHome").onclick=()=>{ac();SFX.tick();scoutScreen(showPick)};$("#mNext").onclick=()=>{ac();SFX.tick();scoutScreen(battleScreen)}}
 /* equipment a win gave (the second roll) */
-const gearHtml=(k,dm)=>`<div class="drop gear ${k}${HoopEquip.LEGEND.includes(k)?" lgi":""}">${icon(k,"lg")}<div><small>${HoopEquip.LEGEND.includes(k)?"激レア装備":"装備を獲得"}</small><b>${ITEM[k][0]}</b><span>${HoopEquip.kindOf(k)==="w"?`つけると、装備が出る確率 ${ITEM[k][1]}${k==="w4"?"・練習ポイント2倍":""}`:`つけると OVR ${ITEM[k][1]}`}${dm}</span></div></div>`;
+const gearHtml=(k,dm)=>`<div class="drop gear ${k}${HoopEquip.LEGEND.includes(k)?" lgi":""}">${icon(k,"lg")}<div><small>${HoopEquip.LEGEND.includes(k)?"激レア装備":"装備を獲得"}</small><b>${ITEM[k][0]}</b><span>${HoopEquip.kindOf(k)==="w"?`つけると、装備が出る確率 ${ITEM[k][1]}${k==="w4"?"・練習ポイント2倍":""}`:`<i>つけると </i>OVR ${ITEM[k][1]}`}${dm}</span></div></div>`;
 /* the item a match gave, shown under the score */
 function dropHtml(res){const d=res.drop,I=d&&ITEM[d],dm=res.demo?`<em>（開発用のデモなので、持ち物には入らない）</em>`:"";
   if(!res.win)return `<div class="drop none">アイテムは勝ったときだけもらえる</div>`;
   const gh=res.gd?gearHtml(res.gd,dm):"";if(!d)return gh||`<div class="drop none">今回はアイテムなし</div>`;
-  return `<div class="drop ${d}">${icon(d,"lg")}<div><small>${res.tw?`防衛戦 Lv${res.tw} に勝った報酬`:res.bossFirst?"ボスを初めて倒した報酬":d==="t"||d==="r"?"レアアイテム獲得":"アイテム獲得"}</small><b>${I[0]}</b><span>${d==="u"?"使うと、次の人生の素質が5か6になる":d==="t"?"使うと、次の人生の素質が4以上になる":`選手につけると OVR ${I[1]}`}${dm}</span></div></div>`+gh}
+  return (gh?`<div class="drs">`:"")+`<div class="drop ${d}">${icon(d,"lg")}<div><small>${res.tw?`防衛戦 Lv${res.tw} に勝った報酬`:res.bossFirst?"ボスを初めて倒した報酬":d==="t"||d==="r"?"レアアイテム獲得":"アイテム獲得"}</small><b>${I[0]}</b><span>${d==="u"?"使うと、次の人生の素質が5か6になる":d==="t"?"使うと、次の人生の素質が4以上になる":`<i>選手につけると </i>OVR ${I[1]}`}${dm}</span></div></div>`+gh+(gh?"</div>":"")}
 function matchResult(op,res){const R=op.pvp?TEAM.pvp:TEAM.rec,L0=rosterLines(res,0),top=res.win?L0.reduce((a,b)=>mvOf(b)>mvOf(a)?b:a):L0[0],p=top.p,bd=[];
   const sp=!!TEAM.scp&&!res.demo&&!op.pvp;if(res.bossFirst)bd.push([op.boss===BOSS.length?"全ボス制覇":op.tw?`防衛 Lv${op.tw}`:`ボス ${op.boss} 撃破`,"g"]);if(sp)bd.push(["スカウト権","g"]);if(res.upset)bd.push(["格上に勝利","g"]);if(res.newTop)bd.push([`倒した最高順位 ${op.rank.toLocaleString()}位`,"g"]);if(res.comeback)bd.push(["逆転勝ち","g"]);if(res.win&&R.st>=3)bd.push([`${R.st}連勝`,"g"]);if(res.clutch)bd.push(["接戦",""]);
-  const qr=(nm,cl,q,t)=>`<tr class="${cl}"><td>${nm}</td>${q.map(x=>`<td>${x}</td>`).join("")}<td class="t">${t}</td></tr>`;
-  ovShow(`<div class="mres ${res.win?"win":"lose"}"><div class="resultLine"><div class="wl">${res.win?"WIN":"LOSE"}</div><div class="fs">${res.A} - ${res.B}</div></div><div class="vs2">${esc(TEAM.name)} 対 ${esc(op.name)}（${op.boss?bossLb(op.boss,1):op.pvp?`対人戦・チーム力${op.sc}`:`全国${op.rank.toLocaleString()}位`}）</div>
-${res.tac?`<div class="tcr r${res.tac.rel+1}"><b>${["読まれた…","作戦は同じ","読み勝った！"][res.tac.rel+1]}</b><span>自分 ${TAC[res.tac.me][0]}　相手 ${TAC[res.tac.op][0]}</span><small>チーム力 ${sgn(res.tac.e)} ぶん（読み合い ${sgn(TAC_R*res.tac.rel)}・作戦の適性 ${sgn(res.tac.e-TAC_R*res.tac.rel)}）</small></div>`:""}${res.prac?`<div class="drop none">練習試合。この相手とは今日もう3回戦ったので、レートも戦績も動かない</div>`:op.pvp?(res.win&&res.daily===-1?`<div class="drop none">今日のアイテムは3勝分もらい終えた（1日3勝まで）</div>`:dropHtml(res))+(res.rd!==undefined?`<div class="ppg">レート <b>${TEAM.pvp.rt}</b><small>${sgn(res.rd)}${res.win&&res.rdn?`・今日${res.rdn+1}勝目の相手`:res.win&&res.pv>.6&&!op.top?`・予想勝率 ${Math.round(res.pv*100)}%の相手`:!res.win&&res.pv<.4?`・格上に負け`:""}</small></div>`:""):dropHtml(res)}${res.pp&&!res.demo?`<div class="ppg">練習ポイント <b>+${res.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}${sp?scoutBanner():""}
-<table class="qt"><tr><th></th><th>1Q</th><th>2Q</th><th>3Q</th><th>4Q</th><th>計</th></tr>${qr("自分","a",res.qa,res.A)}${qr("相手","b",res.qb,res.B)}</table>
-<div class="mvp"><i style="background-image:url(${faceUrl(p.face)})"></i><div><small>${res.win?"この試合の MVP":"チーム最多得点"}</small><span class="fit"><span class="nmt">${esc(p.name)}</span></span><span class="mvst">${p.k}・${mvTx(top)}</span></div></div>
+  const who=op.boss?bossLb(op.boss,1):op.pvp?`チーム力 ${op.sc}`:`全国 ${op.rank.toLocaleString()}位`;
+  ovShow(`<div class="mres ${res.win?"win":"lose"}"><div class="rhe"><i class="rhp" style="background-image:url(${faceUrl(p.face)})"></i>
+<div class="rhm"><div class="wl">${res.win?"WIN":"LOSE"}</div><div class="fs" role="img" aria-label="${res.A} 対 ${res.B}"><b class="${res.win?"hi":""}">${res.A}</b><i>-</i><b class="${res.win?"":"hi"}">${res.B}</b></div>
+<div class="rhn"><span>${nmBr(TEAM.name)}</span><span>${nmBr(op.name)}<small>${who}</small></span></div>
+<div class="rhq">${res.qa.map((a,q)=>{const b=res.qb[q];return`<div><small>${q+1}Q</small><b class="${a>b?"hi":""}">${a}</b><b class="${b>a?"lo":""}">${b}</b></div>`}).join("")}</div></div>
+<div class="mvp"><small>${res.win?"この試合の MVP":"チーム最多得点"}</small><span class="fit"><span class="nmt">${esc(p.name)}</span></span><span class="mvst">${p.k}・${mvTx(top)}</span></div></div>
+${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`).join("")}</div>`:""}${res.tac?`<div class="tcr r${res.tac.rel+1}"><b>${["読まれた…","作戦は同じ","読み勝った！"][res.tac.rel+1]}</b><span>自分 ${TAC[res.tac.me][0]}　相手 ${TAC[res.tac.op][0]}</span><small>チーム力 ${sgn(res.tac.e)} ぶん（読み合い ${sgn(TAC_R*res.tac.rel)}・作戦の適性 ${sgn(res.tac.e-TAC_R*res.tac.rel)}）</small></div>`:""}${res.prac?`<div class="drop none">練習試合。この相手とは今日もう3回戦ったので、レートも戦績も動かない</div>`:op.pvp?(res.win&&res.daily===-1?`<div class="drop none">今日のアイテムは3勝分もらい終えた（1日3勝まで）</div>`:dropHtml(res))+(res.rd!==undefined?`<div class="ppg">レート <b>${TEAM.pvp.rt}</b><small>${sgn(res.rd)}${res.win&&res.rdn?`・今日${res.rdn+1}勝目の相手`:res.win&&res.pv>.6&&!op.top?`・予想勝率 ${Math.round(res.pv*100)}%の相手`:!res.win&&res.pv<.4?`・格上に負け`:""}</small></div>`:""):dropHtml(res)}${res.pp&&!res.demo?`<div class="ppg">練習ポイント <b>+${res.pp}</b><small>合計 ${TEAM.pp}</small></div>`:""}${sp?scoutBanner():""}
 <section class="boxscore" aria-label="個人成績"></section>
-${bd.length?`<div class="bdg">${bd.map(([t,c])=>`<span class="${c}">${t}</span>`).join("")}</div>`:""}
 <div class="vs2">${op.pvp?"対人戦 ":""}通算 ${R.w}勝${R.l}敗${R.bst>1?`・最高 ${R.bst}連勝`:""}${R.top?`・倒した最高順位 ${R.top.toLocaleString()}位`:""}</div>
 <div class="btns"><button type="button" id="mHome">チームへ</button><button type="button" class="y" id="mNext">${op.pvp?"対人戦の画面へ":sp?"スカウトへ":TEAM.bt?`次の対戦へ<small>残り${TEAM.bt}回</small>`:"対戦の画面へ"}</button></div></div>`,"bg_final");
   fitSoon($("#ovi"));showBoxScores([{op,res}]);if(res.win){const e=$(".mres .wl");if(e){const [x,y]=at(e);burst(x,y,res.upset?70:36,res.upset?RAINBOW:GOLD,7)}}
@@ -3299,7 +3322,7 @@ const scoutBanner=()=>`<div class="scb"><b>スカウト権</b><span>相手の5�
 function scoutScreen(next){const P=TEAM.scp;if(!P||!P.cards||!P.cards.length){TEAM.scp=null;next();return}
   const L=P.cards;let sel=-1;
   const uba=c=>window.HoopFusion&&HoopFusion.pro(c);
-  const row=(c,i)=>`<div class="crow scr" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${esc(cardLook(c).title||"")}${uba(c)?"・合成で UBA の選手":""}</small></span><button type="button" class="cin scs" data-i="${i}" aria-pressed="false">選ぶ</button></div>`;
+  const row=(c,i)=>`<div class="crow scr" data-i="${i}"><i class="fc" style="background-image:url(${faceUrl(c.face)})"></i><img class="cp" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><b>${c.ovr}</b><span>${esc(c.name)}<small>${esc(cardLook(c).title||"")}${uba(c)?"・UBA の選手":""}</small></span><button type="button" class="cin scs" data-i="${i}" aria-pressed="false">選ぶ</button></div>`;
   ovShow(`<div class="team coll pg sct"><div class="ph">スカウト</div><div class="ps">${esc(P.from)}。5人から1人を選んで、コレクションに入れる。行をタップするとカードを見られる</div><div class="clist">${L.map(row).join("")}</div>
 <div class="btns one"><button type="button" class="y" id="scGo" disabled>選手を選んでください</button></div></div>`,"bg_final");
   const pick=i=>{sel=i;document.querySelectorAll(".sct .crow").forEach((r,j)=>{r.classList.toggle("on",j===i);r.querySelector(".scs").setAttribute("aria-pressed",j===i?"true":"false");r.querySelector(".scs").textContent=j===i?"選択中":"選ぶ"});

@@ -477,7 +477,7 @@ let idle = 0, played = false; const hint = real => { const w = !!G && !G.done &&
 // (iPhone 省電力モード gives 30 a second) and the full picture stays; otherwise it steps down only as far as it helps. Before v2.0.4 such a
 // phone was led to the roughest picture for nothing. The edges stay smoothed at every setting: only the glow and the resolution go
 const PR0 = pr, QL = [[2, 1], [1.5, 1], [1.5, 0], [1.25, 0], [1, 0]], Q = { ms: 0, step: 0, probe: 0, from: 0, goal: 21, lock: false };
-let last = 0, acc = 0, fr = 0, bad = 0, useB = true;
+let last = 0, acc = 0, fr = 0, bad = 0, useB = true, asleep = false;
 function quality(n) { Q.step = n; pr = Math.min(PR0, QL[n][0]); useB = bloom.enabled = !!QL[n][1]; size(); acc = 0; fr = -8; }
 function judge() {
   Q.ms = acc * 1000 / fr; acc = fr = 0;
@@ -486,7 +486,7 @@ function judge() {
   if (bad > 1 && Q.step < 4) { bad = 0; if (Q.step) quality(Q.step + 1); else { Q.probe = 1; Q.from = Q.ms; quality(4); } }
 }
 function frame(now) {
-  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; if (paused) { last = now; return; } const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); hint(real); draw();
+  if (!shown) { last = 0; return; } requestAnimationFrame(frame); if (!last) last = now - 16; if (paused || asleep) { last = now; return; } const real = clamp((now - last) / 1000, .001, .05); last = now; tick(real); hint(real); draw();
   if (fr >= 0) acc += real; if (++fr === (Q.probe ? 24 : 50)) judge();
 }
 /* ---------- what the game calls ---------- */
@@ -508,6 +508,10 @@ const api = {
     return api;
   }),
   onpress: null, get on() { return shown; }, get top() { return wide.matches ? 8 : $('#hud').offsetHeight; },
+  // v3.1.0: a line of news covers the gauge for a moment: over the board it stood on the combo and the big words
+  get news() { const g = $('#gg'); return wide.matches ? 0 : $('#hud').offsetHeight - (g.hidden ? 8 : 21); },
+  // a picture lies over everything: nothing is drawn under it
+  still(v) { asleep = !!v; },
   // a new life, or the same one taken up again
   begin(o) { leave = false; if (!o.resume) { life = { stars: 0, combo: 0, best: 0, n4: 0, n5: 0, slowN: 0 }; for (let i = 0; i < 19; i++) dot(i); $('#cb').style.opacity = 0; } if (o.carry) Object.assign(life, o.carry); calm = o.calm ? .25 : 1; flashy = o.flash ? .3 : 1; short = o.short ? .6 : 1; api.talent(o.talent); st = o.st.slice(); skE.forEach((_, i) => bar(i)); ovS = ovr(); bg = null; bq = []; big.visible = false; if (!o.resume) { heatV = hitK = 0; pinLit.fill(0); } orbs.length = 0; $('#fc').src = o.face || ''; $('#fc').hidden = !o.face; },
   talent(t) { $('#ta').textContent = '素質' + t; $('#ta').dataset.t = t; },
@@ -517,7 +521,7 @@ const api = {
   quit() { api.resume(); S.play = 0; if (G && !G.done) { G.done = true; G.no(quitErr()); } else leave = true; },
   get carry() { const { stars, combo, best } = life; return { stars, combo, best }; },
   get paused() { return paused; },
-  hide() { paused = false; $('#ps').hidden = true; shown = false; held = false; root.hidden = true; S.play = 0; S.fv = 0; R.setSize(4, 4, false); comp.setSize(4, 4); /* v2.7.0: a phone gets the memory of the hidden board back; show() sizes it again */ },
+  hide() { paused = asleep = false; $('#ps').hidden = true; shown = false; held = false; root.hidden = true; S.play = 0; S.fv = 0; R.setSize(4, 4, false); comp.setSize(4, 4); /* v2.7.0: a phone gets the memory of the hidden board back; show() sizes it again */ },
   year,
   // solid: nothing is left to stop or leave (the last word of 今日の挑戦)
   async moment(k, solid) {

@@ -65,7 +65,7 @@
 
 /* ---- training and gear: three cards side by side where there is room for them ---- */
 @media (min-width:700px) and (min-height:560px){
-#trn{width:min(1000px,calc(100vw - 56px));max-width:none;gap:18px}#trn .trt h2{font-size:32px}
+#trn .sty{display:flex;align-items:stretch}#trn .sty .s1{flex:1.35 1 0;min-width:0}#trn .sty .s2{flex:1 1 0;min-width:0;border-top:0;border-left:1px solid rgba(160,180,220,.16);padding:8px 18px}#trn .sty b{font-size:20px}#trn .sty .s2 b{font-size:16.5px}#trn .sty .s2>span:not(.sts){font-size:13px}#trn{width:min(1000px,calc(100vw - 56px));max-width:none;gap:18px}#trn .trt h2{font-size:32px}
 #trn .trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 #trn .tcd:not(.grr){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;justify-items:center;align-items:start;text-align:center;gap:18px;padding:30px 18px 26px;border-radius:24px}#trn .tcd:not(.grr) img{width:clamp(104px,13vw,152px);height:auto}#trn .tcd:not(.grr) span{gap:9px;justify-items:center}#trn .tcd:not(.grr) b{font-size:24px}#trn .tcd:not(.grr) b em{display:table;margin:8px auto 0;font-size:13px}#trn .tcd:not(.grr) i{font-size:16px}#trn .tcd:not(.grr) u{font-size:15px}
 #trn .tcd.grr{grid-column:1/-1;justify-self:center;width:min(380px,100%);min-height:58px}
@@ -91,3 +91,5 @@
 .tnbr .tncl{position:relative;display:grid;align-items:center;padding:7px 0}.tnbr .r0 .tncl::after,.tnbr .r1 .tncl::after{content:"";position:absolute;left:100%;width:22px;border:2px solid #45557f;border-left:0}.tnbr .tncl:nth-child(odd)::after{top:50%;bottom:0;border-bottom:0!important;border-radius:0 9px 0 0}.tnbr .tncl:nth-child(even)::after{top:0;bottom:50%;border-top:0!important;border-radius:0 0 9px 0}.tnbr .r1 .tncl::before,.tnbr .r2 .tncl:first-child::before{content:"";position:absolute;right:100%;top:50%;width:22px;height:2px;background:#45557f}
 .tnbr .r1 .tncl::after{border-color:#45557f}.tnbr .tnrw{padding:9px 12px}.tnbr .tnrw span{font-size:15px}
 }
+/* v3.1.0 the scoreboard of a result on a tablet */
+@media (min-width:700px) and (min-height:600px){#ovi .rhe .wl{font-size:76px!important}#ovi .rhe .fs{font-size:62px!important}#ovi .rhn{font-size:15px}#ovi .rhn small{font-size:13px}#ovi .rhq b{font-size:19px}#ovi .rhq small{font-size:12px}#ovi .rhe .mvp .fit{font-size:24px}#ovi .rhe .mvp small{font-size:13px}#ovi .rhe .mvp .mvst{font-size:16px}#ovi .rhm{padding:20px 22px 14px 26px;gap:6px}}

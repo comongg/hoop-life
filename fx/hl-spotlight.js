@@ -11,7 +11,7 @@ const scenes={
  draft:[10,'ドラフト指名','DRAFT NIGHT','#ffd468',1.3,4.2],
  uba:[11,'UBA優勝','UBA CHAMPIONS','#ffd150',.5,3.6]
 };
-const atlas=['power','awards','career'], imgs={},loads={},W=540,H=960;
+const atlas=['power','awards','career'], imgs={},loads={},ones={},W=540,H=960; /* ones: a plate on its own (fx/hl-peak.js), k -> picture */
 const {PI,sin,cos,exp,max,min,abs}=Math,TAU=2*PI;
 const clamp=x=>min(1,max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),fast=x=>1-(1-clamp(x))**3;
 const fract=x=>x-Math.floor(x),rnd=n=>fract(955.37*sin(81.77*n+25));
@@ -105,12 +105,12 @@ function draw(canvas,k,t,p={},mode='full'){
   }
  }
  if(mode!=='text'&&mode!=='overlay'){
-  const im=imgs[file(k)];if(!im)throw Error('Unloaded atlas: '+file(k));
-  const offset=[.5,.60,.5,.50,.5,.5,.5,.5,.46,.5,.5,.5][id],size=im.width/2;
+  const one=ones[k],im=one||imgs[file(k)];if(!im)throw Error('Unloaded atlas: '+file(k));
+  const offset=[.5,.60,.5,.50,.5,.5,.5,.5,.46,.5,.5,.5][id],size=one?im.width:im.width/2;
   // One unwarped art plate; all moving layers are rendered separately.
   const side=765,top=id===8?76:83;
   rect(0,0,W,H,'#070a16');
-  g.drawImage(im,size*(id%2)+2,size*(id%4>>1)+2,size-4,size-4,W/2-side*offset,top,side,side);
+  g.drawImage(im,(one?0:size*(id%2))+2,(one?0:size*(id%4>>1))+2,size-4,size-4,W/2-side*offset,top,side,side);
   rect(0,0,W,H,grad(0,top,0,top+side,'#050816','#06091208','#04071900','#04072100','#05081844','#060919ed','#060814'));
   rect(0,0,W,H,grad(0,0,W,0,'#02061166','#02061100','#02061100','#02061166'));
   const cover=1-smooth((d+.12)/.32);
@@ -179,5 +179,5 @@ function draw(canvas,k,t,p={},mode='full'){
  }
  g.restore()
 }
-root.Spotlight={scenes,timing,load,cues,draw,ready:k=>!!imgs[file(k)]}
+root.Spotlight={scenes,ones,timing,load,cues,draw,ready:k=>!!imgs[file(k)]}
 })(globalThis)
