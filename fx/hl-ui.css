@@ -341,3 +341,30 @@ body.calm .rhe *,body.calm .rhe::before{animation:none}@media(prefers-reduced-mo
 @media(min-width:700px) and (min-height:900px) and (orientation:portrait){.scg{--w:min(200px,18.5dvh);flex-wrap:wrap;width:calc(var(--w)*3 + 50px);gap:20px 22px}.scg .crn{font-size:34px}}
 /* v3.3.6: a long name of the other team stands in two lines on the smallest phones too */
 @media(max-width:350px){#ovi .rhn>span{font-size:11.5px;letter-spacing:-.02em}}
+/* v3.3.7 the page of a card: every skill with a bar against the best one, the three facts in a row, the tournaments, the way there */
+.cinfo{width:min(352px,100%);padding:14px 14px 13px;border-color:var(--u-line);border-radius:18px;background:rgba(10,15,32,.95)}.cw+.cinfo.on{background:rgba(10,15,32,.97)}
+.cinfo .meta{gap:9px;margin:0 0 11px;font:700 13.5px/1.35 var(--u-f);color:#dfe6f4}.cinfo .meta>span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}.cinfo .meta .apf{flex:none;margin-left:auto;font-size:13px}.cinfo .nkl{margin:0 0 11px}
+.cks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 22px}.cks>div{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding-bottom:7px}
+.cks span{font:700 12.5px/1.3 var(--u-f);color:#b9c4d8;white-space:nowrap}.cks b{font:400 20px/1 Anton,sans-serif;letter-spacing:.01em;color:#fff}
+.cks>div::before,.cks>div::after{content:"";position:absolute;left:0;bottom:0;height:3px;border-radius:2px;width:100%;background:rgba(170,190,230,.15)}.cks>div::after{width:calc(var(--v)*100%);background:linear-gradient(90deg,#2f74d8,#7cc9ff);transform-origin:0 50%}
+.cks .m b,.cks .m span{color:#ffe08c}.cks .m::after{background:linear-gradient(90deg,#f09a1a,#ffe27a)}.cinfo.on .cks>div::after{animation:ckbar .55s cubic-bezier(.2,.9,.3,1) both .12s}@keyframes ckbar{from{transform:scaleX(0)}}
+.ckt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px;margin:0 0 13px}.ckt:has(.r){grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1fr)}.ckt>div{display:grid;justify-items:center;align-content:center;gap:4px;min-height:58px;padding:7px 4px;border:1px solid var(--u-line);border-radius:13px;background:rgba(40,50,82,.45);text-align:center}
+.ckt small{font:700 11.5px/1.2 var(--u-f);color:var(--u-mut);white-space:nowrap}.ckt b{font:900 18px/1.1 var(--u-f);color:#ffd23a;white-space:nowrap}.ckt #hT{font:400 23px/1 Anton,sans-serif}.ckt .r{border-color:rgba(255,205,80,.4);background:linear-gradient(160deg,rgba(94,66,8,.6),rgba(40,28,6,.5))}.ckt .r span{font:900 13px/1 var(--u-f);color:#ffe9b0;white-space:nowrap}.ckt .r b{font:400 24px/1 Anton,sans-serif;margin-right:2px}.ckt b.slam{animation:slam .35s cubic-bezier(.2,1.6,.4,1)}
+.ckh{margin:15px 0 7px;font:700 12px/1.2 var(--u-f);letter-spacing:.1em;color:#9aa6bd}.cinfo .awd{margin:15px 0 0}.cinfo .awd h5{margin:0 0 7px}
+.ckc{display:grid;gap:6px}.ckc>div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:9px}.ckc i{padding:4px 0;border-radius:8px;background:#26304e;font:900 12px/1.2 var(--u-f);font-style:normal;text-align:center;color:#c8d3e8}.ckc i.c4{background:#1c4a86;color:#d8ebff}.ckc i.c5{background:linear-gradient(180deg,#ffd35a,#d48d08);color:#2a1700}.ckc i.c6{background:linear-gradient(100deg,#ff8ad9,#ffd35a 45%,#7fe0ff);color:#1d0d28}
+.ckc span{font:900 13.5px/1.35 var(--u-f);color:#fff;word-break:keep-all;overflow-wrap:anywhere}.ckc span.c5{color:#ffd76a}.ckc span.c6{color:#ffb3ea}.ckc em{font:700 12px/1.3 var(--u-f);font-style:normal;color:#b9c4d8;text-align:right;white-space:nowrap}.ckc em small{display:block;font-size:11px;color:#8d9ab3}
+.ckp{display:grid;gap:7px}.ckp span{position:relative;padding-left:17px;font:700 13px/1.4 var(--u-f);color:#dfe6f4}.ckp span::before{content:"";position:absolute;left:2px;top:.42em;width:7px;height:7px;border-radius:50%;background:#ffb43a}.ckp span:not(:last-child)::after{content:"";position:absolute;left:5px;top:1.05em;bottom:-9px;width:1.5px;background:rgba(255,180,58,.35)}
+.cv .pres{font:700 13.5px/1.5 var(--u-f);color:var(--u-mut)}
+body.calm .cinfo.on .cks>div::after{animation:none}@media(prefers-reduced-motion:reduce){.cinfo.on .cks>div::after{animation:none!important}}
+/* only the side that faces the player is drawn, by its own rule: in WebKit the back stuck out behind the open card (backface-visibility was not kept). 90 ms: the card stands on its edge */
+.card .face{transition:visibility 0s .09s}.card.flip .back,.card:not(.flip) .front{visibility:hidden}.cv .card .back{display:none}
+/* the light of a title (a crown, wings) had its top cut off at the end of a life */
+@media(max-aspect-ratio:1/1){#ovi>div:has(>.cw){padding-top:20px}}
+/* the buttons at the top no longer lie on the crown of the card */
+@media(max-aspect-ratio:1/1){.cv>div{box-sizing:border-box;padding-top:calc(56px + env(safe-area-inset-top,0px))}.cv .card{width:min(260px,66vw,35dvh)}.cv .cw.t0 .card{width:min(294px,75vw,39dvh)}}
+/* on a wide screen the card stands beside its page, on a tablet it is larger */
+@media(min-aspect-ratio:1/1) and (min-width:720px){.cv>div{display:grid;grid-template-columns:auto minmax(0,380px);place-content:center;align-items:center;column-gap:clamp(20px,4vw,60px);row-gap:4px;box-sizing:border-box;padding-block:8px;overflow:clip}.cv>div>.cinfo{width:100%;margin-top:46px;max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain}.cv>div>.pres{grid-column:1/-1;margin:0;min-height:0}}
+@media(min-aspect-ratio:1/1) and (min-width:1000px) and (min-height:600px){.cv>div{column-gap:44px}.cv>div>.cw{transform:scale(1.5);margin:0 74px}}
+@media(min-width:700px) and (min-height:900px) and (max-aspect-ratio:1/1){.cv>div>.cw{transform:scale(1.32);margin:58px 0 64px}.cv>div>.cinfo{width:480px;padding:20px 22px}.cinfo .cks b{font-size:24px}.cinfo .cks span{font-size:14.5px}}
+/* the buzzer: the winners stand alone on the court */
+.mt.fin #mLog,.mt.fin .mtip{opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}

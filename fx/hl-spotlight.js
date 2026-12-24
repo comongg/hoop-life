@@ -50,7 +50,7 @@ function draw(canvas,k,t,p={},mode='full'){
  function glint(x,y,r,c,a){glow(x,y,r*1.7,c,a);path([x-r,y,x-2,y-2,x,y-r*.65,x+2,y-2,x+r,y,x+2,y+2,x,y+r*.65,x-2,y+2],'#fff',0,a)}
  function ring(x,y,r,tilt,a,c,o,w=1.6){g.beginPath();g.ellipse(x,y,r,r*tilt,a,0,TAU);g.globalAlpha=clamp(o);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
  function lettering(text,x,y,size,maxWidth,fill,alpha=1,face='900',stroke=0){
-   g.font=face+' '+size+'px '+(face==='italic 400'?'Impact,Arial,sans-serif':'"Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif');
+   g.font=face+' '+size+'px '+(face==='italic 400'?'Anton,Impact,sans-serif':'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif');
    g.textAlign='center';g.textBaseline='middle';g.globalAlpha=clamp(alpha);g.lineJoin='round';
    if(stroke){g.strokeStyle='#06091c';g.lineWidth=stroke;g.strokeText(text,x,y+2,maxWidth)}
    g.fillStyle=fill;g.fillText(text,x,y,maxWidth)

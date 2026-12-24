@@ -27,7 +27,7 @@
 .lsBoard {position:relative; width:min(100%,454px); z-index:1}
 .lsFlag {
   display:flex; align-items:center; gap:10px; text-align:center;
-  font:900 13px/1.1 Arial,sans-serif; color:#eee; letter-spacing:.1em;
+  font:400 14px/1.1 Anton,sans-serif; color:#eee; letter-spacing:.1em;
 }
 .lsFlag span {font:800 11px "Noto Sans JP",sans-serif; color:#ccdaed; letter-spacing:.16em}
 .lsFlag::before,.lsFlag::after {content:"";flex:1;height:2px; background:linear-gradient(to right,transparent,var(--amber))}
@@ -47,14 +47,14 @@
   overflow:hidden; text-shadow:0 2px 3px #000;
 }
 .lsScore {
-  display:block; color:#fff; margin-top:4px; font:900 clamp(43px,14vw,66px)/1 "Arial Black",Arial,sans-serif;
-  font-variant-numeric:tabular-nums; letter-spacing:-.06em;
+  display:block; color:#fff; margin-top:4px; font:400 clamp(46px,15vw,72px)/1 Anton,sans-serif;
+  font-variant-numeric:tabular-nums; letter-spacing:0;
   text-shadow:0 4px 10px #000;
 }
 .lsTime {color:#ffa092; font-size:11px;letter-spacing:.2em}
 .lsClock {
   display:block; font:900 clamp(28px,8.4vw,40px)/1.25 "Courier New",monospace;
-  font-variant-numeric:tabular-nums; letter-spacing:-.06em;
+  font-variant-numeric:tabular-nums; letter-spacing:0;
   background:#100b12; border:1px solid #ef473c80; border-radius:6px; margin-top:6px;
   color:#ff6956; text-shadow:0 0 12px #f43d29b0;
 }
@@ -84,7 +84,7 @@
 .lastShot.made .lsCredit {color:#fff; letter-spacing:0; font-size:clamp(14px,4vw,20px)}
 .lsCredit i {flex:0 0 36px; height:36px; border-radius:50%; border:2px solid var(--team); background:center 18%/cover no-repeat}
 .lsCredit b {white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:900}
-.lsCredit em {color:var(--team); font:900 24px/1 Arial,sans-serif}
+.lsCredit em {color:var(--team); font:400 26px/1 Anton,sans-serif}
 .lastShot.made .lsCall {color:var(--team)}
 .lastShot.made[data-side="0"] .lsTeam:first-child b,
 .lastShot.made[data-side="1"] .lsTeam:last-child b {color:var(--team);text-shadow:0 0 20px var(--team)}

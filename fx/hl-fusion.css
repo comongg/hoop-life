@@ -36,7 +36,7 @@
 .fuSlot>small{font-weight:800;font-size:12px;line-height:1.6;color:var(--ac)}
 .fuSlot>small svg,.fuTrait svg{display:inline-block;vertical-align:middle;width:11px;height:14px;margin-right:3px}
 .fuPosition,.fuRating{position:absolute;top:7px;display:grid;place-items:center;line-height:1;background:#030717de;border-radius:6px;box-shadow:0 3px 8px #0004}
-.fuPosition{left:7px;padding:5px 6px;color:var(--ac);font:900 12px/1.15 system-ui;letter-spacing:.04em}
+.fuPosition{left:7px;padding:5px 6px;color:var(--ac);font:900 12px/1.15 "Noto Sans JP",sans-serif;letter-spacing:.04em}
 .fuRating{right:7px;padding:4px 7px;font:400 21px/1 Anton,Impact,sans-serif}
 .fuSlot.empty{justify-content:center;color:var(--ac);font-size:13px;font-weight:800;gap:8px;background:linear-gradient(130deg,var(--glass),#0e182e);border:1px dashed var(--ac)}
 .fuSlot.empty>strong{font-size:26px;font-weight:400;border-radius:50%;border:1px solid var(--ac);display:grid;place-items:center;width:42px;height:42px;line-height:1}
@@ -59,7 +59,7 @@
 .fusionPick:disabled{opacity:.6}
 .fuFace{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 15%;border-radius:8px}
 .fuOvr{display:flex;flex-direction:column;align-items:center;font:400 23px/1.14 Anton,Impact,sans-serif;color:#fff}
-.fuOvr>small{font:800 9px/1 system-ui;letter-spacing:.09em;color:#a8b7d4}
+.fuOvr>small{font:800 10.5px/1 "Noto Sans JP",sans-serif;letter-spacing:.09em;color:#a8b7d4}
 .fuTitle{display:flex;flex-direction:column;gap:1px}
 .fuTitle strong{font-size:14px;line-height:1.35;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .fuTitle>span{display:block;color:var(--muted);font-size:12px}
