@@ -194,7 +194,7 @@
       const k = teams.findIndex(o => o.pvp === r.id), o = teams[k]; if (!o) return "";
       const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), d = ctx.rd ? ctx.rd(o) : null;
       return `<div class="op pvt ${tier(p)}" data-i="${k}">${no}<div class="pvn"><div class="nm">${esc(o.name)}${aj(o.aj)}</div>${rate}<span class="pvs">チーム力 ${o.sc}${away(o.at)}</span></div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b></div>
-<div class="pvg"><button type="button" class="fc5" data-i="${k}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button>${d && d.left === 0 ? `<span class="rd">今日は3回済み<br>次は練習試合</span>` : d ? `<span class="rd">勝てば <b class="u">+${d.up}</b><br>負ければ <b class="d">−${d.dn}</b></span>` : ""}<button type="button" class="go3" data-i="${k}"${me().full ? "" : " disabled"}>対戦する</button></div></div>`;
+<div class="pvg"><button type="button" class="fc5" data-i="${k}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button>${d && d.left === 0 ? `<span class="rd">今日は3回済み<br>次は練習試合</span>` : d ? `<span class="rd">勝てば <b class="u">+${d.up}</b><br>負ければ <b class="d">${d.dn ? "−" + d.dn : "±0"}</b></span>` : ""}<button type="button" class="go3" data-i="${k}"${me().full ? "" : " disabled"}>対戦する</button></div></div>`;
     }
 
     function render() {

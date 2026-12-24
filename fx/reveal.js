@@ -29,7 +29,6 @@
 .rvovr small{font:400 min(7vw,30px)/1 Anton,sans-serif;color:#b9c4d8;letter-spacing:.06em}
 .rvovr b{font:400 min(24vw,116px)/.9 Anton,sans-serif;font-variant-numeric:tabular-nums}
 .rvlab{position:absolute;left:50%;top:6%;transform:translateX(-50%);font:900 min(3.6vw,15px)/1 "Noto Sans JP",sans-serif;letter-spacing:.4em;color:#b9c4d8;white-space:nowrap}
-/* v3.3.4: past 100 a number is gold, past 200 it has all colours */
 .rvst .h1 b,.rvovr.h1 b{background:linear-gradient(180deg,#fff6c8,#ffd23a 45%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent}.rvst .h2 b,.rvovr.h2 b{background:linear-gradient(100deg,#ff7ae0,#ffb347 28%,#fff35c 46%,#58e3a8 64%,#58b8ff 82%,#b383ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rvst .h1{--rc:#ffd23a}.rvst .h2{--rc:#ff9be8}
 .rvhint{position:absolute;left:0;right:0;bottom:24%;text-align:center;font:900 min(5vw,22px)/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 14px var(--rc,#fff)}

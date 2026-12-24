@@ -31,7 +31,7 @@
     // The engine orders the parents by strength; keep the colors in tap order, even for namesakes.
     const donors = p => keys().map(key => p.fusion.parents.find(x => x.key === key.slice(0, 80)));
     const screen = (type, content) => show('<div class="pg fus ' + type + '">' + content + '</div>');
-    const header = (title, root) => `<div class="fuHeader${root ? " root" : ""}">${root ? "" : `<button type="button" id="fusionBack" aria-label="${tabbed ? "合成の選択へ戻る" : "コレクションへ戻る"}">${arrow}</button>`}<div><small>PLAYER FUSION</small><h2>${title}</h2></div><span aria-hidden="true">3 → 1</span></div>`;
+    const header = (title, root) => `<div class="fuHeader${root ? " root" : ""}">${root ? "" : `<button type="button" id="fusionBack" aria-label="${tabbed ? "合成の選択へ戻る" : "カード一覧へ戻る"}">${arrow}</button>`}<div><small>PLAYER FUSION</small><h2>${title}</h2></div><span aria-hidden="true">3 → 1</span></div>`;
     const button = (key, caption, style = "") => `<button type="button" class="fuAction ${style}" id="${key}">${caption}</button>`;
     const row = c => {
       const k = strongest(c);
@@ -67,7 +67,7 @@
         `<div class="fuFilters" role="group" aria-label="ポジションで絞り込む">${["","PG","SG","SF","PF","C"].map(v =>
           `<button type="button" data-position="${v}" aria-pressed="${filter===v}">${v||"全員"}</button>`).join("")}</div>
         <div class="fuList" id="fusionList" aria-label="控え選手一覧"></div>`}
-       ${missing && tabbed ? "" : `<div class="fuActions">${missing ? button("fusionClose","コレクションに戻る") : button("fusionReview","合成を確認","primary")}</div>`}${tabbed ? ctx.tabs() : ""}`);
+       ${missing && tabbed ? "" : `<div class="fuActions">${missing ? button("fusionClose","カード一覧に戻る") : button("fusionReview","合成を確認","primary")}</div>`}${tabbed ? ctx.tabs() : ""}`);
       if (tabbed) ctx.wire(); else get("#fusionBack").onclick = backToCollection;
       if (missing && !tabbed) get("#fusionClose").onclick = backToCollection;
       const list = get("#fusionList");
@@ -156,6 +156,9 @@
         if (pending || !submit.isConnected) return;
         lock(true);
         get("#fusionError").hidden = true;
+        // v3.3.5: what the three were before they are gone, so the result can tell how far the new player rose
+        const three = trio(team, input), list = odds(three).list, top = list.reduce((a, b) => b.ovr > a.ovr ? b : a);
+        const was = {ovr: reach(three).base, st: reach(three).order[0].st, top: list.length > 1 && top.p < .5 ? top : null};
         let out;
         try {
           const save = () => {
@@ -172,41 +175,55 @@
           error.hidden = false; lock(false); error.scrollIntoView({block:"nearest"}); return;
         }
         accept(out);
-        birth(out.card);
+        birth(out.card, was);
       };
     }
-    function birth(card) {
-      if (short || reduced) { result(card); return; }
+    function birth(card, was) {
+      if (short || reduced) { result(card, was); return; }
       screen("fuBirth", `<div class="fuCombine">
         <div class="fuField" aria-hidden="true"></div>
         <div class="fuPair">${slots(true)}</div>
         <h2>FUSION</h2>
        </div>${button("fusionSkip","演出をスキップ")}`);
       const skip = get("#fusionSkip");
-      const finish = () => { if (!skip.isConnected) return; clearTimeout(timer); result(card); };
+      const finish = () => { if (!skip.isConnected) return; clearTimeout(timer); result(card, was); };
       const timer = setTimeout(finish, 1450);
       skip.onclick = finish;
       SFX.riser(.86);
     }
-    function result(card) {
+    function result(card, was) {
       const {tc,frame,title} = ctx.cardLook(card);
       const priority = new Set(card.fusion.parents.map(x => x.skill));
-      const stats = AB.map(([k, n]) => `<div${priority.has(k) ? ' class="focus"' : ""}><span>${n}</span><b>${card.st[k]}</b></div>`).join("");
+      const up = card.ovr - was.ovr, lucky = was.top && card.ovr === was.top.ovr ? pct(was.top.p, true) : "";
+      const gain = k => { const n = card.st[k] - Math.round(+was.st[k] || 0); return n ? `<i data-g="${Math.sign(n)}">${n > 0 ? "+" + n : "−" + -n}</i>` : ""; };
+      const stats = AB.map(([k, n]) => `<div${priority.has(k) ? ' class="focus"' : ""}><span>${n}</span><b>${card.st[k]}${gain(k)}</b></div>`).join("");
+      const rise = `<div class="fuRise${lucky ? " lucky" : ""}${up > 0 ? "" : " flat"}"><span class="fuSr">${up > 0 ? "OVR " + was.ovr + " から " + card.ovr : "OVR " + card.ovr + " のまま"}${lucky ? "、" + lucky + " の大成功" : ""}</span>
+        <p aria-hidden="true"><small>OVR</small>${up > 0 ? `<b>${was.ovr}</b><i></i><b class="to">${card.ovr}</b><em>+${up}</em>` : `<b class="to">${card.ovr}</b><em>そのまま</em>`}</p>${lucky ? `<strong aria-hidden="true">${lucky} の大成功</strong>` : ""}</div>`;
       screen("fuResult", `<div id="fusionResult" aria-live="polite">
         <div class="fuLead"><small>${esc(title)}　／　${card.pos}　·　${card.h} cm　${fitTag(card.pos, card.st, "適性 ", card.h)}</small><h2>新選手誕生</h2></div>
         <button type="button" class="fuWinner cw ${tc}"${frame} id="fusionCard" aria-label="${name(card)}のカードを見る">
           <span class="face front"><span class="pic" style="background-image:url(${face(card)})"></span><span class="fr"></span>
             <span class="ovr"><small>OVR</small>${card.ovr}</span>${ctx.nickTag ? ctx.nickTag(card) : ""}
             <span class="nmc"><span class="nmt">${name(card)}</span></span></span></button>
-        <div class="fuStats">${stats}</div>${ctx.nickList ? ctx.nickList(card) : ""}
-        <p class="fuThanks">控え選手に追加した。カードをタップで合成元を確認</p>
-       </div><div class="fuActions">${button("fusionDone","コレクションへ","primary")}</div>`);
+        ${rise}<div class="fuStats">${stats}</div>${ctx.nickList ? ctx.nickList(card) : ""}
+        <p class="fuThanks">控えに入った。カードをタップすると合成元を見られる</p>
+       </div><div class="fuActions">${button("fusionDone","カード一覧で見る","primary")}</div>`);
       const cardEl = get("#fusionCard");
       ctx.fitSoon(cardEl);
       get("#fusionDone").onclick = () => { SFX.tick(); done(card.id); };
       cardEl.onclick = () => view(card);
-      if (reduced || short) {get("#fusionResult").classList.add("still"); SFX.swish();}
-      else {SFX.gold();setTimeout(() => {if (cardEl.isConnected) burst(cardEl);},380);}
+      if (reduced || short) {get("#fusionResult").classList.add("still"); SFX.swish(); return;}
+      // the card flies in, the OVR climbs one point at a time (with the number on the card), then the cheer
+      const box = get(".fuRise"), to = box.querySelector(".to"), face2 = cardEl.querySelector(".ovr").lastChild, n = Math.max(0, up), step = Math.min(150, 700 / Math.max(1, n));
+      const at = (ms, f) => setTimeout(() => { if (cardEl.isConnected) f(); }, ms);
+      const put = v => { to.textContent = v; face2.data = v; };
+      box.classList.add("wait"); if (n) put(was.ovr);
+      SFX.hit(); ctx.light(lucky ? "gold" : "white");
+      for (let i = 1; i <= n; i++) at(430 + i * step, () => { put(was.ovr + i); to.classList.remove("bump"); void to.offsetWidth; to.classList.add("bump"); SFX.star(Math.min(5, i - 1)); });
+      at(n ? 430 + n * step + 130 : 380, () => {
+        box.classList.remove("wait"); box.classList.add("on");
+        if (lucky) { SFX.rainbow(); ctx.light("rain"); ctx.jolt(); burst(cardEl, 1); } else { SFX.gold(); burst(cardEl); }
+      });
     }
     selectScreen();
   }

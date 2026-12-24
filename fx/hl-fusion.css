@@ -22,7 +22,7 @@
 .fuHeader.root{grid-template-columns:minmax(0,1fr) 54px}
 .fuSelect.tabbed .fuActions{position:static;background:none;padding-bottom:0}
 .fuHeader h2,.fuLead h2{color:#fff;margin:0;text-shadow:0 1px 6px #000;font-weight:900;font-size:24px;line-height:1.25;letter-spacing:.025em}
-.fuHeader small,.fuLead small{display:block;font:800 10px/1.5 system-ui;color:#9de7ff;letter-spacing:.19em;text-shadow:0 1px 5px #010313}
+.fuHeader small,.fuLead small{display:block;font:800 11px/1.5 "Noto Sans JP",system-ui,sans-serif;color:#9de7ff;letter-spacing:.08em;text-shadow:0 1px 5px #010313}
 .fuHeader>span{font:400 20px Anton,Impact,sans-serif;color:#f4ddff;letter-spacing:.04em;text-align:right}
 #fusionBack{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#161e32e6;border:1px solid #667394}
 #fusionBack svg{width:22px}
@@ -96,7 +96,7 @@
 .fuBirth{justify-content:center;align-items:center;overflow:hidden;text-align:center}
 #fusionSkip{background:#060e21d9;align-self:stretch}
 .fuCombine{position:relative;isolation:isolate;width:100%}
-.fuBirth h2{margin:20px 0 0;text-align:center;font:italic 900 34px/1.1 system-ui;letter-spacing:.1em;color:white;text-shadow:0 1px 4px #04040d,0 0 14px #86ebff}
+.fuBirth h2{margin:20px 0 0;text-align:center;font:italic 400 44px/1.1 Anton,"Noto Sans JP",sans-serif;letter-spacing:.12em;color:white;text-shadow:0 1px 4px #04040d,0 0 14px #86ebff}
 .fuField{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,#d4f6ffcc,#778af766 44%,#814abb22 70%,transparent);animation:fuBurst 1.35s both}
 .fuBirth .fuSlot{animation:fuJoin 1.32s cubic-bezier(.45,.05,.32,1) both;--dx:calc(100% + 20px);--angle:-9deg}
 .fuBirth .fuSlot.pink{--dx:0px;--angle:0deg}
@@ -111,6 +111,22 @@
 .fuWinner{position:relative;isolation:isolate;display:block;background:none;padding:0;border:0;aspect-ratio:var(--ar);width:min(68vw,37dvh,264px);filter:drop-shadow(0 0 22px #659fee68)}
 #fusionResult:not(.still) .fuWinner{animation:fuShow .55s cubic-bezier(.15,.94,.36,1.21) both}
 @keyframes fuShow{from{opacity:.2;transform:perspective(520px) rotateY(-70deg) scale(.72)}to{opacity:1;transform:none}}
+/* v3.3.5: how far the OVR rose, and every skill against the strongest of the three */
+.fuRise{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 12px;min-height:40px}
+.fuRise p{display:flex;align-items:baseline;gap:9px;margin:0;font:400 27px/1 Anton,Impact,sans-serif;color:#b9c5dc;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000}
+.fuRise small{font:800 12px/1 "Noto Sans JP",system-ui,sans-serif;color:var(--muted)}
+.fuRise p i{align-self:center;width:0;height:0;border:7px solid transparent;border-left:10px solid #8fa2c6;border-right:0}
+.fuRise .to{font-size:38px;color:#ffe08c;display:inline-block;transform-origin:50% 70%}
+.fuRise em{font:900 19px/1 "Noto Sans JP",system-ui,sans-serif;color:#7ee8a0;transition:opacity .16s,transform .3s cubic-bezier(.2,1.7,.4,1)}
+.fuRise.flat em{font-size:14px;color:var(--muted)}
+.fuRise strong{font:900 14px/1 "Noto Sans JP",system-ui,sans-serif;color:#2a1500;background:linear-gradient(100deg,#8df3ff,#ffe08c 45%,#ffb0f4);border-radius:99px;padding:8px 13px;box-shadow:0 0 20px #ffd97a88;transition:opacity .16s,transform .34s cubic-bezier(.2,1.8,.4,1)}
+.fuRise.wait em,.fuRise.wait strong{opacity:0;transform:scale(.4)}
+.fuRise .bump{animation:fuBump .22s ease-out}
+.fuRise.on .to{animation:fuBump .42s ease-out}
+.fuRise.lucky .to{color:#fff;background:linear-gradient(100deg,#8df3ff,#ffe08c 50%,#ffb0f4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 3px #000)}
+@keyframes fuBump{0%{transform:scale(1.45);filter:brightness(1.7)}100%{transform:none;filter:none}}
+.fuSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fuStats b i{font:900 11px/1 "Noto Sans JP",system-ui,sans-serif;margin-left:4px;vertical-align:3px;color:#7ee8a0}.fuStats b i[data-g="-1"]{color:#ff9f93}
 .fuStats{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .fuStats>div{background:#0a1224f2;display:grid;text-align:center;align-items:center;gap:3px;padding:7px 0;border-radius:10px;border:1px solid #455574}
 .fuStats span{font-size:11px;color:#c7d5ea;font-weight:800;white-space:nowrap}
@@ -120,6 +136,7 @@
 @media(max-height:680px){
  .fus,#fusionResult{gap:8px}.fuSlot{height:clamp(110px,22dvh,148px)}.fuNotes{padding:10px;gap:5px}
  .fuWarning{padding:9px 10px}.fuActions{padding-top:3px}.fuAction{min-height:46px}
+ .fuRise{min-height:32px}.fuRise p{font-size:22px}.fuRise .to{font-size:31px}
  .fuStats>div{padding:5px 0}.fuLead h2{font-size:24px}.fuWinner{width:min(65vw,34dvh,215px)}
 }
 @media(max-width:360px){
@@ -127,7 +144,7 @@
  .fuHeader h2{font-size:20px}.fuTip,.fuThanks{font-size:11px}.fuFilters button{font-size:12px}
  .fusionPick{grid-template-columns:38px 32px minmax(0,1fr) 28px;gap:7px;padding-inline:6px}
  .fuTitle strong{font-size:13px}.fuTitle>span{font-size:11px}.fuAction{font-size:14px}
- .fuStats span{font-size:10px}.fuSlot>strong{font-size:11px}
+ .fuStats span{font-size:10px}.fuStats b{font-size:20px}.fuStats b i{font-size:10px;margin-left:2px}.fuSlot>strong{font-size:11px}
 }
 @media(max-height:475px) and (orientation:landscape){
  .fus{width:min(680px,100%)}
@@ -142,8 +159,9 @@
  .fuReview .fuNotes{gap:3px;padding:8px 10px}.fuReview .fuTrait{padding-top:2px}.fuReview .fuTrait strong{font-size:16px}.fuReview .fuTrait>span{font-size:12px}.fuReview .fuWarning{padding:7px 10px}
  .fuResult{justify-content:center}.fuResult .fuWinner{width:min(32vw,50dvh);grid-area:1 / 1 / 4 / 2;justify-self:center}
  #fusionResult{display:grid;grid-template-columns:38% 1fr;justify-content:center}.fuResult .fuActions{margin:0}
- .fuStats b{font-size:18px}.fuStats span{font-size:10px}
+ .fuStats b{font-size:18px}.fuStats span{font-size:10px}.fuResult .fuLead,.fuResult .fuRise,.fuResult .fuStats,.fuResult .fuThanks,.fuResult .nkl{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){
  .fus *{animation:none!important;transition:none!important}
 }
+@media(max-height:600px) and (orientation:portrait){.fuResult .fuWinner{width:min(56vw,29dvh,215px)}.fuResult #fusionResult{gap:6px}}
