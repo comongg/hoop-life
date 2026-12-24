@@ -292,7 +292,7 @@ async function spin(o) {
     const h = bowls[i].holes[roll ? roll.hole : win ? 0 : 1], at = V3(h.x, BY[i] + h.y, h.z);
     if (!shown) return; if (!win) { // lost: the light goes, the ball falls and falls
       ball.visible = false; lamp(i, 'ng'); dark = 1; tense = i === 2 ? .7 : .25; N.play('droplose', 1); shake(i === 2 ? .7 : .35); if (skipOn) { dark = 0; break; } await wait(i === 2 ? .75 : .4); say(i === 2 ? 'oshii' : 'ochita', port ? .6 : .8, i === 2 ? 1.35 : .95); if (i === 2) S.file('miss', .5); await wait(i === 2 ? 1.25 : .85); break; }
-    lamp(i, 'ok'); N.play('dropwin', 1); h.hot = 1; if (!skipOn) { flash('#ffd070', .55); spark(at.clone().applyMatrix4(tower.matrixWorld), 46, 0xffc850, 4, .11); shake(.45); if (i < 2) S.file(i ? 'fan_gold' : 'star', .55); /* nothing rings on into the silence before a jackpot */ }
+    lamp(i, 'ok'); msg.textContent = ''; N.play('dropwin', 1); h.hot = 1; if (!skipOn) { flash('#ffd070', .55); spark(at.clone().applyMatrix4(tower.matrixWorld), 46, 0xffc850, 4, .11); shake(.45); if (i < 2) S.file(i ? 'fan_gold' : 'star', .55); /* nothing rings on into the silence before a jackpot */ }
     if (i < 2) { if (!skipOn) say('toppa', port ? .74 : .95, .85, true); tense = .2; await wait(.28); if (!skipOn && o.eyes && o.eyes.length) setTimeout(() => { if (shown && !skipOn) cutEyes(i ? o.eyes.slice(0, 3) : o.eyes.slice(0, 1)); }, 260); ball.visible = true; stageN = i + 1; look(i + 1); await pipe(pipes[i], i ? 1.35 : 1.0, slide); N.play('flipper', .4); }
     else { tense = 0; await pipe(pipes[2], .7, k => k * k); ball.visible = false; await jackpot(1); }
   }

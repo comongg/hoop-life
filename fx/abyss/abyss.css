@@ -48,3 +48,4 @@ body.calm .ab-vg.b,body.calm .ab-ey.on i,body.calm .ab-lp i.on,body.calm .ab-c,b
 @media(min-width:760px) and (orientation:landscape){#ab.ab-idle .ab-ms{left:calc(50% - 210px);right:auto}}
 @media(min-width:760px) and (orientation:landscape){#ab.run .ab-ms{bottom:calc(env(safe-area-inset-bottom) + 14px)}}
 @media(max-height:720px) and (orientation:portrait){.ab-ms{bottom:calc(env(safe-area-inset-bottom) + 63px)}}@media(max-height:620px) and (orientation:portrait){.ab-ms{bottom:calc(env(safe-area-inset-bottom) + 57px)}}@media(max-height:480px) and (orientation:landscape){#ab .ab-ms,#ab.ab-idle .ab-ms{left:calc(env(safe-area-inset-left) + 16px);transform:none;bottom:calc(env(safe-area-inset-bottom) + 14px)}}
+@media(max-height:740px) and (orientation:portrait){.ab-rz{--h:calc(100dvh - 214px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.ab-c{aspect-ratio:auto;height:calc(var(--h)*.232)}.ab-c.top{height:calc(var(--h)*.3)}}

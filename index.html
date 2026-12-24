@@ -16,7 +16,7 @@
 <link rel="icon" href="img/app/icon-192.png">
 <link rel="preload" as="image" href="img/ui/logo.webp" fetchpriority="high">
 <link rel="stylesheet" href="fx/drop/drop.css?v=11">
-<link rel="stylesheet" href="fx/abyss/abyss.css?v=9">
+<link rel="stylesheet" href="fx/abyss/abyss.css?v=10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Graduate&family=Noto+Sans+JP:wght@400..900&display=swap" rel="stylesheet">
@@ -1130,7 +1130,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-fusion.css?v=9">
 <link rel="stylesheet" href="fx/hl-clutch.css?v=3">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=2">
-<link rel="stylesheet" href="fx/hl-ui.css?v=21">
+<link rel="stylesheet" href="fx/hl-ui.css?v=22">
 <link rel="stylesheet" href="fx/hl-wide.css?v=5">
 </head>
 <body>
@@ -1390,7 +1390,7 @@ const FX_IMG=[...["bg_final","bg_card"].map(k=>[k,`img/${k}.webp`]),...["pl_dunk
 function fxLoad(){return fxLoad.p=fxLoad.p||(async()=>{fxSt=1;try{await gpuFree();
     /* the bytes now, the work later */for(const [u,h] of FX_JS){const e=document.createElement("link");e.rel="preload";e.as="script";e.href=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}document.head.appendChild(e)}
     const enc=Promise.all(FX_ENC.map(k=>window.Encore?.load?.(k,"img/encore/")));
-    try{const w=[window.Encore,window.Spotlight].flatMap(a=>Object.values(a&&a.scenes||{})).flat().filter(x=>typeof x==="string").join("");document.fonts.load('900 60px "Noto Sans JP"',w+"に勝利");document.fonts.load("400 60px Anton","ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-. ")}catch(e){}await fxGap();
+    try{const w=[window.Encore,window.Spotlight].flatMap(a=>Object.values(a&&a.scenes||{})).flat().filter(x=>typeof x==="string").join("");document.fonts.load('900 60px "Noto Sans JP"',w+"に勝利");document.fonts.load("400 60px Anton","ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-. ");backFont()}catch(e){}await fxGap();
     {const w=[];for(const s of FX_JS){w.push(fxScript(s));if(fxRush<2){await w[w.length-1];await fxGap()}}await Promise.all(w)}
         FX.rest=fxGap;/* a title with a back or a word that is not here yet waits for that picture */FX.pics=(n,p)=>{if(n!=="title")return null;const w=[];if(p.bg&&!FX.img[p.bg])w.push([p.bg,`img/${p.bg}.webp`]);if(p.logo&&!FX.img[p.logo])w.push([p.logo,`img/logo/${p.logo}.webp`]);return w.length?FX.loadImages(w):null};if(window.Encore)Encore.base="img/encore/";
     fxApply();/* one at a time: two engines building their shaders at once hold each other up */if(dropLoad.p)await Promise.race([dropLoad.p,tsleep(8000)]);await fxGap();if(!await FX.init({z:45}))return;for(const f of FX.sceneTexs){await fxGap();f()}
@@ -1541,7 +1541,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.3.8";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.3.9";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -1738,7 +1738,7 @@ function fitText(root){const L=[...(root||document).querySelectorAll(".nmc,.fit,
   /* a very long typed name: narrow the letters rather than cut the name */
   for(const o of L)if(o.t&&o.w>o.cw+1)o.t.style.transform=`scaleX(${((o.cw-2)/o.w).toFixed(3)})`}
 const fitSoon=r=>{requestAnimationFrame(()=>fitText(r));if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(()=>fitText(r))};
-function cardBody(c){const {cap,tc,frame,title}=cardLook(c),tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frame} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:${faceBig(c.face)}"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${esc(title)}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><span>${nmBr([c.h?c.h+"cm":"",c.note||cap].filter(Boolean).join("・"))}</span>${c.st&&c.st.fin!=null&&MW[c.pos]?`<i class="apf" data-f="${Math.sign(fitPct(c.pos,c.st,c.h))}">適性${pctTx(fitPct(c.pos,c.st,c.h))}</i>`:""}</div><div class="ckt">${c.rank?`<div class="r"><small>最終 全米順位</small><span><b>${c.rank.toLocaleString()}</b>位</span></div>`:""}<div><small>素質</small><b id="hT">?</b></div><div><small>成長</small><b id="hY">?</b></div></div>${nickList(c)}
+function cardBody(c){const {cap,tc,frame,title}=cardLook(c),tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frame} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:${faceBig(c.face)}"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${esc(title)}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}"><span${/[ぁ-ん]/.test(c.note||cap)?"":' class="ka"'}>${nmBr([c.h?c.h+"cm":"",c.note||cap].filter(Boolean).join("・"))}</span>${c.st&&c.st.fin!=null&&MW[c.pos]?`<i class="apf" data-f="${Math.sign(fitPct(c.pos,c.st,c.h))}">適性${pctTx(fitPct(c.pos,c.st,c.h))}</i>`:""}</div><div class="ckt">${c.rank?`<div class="r"><small>最終 全米順位</small><span><b>${c.rank.toLocaleString()}</b>位</span></div>`:""}<div><small>素質</small><b id="hT">?</b></div><div><small>成長</small><b id="hY">?</b></div></div>${nickList(c)}
 <div class="cks">${(m=>AB.map(([k,n])=>`<div class="${+c.st[k]===m&&m>0?"m":""}" style="--v:${m>0?Math.max(.03,(+c.st[k]||0)/m).toFixed(3):0}"><span>${n}</span><b>${c.st[k]??"-"}</b></div>`).join(""))(Math.max(...AB.map(([k])=>+c.st[k]||0)))}</div>
 ${c.tour&&c.tour.length?`<h5 class="ckh">大会</h5><div class="ckc">${c.tour.map(t=>[t,/準優勝|敗退/.test(t.r)?Math.min(5,+t.tier||1):+t.tier||1]).map(([t,q])=>`<div><i class="c${q}">${esc(t.k)}</i><span class="c${q}">${esc(t.r)}</span><em>${esc(t.role)}${+t.p>0?`<small>平均${(+t.p).toFixed(1)}点</small>`:""}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.path.length?`<h5 class="ckh">歩み</h5><div class="ckp">${c.path.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div>`}
 /* v3.2.0 自慢の画像: the card as a picture (fx/hl-share.js). Made first and shown, then sent by a tap of its own: a phone opens its sheet only from a tap */
@@ -2785,7 +2785,7 @@ ${tabBar("shop")}</div>`,"bg_final");tabWire();
 /* v2.7.0 奈落スカウト (owner: the UBA scout was no use any more; a gacha with the dread of a three-bowl pachinko machine). Rules: fx/hl-abyss.js, the picture:
    fx/abyss/machine.js. The result is drawn, paid and saved before it is shown, so closing the page changes nothing */
 let ABY=null,abyTry=0;
-const abyLoad=()=>abyLoad.p=abyLoad.p||import("./fx/abyss/machine.js?v=11"+(abyTry?"&r="+abyTry:"")).then(m=>m.default.ready).then(b=>{ABY=b;b.onlost=()=>{if(!abyssBall.on&&abyDead())abyAgain()};return b}).catch(e=>{console.warn("abyss",e);abyLoad.p=null;abyTry++;return null});
+const abyLoad=()=>abyLoad.p=abyLoad.p||import("./fx/abyss/machine.js?v=12"+(abyTry?"&r="+abyTry:"")).then(m=>m.default.ready).then(b=>{ABY=b;b.onlost=()=>{if(!abyssBall.on&&abyDead())abyAgain()};return b}).catch(e=>{console.warn("abyss",e);abyLoad.p=null;abyTry++;return null});
 /* the players that count as raised: each once (a starter is in the collection too), not those of the abyss, not those made in the admin menu */
 const abyOwn=()=>{const M=new Map();for(const c of [...SLOTS.map(k=>TEAM.slots[k]).filter(Boolean),...TEAM.coll])if(!c.aby&&!/^ad-/.test(c.id||""))M.set(recId(c),{id:recId(c),ovr:c.ovr});return[...M.values()]},abyMeasure=()=>HoopAbyss.measure(abyOwn(),TEAM.aby.s);
 /* the best raised player of all the teams on the server (owner: the jackpot must be very strong for everybody, not only next to one's own players).
@@ -2811,7 +2811,9 @@ function abyssPanel(last){abyssPanel.last=last;const A=HoopAbyss,g=TEAM.aby,m=ab
 <div class="ab-pr">${["1段目で落下","2段目で落下","3段目で落下","三段突破"].map((n,d)=>{const r=A.range(d,m);return `<div class="p${d}"><small>${n}</small><b>${r[0]}〜${r[1]}</b><i>${pc[d]}</i></div>`}).join("")}</div>
 <details class="ab-dt"${abyssPanel.open?" open":""}><summary>${m.ace>m.top?"":"強さは全員同じ・"}くわしいルール</summary><p class="ab-nt">${m.ace>m.top?`育てた中で一番強い OVR ${m.ace} を基準に決まる`:`強さは全員同じ。育てた選手のサーバー最強（いま ${m.top}${ABT?"・"+esc(ABT):""}）を基準に決まる`}</p><p>数字は選手の OVR。${m.ace>m.top?"自分の一番強い選手":"サーバー最強"}の ${A.PRIZE.map(x=>Math.round(x.lo*100)+"〜"+Math.round(x.hi*100)+"%").join("、")}${m.base===A.FLOOR&&m.ace<A.FLOOR&&m.top<A.FLOOR?`（${A.FLOOR} までは ${A.FLOOR} として計算）`:""}。サーバー最強が強くなると、4つとも強くなる。奈落の選手は数えない。</p><p>外れるたびに台が傾いて、3段目が1%当たりやすくなる。三段突破すると0に戻る。</p></details>${abyOut(1)||abyOut(A.TEN)?`<p class="ab-wr">控えは120人まで。${abyOut(1)?"1玉で1人、":""}10連で ${abyOut(A.TEN)}人、OVR の低い選手からいなくなる。</p>`:""}
 <div class="ab-gs">${go(1,A.COST,"1玉",`<b>${A.COST}</b>pt`)}${go(A.TEN,A.COST10,"10連",`<b>${A.COST10}</b>pt<i>三段突破が出る確率 ${Math.round(A.any3(g.t,A.TEN)*100)}%</i>`)}</div>`;e.querySelector(".ab-dt").ontoggle=ev=>{abyssPanel.open=ev.target.open};e.querySelectorAll(".ab-go").forEach(b=>b.onclick=abyTap(()=>+b.dataset.n>1?abyssTen():abyssBall()))}
-async function abyssScreen(){const w=$("#ab");abyDead();ac();SFX.tick();w.hidden=false;w.classList.toggle("rdy",!!ABY&&!!TEAM.aby.s);$("#ab .ab-rz").hidden=true;abyssPanel();const top=abyTop();$("#ab .ab-bk").onclick=()=>{ac();SFX.tick();abyssClose()};$("#ab .ab-sk").onclick=()=>{ac();if(ABY&&Date.now()-abyssBall.at>450)ABY.skip()};
+const backFont=()=>{try{document.fonts.load("400 42px Graduate","HOOP LIFE")}catch(e){}};
+/* the lights behind the closed card: pictures, because gradients of this size held an open card for half a second */const abyLights=()=>{if(!abyLights.p)abyLights.p=[0,1,2,3].map(d=>{const i=new Image();i.src="img/abyss/light"+d+".webp";return i})};
+async function abyssScreen(){backFont();abyLights();const w=$("#ab");abyDead();ac();SFX.tick();w.hidden=false;w.classList.toggle("rdy",!!ABY&&!!TEAM.aby.s);$("#ab .ab-rz").hidden=true;abyssPanel();const top=abyTop();$("#ab .ab-bk").onclick=()=>{ac();SFX.tick();abyssClose()};$("#ab .ab-sk").onclick=()=>{ac();if(ABY&&Date.now()-abyssBall.at>450){abyOpen.fast=1;ABY.skip()}};
   DropSnd.start(AC,ACM);if(!noGL)await abyLoad();/* the very first time the number of the server is waited for (3 s at most), or a first jackpot would be worth half */if(!TEAM.aby.s)await Promise.race([top,new Promise(r=>setTimeout(r,3000))]);if(w.hidden)return;if(abyDead())return abyAgain();w.classList.add("rdy");if(ABY&&!ABY.on)ABY.open({tilt:TEAM.aby.t,calm:FXO.calm||RM,flash:FXO.flash})}
 function abyssClose(){if(abyssBall.on)return;if(ABY&&ABY.on)ABY.close();$("#ab").hidden=true;$("#ab").classList.remove("run","gold");shopScreen("#shU")}
 const abyEyes=()=>SLOTS.map(k=>TEAM.slots[k]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr).slice(0,3).map(x=>faceUrl(x.face));
@@ -2822,11 +2824,21 @@ async function abyAgain(){const w=$("#ab");if(w.hidden)return;w.classList.remove
 const abyTap=f=>()=>{if(tapGap>500||performance.now()-tapAt>600)f()};
 function abyCheer(d){[()=>SFX.stop(1),()=>SFX.star(3),()=>SFX.gold(),()=>SFX.rainbow()][d]();flash(["white","blue","gold","rain"][d],[200,300,500,900][d]);if(d>1)buzz(d>2?[80,40,80,40,240]:[60,30,60])}
 const abyParty=d=>{if(d>1)burst(innerWidth/2,innerHeight*.42,d>2?150:50,d>2?RAINBOW:GOLD,d>2?12:8)};
-async function abyssBall(demo){const A=HoopAbyss,g=TEAM.aby,free=demo!==undefined;if(abyssBall.on||!free&&TEAM.pp-ppCost(TEAM.pq)<A.COST)return;abyssBall.on=1;abyssBall.at=Date.now();ac();SFX.hit();
+/* v3.3.9: the player of a single ball comes as a closed card: the back falls in with the light of its depth, turns over, and the OVR climbs. A tap turns it at once, a
+   second one ends the climb; after とばす, with short effects or less motion the open card stands there as before */
+function abyOpen(c,d){viewCard(c);const v=[...document.querySelectorAll(".cv")].pop();if(!v||FXO.calm||FXO.short||RM||abyOpen.fast){abyCheer(d);abyParty(d);return}
+  const q=s=>v.querySelector(s),cw=q(".cw"),card=q(".card"),ci=q(".cinfo"),plate=q(".front .ovr"),num=plate.lastChild,close=v.onclick,g=document.createElement("i"),later=(ms,f)=>setTimeout(()=>{if(v.isConnected)f()},ms);
+  g.className="opg d"+d;g.setAttribute("aria-hidden","true");cw.prepend(g);card.classList.remove("flip");ci.classList.remove("on");v.classList.add("opn");void card.offsetWidth;v.classList.add("lit");if(d)num.data="0";let st=0;
+  const done=()=>{if(st>1)return;st=2;const t=performance.now();num.data=c.ovr;ci.classList.add("on");v.classList.remove("opn");v.onclick=()=>{if(performance.now()-t>350)close()}},
+    turn=()=>{if(st)return;st=1;cw.classList.remove("rattle");SFX.swish();card.classList.add("flip");later(150,()=>{abyCheer(d);abyParty(d);if(d>2)shake(true)});
+      const n=[0,420,640,950][d];if(!n){later(520,done);return}const t0=performance.now()+230;
+      const step=()=>{if(!v.isConnected||st>1)return;const k=Math.max(0,Math.min(1,(performance.now()-t0)/n));num.data=Math.round(c.ovr*(1-(1-k)**2.4));if(k<1){requestAnimationFrame(step);return}plate.classList.add("pop");SFX.star(d+1);later(160,done)};step()};
+  if(d>1)later(170,()=>{if(st)return;cw.classList.add("rattle");SFX.riser(d>2?.75:.45);buzz([20,30,20,30,20])});later([170,430,680,1000][d],turn);v.onclick=()=>st?done():turn()}
+async function abyssBall(demo){const A=HoopAbyss,g=TEAM.aby,free=demo!==undefined;if(abyssBall.on||!free&&TEAM.pp-ppCost(TEAM.pq)<A.COST)return;abyssBall.on=1;abyssBall.at=Date.now();abyOpen.fast=0;ac();SFX.hit();
   const t=g.t,go=()=>{const d=free?demo:A.draw(t,Math.random);return[d,abyssCard(d)]},[d,c]=free?go():abySeeded(g.n,go),next=A.after(t,d);
   if(!free){TEAM.pp-=A.COST;g.n=Math.min(99999,g.n+1);g.d[d]++;g.t=next;TEAM.coll.unshift(c);trimColl();saveTeam()}
   try{if(ABY&&ABY.on)await ABY.spin({depth:d,tilt:t,next,hint:A.hint(d,Math.random),eyes:abyEyes(),short:FXO.short})}catch(e){console.error(e)}
-  abyssBall.on=0;const lost=abyDead();abyCheer(d);viewCard(c);abyParty(d);
+  abyssBall.on=0;const lost=abyDead();abyOpen(c,d);
   abyssPanel(`${free?"見本：":""}<b>OVR ${c.ovr}</b> の ${c.pos}「${esc(c.name)}」${free?"（持ち物には入らない）":"が加入"}`);if(ABY&&ABY.on){ABY.lean(free?g.t:next);ABY.idle()}else{$("#ab").classList.remove("run","gold");if(lost)abyAgain()}}
 /* ten balls for 450 (owner). Each is drawn with the lean the one before left; all ten players are paid and saved before the first ball moves. demo: a list of depths, nothing is saved */
 async function abyssTen(demo){const A=HoopAbyss,g=TEAM.aby,free=!!demo;if(abyssBall.on||!free&&TEAM.pp-ppCost(TEAM.pq)<A.COST10)return;abyssBall.on=1;abyssBall.at=Date.now();ac();SFX.hit();$("#ab .ab-rz").hidden=true;
