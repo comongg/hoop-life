@@ -163,7 +163,7 @@ function draw(canvas,k,t,p={},mode='full'){
 function attach(sc,k,p={}){
  if(!Object.hasOwn(scenes,k)||!imgs[file(k)])return false;
  const c=document.createElement('canvas'),{key,duration}=timing(k,p),x={t:0};
- c.width=540;c.height=960;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:'+(root.HLBackdrop?'transparent':'#030614');
+ c.width=864;c.height=1536;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:'+(root.HLBackdrop?'transparent':'#030614');
  const bd=root.HLBackdrop?.(sc.dom,c); /* v1.6.22: the bars of an iPad or iPhone screen show this picture blurred */
  const still=p.still||root.FX?.opts?.calm||root.FX?.opts?.flashSafe; /* v1.6.20: the game's own settings, not the device's reduce motion */
  const paint=()=>{draw(c,k,x.t,p);bd?.()};

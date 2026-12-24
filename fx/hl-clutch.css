@@ -21,7 +21,7 @@
   justify-items:center; color:#fff; text-align:center;
   font:900 16px/1.25 "Noto Sans JP",sans-serif; letter-spacing:.025em;
   background:linear-gradient(180deg,#030714f5 0%,#030714a8 26%,#03071414 52%,#030714c9 78%,#030714 100%),
-    #050719 url(../img/bg_buzzer.jpg) center 39%/cover no-repeat;
+    #050719 url(../img/bg_buzzer.webp) center 39%/cover no-repeat;
 }
 .lastShot[data-side="1"] {--team:var(--ice)}
 .lsBoard {position:relative; width:min(100%,454px); z-index:1}

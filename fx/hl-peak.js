@@ -26,10 +26,10 @@ async function play(k, p, o) {
   let paint = () => {}, lead = .26, hold = 1.30;
   if (lg) {
     const el = (t, c, s) => { const e = document.createElement(t); e.className = c; if (s) e.textContent = s; box.appendChild(e); return e; };
-    el('i', 'pkr'); el('i', 'pkf').style.backgroundImage = `url(${p.face})`; const w = ready[id].cloneNode(); w.className = 'pkw'; w.alt = p.text || ''; box.appendChild(w); el('b', 'pkb', p.sub); el('small', 'pks', p.sub2);
+    el('i', 'pkr'); el('i', 'pkf').style.backgroundImage = p.face; const w = ready[id].cloneNode(); w.className = 'pkw'; w.alt = p.text || ''; box.appendChild(w); el('b', 'pkb', p.sub); el('small', 'pks', p.sub2);
   } else {
     const [scene, span, l, h] = K[k], key = root.Spotlight.timing(scene).key; lead = l; hold = h;
-    const c = document.createElement('canvas'); c.width = 720; c.height = 1280; c.className = 'pkc'; const bd = root.HLBackdrop && root.HLBackdrop(box, c);
+    const c = document.createElement('canvas'); c.width = 864; c.height = 1536; c.className = 'pkc'; const bd = root.HLBackdrop && root.HLBackdrop(box, c);
     paint = s => { root.Spotlight.draw(c, scene, o.still ? key + .97 : s < lead ? key - (lead - s) * span / lead : key + s - lead, o.still ? Object.assign({}, p, { still: true }) : p); if (bd) bd(o.still); };
     paint(0); box.appendChild(c);
   }

@@ -585,7 +585,7 @@ body.calm .pres.near{animation:none}@media (prefers-reduced-motion:reduce){.pres
 /* v1.6.44: everyone names the team once (the 対人戦 board and other players' screens show it) */
 /* v3.0.0: the title. It is in the page itself, so it is there before anything else has been loaded; its tap also lets the music begin */
 #ttl{position:fixed;inset:0;z-index:98;display:grid;grid-template-rows:minmax(0,1.15fr) auto auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:clamp(8px,2.2dvh,22px);padding:calc(env(safe-area-inset-top,0px) + 16px) 20px calc(env(safe-area-inset-bottom,0px) + 14px);overflow:hidden;background:#070a14;color:#fff;text-align:center;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
-#ttl .tb{position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(7,10,20,.10),rgba(7,10,20,.16) 42%,rgba(7,10,20,.90) 88%),url(img/bg_final.jpg) 50% 30%/cover no-repeat;animation:ttz 16s ease-in-out infinite alternate}@keyframes ttz{from{transform:scale(1)}to{transform:scale(1.09)}}
+#ttl .tb{position:absolute;inset:-4%;background:linear-gradient(180deg,rgba(7,10,20,.10),rgba(7,10,20,.16) 42%,rgba(7,10,20,.90) 88%),url(img/bg_final.webp) 50% 30%/cover no-repeat;animation:ttz 16s ease-in-out infinite alternate}@keyframes ttz{from{transform:scale(1)}to{transform:scale(1.09)}}
 #ttl .tl{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;-webkit-mask-image:linear-gradient(#000 35%,transparent 84%);mask-image:linear-gradient(#000 35%,transparent 84%)}#ttl .tl::before,#ttl .tl::after{content:"";position:absolute;inset:-20% -30% 10%;background:conic-gradient(from 172deg at 22% 0,transparent 0,rgba(255,214,140,.30) 7deg,transparent 15deg);transform-origin:22% 0;animation:ttl1 7s ease-in-out infinite alternate}#ttl .tl::after{background:conic-gradient(from 173deg at 78% 0,transparent 0,rgba(130,180,255,.32) 7deg,transparent 15deg);transform-origin:78% 0;animation:ttl2 9s ease-in-out infinite alternate}@keyframes ttl1{from{transform:rotate(-13deg)}to{transform:rotate(7deg)}}@keyframes ttl2{from{transform:rotate(12deg)}to{transform:rotate(-8deg)}}
 #ttl>*{position:relative}#ttl .tb,#ttl .tl{position:absolute}#ttl .tg{grid-row:2;width:min(88vw,78dvh,700px);height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6));animation:ttg .7s cubic-bezier(.2,1.25,.4,1) both}@keyframes ttg{from{transform:scale(1.28);opacity:0}to{transform:none;opacity:1}}
 #ttl .tm{grid-row:3;display:grid;justify-items:center;gap:5px;min-height:92px;opacity:0;transition:opacity .4s}#ttl.rdy .tm{opacity:1}#ttl .tm b{font:900 clamp(17px,2.6dvh,24px)/1.3 "Noto Sans JP",sans-serif;text-shadow:0 2px 8px #000}#ttl .tm span{font:700 clamp(13px,1.8dvh,16px)/1.4 "Noto Sans JP",sans-serif;color:#cfd8ea;text-shadow:0 1px 6px #000}#ttl .tm span i{font:400 1.35em/1 Anton,sans-serif;font-style:normal;color:#ffd23a;margin:0 3px}#ttl .tm span i+i,#ttl .tm span u{margin-left:12px;text-decoration:none}
@@ -661,7 +661,7 @@ body.calm .shake,body.calm .shake2{animation:none!important}
 .tpw2 .tbar{grid-column:2/4;margin:4px 0 0;font-size:12px}
 .tmeta{grid-column:1/4;display:flex;justify-content:space-between;gap:8px;margin-top:6px;padding-top:7px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#aab2c4;white-space:nowrap}
 .tmeta b{color:#fff;font:400 15px/1 Anton,sans-serif;margin:0 3px;letter-spacing:.03em}
-.court2{position:relative;flex:none;height:clamp(262px,72vw,340px);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(5,7,13,.5),rgba(5,7,13,.92) 40%),url(img/bg_final.jpg) center 22%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.55);perspective:640px;isolation:isolate}
+.court2{position:relative;flex:none;height:clamp(262px,72vw,340px);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(5,7,13,.5),rgba(5,7,13,.92) 40%),url(img/bg_final.webp) center 22%/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.55);perspective:640px;isolation:isolate}
 .court2 .flr{position:absolute;left:-16%;width:132%;bottom:-4%;height:142%;transform-origin:50% 100%;transform:rotateX(50deg);z-index:0}
 .court2 .flr svg,.court2 .flr img{display:block;width:100%;height:100%}
 .court2 .lgt{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 52% at 50% 66%,rgba(255,232,190,.20),transparent 70%),linear-gradient(180deg,rgba(5,7,13,.96) 0,rgba(5,7,13,.55) 14%,rgba(5,7,13,0) 34%,rgba(5,7,13,0) 80%,rgba(5,7,13,.45) 100%),conic-gradient(from 168deg at 24% -8%,transparent 0 6deg,rgba(255,240,214,.09) 9deg 17deg,transparent 21deg),conic-gradient(from 175deg at 76% -8%,transparent 0 6deg,rgba(255,240,214,.09) 9deg 17deg,transparent 21deg)}
@@ -1127,9 +1127,9 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 .mres .drop .itm.t::after{clip-path:inset(6% 9% round 5%)}
 </style>
 <link rel="stylesheet" href="fx/hl-fusion.css?v=7">
-<link rel="stylesheet" href="fx/hl-clutch.css?v=1">
+<link rel="stylesheet" href="fx/hl-clutch.css?v=2">
 <link rel="stylesheet" href="fx/hl-pvp.css?v=2">
-<link rel="stylesheet" href="fx/hl-ui.css?v=11">
+<link rel="stylesheet" href="fx/hl-ui.css?v=12">
 <link rel="stylesheet" href="fx/hl-wide.css?v=5">
 </head>
 <body>
@@ -1148,9 +1148,10 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <div id="setp" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="box"><h2 id="setH">演出の設定</h2><div class="opt"><span>演出を短くする</span><button type="button" class="tg" data-k="short" aria-pressed="false">オフ</button><small>大きな演出を、溜めを省いて見せ場から再生します。盤面の大きな文字も短くなります。</small></div><div class="opt"><span>光の点滅を抑える</span><button type="button" class="tg" data-k="flash" aria-pressed="false">オフ</button><small>画面全体が白く光る演出を弱く、ゆっくりにします。</small></div><div class="opt"><span>揺れと動きを抑える</span><button type="button" class="tg" data-k="calm" aria-pressed="false">オフ</button><small>画面の揺れ、ゆがみ、粒の量を減らします。</small></div><div class="opt vol"><span>音量</span><output id="volV" for="vol">100</output><input type="range" id="vol" min="0" max="100" step="5" value="100" aria-label="音量"><small>全部の音の大きさ。0にすると音が出ません。</small></div><div class="opt vol"><span>音楽</span><output id="musV" for="mus">60</output><input type="range" id="mus" min="0" max="100" step="5" value="60" aria-label="音楽"><small>曲だけの大きさ。0にすると曲が止まり、効果音だけになります。</small></div><div class="arow xfer"><span>データの引き継ぎ</span><small>ホーム画面に追加したアプリと Safari、別のスマホでは、保存データが別々です。元の画面で「引き継ぎコードを発行」を押し、新しい画面の下の欄にそのコードを入れてください。コードは24時間使えて、1回使うと消えます。</small><button type="button" class="xb" id="xfOut">引き継ぎコードを発行</button><div class="xfc" id="xfCode" hidden><b id="xfShow"></b><button type="button" class="xb" id="xfCp">コピー</button></div><textarea id="xfTx" rows="2" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="引き継ぎコード" placeholder="ここに引き継ぎコードを入れる"></textarea><button type="button" class="xb" id="xfIn">このコードで引き継ぐ</button><small id="xfMsg" role="status" aria-live="polite"></small></div><details class="demo crd"><summary>素材の出典（タップで開く）</summary><div><ul><li>盤面の描画：<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> r180（MIT License）</li></ul></div></details><div class="adm" id="adm" hidden><h3>管理者メニュー<small class="aver" id="aver"></small></h3><div class="arow"><span>素質（設定）</span><div class="seg" data-g="tal"><button type="button" data-v="0">ランダム</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button></div><small>これから始める人生の素質を固定します。</small></div><div class="arow"><span>ライバル</span><div class="seg" data-g="rv"><button type="button" data-v="0">抽選</button><button type="button" data-v="1">必ず出る</button><button type="button" data-v="2">出ない</button></div><small>これから始める人生に効きます。</small></div><div class="arow"><span>次の1年の結果</span><div class="seg" data-g="nx"><button type="button" data-v="">通常</button><button type="button" data-v="5">金</button><button type="button" data-v="6">虹</button></div><small>次の1年の最初の球が、選んだ色のリングに入ります。</small></div><div class="arow"><span>FPS表示</span><div class="seg" data-g="fpsm"><button type="button" data-v="0">オフ</button><button type="button" data-v="1">オン</button></div><small>画面の左上に、1秒あたりのコマ数、一番長かったコマの時間、直近10秒の最低値を出します。実機で確かめるためのものです。</small></div><details class="demo"><summary>演出だけ見る（タップで開く）</summary><div><button type="button" data-d="tall">身長急伸</button><button type="button" data-d="ros">1軍の名簿</button><button type="button" data-d="star">5-star</button><button type="button" data-d="tour">大会</button><button type="button" data-d="tourw">大会で優勝</button><button type="button" data-d="scout">スカウト</button><button type="button" data-d="nba">UBAプレーオフ</button><button type="button" data-d="nbalife">UBA編から始める</button><button type="button" data-d="draft">ドラフト1位</button><button type="button" data-d="quit">挫折エンド</button><button type="button" data-d="cardn">カード（通常）</button><button type="button" data-d="cardl">カード（LEGEND）</button><button type="button" data-d="goat">GOATカード</button><button type="button" data-d="cardk">カード（肩書き・伝説）</button><button type="button" data-d="limit">限界突破</button><button type="button" data-d="match">対戦（互角）</button><button type="button" data-d="matchup">対戦（格上）</button><button type="button" data-d="clutch">対戦（決勝点）</button><button type="button" data-d="dropg">対戦の報酬（ゴールド）</button><button type="button" data-d="dropt">対戦の報酬（チケット）</button><button type="button" data-d="dropr">対戦の報酬（レインボー）</button><button type="button" data-d="dropl">対戦の報酬（激レア装備）</button><button type="button" data-d="aby0">奈落（1段目で落下）</button><button type="button" data-d="aby1">奈落（2段目で落下）</button><button type="button" data-d="aby2">奈落（3段目で落下）</button><button type="button" data-d="aby3">奈落（三段突破）</button><button type="button" data-d="aby10">奈落（10連）</button><button type="button" data-d="abyJ">奈落（10連で三段突破）</button><button type="button" data-d="boss">対戦（ボス）</button><button type="button" data-d="bossf">対戦（最後のボス）</button></div></details><details class="admf" id="admF"><summary>自由操作（合言葉がいる）</summary><div id="admB"></div></details><div class="arow"><span>データ</span><button type="button" class="dang" id="admReset">チームとコレクションを消す</button><button type="button" id="admUndo" hidden>消したデータを戻す</button><small id="admRs">2回押すと消えます。控えを1つ残すので、すぐ上に出るボタンで戻せます。</small></div><button type="button" class="aoff" id="admOff">管理者メニューを隠す</button></div><button type="button" class="cls" id="setX">閉じる</button></div></div>
 <div id="fl" class="flash"></div><div id="stp"></div><canvas id="fxc"></canvas>
 <script src="fx/hl-spotlight.js?v=3"></script>
-<script src="fx/hl-adapter.js?v=4"></script>
-<script src="fx/hl-peak.js?v=1"></script>
-<script src="fx/hl-encore.js?v=5"></script>
+<script src="fx/hl-adapter.js?v=5"></script>
+<script src="fx/hl-peak.js?v=2"></script>
+<script src="fx/hl-share.js?v=1"></script>
+<script src="fx/hl-encore.js?v=6"></script>
 <script src="fx/card-fx.js?v=1"></script>
 <script src="fx/hl-train.js?v=4"></script>
 <script src="fx/hl-courts.js?v=1"></script>
@@ -1209,7 +1210,8 @@ const team=i=>CITY[(i*7)%10]+"・"+MASC[(i*3)%10];
 
 
 /* faces: p1-p21 first, then the 120 portraits in img/f */
-const FACE_N=141,faceUrl=n=>{n=+n||1;return n<=21?"img/p"+n+".jpg":"img/f/f"+(n-21)+".jpg"};
+const FACE_N=141,faceUrl=n=>{n=+n||1;return n<=21?"img/p"+n+".jpg":"img/f/f"+(n-21)+".jpg"};/* v3.2.0: the same face 600 px wide (the small ones are 240), laid over the small one until it is here. For the places that show a face large */
+const faceBig=n=>{n=+n||1;return`url(img/face/${n}.webp),url(${faceUrl(n)})`};
 let S=null,busy=false,skipping=false,pend=[],tapRes=null,lastBadge=-1;
 /* read-only view for the regression tests in qa/: whether something is playing, and a tap for screens that wait for one */
 window.HL_QA={/* tests: the board (v1.7.0) */get board(){return BRD?BRD.qa:null},/* tests of the owner's panel: a life that stands still */still(){newLife(pick(Object.keys(POS)));ovHide();return 1},/* tests: the team (v1.6.47) */get team(){return TEAM},/* tests: the life itself (v1.6.50) */get cur(){return S},/* tests: the shown win chance and its text (v1.6.48: the first place is ？？) */wp:{of:o=>wpOf(o),txt:(o,p)=>wpTxt(o,p)},/* tests: the tournaments (win: enters with a run that ends in a title) */tn:{list:()=>TOURN,win:i=>{let C=null;for(let n=0;n<300&&!(C&&C.place===1);n++)C=tnRun(i);if(C&&C.place===1)tnEnter(i,C);return C?C.place:0},field:i=>tnField(i).map(t=>({rank:t.rank,sc:t.sc,name:t.name})),odds:i=>tnOdds(tnField(i)),run:i=>{const C=tnRun(i);return{place:C.place,prize:C.prize,games:C.G.map(g=>({rd:g.rd,a:g.a.me?"me":g.a.name,b:g.b.me?"me":g.b.name,sa:g.sa,sb:g.sb}))}}},/* tests: the title table and the limit break */get nick(){return{n:NICK.length,cat:NICK_CAT,rar:NICK_RAR,limit:LIMIT,rows:NICK.map(n=>[n[0],n[1],n[2],n[3],n[4],n[5]])}},/* tests: every skill of the current player set to v (returns the OVR) */
@@ -1381,13 +1383,13 @@ const FX_JS=[["https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js","
 const fxScript=([u,h])=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}e.async=false;e.onload=ok;e.onerror=()=>no(Error("fx load failed "+u));document.head.appendChild(e)});
 /* what the matches and the card show: Codex's pictures (fx/hl-encore.js) and the engine's own (the backs, the owner's words, the shape in the reveal) */
 const FX_ENC=["bossIntro","lastBoss","comeback","perfect_win","win","boss","clear","semi","final","champ","third","goat","legend","superstar","allstar"];
-const FX_IMG=[...["bg_final","bg_card"].map(k=>[k,`img/${k}.jpg`]),...["pl_dunk","pl_shot","pl_drib"].map(k=>[k,`img/ui/${k}.webp`]),...["hof","genius","career_high"].map(k=>[k,`img/logo/${k}.webp`])];
+const FX_IMG=[...["bg_final","bg_card"].map(k=>[k,`img/${k}.webp`]),...["pl_dunk","pl_shot","pl_drib"].map(k=>[k,`img/ui/${k}.webp`]),...["hof","genius","career_high"].map(k=>[k,`img/logo/${k}.webp`])];
 
 function fxLoad(){return fxLoad.p=fxLoad.p||(async()=>{fxSt=1;try{await gpuFree();
     /* the bytes now, the work later */for(const [u,h] of FX_JS){const e=document.createElement("link");e.rel="preload";e.as="script";e.href=u;if(h){e.integrity=h;e.crossOrigin="anonymous";e.referrerPolicy="no-referrer"}document.head.appendChild(e)}
     const enc=Promise.all(FX_ENC.map(k=>window.Encore?.load?.(k,"img/encore/")));await fxGap();
     {const w=[];for(const s of FX_JS){w.push(fxScript(s));if(!fxRush){await w[w.length-1];await fxGap()}}await Promise.all(w)}
-        FX.rest=fxGap;/* a title with a back or a word that is not here yet waits for that picture */FX.pics=(n,p)=>{if(n!=="title")return null;const w=[];if(p.bg&&!FX.img[p.bg])w.push([p.bg,`img/${p.bg}.jpg`]);if(p.logo&&!FX.img[p.logo])w.push([p.logo,`img/logo/${p.logo}.webp`]);return w.length?FX.loadImages(w):null};if(window.Encore)Encore.base="img/encore/";
+        FX.rest=fxGap;/* a title with a back or a word that is not here yet waits for that picture */FX.pics=(n,p)=>{if(n!=="title")return null;const w=[];if(p.bg&&!FX.img[p.bg])w.push([p.bg,`img/${p.bg}.webp`]);if(p.logo&&!FX.img[p.logo])w.push([p.logo,`img/logo/${p.logo}.webp`]);return w.length?FX.loadImages(w):null};if(window.Encore)Encore.base="img/encore/";
     fxApply();/* one at a time: two engines building their shaders at once hold each other up */if(dropLoad.p)await Promise.race([dropLoad.p,tsleep(8000)]);await fxGap();if(!await FX.init({z:45}))return;for(const f of FX.sceneTexs){await fxGap();f()}
     await FX.loadImages(FX_IMG);FX.ready=true;await FX.warm();await enc}catch(e){console.warn("fx boot",e)}finally{fxSt=2}})()}
 /* the battle tab: get it ready now, the player is about to need it */
@@ -1408,7 +1410,7 @@ function extraStamp(t,ms){
   /* Codex's picture of the general manager at the draft; the other words are drawn as a stamp */
   const api=window.Encore;if(t!=='@gm'||!fxOn()||!api?.ready?.('gm')||!(ms>0))return null;
   const canvas=document.createElement('canvas');
-  canvas.width=540;canvas.height=960;
+  canvas.width=864;canvas.height=1536;
   canvas.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,56.25vh);height:auto;pointer-events:none;mask-image:linear-gradient(transparent,black 12%,black 73%,transparent 94%);-webkit-mask-image:linear-gradient(transparent,black 12%,black 73%,transparent 94%)';
   const still=FX.opts.calm||FX.opts.flashSafe, {duration,key:at}=api.timing('gm'); /* v1.6.20: the game's own setting, not the device's reduce motion */
   let frame=0;const start=performance.now();
@@ -1448,7 +1450,7 @@ let BRD=null,noGL=false,dropTry=0;
 /* true when this device can draw in 3D at all (three.js needs WebGL 2) */
 function hasGL(){try{const g=document.createElement("canvas").getContext("webgl2");if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return true}catch(e){return false}}
 /* one load at a time; a failed one is forgotten, so the next call tries again (with another address: some browsers remember a failed module) */
-const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=14"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
+const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=15"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
 /* v2.0.2: the board stands still under two buttons, which say what is kept */
 function boardWire(b){const q=s=>document.querySelector("#dz "+s),on=(e,f)=>e.onclick=()=>{ac();SFX.tick();f()};b.onpress=()=>ac();
   on(q(".z-qt"),()=>{q(".z-hm small").textContent=S?S.over?"この人生はここまで。選手はカードに残る":"この人生は終わり、選手は残らない":dyRec?"落とした球の得点は残り、続きはあとで遊べる":"この練習はここで終わる";b.pause()});on(q(".z-go"),()=>b.resume());on(q(".z-hm"),()=>b.quit())}
@@ -1474,7 +1476,7 @@ async function boardReady(day){
     show("盤面を読み込めなかった","電波のよい所で、もう一度ためす。",0,1);if(await press()==="home")return false
   }}
 /* the pictures a life shows at once: the backs of its choices and its card */
-const lifePics=()=>{for(const b of["bg_mid.jpg","bg_high.jpg","bg_col.jpg","bg_zone.jpg","bg_card.jpg","ui/cback.webp","ui/cf0.webp","ui/cf1.webp","ui/cf2.webp","ui/cf3.webp","ui/cf4.webp"])new Image().src="img/"+b};
+const lifePics=()=>{for(const b of["bg_mid.webp","bg_high.webp","bg_col.webp","bg_zone.webp","bg_card.webp","ui/cback.webp","ui/cf0.webp","ui/cf1.webp","ui/cf2.webp","ui/cf3.webp","ui/cf4.webp"])new Image().src="img/"+b};
 /* the order of a first open: the home screen with its pictures (at most 1.5 s), the board, a life's pictures, the engine of the matches */
 (async()=>{await new Promise(r=>{if(document.readyState==="complete")r();else{addEventListener("load",r,{once:true});setTimeout(r,1500)}});await dropLoad();lifePics();await tsleep(700);fxLoad()})();
 const DLINE={es:{nm:"中学",to:"中学へ"},ms:{nm:"高校",to:"高校へ"},hs:{nm:"大学",to:"大学へ"},col:{nm:"UBA",to:"UBA へ"}};
@@ -1533,7 +1535,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.1.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.2.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -1594,7 +1596,7 @@ function label(){if(S.ny)return"UBA "+S.ny+"年目";if(S.cy)return"大学 "+S.cy
 
 
 /* a new screen starts at its top; the same one drawn again (a player put in, a goal taken) stays where it was */
-function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],again0=ovShow.k===k,y=again0?oi.scrollTop:0;ovShow.k=k;const o=$("#ov"),same=again0&&o.classList.contains("show"),pg=/class="(?:[^"]* )?(?:pg|hub)[ "]/.test(h.slice(0,400));oi.innerHTML=h;oi.scrollTop=y;o.scrollTop=0;oi.classList.remove("ovin");void oi.offsetWidth;if(!same)oi.classList.add("ovin");o.style.backgroundColor=solid||"";if(TB)setTimeout(tbBack,0);o.style.backgroundImage=bg?`linear-gradient(${pg?"rgba(8,11,22,.66),rgba(8,11,22,.93) 46%":"rgba(6,6,10,.45),rgba(6,6,10,.8)"}),url(img/${bg}.jpg)`:"";o.classList.add("show")}
+function ovShow(h,bg,solid){const oi=$("#ovi"),k=(h.match(/class="[^"]*"/)||[""])[0]+(h.match(/<h2[^>]*>[^<]*/)||[""])[0],again0=ovShow.k===k,y=again0?oi.scrollTop:0;ovShow.k=k;const o=$("#ov"),same=again0&&o.classList.contains("show"),pg=/class="(?:[^"]* )?(?:pg|hub)[ "]/.test(h.slice(0,400));oi.innerHTML=h;oi.scrollTop=y;o.scrollTop=0;oi.classList.remove("ovin");void oi.offsetWidth;if(!same)oi.classList.add("ovin");o.style.backgroundColor=solid||"";if(TB)setTimeout(tbBack,0);o.style.backgroundImage=bg?`linear-gradient(${pg?"rgba(8,11,22,.66),rgba(8,11,22,.93) 46%":"rgba(6,6,10,.45),rgba(6,6,10,.8)"}),url(img/${bg}.webp)`:"";o.classList.add("show")}
 function ovHide(){ovShow.k="";$("#ov").classList.remove("show","lo");$("#ovi").innerHTML=""}
 
 
@@ -1622,7 +1624,7 @@ function ovHide(){ovShow.k="";$("#ov").classList.remove("show","lo");$("#ovi").i
 
 
 function encoreLayer(key,p,mode,ms,host,css){const api=window.Encore;if(TB||!fxOn()||skipping||!api?.ready?.(key)||!host)return null;
-  const c=document.createElement("canvas");c.width=540;c.height=960;c.className="encl";c.setAttribute("aria-hidden","true");c.style.cssText=css||"";
+  const c=document.createElement("canvas");c.width=864;c.height=1536;c.className="encl";c.setAttribute("aria-hidden","true");c.style.cssText=css||"";
   const still=!!(FX.opts.calm||FX.opts.flashSafe),{duration,key:at}=api.timing(key,p),t0=performance.now(),from=mode==="text"?Math.max(0,at-.06):0,to=Math.min(duration,at+.82);let raf=0;
   /* the words (mode 'text') start just before their impact, so they land with the game's own flash */
   const paint=()=>{if(!c.isConnected&&raf)return;const dt=(performance.now()-t0)/ms;api.draw(c,key,still?duration-.03:Math.min(duration,from+dt*(to-from)),Object.assign({},p,{still}),mode);if(!still&&dt<1)raf=requestAnimationFrame(paint)};
@@ -1652,7 +1654,7 @@ async function finishYear(p){
   const b=badgeNow();if(lastBadge>=0&&b>lastBadge)SFX.hint();lastBadge=b;
   /* v1.6.22: the first time a life reaches the top 100 of its year, the owner's 全米ランキング入り logo */
   /* v1.6.22: the first time a life is 1st of its year, the owner's 怪物誕生 logo (小学) or 異次元の才能 (later); the first skill at 99, 規格外 */
-  if(!ubaNow()&&!S.no1&&rankOf()===1){S.no1=S.top100=1;const kid=S.grade<=6;await peak("no1",{logo:kid?"monster":"otherdim",text:kid?"怪物誕生":"異次元の才能",face:faceUrl(S.face),sub:"同学年 1位",sub2:GRADE_N.toLocaleString()+"人の頂点に立った"});await bigTitle(kid?"怪物誕生":"異次元の才能","同学年 1位 / "+GRADE_N.toLocaleString()+"人","rb","bg_final",kid?"monster":"otherdim")}
+  if(!ubaNow()&&!S.no1&&rankOf()===1){S.no1=S.top100=1;const kid=S.grade<=6;await peak("no1",{logo:kid?"monster":"otherdim",text:kid?"怪物誕生":"異次元の才能",face:faceBig(S.face),sub:"同学年 1位",sub2:GRADE_N.toLocaleString()+"人の頂点に立った"});await bigTitle(kid?"怪物誕生":"異次元の才能","同学年 1位 / "+GRADE_N.toLocaleString()+"人","rb","bg_final",kid?"monster":"otherdim")}
   if(!S.s99&&!S.lb){const i=AB.findIndex(([k])=>S.st[k]>=99);if(i>=0){S.s99=1;await bigTitle("規格外",AB[i][1]+" 99","gold","bg_final","offscale")}}
   if(!ubaNow()&&!S.top100&&rankOf()<=100){S.top100=1;if(TB)tbLog("全米ランキング入り 同学年 "+rankOf()+"位","hot");await bigTitle("全米ランキング入り","同学年 "+rankOf().toLocaleString()+"位 / "+GRADE_N.toLocaleString()+"人","gold","bg_final","nat_rank")}
 }
@@ -1726,9 +1728,23 @@ function fitText(root){(root||document).querySelectorAll(".nmc,.fit,.tnm input,#
   /* a very long typed name: narrow the letters rather than cut the name */
   if(t&&over())t.style.transform=`scaleX(${((e.clientWidth-2)/w()).toFixed(3)})`})}
 const fitSoon=r=>{requestAnimationFrame(()=>fitText(r));if(document.fonts&&document.fonts.status!=="loaded")document.fonts.ready.then(()=>fitText(r))};
-function cardBody(c){const {cap,tc,frame,title}=cardLook(c),tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frame} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:url(${faceUrl(c.face)})"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${esc(title)}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}">${c.h?c.h+"cm・":""}${esc(c.note||cap)}</div>${nickList(c)}<div class="sts">${AB.map(([k,n])=>`<span>${n}</span><b>${c.st[k]??"-"}</b>`).join("")}</div>${c.tour&&c.tour.length?`<div class="car">${c.tour.map(t=>`<div><i>${esc(t.k)}</i><span class="c${t.tier}">${esc(t.r)}</span><em>${esc(t.role)}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.rank?`<div class="frk">最終 全米<b>${c.rank.toLocaleString()}</b>位<small>同学年 ${GRADE_N.toLocaleString()}人中</small></div>`:""}<div class="pth">${c.path.map(esc).join("<br>")}</div><div class="hid"><span>素質<b id="hT">?</b></span><span>成長<b id="hY">?</b></span></div></div>`}
+function cardBody(c){const {cap,tc,frame,title}=cardLook(c),tier=+tc.slice(1);return`<div class="cw ${tc}${c.no1?" no1c":""}"${frame} id="cw"><div class="lr" id="lr"></div><div class="card" id="card"><div class="face back"><div class="logo">HOOP<br>LIFE</div></div><div class="face front"><div class="pic" style="background-image:${faceBig(c.face)}"></div><div class="fr"></div>${c.no1?`<div class="no1s"></div><div class="no1m">全国1位</div>`:""}<div class="ovr"><small>OVR</small>${c.ovr}</div>${tier>=4?`<div class="tt">${esc(title)}</div>`:""}${nickTag(c)}<div class="nmc"><span class="nmt">${esc(c.name)}</span></div></div></div></div><div class="cinfo" id="ci"><div class="meta"><img class="posb" src="img/ui/pos_${c.pos}.webp" alt="${c.pos}">${c.h?c.h+"cm・":""}${esc(c.note||cap)}</div>${nickList(c)}<div class="sts">${AB.map(([k,n])=>`<span>${n}</span><b>${c.st[k]??"-"}</b>`).join("")}</div>${c.tour&&c.tour.length?`<div class="car">${c.tour.map(t=>`<div><i>${esc(t.k)}</i><span class="c${t.tier}">${esc(t.r)}</span><em>${esc(t.role)}</em></div>`).join("")}</div>`:""}${awdHtml(c.awards)}${c.rank?`<div class="frk">最終 全米<b>${c.rank.toLocaleString()}</b>位<small>同学年 ${GRADE_N.toLocaleString()}人中</small></div>`:""}<div class="pth">${c.path.map(esc).join("<br>")}</div><div class="hid"><span>素質<b id="hT">?</b></span><span>成長<b id="hY">?</b></span></div></div>`}
+/* v3.2.0 自慢の画像: the card as a picture (fx/hl-share.js). Made first and shown, then sent by a tap of its own: a phone opens its sheet only from a tap */
+const ABH={fin:"決定",sht:"シュ",hdl:"ドリ",pas:"パス",def:"守備",reb:"リバ",ath:"身体",iq:"IQ"};
+function shareData(c){const n={},ch=[];(c.awards||[]).forEach(x=>n[x]=(n[x]||0)+1);AWD.forEach(([k])=>{if(n[k])ch.push(k+(n[k]>1?" ×"+n[k]:""))});(c.tour||[]).filter(t=>t.w>=t.n&&!/^UBA/.test(t.k)).reverse().forEach(t=>ch.push(t.k+" "+t.r));(c.nks||[]).filter(k=>k!==c.nk&&NICKBY[k]).slice(0,3).forEach(k=>ch.push(NICKBY[k][1]));
+  return{name:c.name,title:cardLook(c).title||"",pos:c.pos,h:c.h,ovr:c.ovr,line:c.rank?`最終 全米${c.rank.toLocaleString()}位`:"",chips:ch.slice(0,4),stats:AB.map(([k,l])=>[l,+(c.st||{})[k]||0,ABH[k]]),html:cardBody(Object.assign({st:{},path:[],tour:[]},c)),team:TEAM.name}}
+const shareCard=c=>shareShow(()=>HLShare.make(shareData(c)),c.name+"のカードの画像",`${c.name}　OVR ${c.ovr}　HOOP LIFE`);
+/* the five starters on one picture, from 全国ランキング */
+function shareTeam(){const sc=teamScore(),G=gradeOf(sc),A={};for(const k of SLOTS)if(TEAM.slots[k])A[k]={html:cardBody(Object.assign({st:{},path:[],tour:[]},TEAM.slots[k]))};return shareShow(()=>HLShare.makeTeam({name:TEAM.name,score:sc,rank:teamRank(sc),mark:G[0],col:G[2],cards:A}),TEAM.name+"のスタメンの画像",`${TEAM.name}　チーム力 ${sc}　HOOP LIFE`)}
+async function shareShow(make,label,msg){if($("#shv"))return;ac();SFX.tick();const v=document.createElement("div");let u="";v.id="shv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label",label);v.innerHTML='<div class="shb"><p role="status">画像を作っています…</p></div>';document.body.appendChild(v);
+  const end=()=>{v.remove();if(u)setTimeout(()=>URL.revokeObjectURL(u),30000)},box=v.firstChild;v.onclick=e=>{e.stopPropagation();if(e.target===v)end()};
+  try{const f=await make();if(!v.isConnected)return;u=URL.createObjectURL(f);const can=HLShare.can(f);
+    box.innerHTML=`<img alt="${esc(label)}" src="${u}"><div class="shn">${can?'<button type="button" class="y" id="shS">送る</button>':""}<a id="shD" class="${can?"":"y"}" download="${esc(f.name)}" href="${u}">保存する</a><button type="button" id="shX">閉じる</button></div><small>画像を長押ししても保存できる</small>`;SFX.star&&SFX.star(3);
+    if(can)$("#shS").onclick=()=>{navigator.share({files:[f],title:"HOOP LIFE",text:msg}).catch(()=>{})}}
+  catch(e){console.warn("share",e);box.innerHTML='<p role="status">画像を作れませんでした。電波のよい所で、もう一度ためしてください。</p><div class="shn"><button type="button" id="shX">閉じる</button></div>'}
+  $("#shX").onclick=end}
 /* long-press on a team slot: look at the card again */
-function viewCard(c){if(!c)return;const own=ownCard(c);c=Object.assign({st:{},path:[],tour:[],talent:"?",type:"?"},c);const v=document.createElement("div");v.className="cv";v.innerHTML=`<div>${cardBody(c)}<div class="pres">下までスクロールできる。タップで閉じる</div></div>${own&&!S?`<button type="button" class="cvn" aria-label="${esc(c.name)}の名前を変える">名前を変える</button>`:""}<button type="button" class="cvx" aria-label="カードを閉じる">閉じる</button>${FXO.admin&&FXO.own&&!S?admCardBar(own):""}`;document.body.appendChild(v);fitSoon(v);admCardOn(v,own,c);v.querySelector(".card").classList.add("flip");v.querySelector(".cinfo").classList.add("on");v.querySelector("#hT").textContent=c.talent;v.querySelector("#hY").textContent=c.type;showNickAura(v.querySelector(".cw"),c);SFX.swish();buzz(30);if(c.no1){setTimeout(()=>{if(!v.isConnected)return;SFX.rainbow();const [x,y]=at(v.querySelector(".card"));burst(x,y,56,RAINBOW,7)},180)}const t0=performance.now();v.onclick=()=>{if(performance.now()-t0>350)v.remove()};const rn=v.querySelector(".cvn");if(rn)rn.onclick=e=>{e.stopPropagation();ac();SFX.tick();cardRename(own,nc=>{v.remove();const t=document.querySelector(".tabs .on"),f=t&&{home:showPick,col:()=>collScreen(),fus:fusionScreen}[t.dataset.t];if(f)f();viewCard(nc)})}}
+function viewCard(c){if(!c)return;const own=ownCard(c);c=Object.assign({st:{},path:[],tour:[],talent:"?",type:"?"},c);const v=document.createElement("div");v.className="cv";v.innerHTML=`<div>${cardBody(c)}<div class="pres">下までスクロールできる。タップで閉じる</div></div>${own&&!S?`<button type="button" class="cvn" aria-label="${esc(c.name)}の名前を変える">名前を変える</button>`:""}<button type="button" class="cvs">画像にする</button><button type="button" class="cvx" aria-label="カードを閉じる">閉じる</button>${FXO.admin&&FXO.own&&!S?admCardBar(own):""}`;document.body.appendChild(v);fitSoon(v);admCardOn(v,own,c);v.querySelector(".card").classList.add("flip");v.querySelector(".cinfo").classList.add("on");v.querySelector("#hT").textContent=c.talent;v.querySelector("#hY").textContent=c.type;showNickAura(v.querySelector(".cw"),c);SFX.swish();buzz(30);if(c.no1){setTimeout(()=>{if(!v.isConnected)return;SFX.rainbow();const [x,y]=at(v.querySelector(".card"));burst(x,y,56,RAINBOW,7)},180)}const t0=performance.now();v.onclick=()=>{if(performance.now()-t0>350)v.remove()};v.querySelector(".cvs").onclick=e=>{e.stopPropagation();shareCard(c)};const rn=v.querySelector(".cvn");if(rn)rn.onclick=e=>{e.stopPropagation();ac();SFX.tick();cardRename(own,nc=>{v.remove();const t=document.querySelector(".tabs .on"),f=t&&{home:showPick,col:()=>collScreen(),fus:fusionScreen}[t.dataset.t];if(f)f();viewCard(nc)})}}
 /* the light colour shown before PUSH: usually the real rarity, sometimes one or two steps lower (the rest comes after PUSH); a plain card shows CHANCE now and then */
 function revealHint(lv){const r=Math.random();if(lv===0)return r<.06?1:0;return Math.max(0,r<.6?lv:r<.9?lv-1:lv-2)}
 const POSN={PG:"ポイントガード",SG:"シューティングガード",SF:"スモールフォワード",PF:"パワーフォワード",C:"センター"};
@@ -1772,7 +1788,7 @@ async function cardShow(c,tb){const full=!!c.demo||!tb||!!(S&&S.cy);
      have given a higher title by the card's own rule (nearTitle), and otherwise says タップで次へ */
   {const pr=$("#ovi .pres");if(pr&&!c.demo&&S){const n=nearTitle(c,!!S.pick,!!S.cy);await wait(300);
     if(n){pr.innerHTML=`惜しい！ あと OVR <b>${n[0]}</b> で ${esc(n[1])}`;pr.classList.add("near")}else pr.textContent=tb?"カードは下までスクロールできる":"タップで次へ"}}
-  if(!c.demo&&S&&tb){const b=document.createElement("button");b.type="button";b.id="agn";/* v2.0.1 (owner): it goes home; the next life starts only from there */b.textContent="ホームに戻る";const t0=performance.now();b.onclick=e=>{e.stopPropagation();if(performance.now()-t0<250)return;ac();SFX.tick();if(tapRes)tapRes()};$("#ovi").firstElementChild.appendChild(b);/* a stray tap closed the card */tapOnly=true}
+  if(!c.demo&&S&&tb){const b=document.createElement("button");b.type="button";b.id="agn";{const q=document.createElement("button");q.type="button";q.id="agS";q.textContent="画像にする";q.onclick=e=>{e.stopPropagation();shareCard(c)};$("#ovi").appendChild(q)}/* v2.0.1 (owner): it goes home; the next life starts only from there */b.textContent="ホームに戻る";const t0=performance.now();b.onclick=e=>{e.stopPropagation();if(performance.now()-t0<250)return;ac();SFX.tick();if(tapRes)tapRes()};$("#ovi").firstElementChild.appendChild(b);/* a stray tap closed the card */tapOnly=true}
   try{await waitTap(true)}finally{tapOnly=false}ovHide()
 }
 /* the title the card would have had with 1 to 3 more OVR, by makeCard's rule: drafted, the higher of the career title and ovrTitle; college
@@ -2609,7 +2625,29 @@ function homeRow(){const G=TEAM.gl,rd=HoopGoals.ready(G),nx=HoopGoals.next(G,1)[
 /* a page left open for days plays by old rules and drops kinds of items it does not know: the home screen says when a newer version is out */
 let verNew="",verT=-1e9;const verNum=v=>v.slice(1).split(".").reduce((a,b)=>a*1000+ +b,0);
 function verBar(){const h=document.querySelector("#ovi>.hub");if(!verNew||!h||$("#upd"))return;const b=document.createElement("button");b.type="button";b.id="upd";b.className="upd";b.innerHTML=`<span>新しいバージョンが出ています</span><b>更新する</b>`;b.onclick=()=>{b.disabled=true;ac();SFX.tick();saveTeam();location.replace(location.pathname+"?v="+verNew.slice(1))};h.append(b)}
-async function verCheck(){if(document.hidden||performance.now()-verT<6e5)return;verT=performance.now();try{const v=(await(await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json()).v;if(/^v\d+\.\d+\.\d+$/.test(v)&&verNum(v)>verNum(APP_VER)){verNew=v;verBar()}}catch(e){}}
+/* 引っ越し: when version.json of this address names another one ("to"), the home screen offers to move there with everything. The save goes over the 対人戦 server
+   under a code (the 8 letters of 引き継ぎ, gone after one use), the team leaves the ranking here, and the new address takes both in. Nothing here is deleted */
+const xfer={},MOVK="hooplife_moved";
+function movBox(h,p,B){let e=$("#mov");if(!e){e=document.createElement("div");e.id="mov";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");document.body.appendChild(e)}
+  e.innerHTML=`<div class="box"><h2>${h}</h2><p>${p}</p><small id="movM" role="status"></small>${B.map(([t,,c])=>`<button type="button" class="${c||""}">${t}</button>`).join("")}</div>`;e.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{ac();SFX.tick();B[i][1](b)})}
+const movSay=t=>{const m=$("#movM");if(m)m.textContent=t},movEnd=()=>{const e=$("#mov");if(e)e.remove()};
+function movOut(to){let u;try{u=new URL(to)}catch(e){return}if(u.origin===location.origin||!/^https:$/.test(u.protocol)&&u.hostname!=="127.0.0.1"||movOut.off||busy||$("#mov")||!($("#ttl")||document.querySelector("#ovi>.hub")))return;
+  const send=async b=>{const all=[...document.querySelectorAll("#mov button")];all.forEach(x=>x.disabled=true);movSay("データを送っています…");
+      try{const pk=await xfer.pack();if(!window.HoopPvp||!HoopPvp.ready())throw Error("server");const code=await HoopPvp.xferPut(pk.d,pk.z);if(TEAM.pvp.on)try{await HoopPvp.unregister()}catch(e){}try{localStorage.setItem(MOVK,JSON.stringify({to:u.href,at:Date.now()}))}catch(e){}location.href=u.origin+u.pathname+"#mv="+code}
+      catch(e){all.forEach(x=>x.disabled=false);movSay("送れませんでした。電波のよい所で、もう一度押してください。")}},
+    go=()=>{location.href=u.href},later=()=>{movOut.off=1;movEnd()},done=(()=>{try{return JSON.parse(localStorage.getItem(MOVK))}catch(e){return null}})(),some=TEAM.lives||TEAM.coll.length;
+  if(done)movBox("引っ越しは済んでいます","続きは新しい場所で遊べます。新しい場所にデータがないときだけ、もう一度送ってください。",[["新しい場所を開く",go,"y"],["もう一度データを送る",send]]);
+  else if(!some)movBox("HOOP LIFE は引っ越しました","新しい場所で遊べます。",[["新しい場所を開く",go,"y"]]);
+  else movBox("HOOP LIFE は引っ越しました","新しい場所で、続きから遊べます。選手、カード、装備、ポイント、対人戦のレートを全部持っていきます。",[["データごと引っ越す",send,"y"],["あとで",later]])}
+/* the new address: #mv= and the code. A save that is already here is only replaced when the player says so, and stays as the backup */
+async function movIn(){const m=/^#mv=([A-Za-z0-9]{8})$/.exec(location.hash);if(!m)return;const clear=()=>history.replaceState(null,"",location.pathname+location.search);
+  movBox("引っ越し中","データを受け取っています…",[]);let N,id;
+  try{if(!window.HoopPvp||!HoopPvp.ready())throw Error("server");const x=await HoopPvp.xferGet(m[1]);id=x.id;const T=await xfer.unpack(x.d,x.z);if(!T)throw Object.assign(Error("bad"),{code:"bad"});N=normTeam(T)}
+  catch(e){const c=e&&e.code;if(c==="none"||c==="old"||c==="bad"){clear();movBox("データが見つかりません",c==="old"?"送ってから24時間を過ぎました。前の場所を開いて、もう一度送ってください。":"もう受け取ったか、送り直しが必要です。前の場所を開いて、もう一度送ってください。",[["閉じる",movEnd,"y"]])}else movBox("受け取れませんでした","電波のよい所で、もう一度押してください。",[["もう一度",()=>movIn(),"y"]]);return}
+  const take=async()=>{movSay("保存しています…");try{const old=localStorage.getItem(TK);if(old)localStorage.setItem(TK+"_backup",old);localStorage.setItem(TK,JSON.stringify(N));sessionStorage.setItem("hl_mv","1")}catch(e){movSay("保存できませんでした。");return}clear();await HoopPvp.xferDone(id);location.reload()},
+    sum=t=>`人生 ${t.lives}回、カード ${t.coll.length}枚`;
+  if(TEAM.lives||TEAM.coll.length)movBox("どちらのデータを使いますか","この場所にもデータがあります（"+sum(TEAM)+"）。引っ越してきたデータは "+sum(N)+" です。使わないほうは控えに残ります。",[["引っ越してきたデータを使う",take,"y"],["今のデータのまま",()=>{clear();movEnd()}]]);else take()}
+async function verCheck(){if(document.hidden||performance.now()-verT<6e5)return;verT=performance.now();try{const j=await(await fetch("version.json?t="+Date.now(),{cache:"no-store"})).json(),v=String(j.v||"");if(j.to)movOut(String(j.to));if(/^v\d+\.\d+\.\d+$/.test(v)&&verNum(v)>verNum(APP_VER)){verNew=v;verBar()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,6000);
 const nmBr=n=>esc(n).replace(/[・」](?=.)/g,"$&<wbr>");/* Safari breaks a team name in the middle of a word; these are the good places */
 function showPick(){S=null;setTimeout(()=>{verBar();verCheck();if(!TEAM.nmd&&TEAM.lives&&!$("#ttl"))askTeamName()},0);if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
@@ -2797,12 +2835,12 @@ function rankScreen(){const sc=teamScore(),my=sc?teamRank(sc):0,me={me:1,rank:my
   let nx=false;const ml=[["TOP 10,000",10000],["TOP 1,000",1000],["TOP 100",100],["TOP 10",10],["全国1位",1]].map(([nm,r])=>{const need=Math.ceil(rankScore(r)),ok=!!sc&&my<=r,isNx=!ok&&!nx;if(isNx)nx=true;
     return `<div class="ml${ok?" ok":isNx?" nx":""}"><i>${ok?"✓":""}</i><span>${nm}</span><b>${ok?"達成":isNx?`あと +${need-sc}`:`チーム力 ${need}`}</b></div>`}).join("");
   ovShow(`<div class="pg"><div class="pgh"><h2>全国ランキング</h2><small>120,000チーム</small></div>
-<div class="pod">${pod(2)}${pod(1)}${pod(3)}</div>
+<div class="pod">${pod(2)}${pod(1)}${pod(3)}</div>${sc&&SLOTS.every(k=>TEAM.slots[k])?`<button type="button" class="tmS" id="tmS">スタメンを画像にする</button>`:""}
 ${my>8?`<div class="rgap">・・・</div>`:""}<div class="rl">${rows.map(row).join("")}</div>
 ${sc?"":`<div class="pres">まだスタメンがいない。人生を1回終えると、チームとして順位がつく</div><button type="button" class="go2 egg" id="bkH">選手を育てる</button>`}
 <div class="mls"><h3>目標<small>今のチーム力 ${sc}</small></h3>${ml}</div>
 ${RULE("順位はチーム力（スタメン5人の OVR と、つけているバッジ・シューズ・ユニフォームの合計）で決まる。ほかのチームと選手はすべて架空。チームをタップすると選手を見られて、そのまま挑戦もできる。")}
-${tabBar("rank")}</div>`,"bg_final");tabWire();
+${tabBar("rank")}</div>`,"bg_final");tabWire();{const b=$("#tmS");if(b)b.onclick=()=>shareTeam()}
   document.querySelectorAll("[data-r]").forEach(e=>{const go=()=>{ac();SFX.tick();oppView(leagueTeam(+e.dataset.r,my),"rank")};e.onclick=go;e.onkeydown=k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();go()}}})}
 /* three opponents near your rank; the set changes after every match. at: the rank of the strength with 適性 (v2.6.0: it counts more now, so without this a team
    that fits well would meet only 格下) */
@@ -3029,7 +3067,7 @@ async function playMatch(op,demo,force){const free=!!(demo&&force);let res=simMa
    drawn the match runs in words, as before. The match itself (simMatch) and its prizes know nothing of it */
 let ARN=null,arTry=0;
 function arenaLoad(){if(noGL)return Promise.resolve(null);if(ARN&&ARN.dead){ARN=null;arenaLoad.p=null;arTry++;const c=$("#mz");c.replaceWith(c.cloneNode())}
-  return arenaLoad.p=arenaLoad.p||import("./fx/match/arena.js?v=1"+(arTry?"&r="+arTry:"")).then(m=>m.default.ready).then(a=>ARN=a).catch(e=>{console.warn("arena",e);arenaLoad.p=null;arTry++;return null})}
+  return arenaLoad.p=arenaLoad.p||import("./fx/match/arena.js?v=2"+(arTry?"&r="+arTry:"")).then(m=>m.default.ready).then(a=>ARN=a).catch(e=>{console.warn("arena",e);arenaLoad.p=null;arTry++;return null})}
 /* the colour of the team follows the look of its name (店 › 見た目); the other team is blue, a boss crimson */
 const TEAMC={"":"#ff8a2a",gold:"#ffc52e",neon:"#22d3ff",fire:"#ff4a1c",rainbow:"#ff5fd0"};
 const teamColors=op=>{const k=TEAM.cos.on||"",a=TEAMC[k]||TEAMC[""];return[a,op.boss?(k==="fire"?"#9a4dff":"#e8264f"):k==="neon"?"#ff4a7a":"#3f8cff"]};
@@ -3294,7 +3332,7 @@ function dropHtml(res){const d=res.drop,I=d&&ITEM[d],dm=res.demo?`<em>（開発�
 function matchResult(op,res){const R=op.pvp?TEAM.pvp:TEAM.rec,L0=rosterLines(res,0),top=res.win?L0.reduce((a,b)=>mvOf(b)>mvOf(a)?b:a):L0[0],p=top.p,bd=[];
   const sp=!!TEAM.scp&&!res.demo&&!op.pvp;if(res.bossFirst)bd.push([op.boss===BOSS.length?"全ボス制覇":op.tw?`防衛 Lv${op.tw}`:`ボス ${op.boss} 撃破`,"g"]);if(sp)bd.push(["スカウト権","g"]);if(res.upset)bd.push(["格上に勝利","g"]);if(res.newTop)bd.push([`倒した最高順位 ${op.rank.toLocaleString()}位`,"g"]);if(res.comeback)bd.push(["逆転勝ち","g"]);if(res.win&&R.st>=3)bd.push([`${R.st}連勝`,"g"]);if(res.clutch)bd.push(["接戦",""]);
   const who=op.boss?bossLb(op.boss,1):op.pvp?`チーム力 ${op.sc}`:`全国 ${op.rank.toLocaleString()}位`;
-  ovShow(`<div class="mres ${res.win?"win":"lose"}"><div class="rhe"><i class="rhp" style="background-image:url(${faceUrl(p.face)})"></i>
+  ovShow(`<div class="mres ${res.win?"win":"lose"}"><div class="rhe"><i class="rhp" style="background-image:${faceBig(p.face)}"></i>
 <div class="rhm"><div class="wl">${res.win?"WIN":"LOSE"}</div><div class="fs" role="img" aria-label="${res.A} 対 ${res.B}"><b class="${res.win?"hi":""}">${res.A}</b><i>-</i><b class="${res.win?"":"hi"}">${res.B}</b></div>
 <div class="rhn"><span>${nmBr(TEAM.name)}</span><span>${nmBr(op.name)}<small>${who}</small></span></div>
 <div class="rhq">${res.qa.map((a,q)=>{const b=res.qb[q];return`<div><small>${q+1}Q</small><b class="${a>b?"hi":""}">${a}</b><b class="${b>a?"lo":""}">${b}</b></div>`}).join("")}</div></div>
@@ -3567,7 +3605,7 @@ document.querySelectorAll("#adm .seg button").forEach(b=>{b.onclick=()=>{const k
   const longOf=pk=>pk.z==="gz"?"HL2:"+pk.d:"HL1:"+b64(new TextEncoder().encode(pk.d));
   const decLong=async c=>{try{if(c.startsWith("HL2:"))return obj(JSON.parse(await ungz(c.slice(4))));return obj(JSON.parse(new TextDecoder().decode(unb64(c.slice(4)))))}catch(e){return null}};
   const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){}const x=$("#xfTx");x.value=t;x.focus();try{x.setSelectionRange(0,t.length)}catch(e){}try{return document.execCommand("copy")}catch(e){return false}};
-  let issued="";
+  xfer.pack=pack;xfer.unpack=unpack;let issued="";
   $("#xfOut").onclick=async()=>{const b=$("#xfOut");if(b.disabled)return;b.disabled=true;msg("コードを作っています…",true);
     const pk=await pack();let code=null;
     try{if(window.HoopPvp&&HoopPvp.ready()&&pk.d.length<=900000)code=await HoopPvp.xferPut(pk.d,pk.z)}catch(e){code=null}
@@ -3646,7 +3684,8 @@ function titleOpen(){const t=$("#ttl"),has=SLOTS.some(k=>TEAM.slots[k]),fresh=!h
   t.querySelector(".tv").textContent=APP_VER;t.querySelector(".ts").textContent="タップではじめる";t.classList.add("rdy");
   const go=()=>{if(t.dataset.x)return;t.dataset.x=1;ac();SFX.whoosh();SFX.swish();buzz(20);t.classList.add("bye");setTimeout(()=>t.remove(),520);if(fresh)$("#tgo").click();else askTeamName()};
   t.onclick=go;t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};try{t.focus({preventScroll:true})}catch(e){}}
-showPick();pvpWake();titleOpen();
+showPick();pvpWake();titleOpen();movIn();addEventListener("hashchange",()=>movIn());
+try{if(sessionStorage.getItem("hl_mv")){sessionStorage.removeItem("hl_mv");movBox("引っ越しが終わりました","選手もカードも、そのまま届いています。ホーム画面に追加していた人は、前のアイコンを消して、この場所をもう一度追加してください。",[["はじめる",movEnd,"y"]])}}catch(e){}
 }
 </script>
 </body>

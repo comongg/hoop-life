@@ -6,7 +6,7 @@
   if(k==='height'&&!(Number.isFinite(p.inc)&&p.inc>0))return false;
   if(k==='draft'&&!(Number.isInteger(p.pick)&&p.pick>=1&&p.pick<=60))return false;
   const c=document.createElement('canvas'),{key,duration}=S.timing(k,p),clock={t:0};
-  c.width=540;c.height=960;
+  c.width=864;c.height=1536;
   c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:'+(window.HLBackdrop?'transparent':'#050611');
   const bd=window.HLBackdrop?.(sc.dom,c); /* v1.6.22: the bars of an iPad or iPhone screen show this picture blurred */
   const quiet=window.FX?.opts?.calm||window.FX?.opts?.flashSafe||p.still; /* v1.6.20: the game's own settings, not the device's reduce motion */
