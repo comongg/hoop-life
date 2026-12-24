@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
 <title>HOOP LIFE</title>
 <meta name="claude:search" content="アメリカのバスケ選手の人生を育てるゲーム。3Dの盤面を押している間ボールが落ち、入ったリングの分だけ8つの能力が伸びる。節目で特訓を選び、中学、高校、大学、UBA を目指す。育てた選手でチームを組み、対戦や合成ができるスマホ向けの画面。">
-<link rel="stylesheet" href="fx/drop/drop.css?v=6">
+<link rel="stylesheet" href="fx/drop/drop.css?v=7">
 <link rel="stylesheet" href="fx/abyss/abyss.css?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1129,7 +1129,7 @@ body.calm .court2 .slot.tok,body.calm .ev,body.calm .qd,body.calm .mvs,body.calm
 <script src="fx/hl-daily.js?v=3"></script>
 <script src="fx/hl-gear.js?v=2"></script>
 <script src="fx/drop/physics.js?v=3"></script>
-<script src="fx/drop/sound.js?v=1"></script>
+<script src="fx/drop/sound.js?v=2"></script>
 <script src="fx/hl-fusion.js?v=10"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=15"></script>
@@ -1397,7 +1397,7 @@ let BRD=null,noGL=false,dropTry=0;
 /* true when this device can draw in 3D at all (three.js needs WebGL 2) */
 function hasGL(){try{const g=document.createElement("canvas").getContext("webgl2");if(!g)return false;g.getExtension("WEBGL_lose_context")?.loseContext();return true}catch(e){return false}}
 /* one load at a time; a failed one is forgotten, so the next call tries again (with another address: some browsers remember a failed module) */
-const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=10"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
+const dropLoad=()=>dropLoad.p=dropLoad.p||import("./fx/drop/board.js?v=11"+(dropTry?"&r="+dropTry:"")).then(m=>m.default.ready).then(b=>{BRD=b;boardWire(b);return b}).catch(e=>{console.warn("board",e);dropLoad.p=null;dropTry++;if(!hasGL())noGL=true;return null});
 /* v2.0.2: the board stands still under two buttons, which say what is kept */
 function boardWire(b){const q=s=>document.querySelector("#dz "+s),on=(e,f)=>e.onclick=()=>{ac();SFX.tick();f()};b.onpress=()=>ac();
   on(q(".z-qt"),()=>{q(".z-hm small").textContent=S?S.over?"この人生はここまで。選手はカードに残る":"この人生は終わり、選手は残らない":dyRec?"落とした球の得点は残り、続きはあとで遊べる":"この練習はここで終わる";b.pause()});on(q(".z-go"),()=>b.resume());on(q(".z-hm"),()=>b.quit())}
@@ -1482,7 +1482,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v2.7.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v2.8.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;

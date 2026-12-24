@@ -1,0 +1,19 @@
+{
+  "peg1": {"dur": 0.18, "peak": -14.8, "rms": -27.5, "gain": 0.75, "root": 440},
+  "peg2": {"dur": 0.21, "peak": -11.3, "rms": -25.7, "gain": 0.75, "root": 440},
+  "net1": {"dur": 0.26, "peak": -5.6, "rms": -22.3, "gain": 0.74, "root": null},
+  "net2": {"dur": 0.31, "peak": -4.8, "rms": -21.3, "gain": 0.74, "root": null},
+  "net3": {"dur": 0.35, "peak": -5.4, "rms": -23.3, "gain": 0.74, "root": null},
+  "cell": {"dur": 0.24, "peak": -10.0, "rms": -23.2, "gain": 0.74, "root": 880},
+  "pop1": {"dur": 0.09, "peak": -10.2, "rms": -25.1, "gain": 0.74, "root": null},
+  "pop2": {"dur": 0.11, "peak": -8.7, "rms": -25.6, "gain": 0.75, "root": null},
+  "dud": {"dur": 0.155, "peak": -1.8, "rms": -21.2, "gain": 1.0, "root": null},
+  "bump": {"dur": 0.3, "peak": -1.8, "rms": -20.6, "gain": 0.83, "root": null},
+  "gate": {"dur": 0.4, "peak": -8.8, "rms": -22.7, "gain": 0.74, "root": null},
+  "gold": {"dur": 0.9, "peak": -1.8, "rms": -21.1, "gain": 1.0, "root": null},
+  "cheer1": {"dur": 0.9, "peak": -10.3, "rms": -24.5, "gain": 0.75, "root": null},
+  "cheer2": {"dur": 1.1, "peak": -9.6, "rms": -25.8, "gain": 0.75, "root": null},
+  "cheer3": {"dur": 1.4, "peak": -8.6, "rms": -24.2, "gain": 0.74, "root": null},
+  "cool": {"dur": 0.3, "peak": -12.7, "rms": -22.6, "gain": 0.74, "root": null},
+  "heat": {"dur": 0.35, "peak": -6.5, "rms": -24.5, "gain": 0.73, "root": null}
+}
