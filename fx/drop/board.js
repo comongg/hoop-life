@@ -87,7 +87,7 @@ void main() { vec2 u = (vP - uV.xy) / uV.zw + .5; vec3 c = mix(texture2D(uA, u, 
   for (int i = 0; i < 2; i++) { float s = i > 0 ? 1. : -1., a = s * (.34 + .20 * sin(uW * .5 + s)); vec2 q = vec2((u.x - .5) * uV.z - s * uV.z * .34, uV.w * (.98 - u.y)); float x = q.x * cos(a) + q.y * sin(a), y = q.y * cos(a) - q.x * sin(a), w = .12 + y * .10; c += mix(vec3(1., .92, .8), hue(uW * .2 + s * .2), uF) * exp(-x * x / (w * w)) * smoothstep(0., 1.5, y) * exp(-y * .13) * (.03 + .16 * uX); }
   gl_FragColor = vec4(c * uD * mix(.40, 1., smoothstep(.98, .70, u.y)), 1.); }` }), 0, 0, -9, scene);
 // decoded beside the game, made smaller (it is out of focus anyway) and handed to the graphics card before it is needed, so a year never waits for it
-const hallPic = i => halls[i] = halls[i] || (async () => { const m = new Image(); m.src = `img/${HALL[i]}.webp`; await (m.decode ? m.decode() : new Promise((y, n) => { m.onload = y; m.onerror = n; })); const c = document.createElement('canvas'); c.width = 300; c.height = 533; c.getContext('2d').drawImage(m, 0, 0, 300, 533); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; R.initTexture(t); return t; })().catch(() => { halls[i] = null; return dark1; });
+const hallPic = i => halls[i] = halls[i] || (async () => { const m = new Image(); m.src = `img/hall/${HALL[i]}.webp`; /* 300 px wide already */ await (m.decode ? m.decode() : new Promise((y, n) => { m.onload = y; m.onerror = n; })); const c = document.createElement('canvas'); c.width = 300; c.height = 533; c.getContext('2d').drawImage(m, 0, 0, 300, 533); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; R.initTexture(t); return t; })().catch(() => { halls[i] = null; return dark1; });
 let hallI = -1, hallP = 0; // the place changes slowly from one picture to the other; the next one is fetched ahead
 function hallTo(i) { hallP = CROWD[i]; if (i === hallI) return; hallI = i; hallPic(i).then(t => { if (hallI !== i) return; hallU.uA.value = hallU.uM.value > .5 ? hallU.uN.value : hallU.uA.value; hallU.uN.value = t; hallU.uM.value = hallU.uA.value === dark1 ? 1 : 0; if (i < 4) setTimeout(() => hallPic(i + 1), 2500); }); }
 const frameM = new THREE.MeshPhysicalMaterial({ color: 0xc81e08, roughness: .42, metalness: .1, clearcoat: 1, clearcoatRoughness: .07, envMapIntensity: 1.15 });
@@ -156,7 +156,9 @@ PINS.forEach((p, i) => { put(shad, i, X(p[0]) + .05, Y3(p[1]) - .065, .006, .62)
 /* ---------- lettering textures (rendered in Blender), star pin, gate ---------- */
 const tl = new THREE.TextureLoader(), tex = {}, VALS = [[1], [2], [3, 4], [6, 8], [15, 20]].flatMap((vs, i) => vs.flatMap(v => [1, 2, 4].map(m => `p${i + 1}_${v * m}`))).concat(['p2_3', 'p2_6', 'p2_12', 'p3_5', 'p3_10', 'p3_20', 'p4_10', 'p4_20', 'p4_40', 'p5_120']);
 const TN = ['n0', ...VALS, 'x2', 'x3', 'rb', 'gd', 'fv', 'nc', 'full', 'up', 'grow', 'stay', 'quit', 'ms', 'hs', 'col', 'nba', 'lim', 'last', 'tal5', 'tal6', 'gear'];
-const load = Promise.all(TN.map(n => new Promise(r => tl.load(`img/drop/t_${n}.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex[n] = t; r(); }, undefined, r))));
+// v3.2.1: the words of the first years come first and the board waits for them alone; the others follow once it stands. A word that is not here yet is not shown (never another one in its place)
+const texGet = n => texGet[n] = texGet[n] || new Promise(r => tl.load(`img/drop/t_${n}.webp`, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; tex[n] = t; r(true); }, undefined, () => { delete texGet[n]; r(false); }));
+const FIRST = ['n0', 'x2', 'rb', 'gd', 'fv', 'nc', 'full', 'up', 'last', 'gear', 'p1_1', 'p1_2', 'p1_4', 'p2_2', 'p2_4', 'p2_8', 'p3_3', 'p3_6', 'p3_12', 'p4_6', 'p4_12', 'p4_24', 'p5_15', 'p5_30', 'p5_60'], load = Promise.all(FIRST.map(texGet));
 const dress = (m, n, h) => { const t = tex[n]; if (!t) return m; if (m.material.map !== t) { m.material.map = t; m.material.needsUpdate = true; } m.userData.a = t.image.width / t.image.height; m.scale.set(h * m.userData.a, h, 1); return m; };
 const flat = (n, h, z, p = machine) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })); m.position.z = z; p.add(m); if (n) dress(m, n, h); return m; };
 const glow = (c, s, x, y, z, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowT, color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); m.position.set(x, y, z); m.scale.set(s, s, 1); p.add(m); return m; };
@@ -195,7 +197,7 @@ const guard = add(new THREE.SphereGeometry(.06, 20, 14), std({ color: 0xffffff, 
 let VN = [0, 1, 2, 3, 6, 15]; // what the hoops pay this year
 function hoopLook(h, l) {
   h.l = l; const i = hoops.indexOf(h); courtU.uK.value[i].set(l ? HC[l] : 0).multiplyScalar(l === 1 ? .55 : 1); courtU.uH.value[i].z = [0, .10, .16, .24, .55, .95][l]; h.rm.color.set(HC[l]); h.rm.emissive.set(HC[l]); h.nm.color.set(l ? 0xffffff : 0x5d6a70); h.nm.emissiveIntensity = l ? .22 : .02;
-  h.gl.material.color.set(HC[l]); h.gl.material.opacity = [0, .04, .10, .18, .34, .5][l]; dress(h.num, l ? `p${l}_${VN[l]}` : 'n0', [.15, .15, .17, .19, .23, .27][l]); h.nh = h.num.scale.y; h.num.position.z = .3 + l * .012;
+  h.gl.material.color.set(HC[l]); h.gl.material.opacity = [0, .04, .10, .18, .34, .5][l]; { const q = l ? `p${l}_${VN[l]}` : 'n0'; h.num.visible = !!tex[q]; if (tex[q]) dress(h.num, q, [.15, .15, .17, .19, .23, .27][l]); else texGet(q).then(ok => { if (ok && h.want === q) { dress(h.num, q, [.15, .15, .17, .19, .23, .27][l]); h.nh = h.num.scale.y; h.num.visible = true; } }); h.want = q; } h.nh = h.num.scale.y; h.num.position.z = .3 + l * .012;
 }
 
 await breath();
@@ -234,7 +236,7 @@ function coins(x, y, n, gold, pow = 5) {
 const rings = Array.from({ length: 8 }, () => { const m = add(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: ringT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0, .4); m.visible = false; return m; }); let ri = 0;
 function ring(x, y, c, s = 1.2, t = .45) { const r = rings[ri = (ri + 1) % 8]; r.position.set(x, y, .42); r.material.color.set(c).multiplyScalar(2.2); r.t = 0; r.d = t; r.s = s; r.visible = true; }
 const pops = Array.from({ length: 18 }, () => { const m = flat(null, 0, .55); m.visible = false; m.renderOrder = 8; return m; }); let po = 0;
-function pop(n, x, y, h) { if (!tex[n]) return; const m = pops[po = (po + 1) % 18]; dress(m, n, h); m.h = h; m.x = clamp(x, -1.45, 1.45); m.y = y; m.t = 0; m.visible = true; }
+function pop(n, x, y, h) { if (!tex[n]) { texGet(n); return; } const m = pops[po = (po + 1) % 18]; dress(m, n, h); m.h = h; m.x = clamp(x, -1.45, 1.45); m.y = y; m.t = 0; m.visible = true; }
 
 const ORB = 26, orbs = [], orbM = inst(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), ORB), nd = new THREE.Vector3(); orbM.renderOrder = 7; for (let i = 0; i < ORB; i++) put(orbM, i, 0, 0, 0, 1e-5);
 function orb(x, y, k, v, l) { if (orbs.length >= ORB) orbs.shift(); orbs.push({ x, y, k, v, l, t: 0, s: rnd() < .5 ? -1 : 1 }); }
@@ -253,7 +255,7 @@ const flash = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasi
 let flK = 0; const boom = (c, k) => { flash.material.color.set(c); flK = Math.max(flK, k * flashy); };
 const big = flat(null, 0, 0, front); big.material.depthTest = false; big.renderOrder = 20; big.visible = false; let bg = null, bq = [];
 // p:1 cuts in at once, anything else waits its turn (two at most)
-function title(n, o = {}) { const t = { n, d: .9, y: .35, w: .84, ...o, t: 0 }; if (bg && !t.p) { if (bq.length < 2) bq.push(t); return; } bg = t; }
+function title(n, o = {}) { if (!tex[n]) { texGet(n); if (!o.p) return; } const t = { n, d: .9, y: .35, w: .84, ...o, t: 0 }; if (bg && !t.p) { if (bq.length < 2) bq.push(t); return; } bg = t; }
 
 /* ---------- aiming ---------- */
 const beamU = { uW: hallU.uW, uK: { value: .5 }, uC: { value: col(0xffc27a) } };
@@ -450,8 +452,8 @@ function bits(real, dt) {
 function letters(real) {
   const vh = 10 * Math.tan(cam.fov * PI / 360), vw = Math.min(vh * cam.aspect, 2.1); let on = 0;
   if (bg) {
-    bg.t += real; const t = bg.t; dress(big, bg.n, 1); const w = vw * bg.w, s = t < .11 ? lerp(3.4, 1, (t / .11) ** 2) : 1 + .13 * Math.exp(-(t - .11) * 13) * Math.cos((t - .11) * 40) + t * .03;
-    big.visible = true; big.scale.set(w * s, w / big.userData.a * s, 1); big.position.set(0, bg.y * vh / 2.7, .01); big.rotation.z = -.05 + .02 * Math.sin(t * 9); big.material.opacity = t < .05 ? t / .05 : clamp(1 - (t - bg.d) / .16, 0, 1);
+    bg.t += real; const t = bg.t; big.visible = !!tex[bg.n]; dress(big, bg.n, 1); const w = vw * bg.w, s = t < .11 ? lerp(3.4, 1, (t / .11) ** 2) : 1 + .13 * Math.exp(-(t - .11) * 13) * Math.cos((t - .11) * 40) + t * .03;
+    big.scale.set(w * s, w / big.userData.a * s, 1); big.position.set(0, bg.y * vh / 2.7, .01); big.rotation.z = -.05 + .02 * Math.sin(t * 9); big.material.opacity = t < .05 ? t / .05 : clamp(1 - (t - bg.d) / .16, 0, 1);
     if (!bg.hit && t > .11) { bg.hit = 1; shake(.3); S.kick(.6); } rays.position.y = big.position.y; if (bg.rays) { rays.material.color.setHSL((clock * .5) % 1, .8, .5); if (t < bg.d) on = .55; }
     if (t >= bg.d + .16) { bg = bq.shift() || null; if (!bg) big.visible = false; }
   }
@@ -505,7 +507,7 @@ const api = {
       const quads = new THREE.Scene(), geo = new THREE.PlaneGeometry(1, 1), soft = [bloom.materialHighPassFilter, ...bloom.separableBlurMaterials, bloom.compositeMaterial, bloom.blendMaterial].filter(Boolean); soft.forEach(m => quads.add(new THREE.Mesh(geo, m)));
       R.setRenderTarget(comp.readBuffer); const a = R.compileAsync(scene, cam), b = R.compileAsync(quads, cam); R.setRenderTarget(null); await Promise.race([Promise.all([a, b]), sleep(6000)]);
     } catch { } await breath(); draw(); for (const o of [big, rays, flash, ...rings, ...pops]) o.visible = false; // build every shader before the first ball
-    return api;
+    setTimeout(() => TN.forEach(texGet), 50); return api;
   }),
   onpress: null, get on() { return shown; }, get top() { return wide.matches ? 8 : $('#hud').offsetHeight; },
   // v3.1.0: a line of news covers the gauge for a moment: over the board it stood on the combo and the big words

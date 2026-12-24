@@ -1,3 +1,5 @@
+/* the digits of the scoreboard: DotGothic16 (SIL Open Font License 1.1, The DotGothic16 Project Authors), only the letters used, 6 KB instead of a list of 123 pieces */
+@font-face{font-family:DotGothic16;font-display:swap;src:url(../img/app/dot.woff2) format("woff2")}
 /* HOOP LIFE ▸ one look for every screen (v2.4.0). Loaded last. Colours have one meaning each: orange = go, gold = something you won, blue = other
    players, mint = practice points. The rules of the game are not touched here. */
 :root{--u-card:rgba(19,25,45,.93);--u-card2:rgba(30,38,64,.9);--u-line:rgba(170,190,230,.16);--u-mut:#a9b4c9;--u-gold:#ffd23a;--u-mint:#7dffb5;--u-r:16px;--u-f:"Noto Sans JP",sans-serif}
