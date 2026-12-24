@@ -314,5 +314,5 @@ body.calm .rhe *,body.calm .rhe::before{animation:none}@media(prefers-reduced-mo
 .crn.t0{color:#ff9df0}.crn.t1{color:#ffd23a}.crn.t2{color:#ffa184}.crn.t3{color:#a6cbff}.clist.g .crow b{display:none}@media(max-width:350px){.crn{font-size:16px}}
 /* the head of the shop is no longer a dark board while nothing lies under it; short texts break between words */
 .shop .shtop{background:linear-gradient(180deg,rgba(6,9,18,0),rgba(6,9,18,.93) 9px,rgba(6,9,18,.93) calc(100% - 14px),rgba(6,9,18,0));padding-bottom:12px}
-.pg,.trn,.eqp,.mres,.nt,.shn{text-wrap:pretty}.shi small,.gx small{text-wrap:balance}
+.pg,.trn,.eqp,.mres,.nt,.shn{}.shi small,.gx small{text-wrap:balance}
 .eqb2:not(:has(.rm)) button,.eqb2:has(.rm[hidden]) button{grid-column:1/-1}.nbr .nrr{justify-self:start;letter-spacing:.06em}
