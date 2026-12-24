@@ -47,7 +47,7 @@
       const donor = preview ? donors(preview)[index] : null;
       const k = donor?.skill || strongest(card);
       const content = `<img src="${face(card)}" alt=""><span class="fuPosition">${esc(card.pos)}</span>
-       <span class="fuRating">${card.ovr}</span><strong>${name(card)}</strong>
+       <span class="fuRating">${card.ovr}</span><strong>${ctx.nmS ? esc(ctx.nmS(card.name)) : name(card)}</strong>
        <small>${skillIcon}${label[k]} ${+card.st[k]}</small>`;
       if (locked) return `<div class="fuSlot ${color}">${content}</div>`;
       return `<button type="button" class="fuSlot ${color}" data-remove="${index}" aria-label="${name(card)}を選択から外す">${content}</button>`;
