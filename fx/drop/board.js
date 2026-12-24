@@ -299,7 +299,7 @@ function year(Y) {
   if (Y.grow) { title('grow', { d: .7, rays: 1 }); S.file('fan_gold', .7, 1.1, 1); shake(.4); boom(0xff60d0, .3); G.nt = W + .75; }
   if (Y.gn) { $('#gg').hidden = false; $('#gg').classList.remove('full'); $('#gc').textContent = ''; $('#gb').style.width = Y.gx / Y.gn * 100 + '%'; } else $('#gg').hidden = true;
   if (Y.gear !== life.gear) { life.gear = Y.gear; $('#gr').innerHTML = (Y.gear || '').split(' ').filter(Boolean).map(k => `<img src="img/gear/${k}.webp" alt="" width="30" height="30">`).join(''); size(); }
-  $('#yr').textContent = Y.label; bump($('#yr'), 1.3); for (let i = 0; i < 19; i++) if (i >= Y.yi) dot(i, i === Y.yi ? Y.F ? 'fv' : 'on' : ''); stars();
+  $('#yr').textContent = Y.label; if (Y.cm) { const c = document.createElement('small'); c.textContent = Y.cm + 'cm'; $('#yr').append(c); } bump($('#yr'), 1.3); for (let i = 0; i < 19; i++) if (i >= Y.yi) dot(i, i === Y.yi ? Y.F ? 'fv' : 'on' : ''); stars();
   if (Y.log && Y.log.length) recall(Y.log);
   return new Promise((r, no) => { G.res = r; G.no = no; if (leave) { leave = false; G.done = true; no(quitErr()); } });
 }

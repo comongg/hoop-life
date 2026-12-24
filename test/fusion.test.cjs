@@ -113,9 +113,13 @@ test("stacking grows step by step, at most 3 a time; weak donors add little and 
  for(let i=0;i<300;i++)v=fuse([v,plain("ga"+i,72,"UBA PLAYER"),plain("gb"+i,72,"UBA PLAYER")]);
  assert(v.ovr<=97,"donors at 72 stop at 97: "+v.ovr);
 });
+test("v3.0.0 tall parents have tall children, unknown heights count as usual",()=>{
+ const H={PG:186,SG:193,SF:200,PF:205,C:211},go=h=>{for(let i=0;i<200;i++){const c=fuse(["a","b","c"].map((x,j)=>({...plain(x+i+"h"+h.join(""),50,"COLLEGE PLAYER","SG"),h:h[j]})));const d=c.h-H[c.pos],w=h.reduce((t,v)=>t+(v>100?Math.max(-14,Math.min(14,v-193)):0),0)/3;assert(Math.abs(d-Math.round(w))<=3,JSON.stringify([h,d,w]))}};
+ go([203,203,203]);go([183,193,190]);go([0,0,0]);go([240,193,0]);
+});
 test("the new position is random and the height follows it",()=>{
  const pos={},H={PG:186,SG:193,SF:200,PF:205,C:211};
- for(let i=0;i<600;i++){const c=fuse([plain("a"+i,50,"COLLEGE PLAYER","C"),plain("b"+i,50,"COLLEGE PLAYER","C"),plain("c"+i,50,"COLLEGE PLAYER","C")]);pos[c.pos]=(pos[c.pos]||0)+1;assert(Math.abs(c.h-H[c.pos])<=3)}
+ for(let i=0;i<600;i++){const c=fuse(["a","b","c"].map(x=>({...plain(x+i,50,"COLLEGE PLAYER","C"),h:211})));pos[c.pos]=(pos[c.pos]||0)+1;assert(Math.abs(c.h-H[c.pos])<=3)}
  assert.deepEqual(Object.keys(pos).sort(),["C","PF","PG","SF","SG"]);
  assert(Object.values(pos).every(n=>n>60),JSON.stringify(pos));
 });

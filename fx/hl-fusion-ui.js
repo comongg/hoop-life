@@ -16,8 +16,9 @@
     const selected = [];
     let filter = "", offset = 0, preview = null;
     // v2.6.0: how well a card's skills suit a position (適性); the new player's position is random, so all five are told before the three are gone
-    const fitTag = (pos, st, word) => { if (!fit) return ""; const x = fit(pos, st); return `<i class="apf" data-f="${Math.sign(x.f)}">${word}${x.tx}</i>`; };
-    const fitBox = p => fit ? `<h3>ポジションごとの適性</h3><div class="fuFit">${["PG", "SG", "SF", "PF", "C"].map(k => `<span><b>${k}</b>${fitTag(k, p.st, "")}</span>`).join("")}</div>` : "";
+    const fitTag = (pos, st, word, h) => { if (!fit) return ""; const x = fit(pos, st, h); return `<i class="apf" data-f="${Math.sign(x.f)}">${word}${x.tx}</i>`; };
+    const tall = () => HoopFusion.lean(selected.map(k => pool.find(c => id(c) === k)).filter(Boolean));/* v3.0.0: the three hand on how tall they are */
+    const fitBox = p => fit ? `<h3>ポジションごとの適性</h3><div class="fuFit">${["PG", "SG", "SF", "PF", "C"].map(k => `<span><b>${k}</b>${fitTag(k, p.st, "", HoopFusion.heights[k] + tall())}</span>`).join("")}</div>${tall() ? `<p>3人の身長は、同じポジションのふつうより平均${Math.abs(tall())}cm${tall() > 0 ? "高い" : "低い"}。新しい選手もその分だけ${tall() > 0 ? "高く" : "低く"}なる。</p>` : ""}` : "";
     const strongest = c => AB.reduce((a, b) => +c.st[b[0]] > +c.st[a[0]] ? b : a)[0];
     const face = c => faceUrl(Math.max(1, Math.min(options.faces, Math.floor(+c.face || 1))));
     const name = c => esc(c.name);
@@ -37,7 +38,7 @@
       return `<button type="button" class="fusionPick" data-id="${esc(id(c))}" aria-pressed="false">
        <img class="fuFace" loading="lazy" alt="" src="${face(c)}">
        <span class="fuOvr"><small>OVR</small>${c.ovr}</span>
-       <span class="fuTitle"><strong>${name(c)}</strong><span><b>${esc(c.pos)}</b> ${label[k]} ${+c.st[k]}${c.fusion?' <i>合成</i>':""} ${fitTag(c.pos, c.st, "適性")}</span></span>
+       <span class="fuTitle"><strong>${name(c)}</strong><span><b>${esc(c.pos)}</b> ${label[k]} ${+c.st[k]}${c.fusion?' <i>合成</i>':""} ${fitTag(c.pos, c.st, "適性", c.h)}</span></span>
        <span class="fuCheck" aria-hidden="true">＋</span></button>`;
     };
     function slot(index, card, locked) {
@@ -192,7 +193,7 @@
       const priority = new Set(card.fusion.parents.map(x => x.skill));
       const stats = AB.map(([k, n]) => `<div${priority.has(k) ? ' class="focus"' : ""}><span>${n}</span><b>${card.st[k]}</b></div>`).join("");
       screen("fuResult", `<div id="fusionResult" aria-live="polite">
-        <div class="fuLead"><small>${esc(title)}　／　${card.pos}　·　${card.h} cm　${fitTag(card.pos, card.st, "適性 ")}</small><h2>新選手誕生</h2></div>
+        <div class="fuLead"><small>${esc(title)}　／　${card.pos}　·　${card.h} cm　${fitTag(card.pos, card.st, "適性 ", card.h)}</small><h2>新選手誕生</h2></div>
         <button type="button" class="fuWinner cw ${tc}"${frame} id="fusionCard" aria-label="${name(card)}のカードを見る">
           <span class="face front"><span class="pic" style="background-image:url(${face(card)})"></span><span class="fr"></span>
             <span class="ovr"><small>OVR</small>${card.ovr}</span>${ctx.nickTag ? ctx.nickTag(card) : ""}

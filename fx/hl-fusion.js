@@ -10,6 +10,7 @@
   const labels = ["決定力", "シュート", "ドリブル", "パス", "守備", "リバウンド", "身体能力", "IQ"];
   const positions = ["PG", "SG", "SF", "PF", "C"];
   const heights = [186, 193, 200, 205, 211];
+  const lean = cards => { const d = cards.map(c => +c.h > 100 && positions.includes(c.pos) ? Math.max(-14, Math.min(14, +c.h - heights[positions.indexOf(c.pos)])) : 0); return Math.round(d.reduce((a, b) => a + b, 0) / Math.max(1, d.length)); };
   const id = c => String(c.id || (c.name + "|" + c.pos + "|" + c.ovr));
   const clamp = (v, min, max) => Math.max(min, Math.min(max, Math.round(v)));
   const skill = (c, k) => clamp(Number.isFinite(+c.st?.[k]) ? +c.st[k] : +c.ovr, 0, TOP);
@@ -180,7 +181,8 @@
     const name = inheritedName(a, b);
     // position: random (owner's request); height follows the new position
     const index = random(positions.length);
-    const h = clamp(heights[index] + random(7) - 3, 155, 234);
+    // v3.0.0: tall parents have tall children: the three hand on how far they stand above or below the usual height of their positions
+    const h = clamp(heights[index] + lean(cards) + random(7) - 3, 155, 234);
     const talent = x => clamp(+x.talent || 3, 1, 6);
     const gen = Math.max(...cards.map(generation)) + 1;
     const path = parents.map(x => x.name + " から " + labels[skills.indexOf(x.skill)] + " " + x.value + " を継承");
@@ -209,5 +211,5 @@
     storage.setItem(key, raw);
     return {card, coll, raw, nkc};
   }
-  return Object.freeze({bench, id, plan, commit, reach, odds, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL, COVER, COVER_UP, TITLE_IDS:TITLES.map(x => x[0])});
+  return Object.freeze({lean, heights:Object.fromEntries(positions.map((k, i) => [k, heights[i]])), bench, id, plan, commit, reach, odds, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL, COVER, COVER_UP, TITLE_IDS:TITLES.map(x => x[0])});
 });

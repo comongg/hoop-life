@@ -47,3 +47,5 @@ body.calm .z-ov.up,body.calm .z-sk .hit::after{animation:none}
 .z-gr{left:auto;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 62px);justify-content:flex-end;max-width:min(250px,calc(var(--sd) - env(safe-area-inset-right)));gap:6px}.z-gr img{width:clamp(28px,6.4dvh,54px);height:clamp(28px,6.4dvh,54px);border-radius:clamp(8px,1.4dvh,13px)}
 .z-qt{right:calc(env(safe-area-inset-right) + 14px)}
 }
+/* v3.0.0: the height of the player beside the school year */
+.z-yr small{margin-left:6px;font:800 12px/1 "M PLUS 1","Noto Sans JP",sans-serif;color:#c4e6ee}@media (max-width:374px){.z-yr small{display:none}}@media (orientation:landscape) and (min-aspect-ratio:5/4){.z-yr small{display:inline;font-size:clamp(12px,2.2dvh,17px)}}

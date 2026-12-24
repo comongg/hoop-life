@@ -5,15 +5,16 @@
 (root => {
   "use strict";
   const COST = 50, TEN = 10, COST10 = 450, HOLES = [3, 4, 5], BASE = .2, STEP = .01, MAX = 80;
-  /* What a ball gives (owner: a fixed OVR would be worth nothing once everybody has grown). The measure is the average OVR of the five best players the
-     owner has raised, at least FLOOR; the number of bowls passed gives the share of it, and how well the skills suit the position (適性 in percent).
-     The jackpot is measured by the whole server (owner): 2 to 12% above the best raised player of all the teams that are registered, and never below the
-     owner's own best + 5%. Players that came out of the abyss (aby) are not counted: the gacha would feed itself. */
-  const FLOOR = 110, PRIZE = [{ lo: .62, hi: .70, fit: 0 }, { lo: .82, hi: .95, fit: 3 }, { lo: 1.02, hi: 1.18, fit: 6 }, { lo: 1.02, hi: 1.10, fit: 10, alone: 1.30 }];
+  /* What a ball gives. A fixed OVR would be worth nothing once everybody has grown (owner), so it is a share of the strongest player anybody on the server has
+     raised, for every bowl alike and the same for everybody (owner, v3.0.0: until then the first three went by the owner's own five best, so whoever was strong
+     already got the stronger ones for the same price). fit: how well the skills suit the position (適性 in percent).
+     Players that came out of the abyss (aby) are not counted: the gacha would feed itself. Somebody who is not registered and has raised a stronger one than the
+     server knows is measured by his own, so the jackpot always stands above everything he has. FLOOR: when nobody has got anywhere yet */
+  const FLOOR = 180, PRIZE = [{ lo: .38, hi: .44, fit: 0 }, { lo: .50, hi: .58, fit: 3 }, { lo: .66, hi: .76, fit: 6 }, { lo: 1.05, hi: 1.155, fit: 10 }];
   // the best raised player of the server. Only nonsense is cut (more than three times the third best)
   function best(L) { const a = (L || []).map(Number).filter(x => Number.isFinite(x) && x > 0).sort((x, y) => y - x); return a.length < 3 ? a[0] || 0 : Math.round(Math.min(a[0], a[2] * 3)); }
-  function measure(cards, top) { const seen = new Set(), L = (cards || []).filter(c => c && !c.aby && Number.isFinite(+c.ovr) && !(c.id && seen.has(c.id)) && seen.add(c.id || c)).map(c => +c.ovr).sort((x, y) => y - x), five = [0, 1, 2, 3, 4].map(i => L[i] === undefined ? 40 : L[i]); const avg = Math.round(five.reduce((x, y) => x + y, 0) / 5); return { base: Math.max(FLOOR, avg), avg, ace: L[0] || 0, top: Math.max(0, Math.min(999, Math.floor(+top || 0))) }; }
-  function range(d, m) { const P = PRIZE[d]; if (d < 3) return [Math.round(m.base * P.lo), Math.round(m.base * P.hi)]; const lo = Math.round(Math.max(m.top ? m.top * P.lo : m.base * P.alone, m.ace * 1.05, m.base * 1.25)); return [lo, Math.round(lo * P.hi)]; }
+  function measure(cards, top) { const ace = Math.max(0, ...(cards || []).filter(c => c && !c.aby && Number.isFinite(+c.ovr)).map(c => Math.floor(+c.ovr))), t = Math.max(0, Math.min(999, Math.floor(+top || 0))); return { base: Math.max(FLOOR, ace, t), ace, top: t }; }
+  function range(d, m) { const P = PRIZE[d]; return [Math.round(m.base * P.lo), Math.round(m.base * P.hi)]; }
   const lean = t => Math.max(0, Math.min(MAX, Math.floor(+t || 0)));
   const chance = (bowl, t) => bowl < 2 ? 1 / HOLES[bowl] : Math.min(1, BASE + STEP * lean(t));
   function draw(t, R) { let d = 0; while (d < 3 && R() < chance(d, t)) d++; return d; }
