@@ -194,7 +194,7 @@
       const k = teams.findIndex(o => o.pvp === r.id), o = teams[k]; if (!o) return "";
       const e = ctx.edge ? ctx.edge(o) : 0, p = winP(me().sc + e, o.sc), d = ctx.rd ? ctx.rd(o) : null;
       return `<div class="op pvt ${tier(p)}" data-i="${k}">${no}<div class="pvn"><div class="nm">${esc(o.name)}${aj(o.aj)}</div>${rate}<span class="pvs">チーム力 ${o.sc}${away(o.at)}</span></div><div class="wp"><small>予想勝率</small><b>${Math.round(p * 100)}%</b></div>
-<div class="pvg"><button type="button" class="fc5" data-i="${k}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button>${d && d.left === 0 ? `<span class="rd">今日は3回済み<br>次は練習試合</span>` : d ? `<span class="rd">勝てば <b class="u">+${d.up}</b><br>負ければ <b class="d">${d.dn ? "−" + d.dn : "±0"}</b></span>` : ""}<button type="button" class="go3" data-i="${k}"${me().full ? "" : " disabled"}>対戦する</button></div></div>`;
+<div class="pvg"><button type="button" class="fc5" data-i="${k}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button>${d && d.left === 0 ? `<span class="rd">今日は3回済み<br>次は練習試合</span>` : d ? `<span class="rd">勝てば <b class="u">+${d.up}</b>${ctx.pay && ctx.left() ? `<small class="pt">＋${ctx.pay.win[ctx.tier(o)]}pt</small>` : ""}<br>負ければ <b class="d">${d.dn ? "−" + d.dn : "±0"}</b></span>` : ""}<button type="button" class="go3" data-i="${k}"${me().full ? "" : " disabled"}>対戦する</button></div></div>`;
     }
 
     function render() {
@@ -207,11 +207,10 @@
         if (!on) body += `<button type="button" class="pvb y" id="pvJ"${M.full ? "" : " disabled"}>${M.full ? "自分のチームを登録する" : "スタメンが5人そろうと登録できる"}</button><p class="nt">登録すると順位に入り、ほかのプレイヤーから挑まれるようになる。登録しなくても、下のチームとは戦える。</p>`;
         if (news) body += news;
         if (legacy) body += `<div class="pres pvw">自分のレートはサーバーに送れていない。ランキングは準備中（サーバーの決まりの更新待ち）</div>`;
-        const Z = ctx.prize, end = new Date(), left = new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate() - end.getDate(), wz = Z ? Z.wait() : 0;
-        if (wz && !/id="pvZ"/.test(news)) body += `<button type="button" class="pvb y" id="pvZ">${wz > 0 ? `賞品の選手（OVR ${wz}）を選ぶ` : "選んでいないスカウトの選手がいる"}</button>`;
-        if (Z) body += `<div class="pvz"><h3>今月の賞品<small>${Z.all.n}試合以上が対象・${left ? `あと${left}日` : "今日まで"}</small></h3>${Z.top.map((q, i) => `<div class="z z${i + 1}"><em>${i + 1}<i>位</i></em><b>OVR<i>${q.o}</i>の選手を5人から1人</b><span>${Z.text(q)}</span></div>`).join("")}<p>4位から下 ${Z.text(Z.all)}</p></div>`;
+        const Z = ctx.pay, end = new Date(), left = new Date(end.getFullYear(), end.getMonth() + 1, 0).getDate() - end.getDate();
+        if (Z) body += `<div class="pvz"><h3>今月の報酬<small>${Z.n}試合以上が対象・${left ? `あと${left}日` : "今日まで"}</small></h3>${Z.top.map((q, i) => `<div class="z z${i + 1}"><em>${i + 1}<i>位</i></em><b><i>${q}</i>pt<u>奈落スカウト${q >= 450 ? "10連" : Math.floor(q / 50) + "回"}ぶん</u></b></div>`).join("")}<p><span>4位から下は</span><b>${Z.all}</b><span>pt</span></p><p class="dw"><span>勝つたびに</span><i>格下<b>${Z.win.dn}</b>pt</i><i>互角<b>${Z.win.eq}</b>pt</i><i>格上<b>${Z.win.up}</b>pt</i><span>1日3勝まで・今日はあと${ctx.left()}勝</span></p></div>`;
         body += teams.length ? `<div class="opl pvrk">${board.map(row).join("")}</div>` : `<div class="pres pvw">まだほかに登録している人がいない</div>`;
-        body += `<details class="pvd rule"><summary>ルールと報酬</summary><ul><li>対戦できる回数は使わない。相手がゲームを開いていなくてもよい。同じ相手とレートが動くのは1日3回まで。そのあとは何度でも練習試合ができる。</li><li>試合の前に作戦を選ぶ。速攻は3P狙いに、3P狙いはゴール下に、ゴール下は速攻に強い。相手の作戦は試合のあとに分かる。自分が挑まれたときの守りは、チームの画面のコートの右下で、3試合ぶんの順番を決めておける。</li><li>1日の最初の3勝は、ふだんの対戦と同じ表でアイテムをもらえる。シューズやリストバンドが出ることもある。</li><li>自分のチームが挑まれて守り切ると、ブロンズバッジを1日3個までもらえる。</li><li>レートは毎月1000から始まる。勝つと上がり、負けると下がる。</li><li>楽に勝てる相手に勝つと上がり方は半分、格上に負けたときは少ししか下がらない。同じ相手への同じ日の2勝目は4分の3、3勝目は半分になる。レートが動く試合に勝てば、必ず1は上がる。</li><li>賞品は、次の月に対人戦を開いたときに届く。賞品の順位は、その月に${ctx.prize ? ctx.prize.all.n : 5}試合以上したチームで決まる。挑まれた試合も数える。pt は練習ポイント。</li></ul></details>
+        body += `<details class="pvd rule"><summary>ルールと報酬</summary><ul><li>対戦できる回数は使わない。相手がゲームを開いていなくてもよい。同じ相手とレートが動くのは1日3回まで。そのあとは何度でも練習試合ができる。</li><li>試合の前に作戦を選ぶ。速攻は3P狙いに、3P狙いはゴール下に、ゴール下は速攻に強い。相手の作戦は試合のあとに分かる。自分が挑まれたときの守りは、チームの画面のコートの右下で、3試合ぶんの順番を決めておける。</li><li>報酬は練習ポイント（pt）。1日の最初の3勝は、格下に勝つと${Z ? Z.win.dn : 3}、互角で${Z ? Z.win.eq : 6}、格上で${Z ? Z.win.up : 10}もらえる。</li><li>自分のチームが挑まれて守り切ると${Z ? Z.def : 3}もらえる（1日3回まで）。</li><li>レートは毎月1000から始まる。勝つと上がり、負けると下がる。</li><li>楽に勝てる相手に勝つと上がり方は半分、格上に負けたときは少ししか下がらない。同じ相手への同じ日の2勝目は4分の3、3勝目は半分になる。レートが動く試合に勝てば、必ず1は上がる。</li><li>月の報酬は、次の月に対人戦を開いたときに届く。順位は、その月に${Z ? Z.n : 5}試合以上したチームで決まる。挑まれた試合も数える。</li></ul></details>
 <div class="pvf"><button type="button" class="pvb" id="pvR">一覧を新しくする</button>${on ? `<button type="button" class="pvb q" id="pvX">登録をやめる</button>` : ""}</div>`;
       }
       document.querySelectorAll(".pvtoast").forEach(e => e.remove());
@@ -225,7 +224,6 @@ ${ctx.tabs ? ctx.tabs() : ""}</div>`);
       const $ = s => document.querySelector(s), on = (s, f) => { const e = $(s); if (e) e.onclick = f; };
       if (ctx.tabWire) ctx.tabWire();
       on("#pvB", () => { ac(); SFX.tick(); back(); }); on(".pvp #tab_bat", () => { ac(); SFX.tick(); back(); });
-      on("#pvZ", () => { ac(); SFX.gold(); ctx.prize.go(); });
       on("#pvR", () => { ac(); SFX.tick(); load(true); });
       on("#pvJ", () => act(async () => { const d = ctx.doc(); if (!d) throw new Error("スタメンが5人そろっていない"); await register(d); ctx.setOn(true); SFX.gold(); }));
       on("#pvX", () => { const b = $("#pvX"); if (!b.dataset.ok) { ac(); SFX.tick(); b.dataset.ok = 1; b.textContent = "もう一度押すとやめる"; return; } act(async () => { await unregister(); ctx.setOn(false); SFX.tick(); }); });

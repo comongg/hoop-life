@@ -341,9 +341,10 @@ function release() {
   if (force) { for (let q = 0; q < 6000; q++) { all = H.drop(G.b, G.rx + (rnd() - .5) * 90, rnd, null, W); if (all.some(p => G.b.slots[p.slot].l === force)) break; } force = 0; } // tests only
   all.forEach(p => G.balls.push({ p, t0: W, k, m, h: 0, q: new THREE.Quaternion() })); G.nt = W + (G.F ? RULE.feverGap : RULE.gap); noz.k = 1; S.pop(); spark(X(axS), Y3(36), .22, 4, m ? 0xffd050 : 0xffa040, 1.1, -.8, .05, .22); if (m) S.file('hint', .35);
 }
+let landAt = 0; /* when the last ball came down, by the real clock */
 function land(b) {
   const h = hoops[b.p.slot], l = h.l, mul = b.m ? G.Y.money : 1, v = VN[l] * mul, x = h.g.position.x, y = Y3(RIM), c = SK[b.k][1], cb = $('#cb');
-  b.done = W; h.sw = 1; h.uS.value = 0; h.fl = [.30, .55, .8, 1.2, 2, 3.2][l]; wave(G.b.slots[b.p.slot].x, RIM, l ? HC[l] : 0x44525a, [.30, .5, .7, 1, 1.9, 3.2][l], l > 1); hitK = Math.max(hitK, [0, .08, .14, .25, .6, 1][l] * flashy); G.hits++; G.top[b.k] = Math.max(G.top[b.k], l); if (l) { life.combo++; life.best = Math.max(life.best, life.combo); G.cmax = Math.max(G.cmax || 0, life.combo); } else { if (life.combo > 4) S.own('cool', .5); life.combo = 0; G.zero++; }
+  landAt = performance.now(); b.done = W; h.sw = 1; h.uS.value = 0; h.fl = [.30, .55, .8, 1.2, 2, 3.2][l]; wave(G.b.slots[b.p.slot].x, RIM, l ? HC[l] : 0x44525a, [.30, .5, .7, 1, 1.9, 3.2][l], l > 1); hitK = Math.max(hitK, [0, .08, .14, .25, .6, 1][l] * flashy); G.hits++; G.top[b.k] = Math.max(G.top[b.k], l); if (l) { life.combo++; life.best = Math.max(life.best, life.combo); G.cmax = Math.max(G.cmax || 0, life.combo); } else { if (life.combo > 4) S.own('cool', .5); life.combo = 0; G.zero++; }
   { const q = life.combo; if (l && (q === 5 || q === 10 || q === 15 || q === 20)) { S.own('heat', .55, 1 + q * .02); S.own('cheer' + Math.min(3, q / 5), [0, .45, .55, .65, .7][q / 5], 1, false, true); hitK = Math.max(hitK, .5 * flashy); } }
   if (v) { const was = st[b.k]; st[b.k] += v; G.gain[b.k] += v; gauge(v); if (was < 100 && st[b.k] > 99 && !life.lim) { life.lim = 1; title('lim', { d: .8, rays: 1 }); S.file('kakutei', .6, 1, 1); shake(.5); } orb(x, y + .12, b.k, v, l); }
   S.land(l, life.combo); if (life.combo > 2) { const q = life.combo; cb.innerHTML = `<b>${q}</b>コンボ`; cb.dataset.t = q >= 20 ? 4 : q >= 15 ? 3 : q >= 10 ? 2 : q >= 5 ? 1 : 0; cb.style.opacity = 1; bump(cb, 1.25 + Math.min(.5, q * .03)); } else cb.style.opacity = 0;
@@ -527,6 +528,8 @@ const api = {
   show() { if (shown) return; shown = true; root.hidden = false; size(); last = 0; requestAnimationFrame(frame); },
   pause() { if (!shown || paused) return; paused = true; held = false; S.play = 0; $('#ps').hidden = false; }, resume() { paused = false; S.play = 1; $('#ps').hidden = true; },
   // back home: the year, or the word between two years, ends here and says so to the game
+  /* v3.3.13: how long (s) a page that would cover the board still has to wait: .42 after the last ball came down, .62 after a big word came */
+  rest() { return Math.max(0, .42 - (performance.now() - landAt) / 1000, bg ? .62 - bg.t : 0); },
   quit() { api.resume(); S.play = 0; if (G && !G.done) { G.done = true; G.no(quitErr()); } else leave = true; },
   get carry() { const { stars, combo, best } = life; return { stars, combo, best }; },
   get paused() { return paused; },

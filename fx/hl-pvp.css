@@ -11,3 +11,6 @@
 .pvp .pvf{margin-top:10px}
 .pvp .pvf button{font-size:13px}
 .pvn .nm i.aj{background:linear-gradient(120deg,#7a0f18,#c23a1a);color:#ffe3a0;white-space:nowrap}
+/* v3.3.13 the points a win over this team pays today */
+.pvg .rd .pt{margin-left:5px;font:700 11.5px/1 "Noto Sans JP",sans-serif;color:#7dffb5}
+@media(max-width:360px){.pvg .rd .pt{display:block;margin:3px 0 1px}}
