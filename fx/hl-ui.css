@@ -105,7 +105,7 @@ details.rule .nt{margin:0;padding:0 14px 14px;line-height:1.75}
 .op.pvt.me{border-color:rgba(255,210,58,.7)}
 .pvp .pvb,.pvp .pvb.y{border-radius:14px}
 
-.tnb .btns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.tnb .btns button,.opv .btns button{height:58px;margin:0;border-radius:15px;border-color:var(--u-line);background:var(--u-card2)}
+.tnb .btns{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.tnb .btns.one{grid-template-columns:1fr}.tnb .btns button,.opv .btns button{height:58px;margin:0;border-radius:15px;border-color:var(--u-line);background:var(--u-card2)}
 .tnb .btns .y{background:linear-gradient(180deg,#ff7443,#e2431f);box-shadow:0 4px 0 #8e220b,inset 0 1px 0 rgba(255,255,255,.35);color:#fff}.opv .btns .y{background:linear-gradient(180deg,#ff7443,#e2431f)}
 .tnb .btns .y[disabled],.opv .btns .y[disabled]{background:#262e46;box-shadow:none;color:#94a0b8}
 .egg{margin:0;font-size:22px;height:60px}
