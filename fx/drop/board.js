@@ -25,8 +25,9 @@ const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 60
 scene.add(cam); scene.background = col(0x03151b);
 function studio() {
   // a small studio for the metal to reflect: soft panels, kept dim enough that a highlight never burns the bloom
-  const p = new THREE.PMREMGenerator(R), e = new THREE.Scene(), pan = (c, k, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
-  e.background = col(0x0a2730); pan(0xfff2dc, 5, 5, 2.5, -4, 6, 5); pan(0xffffff, 3, 1.2, 7, 6, 1, 4); pan(0xff6a2a, 2.2, 6, 1.6, 0, -6, 4); pan(0x39c8e0, 1.8, 1.5, 6, -7, 0, 2);
+  const d = new Uint8Array(64 * 64 * 4); for (let i = 0; i < 4096; i++) { const x = (i % 64 - 31.5) / 31.5, y = ((i >> 6) - 31.5) / 31.5, q = Math.max(0, 1 - Math.hypot(x, y)); d.fill(255 * q * q * (3 - 2 * q), i * 4, i * 4 + 3); d[i * 4 + 3] = 255; } const sf = new THREE.DataTexture(d, 64, 64); sf.magFilter = sf.minFilter = THREE.LinearFilter; sf.needsUpdate = true;
+  const p = new THREE.PMREMGenerator(R), e = new THREE.Scene(), pan = (c, k, w, h, x, y, z, soft) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide, map: soft ? sf : null, transparent: !!soft, blending: soft ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: !soft })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
+  e.background = col(0x0a2730); pan(0xfff2dc, 5, 5.4, 3, -4, 6, 5); pan(0xffffff, 3.6, 9, 16, 9, 2, -3, 1); pan(0xff7a34, 1.3, 24, 14, 0, -9, 1, 1); pan(0x39c8e0, 2.6, 9, 14, -9, -2, -2, 1); pan(0xffe2b8, 2, 18, 5, 2, 9, -2, 1);
   scene.environment = p.fromScene(e, .03).texture; scene.environmentIntensity = .9; p.dispose();
 }
 await new Promise(r => setTimeout(r, 30)); studio(); R.domElement.addEventListener('webglcontextrestored', () => { try { studio(); } catch { } }); // after another app was open the reflections are made again
@@ -173,21 +174,36 @@ const gates = [0, 1].map(() => {
 });
 
 /* ---------- hoops ---------- */
-// v2.0.4 (owner: the hoops looked rough): each hoop is built at its own width, so the net's strands keep one thickness (a narrow hoop has
-// fewer) and the rim is round; both are kept shallow, or the back of a wide rim sinks into the board and looks broken
+// v2.0.4 (owner: the hoops looked rough): each hoop is built at its own width, so the cords keep one thickness (a narrow hoop has fewer)
+// and the rim is round; both are kept shallow, or the back of a wide rim sinks into the board and looks broken.
+// v3.3.14: the net is knotted. Two families of cords leave the rim at the same N places and meet in M rows; every meeting has a knot, and
+// the last row closes, so no cord ends in the air. The colour of each point says how deep it lies: the back of the net is darker
 const HZ = .15, geos = new Map(), hoopG = r => {
   const k = Math.round(r * 100); if (geos.has(k)) return geos.get(k);
-  const a = [], N = Math.max(4, Math.min(9, Math.round(r * 26))), z = Math.min(1, HZ / r);
-  for (const d of [-1, 1]) for (let j = 0; j < N; j++) { const p = []; for (let q = 0; q <= 8; q++) { const f = q / 8, t = (j + .25) / N * 2 * PI + d * f * 1.3, w = r * (1 - .42 * f ** .8); p.push(new THREE.Vector3(w * Math.cos(t), -.36 * f, w * Math.sin(t) * z)); } a.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 18, .0095, 6)); }
-  const o = { net: mergeGeometries(a), rim: new THREE.TorusGeometry(r, Math.min(.024, .010 + r * .060), 14, 64).rotateX(PI / 2).scale(1, 1, z) }; geos.set(k, o); return o;
+  // written point by point: with the tools of three.js nine new nets held a slow phone for a third of a second at the start of a year
+  const N = clamp(Math.round(r * 30), 5, 9), M = 4, S = 18, Q = 6, z = Math.min(1, HZ / r), wide = f => r * (.98 - .47 * f ** .78 + .05 * f ** 6), nv = 2 * N * (S + 1) * (Q + 1) + N * M * 5 * 7, P = new Float32Array(nv * 3), D = new Float32Array(nv * 3), U = new Float32Array(nv * 2), L = new Float32Array(nv * 3), I = new Uint16Array((2 * N * S * Q + N * M * 24) * 6); let v = 0, n = 0;
+  const point = (x, y, w, a, b, c, s, t) => { const f = clamp(-y / .365, 0, 1), d = clamp(w / (wide(f) * z) * .75 + .5, 0, 1), l = (.40 + .60 * d * d * (3 - 2 * d)) * (.62 + .38 * Math.min(1, f * 3.2)); P[v * 3] = x; P[v * 3 + 1] = y; P[v * 3 + 2] = w; D[v * 3] = a; D[v * 3 + 1] = b; D[v * 3 + 2] = c; U[v * 2] = s; U[v * 2 + 1] = t; L[v * 3] = L[v * 3 + 1] = L[v * 3 + 2] = l; v++; };
+  const faces = (o, rows, cols) => { for (let i = 0; i < rows; i++) for (let q = 0; q < cols; q++) { const a = o + i * (cols + 1) + q, b = a + cols + 1; I[n++] = a; I[n++] = a + 1; I[n++] = b; I[n++] = a + 1; I[n++] = b + 1; I[n++] = b; } };
+  for (const d of [-1, 1]) for (let j = 0; j < N; j++) { const o = v, t0 = (j + .25) / N * 2 * PI, turn = d * M * PI / N; for (let i = 0; i <= S; i++) { const f = i / S, t = t0 + turn * f, c = Math.cos(t), s = Math.sin(t), w = wide(f), e = .01, wa = wide(Math.max(0, f - e)), wb = wide(f + e), ta = t - turn * Math.min(f, e), tb = t + turn * e;
+    let x = wb * Math.cos(tb) - wa * Math.cos(ta), y = -.365 * (e + Math.min(f, e)), q = (wb * Math.sin(tb) - wa * Math.sin(ta)) * z; const m = Math.hypot(x, y, q); x /= m; y /= m; q /= m; const h = c * x + s * q; let ax = c - h * x, ay = -h * y, az = s - h * q; const g = Math.hypot(ax, ay, az); ax /= g; ay /= g; az /= g; const bx = y * az - q * ay, by = q * ax - x * az, bz = x * ay - y * ax;
+    for (let u = 0; u <= Q; u++) { const p = u / Q * 2 * PI, k = Math.cos(p), l = Math.sin(p), nx = k * ax + l * bx, ny = k * ay + l * by, nz = k * az + l * bz; point(w * c + nx * .0068, -.365 * f + ny * .0068, w * s * z + nz * .0068, nx, ny, nz, f, u / Q); } } faces(o, S, Q); }
+  for (let m = 1; m <= M; m++) for (let j = 0; j < N; j++) { const o = v, t = (j + .25) / N * 2 * PI + m * PI / N, f = m / M, w = wide(f), b = m === M ? .0115 : .0104; for (let i = 0; i <= 4; i++) for (let u = 0; u <= 6; u++) { const a = i / 4 * PI, p = u / 6 * 2 * PI, x = Math.sin(a) * Math.cos(p), y = Math.cos(a), q = Math.sin(a) * Math.sin(p); point(w * Math.cos(t) + x * b, -.365 * f + y * b * 1.25, w * Math.sin(t) * z + q * b, x, y, q, 0, 0); } faces(o, 4, 6); }
+  const net = new THREE.BufferGeometry(); for (const [q, a, w] of [['position', P, 3], ['normal', D, 3], ['uv', U, 2], ['color', L, 3]]) net.setAttribute(q, new THREE.BufferAttribute(a, w)); net.setIndex(new THREE.BufferAttribute(I, 1)); net.computeBoundingSphere();
+  const o = { net, rim: new THREE.TorusGeometry(r, Math.min(.024, .010 + r * .060), 14, 64).rotateX(PI / 2).scale(1, 1, z) }; geos.set(k, o); return o;
 };
 const hoops = [];
 for (let i = 0; i < 9; i++) {
   const g = new THREE.Group(); machine.add(g);
   const rm = std({ roughness: .2, metalness: .5 }), rim = add(hoopG(.2).rim, rm, 0, 0, 0, g);
-  const uS = { value: 9 }, nm = std({ color: 0xffffff, roughness: .8, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: .12 }); // uS: seconds since a ball went through
-  nm.onBeforeCompile = s => { s.uniforms.uS = uS; s.vertexShader = 'uniform float uS;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-float nk = -position.y / .36, nw = exp(-uS * 5.2), nb = exp(-(nk - uS * 4.6) * (nk - uS * 4.6) / .0576) * nw; transformed.xz *= 1. + nb * .55 - .22 * nw * nk * step(uS * 4.6, nk + .2); transformed.y += sin(uS * 27.) * nw * nk * .085; transformed.x += sin(uS * 19. + nk * 3.) * nw * nk * .025;`); };
+  const uS = { value: 9 }, nm = std({ color: 0xffffff, roughness: .8, vertexColors: true, emissive: 0xffffff, emissiveIntensity: .12 }); // uS: seconds since a ball went through
+  nm.onBeforeCompile = s => { s.uniforms.uS = uS; s.vertexShader = 'uniform float uS; varying vec2 vRp;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+vRp = uv;
+float nk = -position.y / .36, nw = exp(-uS * 5.2), nb = exp(-(nk - uS * 4.6) * (nk - uS * 4.6) / .0576) * nw; transformed.xz *= 1. + nb * .55 - .22 * nw * nk * step(uS * 4.6, nk + .2); transformed.y += sin(uS * 27.) * nw * nk * .085; transformed.x += sin(uS * 19. + nk * 3.) * nw * nk * .025;`);
+    /* the twist of the cord, seen only from near; the light of its own follows the depth too */
+    s.fragmentShader = `varying vec2 vRp;
+` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+float rq = vRp.x * 40. + vRp.y * 2.; diffuseColor.rgb *= 1. - .42 * (.5 + .5 * sin(rq * 6.2832)) * (1. - smoothstep(.18, .5, fwidth(rq)));`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+totalEmissiveRadiance *= vColor;`); };
   const net = add(hoopG(.2).net, nm, 0, 0, 0, g);
   const num = flat(null, 0, .3, g), gl = glow(0xffffff, 1, 0, -.1, -.1, g); num.renderOrder = 4;
   hoops.push({ g, rim, net, num, gl, rm, nm, uS, l: 0, sw: 0, pop: 0, fl: 0 });
@@ -439,8 +455,8 @@ function tick(real) {
   for (const h of hoops) {
     if (h.pop < 1) h.pop = Math.min(1, h.pop + real * 4.2); const k = clamp(h.pop, 0, 1) - 1, w = Math.sin(h.sw * 16) * h.sw; h.g.scale.setScalar(Math.max(.001, 1 + 2.4 * k ** 3 + 1.4 * k ** 2)); h.sw *= Math.exp(-real * 5);
     if (h.r) h.net.scale.set(1 - w * .10, 1 + w * .10, 1 - w * .10); if (h.nh) { const q = h.nh * (1 + h.sw * .7 + (h.l > 3 ? Math.sin(clock * 6) * .06 : 0)); h.num.scale.set(q * h.num.userData.a, q, 1); }
-    if (h.l === 5) { h.rm.color.setHSL((clock * .7) % 1, 1, .55); h.rm.emissive.copy(h.rm.color); h.gl.material.color.copy(h.rm.color); }
-    h.gl.scale.setScalar((h.r || .2) * 4.6 * (1 + h.sw + (h.l > 3 ? .12 * Math.sin(clock * 7) : 0))); h.rm.emissiveIntensity = [.04, .22, .5, .85, 1.5, 2.2][h.l] + h.sw * 3;
+    if (h.l === 5) { h.rm.color.setHSL((clock * .7) % 1, 1, .5); h.rm.emissive.copy(h.rm.color); h.gl.material.color.copy(h.rm.color); }
+    h.gl.scale.setScalar((h.r || .2) * 4.6 * (1 + h.sw + (h.l > 3 ? .12 * Math.sin(clock * 7) : 0))); h.rm.emissiveIntensity = [.04, .22, .5, .8, .95, 1.05][h.l] + h.sw * 3;
   }
   bits(real, dt); letters(real); camera(real, o, bt); fly(real); board();
 }
