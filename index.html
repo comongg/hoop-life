@@ -16,7 +16,7 @@
 <link rel="icon" href="img/app/icon-192.png">
 <link rel="preload" as="image" href="img/ui/logo.webp" fetchpriority="high">
 <link rel="stylesheet" href="fx/drop/drop.css?v=11">
-<link rel="stylesheet" href="fx/abyss/abyss.css?v=10">
+<link rel="stylesheet" href="fx/abyss/abyss.css?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Graduate&family=Noto+Sans+JP:wght@400..900&display=swap" rel="stylesheet">
@@ -1515,7 +1515,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.3.14";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.3.15";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2770,7 +2770,7 @@ ${tabBar("shop")}</div>`,"bg_final");tabWire();
 /* v2.7.0 奈落スカウト (owner: the UBA scout was no use any more; a gacha with the dread of a three-bowl pachinko machine). Rules: fx/hl-abyss.js, the picture:
    fx/abyss/machine.js. The result is drawn, paid and saved before it is shown, so closing the page changes nothing */
 let ABY=null,abyTry=0;
-const abyLoad=()=>abyLoad.p=abyLoad.p||import("./fx/abyss/machine.js?v=12"+(abyTry?"&r="+abyTry:"")).then(m=>m.default.ready).then(b=>{ABY=b;b.onlost=()=>{if(!abyssBall.on&&abyDead())abyAgain()};return b}).catch(e=>{console.warn("abyss",e);abyLoad.p=null;abyTry++;return null});
+const abyLoad=()=>abyLoad.p=abyLoad.p||import("./fx/abyss/machine.js?v=13"+(abyTry?"&r="+abyTry:"")).then(m=>m.default.ready).then(b=>{ABY=b;b.onlost=()=>{if(!abyssBall.on&&abyDead())abyAgain()};return b}).catch(e=>{console.warn("abyss",e);abyLoad.p=null;abyTry++;return null});
 /* the players that count as raised: each once (a starter is in the collection too), not those of the abyss, not those made in the admin menu */
 const abyOwn=()=>{const M=new Map();for(const c of [...SLOTS.map(k=>TEAM.slots[k]).filter(Boolean),...TEAM.coll])if(!c.aby&&!/^ad-/.test(c.id||""))M.set(recId(c),{id:recId(c),ovr:c.ovr});return[...M.values()]},abyMeasure=()=>HoopAbyss.measure(abyOwn(),TEAM.aby.s);
 /* the best raised player of all the teams on the server (owner: the jackpot must be very strong for everybody, not only next to one's own players).
@@ -2801,7 +2801,7 @@ const backFont=()=>{try{document.fonts.load("400 42px Graduate","HOOP LIFE")}cat
 async function abyssScreen(){backFont();abyLights();const w=$("#ab");abyDead();ac();SFX.tick();w.hidden=false;w.classList.toggle("rdy",!!ABY&&!!TEAM.aby.s);$("#ab .ab-rz").hidden=true;abyssPanel();const top=abyTop();$("#ab .ab-bk").onclick=()=>{ac();SFX.tick();abyssClose()};$("#ab .ab-sk").onclick=()=>{ac();if(ABY&&Date.now()-abyssBall.at>450){abyOpen.fast=1;ABY.skip()}};
   DropSnd.start(AC,ACM);if(!noGL)await abyLoad();/* the very first time the number of the server is waited for (3 s at most), or a first jackpot would be worth half */if(!TEAM.aby.s)await Promise.race([top,new Promise(r=>setTimeout(r,3000))]);if(w.hidden)return;if(abyDead())return abyAgain();w.classList.add("rdy");if(ABY&&!ABY.on)ABY.open({tilt:TEAM.aby.t,calm:FXO.calm||RM,flash:FXO.flash})}
 function abyssClose(){if(abyssBall.on)return;if(ABY&&ABY.on)ABY.close();$("#ab").hidden=true;$("#ab").classList.remove("run","gold");shopScreen("#shU")}
-const abyEyes=()=>SLOTS.map(k=>TEAM.slots[k]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr).slice(0,3).map(x=>faceUrl(x.face));
+const abyEyes=()=>SLOTS.map(k=>TEAM.slots[k]).filter(Boolean).sort((a,b)=>b.ovr-a.ovr).slice(0,3).map(x=>`img/eyes/${Math.max(1,Math.min(FACE_N,+x.face||1))}.webp`);
 /* the phone took the picture away (another app was opened, too little memory): that machine is given up and a new one is built on a fresh canvas */
 function abyDead(){if(!ABY||!ABY.dead)return false;ABY=null;abyLoad.p=null;abyTry++;const c=$("#ab .ab-gl");c.replaceWith(c.cloneNode());return true}
 async function abyAgain(){const w=$("#ab");if(w.hidden)return;w.classList.remove("rdy","run","gold");await abyLoad();if(w.hidden)return;w.classList.add("rdy");if(ABY&&!ABY.dead&&!ABY.on&&!abyssBall.on)ABY.open({tilt:TEAM.aby.t,calm:FXO.calm||RM,flash:FXO.flash})}
