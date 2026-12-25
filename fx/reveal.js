@@ -28,10 +28,9 @@
 .rvovr{position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center;align-items:baseline;gap:10px;color:#fff;white-space:nowrap;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 20px rgba(0,0,0,.9))}
 .rvovr small{font:400 min(7vw,30px)/1 Anton,sans-serif;color:#b9c4d8;letter-spacing:.06em}
 .rvovr b{font:400 min(24vw,116px)/.9 Anton,sans-serif;font-variant-numeric:tabular-nums}
-.rvlab{position:absolute;left:50%;top:6%;transform:translateX(-50%);font:900 min(3.6vw,15px)/1 "Noto Sans JP",sans-serif;letter-spacing:.4em;color:#b9c4d8;white-space:nowrap}
 .rvst .h1 b,.rvovr.h1 b{background:linear-gradient(180deg,#fff6c8,#ffd23a 45%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent}.rvst .h2 b,.rvovr.h2 b{background:linear-gradient(100deg,#ff7ae0,#ffb347 28%,#fff35c 46%,#58e3a8 64%,#58b8ff 82%,#b383ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rvst .h1{--rc:#ffd23a}.rvst .h2{--rc:#ff9be8}
-.rvhint{position:absolute;left:0;right:0;bottom:24%;text-align:center;font:900 min(5vw,22px)/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 14px var(--rc,#fff)}
+.rvhint{position:absolute;left:0;right:0;bottom:21%;display:grid;place-items:center;text-align:center;font:400 min(9vw,40px)/1 "Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;white-space:nowrap;text-shadow:0 2px 0 #000,0 0 14px var(--rc,#fff)}
 body.calm .rvpos,body.calm .rvst>div{filter:none}`;
   document.head.appendChild(css);
 
@@ -53,23 +52,16 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
       const blk = sc.rect(0x000000, 1, sc.top);
       sc.sfx(0, 'rumble', { d: 1.6 * T });
       if (big) { sc.sfx(t(.15), 'heart'); }
-      const lab = document.createElement('div'); lab.className = 'rvlab'; lab.textContent = 'NEW PLAYER CARD'; sc.dom.appendChild(lab);
-      sc.tl.fromTo(lab, { opacity: 0, letterSpacing: '1.2em' }, { opacity: 1, letterSpacing: '.4em', duration: .6, ease: 'power3.out' }, t(.1)).to(lab, { opacity: 0, duration: .3 }, t(1.3));
-
+      
       // ---------- 2) arena entrance: the tunnel doors part and the camera walks into the arena ----------
       const bg = sc.sprite('bg_final', { cover: 1.45 }, sc.bg); const k0 = bg.scale.x; bg.alpha = 1;
-      // two steel tunnel doors: panel lines, a lit edge along the seam, and light leaking through the gap
-      const door = (left) => {
-        const g = new P.Graphics(), w = W / 2 + 2, x0 = left ? 0 : 0;
-        g.rect(x0, 0, w, H).fill(0x0c111c);
-        for (let y = H * .08; y < H; y += H * .16) g.rect(x0, y, w, 2).fill({ color: 0x24304a, alpha: .9 });
-        for (let i = 1; i < 3; i++) g.rect(left ? w * i / 3 : w - w * i / 3, 0, 2, H).fill({ color: 0x1b2438, alpha: .9 });
-        g.rect(left ? w - 10 : 0, 0, 10, H).fill({ color: 0x3a4a6c, alpha: .9 });
-        g.rect(left ? w - 3 : 0, 0, 3, H).fill({ color: 0xbfd2ff, alpha: .55 });
-        const hd = new P.Graphics().roundRect(left ? w - 34 : 22, H * .47, 12, H * .1, 6).fill(0x5d6f96); g.addChild(hd);
-        return g;
+      // the gate of the arena (F:/hoop-type, plates.py door): one leaf and its mirror, the ball on the seam parts in two
+      const door = left => {
+        const c = new P.Container(), t = FX.img.gate;
+        if (!t) { c.addChild(new P.Graphics().rect(left ? 0 : 0, 0, W / 2 + 2, H).fill(0x0c1428)); return c; }
+        const k = Math.max((W / 2 + 2) / t.width, H / t.height * (W > H ? .62 : 1)), s = new P.Sprite(t); s.anchor.set(1, .5); s.scale.set(left ? k : -k, k); s.position.set(left ? W / 2 + 1 : 1, H / 2); c.addChild(s); return c;
       };
-      const doorL = door(true), doorR = door(false); doorR.x = W / 2 - 2;
+      const doorL = door(true), doorR = door(false); doorR.x = W / 2 - 1;
       sc.mid.addChild(doorL, doorR);
       const gap = sc.sprite('beam', { x: cx, y: -20, blend: 'add', tint: 0xfff2cf }, sc.mid); gap.anchor.set(.5, 0); gap.scale.set(.35, H * 1.2 / 512); gap.alpha = 0;
       const leak = sc.sprite('glow', { x: cx, y: fy, blend: 'add', tint: 0xfff2cf }, sc.mid); leak.scale.set(W / 200, W / 900); leak.alpha = 0;
@@ -78,6 +70,7 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
       sc.tl.to(flood, { alpha: FX.opts.flashSafe ? .2 : .55, duration: .18, ease: 'power2.in' }, t(.8)).to(flood, { alpha: 0, duration: .5 }, t(.98));
       sc.fade(t(.3), blk, 0, .35);
       sc.tl.to(gap, { alpha: .9, duration: .25 }, t(.35)).to(gap.scale, { x: 1.4, duration: .7, ease: 'power2.in' }, t(.55));
+      if (!red) sc.tl.fromTo([doorL, doorR], { y: 0 }, { y: 5, duration: .03, yoyo: true, repeat: 7, ease: 'none' }, t(.30)).set([doorL, doorR], { y: 0 }, t(.55));
       sc.sfx(t(.5), 'doors');
       sc.sfx(t(.55), 'crowd', { d: 2.2, v: .45 });
       sc.tl.to(doorL, { x: -W / 2 - 10, duration: .75, ease: 'power3.inOut' }, t(.55)).to(doorR, { x: W + 10, duration: .75, ease: 'power3.inOut' }, t(.55)).to(gap, { alpha: 0, duration: .3 }, t(1.05));
@@ -174,8 +167,8 @@ body.calm .rvpos,body.calm .rvst>div{filter:none}`;
         sc.at(at, () => sc.shake(red ? .1 : .22 + i * .1));
         sc.tl.to(halo, { alpha: .55 + i * .1, duration: .15 }, at);
         sc.pburst(at, px, fy - H * .25, { n: 26 + i * 14, colors: i === 4 ? RB : [L.c, 0xffffff], speed: 500 + i * 120, life: .9, size: .26, gravity: 260 });
-        sc.at(at, () => { he.style.setProperty('--rc', L.css); he.textContent = WORD[i]; });
-        sc.tl.fromTo(he, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .2, ease: 'back.out(2)' }, at);
+        sc.at(at, () => { he.style.setProperty('--rc', L.css); const w = window.HLWords && HLWords.el(HLWords.id(WORD[i]), WORD[i]); he.classList.remove('hit'); if (w) { w.style.setProperty('--wd', 'min(' + (i > 2 ? 66 : 54) + 'vw,' + (i > 2 ? 330 : 270) + 'px)'); he.replaceChildren(w); void he.offsetWidth; if (!FX.opts.calm && !FX.opts.flashSafe) he.classList.add('hit'); } else he.textContent = WORD[i]; });
+        sc.tl.set(he, { opacity: 1 }, at);
       }
       if (hint === 4) {
         const rr = rays(sc, 'raysRb', { y: fy - H * .26, spin: .8, k: 2.4 }); sc.tl.to(rr, { alpha: .55, duration: .3 }, tKey + 1.65);

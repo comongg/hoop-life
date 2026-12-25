@@ -50,7 +50,7 @@ function draw(canvas,k,t,p={},mode='full'){
  function glint(x,y,r,c,a){glow(x,y,r*1.7,c,a);path([x-r,y,x-2,y-2,x,y-r*.65,x+2,y-2,x+r,y,x+2,y+2,x,y+r*.65,x-2,y+2],'#fff',0,a)}
  function ring(x,y,r,tilt,a,c,o,w=1.6){g.beginPath();g.ellipse(x,y,r,r*tilt,a,0,TAU);g.globalAlpha=clamp(o);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
  function lettering(text,x,y,size,maxWidth,fill,alpha=1,face='900',stroke=0){
-   g.font=face+' '+size+'px '+(face==='italic 400'?'Anton,Impact,sans-serif':'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif');
+   g.font=(face==='big'?'400 '+size+'px "Dela Gothic One",':face+' '+size+'px '+(face==='italic 400'?'Anton,Impact,sans-serif,':''))+'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
    g.textAlign='center';g.textBaseline='middle';g.globalAlpha=clamp(alpha);g.lineJoin='round';
    if(stroke){g.strokeStyle='#06091c';g.lineWidth=stroke;g.strokeText(text,x,y+2,maxWidth)}
    g.fillStyle=fill;g.fillText(text,x,y,maxWidth)
@@ -61,7 +61,7 @@ function draw(canvas,k,t,p={},mode='full'){
    g.translate(270,y);g.scale(z,z);g.transform(1,-.042,-.09,1,0,0);
    const a=fast(age/.1),s=size*.48,ice=id===5||id===7;
    let f=grad(0,-s,0,s,'#fff',ice?'#e0ffff':'#fffbc7',ice?color:'#ffc837','#fff',ice?'#aad9ff':'#ffe698',ice?color:'#ff9f1f');
-   let latin=/^[A-Z0-9 +.a-z]+$/.test(text),font=latin?'italic 400':'900';
+   const font='big';
    lettering(text,0,7,size,cap,'#160d1b',a,font,13);
    lettering(text,0,3,size,cap,color,a,font,8);
    lettering(text,0,0,size,cap,f,a,font,5);g.restore()
@@ -126,7 +126,7 @@ function draw(canvas,k,t,p={},mode='full'){
   }else{
     for(const sign of [-1,1])for(let j=0;j<2;j++){
      const x=270+sign*(182+64*j),u=270+sign*232*cos(t*1.55+j);
-     path([x,0,u-102,784,u+102,784],grad(0,0,0,780,color+'9e',color+'00'),0,.56)
+     for(const v of [126,100,72,44,20])path([x-v*.05,0,x+v*.05,0,u+v,800,u-v,800],grad(0,0,0,760,color+'66',color+'00'),0,.34)
     }
     if(id===4||id===11){firework(93,211,d-.13,color);firework(443,312,d-.64,'#ff5a72');firework(270,190,d-1.53,'#56caff')}
     if(id===7||id===5||id===10)for(let j=0;j<18;j++){
@@ -134,11 +134,15 @@ function draw(canvas,k,t,p={},mode='full'){
       if(v>=0&&v<.34)glint(34+rnd(j)*473,280+211*rnd(j+42),70,color,exp(-10*v))
     }
     if(id===10&&d<0){
-      let h=96*cos(t*PI/1.3);g.globalCompositeOperation='source-over';
+      const E=root.Spotlight.env,o=d>-.34,q=E&&(o?E.open:E.shut);g.globalCompositeOperation='source-over';
+      if(q){ /* v3.4.0: made in Blender (F:/hoop-type/env); it trembles, opens, and the light comes at the player */
+       const z=o?1.02+1.05*(d+.34)**1.4:1+.05*smooth((d+.75)/.4),v=470*z,u=v*q.height/q.width,A=min(1,t*6);
+       glow(270,452,430,'#ff9a2e',(o?.70+.8*(d+.34):.24)*A);g.save();g.globalAlpha=A;g.translate(270,452);g.rotate(o?0:.014*sin(t*47)*smooth((d+.8)/.4));g.drawImage(q,-v/2,-u*.52,v,u);g.restore()
+      }else{
+      let h=96*cos(t*PI/1.3);
       rect(101,345,338,187,grad(80,345,400,527,'#ffe4a3','#e7ad58','#a5642a'));
       path([103,350,270,355+h,437,350],'#ffedb1');
-      path([102,531,270,417,438,531],'#efc582');
-      ring(270,438,26,1,0,'#64171a',17,8);glow(270,438,43,'#ad3013',1);
+      path([102,531,270,417,438,531],'#efc582')}
       g.globalCompositeOperation='lighter'
     }
     glint(id===10?270:316,id===10?217:id===6?162:184,87,color,clamp(.5+.5*sin(t*5))*(1-cover))
@@ -150,7 +154,7 @@ function draw(canvas,k,t,p={},mode='full'){
   }
   if(!still){glow(270,465,560,'#fff3e4',impact*.81,.38);glow(270,432,420,color,impact,.07)}
   g.globalCompositeOperation='source-over';
-  if([4,5,6,7,10,11].includes(id))confetti(d);
+  if(mode!=='bg'&&[4,5,6,7,10,11].includes(id))confetti(d);
   rect(0,0,W,H,grad(0,434,0,883,'#05061700','#05051655','#030517ec','#040612'));
  }
 
@@ -179,5 +183,5 @@ function draw(canvas,k,t,p={},mode='full'){
  }
  g.restore()
 }
-root.Spotlight={scenes,ones,timing,load,cues,draw,ready:k=>!!imgs[file(k)]}
+root.Spotlight={scenes,ones,env:null,timing,load,cues,draw,ready:k=>!!imgs[file(k)]}
 })(globalThis)

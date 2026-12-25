@@ -6,7 +6,7 @@
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
   const skillIcon = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M11 0L0 14h8L5 24l15-15h-9l4-9Z" fill="currentColor"/></svg>';
   function open(ctx) {
-    const {team, expected, key, normalize, options, esc, faceUrl, AB, SFX, back, view, show, fit, accept, stale, burst, reduced, short} = ctx;
+    const {team, expected, key, normalize, options, esc, AB, SFX, back, view, show, fit, accept, stale, burst, reduced, short} = ctx;
     // v1.6.41: opened from its own tab, the select screen carries the tab bar and has no back arrow; done() leaves after a fusion
     const done = ctx.done || back, tabbed = typeof ctx.tabs === "function";
     const {bench,id,plan,commit,reach,odds,trio,CAP_NONE,CAP_ONE} = window.HoopFusion;
@@ -20,7 +20,7 @@
     const tall = () => HoopFusion.lean(selected.map(k => pool.find(c => id(c) === k)).filter(Boolean));/* v3.0.0: the three hand on how tall they are */
     const fitBox = p => fit ? `<h3>ポジションごとの適性</h3><div class="fuFit">${["PG", "SG", "SF", "PF", "C"].map(k => `<span><b>${k}</b>${fitTag(k, p.st, "", HoopFusion.heights[k] + tall())}</span>`).join("")}</div>${tall() ? `<p>3人の身長は、同じポジションのふつうより平均${Math.abs(tall())}cm${tall() > 0 ? "高い" : "低い"}。新しい選手もその分だけ${tall() > 0 ? "高く" : "低く"}なる。</p>` : ""}` : "";
     const strongest = c => AB.reduce((a, b) => +c.st[b[0]] > +c.st[a[0]] ? b : a)[0];
-    const face = c => faceUrl(Math.max(1, Math.min(options.faces, Math.floor(+c.face || 1))));
+    const faceNo = c => Math.max(1, Math.min(options.faces, Math.floor(+c.face || 1))), face = c => `img/cut/s/${faceNo(c)}.webp`; // v3.4.0: cut out, the light behind is in the style
     const name = c => esc(c.name);
     const keys = () => selected.map(id);
     // v1.6.41: the OVR after fusion and its chance, for the three picked cards
@@ -202,7 +202,7 @@
       screen("fuResult", `<div id="fusionResult" aria-live="polite">
         <div class="fuLead"><small>${esc(title)}　／　${card.pos}　·　${card.h} cm　${fitTag(card.pos, card.st, "適性 ", card.h)}</small><h2>新選手誕生</h2></div>
         <button type="button" class="fuWinner cw ${tc}"${frame} id="fusionCard" aria-label="${name(card)}のカードを見る">
-          <span class="face front"><span class="pic" style="background-image:url(${face(card)})"></span><span class="fr"></span>
+          <span class="face front"><span class="pic" style="--f:url(${document.baseURI.replace(/[^/]*$/, '')}img/cut/${faceNo(card)}.webp)"></span><span class="fr"></span>
             <span class="ovr"><small>OVR</small>${card.ovr}</span>${ctx.nickTag ? ctx.nickTag(card) : ""}
             <span class="nmc"><span class="nmt">${name(card)}</span></span></span></button>
         ${rise}<div class="fuStats">${stats}</div>${ctx.nickList ? ctx.nickList(card) : ""}

@@ -56,7 +56,7 @@ function draw(canvas,k,t,p={},mode='full'){
  function glint(x,y,r,c,a){glow(x,y,r*1.7,c,a);path([x-r,y,x-2,y-2,x,y-r*.65,x+2,y-2,x+r,y,x+2,y+2,x,y+r*.65,x-2,y+2],'#fff',0,a)}
  function ring(x,y,r,tilt,a,c,o,w=1.6){g.beginPath();g.ellipse(x,y,r,r*tilt,a,0,TAU);g.globalAlpha=clamp(o);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
  function lettering(text,x,y,size,maxWidth,fill,alpha=1,face='900',stroke=0){
-   g.font=face+' '+size+'px '+(face==='italic 400'?'Anton,Impact,sans-serif':'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif');
+   g.font=(face==='big'?'400 '+size+'px "Dela Gothic One",':face+' '+size+'px '+(face==='italic 400'?'Anton,Impact,sans-serif,':''))+'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
    g.textAlign='center';g.textBaseline='middle';g.globalAlpha=clamp(alpha);g.lineJoin='round';
    if(stroke){g.strokeStyle='#06091c';g.lineWidth=stroke;g.strokeText(text,x,y+2,maxWidth)}
    g.fillStyle=fill;g.fillText(text,x,y,maxWidth)
@@ -67,7 +67,7 @@ function draw(canvas,k,t,p={},mode='full'){
    g.translate(270,y);g.scale(z,z);g.transform(1,-.042,-.09,1,0,0);
    const a=fast(age/.1),s=size*.48,ice=id===0||id===5||id===7||id===9;
    let f=grad(0,-s,0,s,'#fff',ice?'#e0ffff':'#fffbc7',ice?color:'#ffc837','#fff',ice?'#aad9ff':'#ffe698',ice?color:'#ff9f1f');
-   let latin=/^[A-Z0-9 +.a-z]+$/.test(text),font=latin?'italic 400':'900';
+   const font='big';
    lettering(text,0,7,size,cap,'#160d1b',a,font,13);
    lettering(text,0,3,size,cap,color,a,font,8);
    lettering(text,0,0,size,cap,f,a,font,5);g.restore()
@@ -131,9 +131,9 @@ function draw(canvas,k,t,p={},mode='full'){
    if(t>.58)rect(0,0,W,H,'#010107',.96)
  }else rect(0,0,W,H,'#050718',veil*.74);
  g.globalCompositeOperation='lighter';
- if(jackpot&&d>0){for(let i=0;i<3;i++)firework(55+215*i,145+100*(i%2),d-.24-i*.24,hue(i));confetti(d)}
+ if(jackpot&&d>0){for(let i=0;i<3;i++)firework(55+215*i,145+100*(i%2),d-.24-i*.24,hue(i));if(mode!=='bg')confetti(d)}
  if(m==='break'||jackpot)shards(d,color,104,330);
- if(m==='duel'&&!still)bolt(270,70,251,544,Math.floor(t*9));
+ if(m==='duel'&&!still&&mode!=='bg')bolt(270,70,251,544,Math.floor(t*9));
  if(m==='rush'||m==='duel'||jackpot||m==='break'){
   for(const [a,b,z,u] of bits.slice(0,83)){
    const angle=a*TAU,r=175+fract(b+t*(1+z))*420,s=r+u*230;
@@ -163,12 +163,13 @@ function draw(canvas,k,t,p={},mode='full'){
 function attach(sc,k,p={}){
  if(!Object.hasOwn(scenes,k)||!imgs[file(k)])return false;
  const c=document.createElement('canvas'),{key,duration}=timing(k,p),x={t:0};
- c.width=864;c.height=1536;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:'+(root.HLBackdrop?'transparent':'#030614');
+ c.className='hlc';c.width=864;c.height=1536;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;background:'+(root.HLBackdrop?'transparent':'#030614');
  const bd=root.HLBackdrop?.(sc.dom,c); /* v1.6.22: the bars of an iPad or iPhone screen show this picture blurred */
  const still=p.still||root.FX?.opts?.calm||root.FX?.opts?.flashSafe; /* v1.6.20: the game's own settings, not the device's reduce motion */
- const paint=()=>{draw(c,k,x.t,p);bd?.()};
- if(still){draw(c,k,duration-.05,{...p,still:true});bd?.(true)}else paint();
- sc.dom.appendChild(c);sc.key(still?0:key);
+ const label=p.title||scenes[k][1],word=!!root.HLWords?.has(label),mode=word?'bg':'full'; /* v3.4.0: the word is a picture laid over the scene */
+ const paint=()=>{draw(c,k,x.t,p,mode);bd?.()};
+ if(still){draw(c,k,duration-.05,{...p,still:true},mode);bd?.(true)}else paint();
+ sc.dom.appendChild(c);if(word){const b=HLWords.stage(sc.dom,{text:label,sub:p.sub});if(still)b.hit(true);else{sc.tl.set(b,{opacity:1},key);sc.at(key,()=>b.hit())}}sc.key(still?0:key);
  for(const [t,a,o] of cues(k,p)){if(still&&(a==='riser'||a==='silence'||a==='heart'))continue;sc.sfx(still?Math.max(0,t-key):t,a,o||{})} /* v1.6.20: a still keeps the sound, from its impact */
  sc.tl.to(x,{t:duration,duration:still?min(1.8,duration):duration,ease:'none',onUpdate:still?undefined:paint},0);return true
 }

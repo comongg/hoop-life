@@ -58,6 +58,15 @@
       const Sp = window.Spotlight, En = window.Encore, k = ENC[p.text];
       if (!k && Sp && Object.hasOwn(Sp.titleKeys, p.text) && Sp.attach(sc, Sp.titleKeys[p.text], { sub: p.sub })) return;
       if (k && En && En.attach(sc, k, { title: p.text, sub: String(p.sub).replace(/\s/g, '') === p.text ? '' : p.sub })) return;
+      if (window.HLWords && HLWords.has(p.text)) { // v3.4.0
+        const id = HLWords.id(p.text), quiet = FX.opts.calm || FX.opts.flashSafe, key = quiet ? 0 : .34, g = document.createElement('i'), sh = document.createElement('i'), big = HLWords.glow(id) === 'rainbow';
+        const face = p.n && !!HLWords.seen(p.n), who = document.createElement('i'); who.className = 'wfc' + (quiet ? '' : ' go'); if (face) { who.style.backgroundImage = `url(${HLWords.cut(p.n)})`; who.style.setProperty('--rim', { gold: 'rgba(255,170,64,.95)', red: 'rgba(255,72,52,.95)' }[HLWords.glow(id)] || 'rgba(186,140,255,.95)'); }
+        g.className = 'wbg' + (quiet ? '' : ' go'); g.style.backgroundImage = `url(${HLWords.BG({ gold: 'gold', red: 'red', blue: 'blue', violet: 'violet', rainbow: 'violet', none: 'night' }[HLWords.glow(id)])})`; sh.className = face ? 'wsh' : 'wsh mid'; sc.dom.append(g, ...(face ? [who] : []), sh);
+        const b = HLWords.stage(sc.dom, { text: p.text, sub: p.sub, rise: p.rise, mid: !face, behind: face && !quiet ? who : null, embers: !quiet }); sc.tl.fromTo([g, sh, who], { opacity: 0 }, { opacity: 1, duration: .16 }, 0);
+        sc.key(key); sc.tl.set(b, { opacity: 1 }, key); sc.at(key, () => b.hit(quiet));
+        if (!quiet) sc.sfx(0, 'riser', { d: key }); sc.sfx(key, 'boom'); sc.sfx(key + .03, 'chord', { kind: big ? 'rainbow' : 'gold' }); sc.sfx(key + .1, 'crowd', { d: 2.2, v: .6 }); sc.at(key, () => sc.shake(quiet ? .1 : .7)); if (!quiet) sc.flash(key, 0xffffff, .55, .25);
+        sc.tl.to({}, { duration: key + 2.5 }, 0); return;
+      }
       const v = p.v || 'gold', rb = v === 'rb', cx = sc.w / 2, cy = sc.h * .44;
       const bg = sc.sprite(p.bg || 'bg_final', { cover: 1.2 }, sc.bg); bg.alpha = 0; const k0 = bg.scale.x;
       const dk = sc.rect(0x000000, 0, sc.bg); const r = rays(sc, rb ? 'raysRb' : 'raysGold', { y: cy, spin: rb ? .7 : .3 }); const vg = vig(sc, 0);
@@ -67,8 +76,6 @@
       sc.key(.5);
       sc.flash(.5, 0xffffff, .8, .35); sc.sfx(.5, 'boom'); sc.sfx(.52, 'chord', { kind: rb ? 'rainbow' : 'gold' }); sc.at(.5, () => sc.shake(.8));
       sc.fade(.5, r, .5, .3); sc.fade(.5, dk, .45, .3);
-      /* v1.6.22: the owner's logo picture (img/logo/) in place of the drawn word, when one is given and loaded */
-      if (!(p.logo && FX.img[p.logo] && sc.logoAssemble(.5, p.logo, { y: cy, mode: 'merge', glint: .5, hold: 1.8 })))
       svgWord(sc, .5, p.text || '優勝', { grad: rb ? 'rb' : 'gold', y: 44, mode: 'slam', italic: false, glow: rb ? 'rgba(255,120,220,.8)' : 'rgba(255,190,40,.9)', glow2: rb ? 'rgba(120,80,255,.5)' : 'rgba(255,120,0,.5)' });
       subText(sc, 1.0, p.sub, { y: 57 });
       sc.ring(.5, cx, cy, { r: 440, d: .7, color: rb ? 0xffffff : 0xffc928, amp: 30 });

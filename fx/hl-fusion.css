@@ -165,3 +165,4 @@
  .fus *{animation:none!important;transition:none!important}
 }
 @media(max-height:600px) and (orientation:portrait){.fuResult .fuWinner{width:min(56vw,29dvh,215px)}.fuResult #fusionResult{gap:6px}}
+.fus img[src*="/cut/"]{background:linear-gradient(165deg,#93a8cf,#1d2946)}
