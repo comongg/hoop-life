@@ -1133,13 +1133,13 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <script src="fx/hl-gear.js?v=2"></script>
 <script src="fx/drop/physics.js?v=3"></script>
 <script src="fx/drop/sound.js?v=3"></script>
-<script src="fx/hl-music.js?v=2"></script>
+<script src="fx/hl-music.js?v=3"></script>
 <script src="fx/hl-fusion.js?v=11"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=19"></script>
 <script src="fx/hl-one-moves.js?v=1"></script>
 <script src="fx/hl-one.js?v=3"></script>
-<script src="fx/hl-news.js?v=2"></script>
+<script src="fx/hl-news.js?v=3"></script>
 <script src="fx/hl-fusion-ui.js?v=11"></script>
 <script>
 {
@@ -1216,10 +1216,10 @@ function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)
 const musOf=()=>{const v=+FXO.mus;return isFinite(v)&&FXO.mus!==null&&FXO.mus!==undefined?Math.max(0,Math.min(100,v)):60};
 function musScene(){if(window.HoopOne&&HoopOne.on)return{n:"",fade:.5,next:"home"};/* 1v1 has its own music */const D=window.DropSnd,ab=$("#ab"),p=$("#ov").classList.contains("show")?$("#ovi").firstElementChild:null,c=p?p.className:"";
   if(ab&&!ab.hidden)return{n:""};/* the abyss has a sound of its own */
-  if(ARN&&ARN.on||document.querySelector(".mvs")){const q=$("#mQ")?$("#mQ").textContent:"1Q",k=$("#mCk"),last=k&&!k.hidden;return /FINAL/.test(q)?{n:"",fade:.5,next:"home"}:{n:"match",lay:last?0:[.4,.6,.8,1][(parseInt(q)||1)-1],soft:last?2:0}}
+  if(ARN&&ARN.on||document.querySelector(".mvs")){const q=$("#mQ")?$("#mQ").textContent:"1Q",k=$("#mCk"),last=k&&!k.hidden;return /FINAL/.test(q)?{n:"",fade:.5,next:"home"}:{n:parseInt(q)>3?"arena":"match",soft:last?2:0}/* the fourth quarter: the last part of the song */}
   if(BRD&&BRD.on)return{n:"board"+(Math.max(0,Math.min(4,D.key||0))+1),lay:D.fv?1:0,soft:!D.play||HLMusic.slow?1:0};
   if(p&&p.querySelector(".cw"))return{n:"",fade:.6,next:"home"};/* the card is turned over in silence, its own sounds follow */
-  if($("#tnN"))return{n:"match",lay:0,soft:1};
+  if($("#tnN"))return{n:"match",soft:1};
   if(S)return{n:"board"+(1+(S.ny?4:S.cy?3:(S.grade||1)<=5?0:S.grade<=8?1:2)),lay:0,soft:1};
   if(p&&/(^| )(hub|pg|mres)( |$)/.test(c))return{n:"home"};
   return{n:HLMusic.now||"home",soft:1}}
@@ -1519,7 +1519,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.7.1";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.8.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
