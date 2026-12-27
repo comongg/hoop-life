@@ -5,8 +5,8 @@ const T = newParts(), SQ = F.sq[0], B = F.ball[0], HO = F.hold[0], RP = F.rp[0],
 // the hands on the ring stay at one place in the world, whatever the body does under them. l, r: [x, y, z] of the palm from the middle of the ring (x to his left on the way in, z away from him), w: [from, there, still there, gone]
 const ring = (c, { l, r, w }) => { const P0 = {}; return wrapOf(c, (t, P, s) => {
   const k = sstep(w[0], w[1], t) * (1 - sstep(w[2], w[3], t)); if (k <= 0) return;
-  if (!P0.z) { const Q = Float32Array.from(P); s(EV.shot, Q); const h = 1 / Math.sqrt(Q[SQ]), a = c.turnAt(EV.shot), x = Q[B] * h, z = Q[B + 2] * h; P0.x = x * Math.cos(a) + z * Math.sin(a); P0.z = z * Math.cos(a) - x * Math.sin(a); }
-  const d = t > EV.shot ? .08 / LN2 * (1 - Math.pow(2, (EV.shot - t) / .16)) : 0, h = Math.sqrt(P[SQ]), a = c.turnAt(t), C = Math.cos(a), S = Math.sin(a), up = c.height(t); solve(P, T);
+  if (!P0.z) { const Q = Float32Array.from(P); s(c.ev.shot, Q); const h = 1 / Math.sqrt(Q[SQ]), a = c.turnAt(c.ev.shot), x = Q[B] * h, z = Q[B + 2] * h; P0.x = x * Math.cos(a) + z * Math.sin(a); P0.z = z * Math.cos(a) - x * Math.sin(a); }
+  const d = t > c.ev.shot ? .08 / LN2 * (1 - Math.pow(2, (c.ev.shot - t) / .16)) : 0, h = Math.sqrt(P[SQ]), a = c.turnAt(t), C = Math.cos(a), S = Math.sin(a), up = c.height(t); solve(P, T);
   for (const [n, q] of [['l', l], ['r', r]]) if (q) { const x = (q[0] + P0.x) * h, z = (q[2] + P0.z - d) * h, o = ARM[n], e = F[n + 'h'][0], g = [x * C - z * S - T[o], (q[1] - up) / P[SQ] - T[o + 1], x * S + z * C - T[o + 2]]; for (let i = 0; i < 3; i++) P[e + i] = lerp(P[e + i], g[i], k); }
 }); };
 // a nearly straight right arm that swings the ball round its shoulder. a: [[t, angle], …] 0 = straight down, 1.57 = straight behind him, 3.14 = up; the palm pushes the ball along the way
@@ -42,7 +42,7 @@ export const FORMS = { dunk: {
     [1.50, { hip: [0, -.09, 0], hipR: [.02, 0, 0], ch: [.06, 0, 0], hd: [-.08, 0, 0], lf: [.26, 0, .06, .4, 0], rf: [-.26, 0, .06, -.4, 0], lk: 0, rk: 0, lh: [.24, -.42, .10], rh: [-.24, -.42, .10], lp: [-1, 0, 0], rp: [1, 0, 0], sq: 1 }]] }),
     { l: [.17, 3.10, -.18], r: [-.17, 3.10, -.18], w: [.615, .675, 1.02, 1.09] }),
   // windmill: from the chest down past the hip, back and round in one big circle
-  mill: ring(wheel(clip({ when: q => !(q.hops < -1) && !q.front, w: 1, len: 1.50, ev: EV, plant: ONE, up: UP, keys: [
+  mill: ring(wheel(clip({ when: q => !q.front, w: 1, len: 1.50, ev: EV, plant: ONE, up: UP, keys: [
     ...GATHER,
     [.26, { hip: [0, .0, .02], hipR: [-.02, .1, 0], ch: [.06, .16, 0], hd: [-.30, 0, 0], lf: [.09, 0, .0, 0, .8], rf: [-.12, .34, .16, 0, .6], ball: [-.14, 1.22, .50], hold: [.5, 1], lh: [.06, .02, .46], lp: [-.4, -.6, .6], sq: 1.11 }],
     [.36, { hip: [0, .03, .04], hipR: [.06, -.20, 0], ch: [.10, -.55, -.14], hd: [-.18, .05, 0], lf: [.12, .12, -.30, .1, 1.2], rf: [-.16, .46, .34, -.1, .4], rk: -.1, hold: [0, 1], re: [-1, .2, -.5], rb: 0, lh: [.22, .14, .50], lp: [0, -.8, .6], le: [.8, -.6, 0], lb: -.1, sq: 1.06 }],
@@ -59,7 +59,7 @@ export const FORMS = { dunk: {
     [1.50, { hip: [0, -.06, 0], hipR: [.02, 0, 0], ch: [.04, 0, 0], hd: [-.08, 0, 0], lk: 0, rk: 0, rh: [-.24, -.42, .10], lh: [.24, -.42, .10], rp: [1, 0, 0], lp: [-1, 0, 0], sq: 1 }]] }),
     { a: [[0, -.7], [.18, -.7], [.25, -1.25], [.31, -.75], [.36, .15], [.42, 1.35], [.48, 2.35], [.54, 3.05], [.62, 3.75], [.70, 4.1]], w: [.21, .27, .56, .62] }), { r: [-.02, 3.10, -.23], w: [.605, .68, 1.02, 1.09] }),
   // a full turn in the air to his left, the ball close to the chest, then up with the right hand
-  spin: ring(clip({ when: q => !(q.hops < -.3) && !q.front && q.v > 4, w: 1, len: 1.50, ev: EV, plant: ONE, up: UP, turn: [[0, 0], [.13, 0], [.19, -.16], [.27, .35], [.35, 2.0], [.44, 4.1], [.52, 5.55], [.60, 6.2832], [1.5, 6.2832]], keys: [
+  spin: ring(clip({ when: q => !q.front && q.v > 4, w: 1, len: 1.50, ev: EV, plant: ONE, up: UP, turn: [[0, 0], [.13, 0], [.19, -.16], [.27, .35], [.35, 2.0], [.44, 4.1], [.52, 5.55], [.60, 6.2832], [1.5, 6.2832]], keys: [
     GATHER[0], GATHER[1],
     [.17, { hip: [0, -.32, -.03], hipR: [.16, -.1, 0], ch: [.40, -.24, -.10], hd: [-.22, .16, 0], lf: [.10, 0, .38, .2, -.1], rf: [-.12, .12, -.30, 0, .9], ball: [-.16, .62, .36], hold: [1, 1], sq: .885 }],
     [.26, { hip: [0, .0, .02], hipR: [-.02, .2, 0], ch: [.06, .30, .04], hd: [-.14, .70, 0], lf: [.09, 0, .0, .2, .8], rf: [-.12, .30, .14, 0, .7], ball: [.02, 1.16, .40], hold: [1, 1], lp: [-1, .1, .2], rp: [1, .1, .2], le: [.9, .1, -.3], re: [-.9, .1, -.3], sq: 1.11 }],
@@ -77,7 +77,7 @@ export const FORMS = { dunk: {
     [1.50, { hip: [0, -.06, 0], hipR: [.02, 0, 0], ch: [.04, 0, 0], hd: [-.08, 0, 0], lk: 0, rk: 0, rh: [-.24, -.42, .10], lh: [.24, -.42, .10], rp: [1, 0, 0], lp: [-1, 0, 0], sq: 1 }]] }),
     { r: [-.02, 3.10, -.23], w: [.615, .675, 1.02, 1.09] }),
   // through the legs: the right leg swings up, the ball goes under its thigh into the left hand, and that one dunks it
-  legs: ring(clip({ when: q => !(q.hops < 0) && !q.front && (q.beaten || q.gap > 2), w: .7, len: 1.50, ev: EV, plant: ONE, up: UP, turn: [[0, 0], [.20, 0], [.28, -.12], [.39, -.85], [.46, -.55], [.56, 0], [1.5, 0]], keys: [
+  legs: ring(clip({ when: q => !q.front && (q.beaten || q.gap > 2), w: .7, len: 1.50, ev: EV, plant: ONE, up: UP, turn: [[0, 0], [.20, 0], [.28, -.12], [.39, -.85], [.46, -.55], [.56, 0], [1.5, 0]], keys: [
     ...GATHER,
     [.26, { hip: [0, -.01, .02], hipR: [-.04, -.1, 0], ch: [.16, -.16, -.06], hd: [-.06, .10, 0], lf: [.09, 0, .0, 0, .8], rf: [-.14, .38, .30, 0, .2], ball: [-.36, .92, .34], hold: [.2, 1], rp: [.8, -.2, .5], lh: [.02, -.40, .30], sq: 1.10 }],
     [.34, { hip: [0, .01, .0], hipR: [-.24, -.06, 0], ch: [.46, -.22, -.14], hd: [.20, .40, 0], lf: [.12, .06, -.28, .1, 1.2], rf: [-.17, .62, .46, -.05, -.1], rk: -.15, ball: [-.40, .66, .20], hold: [0, 1], rp: [1, .1, .1], re: [-.8, .4, -.6], lh: [.02, -.60, .02], lp: [-1, .1, 0], le: [.9, .1, -.3], sq: 1.04 }],
@@ -96,7 +96,7 @@ export const FORMS = { dunk: {
     [1.50, { hip: [0, -.06, 0], hipR: [.02, 0, 0], ch: [.04, 0, 0], hd: [-.08, 0, 0], lk: 0, rk: 0, rh: [-.24, -.42, .10], lh: [.24, -.42, .10], rp: [1, 0, 0], lp: [-1, 0, 0], sq: 1 }]] }),
     { l: [.02, 3.10, -.23], w: [.615, .675, 1.02, 1.09] }),
   // half a turn in the air, his back to the ring, both hands bring the ball from the belly over his head backwards
-  back: ring(clip({ when: q => !(q.hops < -1) && !q.front, w: .8, len: 1.50, ev: EV, plant: ONE, up: UP, turn: [[0, 0], [.14, 0], [.20, -.12], [.28, .30], [.38, 1.75], [.47, 2.85], [.54, 3.1416], [1.5, 3.1416]], keys: [
+  back: ring(clip({ when: q => !q.front, w: .8, len: 1.50, ev: EV, plant: ONE, up: UP, turn: [[0, 0], [.14, 0], [.20, -.12], [.28, .30], [.38, 1.75], [.47, 2.85], [.54, 3.1416], [1.5, 3.1416]], keys: [
     GATHER[0], GATHER[1],
     [.17, { hip: [0, -.32, -.03], hipR: [.18, -.1, 0], ch: [.46, -.16, -.06], hd: [-.24, .10, 0], lf: [.10, 0, .38, .2, -.1], rf: [-.12, .12, -.30, 0, .9], ball: [-.08, .56, .40], hold: [1, 1], sq: .885 }],
     [.26, { hip: [0, .0, .02], hipR: [-.02, .2, 0], ch: [.10, .20, .04], hd: [-.10, .60, 0], lf: [.09, 0, .0, .2, .8], rf: [-.12, .26, .10, 0, .8], ball: [0, .92, .40], hold: [1, 1], lp: [-1, .1, .1], rp: [1, .1, .1], le: [.9, .1, -.3], re: [-.9, .1, -.3], sq: 1.11 }],
@@ -114,3 +114,17 @@ export const FORMS = { dunk: {
     [1.50, { hip: [0, -.06, 0], hipR: [.02, 0, 0], ch: [.04, 0, 0], hd: [-.08, 0, 0], lk: 0, rk: 0, rh: [-.24, -.42, .10], lh: [.24, -.42, .10], rp: [1, 0, 0], lp: [-1, 0, 0], sq: 1 }]] }),
     { l: [-.13, 3.10, -.22], r: [.13, 3.10, -.22], w: [.62, .68, 1.02, 1.09] }),
 } };
+// the windmill with a whole turn under it: the poses of the one, the turn of the other
+FORMS.dunk.twist = ring(wheel(clip({ when: q => !q.front && q.v > 4, w: 1, len: 1.50, ev: EV, plant: ONE, up: UP, turn: [[0, 0], [.13, 0], [.19, -.16], [.27, .35], [.35, 2.0], [.44, 4.1], [.52, 5.55], [.60, 6.2832], [1.5, 6.2832]], keys: FORMS.dunk.mill.keys }),
+  { a: [[0, -.7], [.18, -.7], [.25, -1.25], [.31, -.75], [.36, .15], [.42, 1.35], [.48, 2.35], [.54, 3.05], [.62, 3.75], [.70, 4.1]], w: [.21, .27, .56, .62] }), { r: [-.02, 3.10, -.23], w: [.605, .68, 1.02, 1.09] });
+// from the free throw line: off early, he hangs with the legs apart and the ball far out in one hand, and it seems he never comes down
+const SHIFT = .18;
+FORMS.dunk.lane = ring(clip({ when: q => !q.front && q.h > 4.1 && q.v > 4.6, w: 5, len: 1.68, ev: { off: .25, shot: .80, hang: .84, let: 1.20, land: 1.42, free: 1.54 }, plant: ONE,
+  up: [[0, 0], [.25, 0], [.33, .40], [.42, .78], [.52, 1.06], [.64, 1.20], [.76, 1.19], [.84, 1.12], [.94, 1.08], [1.08, 1.10], [1.20, 1.08], [1.26, .98], [1.33, .62], [1.38, .28], [1.42, 0]], keys: [
+  ...GATHER,
+  [.26, { hip: [0, .0, .02], hipR: [-.04, .1, 0], ch: [-.02, .10, 0], hd: [-.30, 0, 0], lf: [.09, 0, .0, 0, .8], rf: [-.12, .36, .16, 0, .6], ball: [-.24, 1.20, .40], hold: [.4, 1], rp: [.5, .2, .8], sq: 1.12 }],
+  [.40, { hip: [0, .03, 0], hipR: [.10, .20, .02], ch: [.10, .30, .08], hd: [-.22, .02, 0], lf: [.13, .16, -.52, .1, 1.3], rf: [-.14, .50, .44, -.1, .3], ball: [-.62, 1.58, .06], hold: [0, 1], rp: [.55, .1, .85], re: [-.6, .2, -.8], rb: -.2, rs: .05, lh: [.46, .06, .30], lp: [0, -1, .2], le: [.3, -.8, -.5], sq: 1.06 }],
+  [.56, { hipR: [.10, .26, .04], ch: [.06, .40, .10], hd: [-.18, .02, 0], lf: [.14, .22, -.62, .1, 1.35], rf: [-.15, .56, .50, -.1, .2], ball: [-.60, 1.86, -.08], hold: [0, 1], rp: [.45, .2, .9], lh: [.50, .10, .24], sq: 1.05 }],
+  [.69, { hipR: [-.10, .24, .06], ch: [-.22, .34, .10], hd: [-.10, .03, 0], lf: [.15, .26, -.50, .1, 1.3], rf: [-.16, .46, .36, -.1, .4], ball: [-.40, 2.08, -.10], hold: [0, 1], rp: [.1, .4, 1], re: [-1, .1, -.1], rb: -.3, rs: .08, lh: [.46, .12, .20], sq: 1.05 }],
+  [.785, { hipR: [.10, .10, 0], ch: [.10, .0, 0], hd: [.10, 0, 0], ball: [-.10, 2.24, .34], hold: [0, 1], rp: [0, -.7, .8], rb: .5, rs: .10, lh: [.40, -.10, .22], lf: [.14, .30, -.20, .1, 1.1], rf: [-.15, .34, .16, -.1, .7], sq: 1.08 }],
+  ...FORMS.dunk.mill.keys.filter(k => k[0] > .63).map(([t, p]) => [t + SHIFT, p])] }), { r: [-.02, 3.10, -.23], w: [.785, .86, 1.20, 1.27] });

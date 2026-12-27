@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   const KEY = "hooplife_news_v1", LIST = [
+    { v: "v3.7.0", L: [{ t: "1v1に17の技", s: "360スリーやウィンドミルなど、能力が条件に届くと出せる。1v1の「使える技」で条件を見られる。", pic: "img/one/moves.webp", go: "one" }] },
     { v: "v3.6.0", L: [{ t: "試合前の能力くらべ", s: "1v1の前に、ふたりの能力と身長を見比べられる。", pic: "img/one/vs.webp", go: "one" }] },
     { v: "v3.5.0", L: [{ t: "1v1", s: "自分の選手を動かして戦う1対1。対戦の画面の一番上から、何回でも。", pic: "img/ui/m_one.webp", go: "one" }] }];
   const num = v => /^v\d+\.\d+\.\d+$/.test(v) ? v.slice(1).split(".").reduce((a, b) => a * 1000 + +b, 0) : 0, MAX = 4;

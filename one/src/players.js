@@ -1,4 +1,5 @@
 // who plays: eight abilities and a height for each man, and what they do in the game. BASE (OVR 150, where most players of HOOP LIFE are) and 195 cm = the game as it was made. No drawing here
+import { canOf } from './skills.js';
 export const ABIL = [
   ['sht', 'シュート', '低いと緑が小さく、場所も動く'], ['fin', '決定力', 'レイアップの緑が広がる'], ['hdl', 'ドリブル', '技が速くなる。低いとこぼす'], ['ath', '身体能力', '出足と走りが速く、ダンクも出る'],
   ['def', '守備', '自動でつく動きが速くなる'], ['reb', 'リバウンド', 'こぼれ球に手が届く'], ['iq', 'IQ', 'ブロックの早押しを助ける'], ['pas', 'パス', 'フェイクに相手がかかる']];   // the eight of HOOP LIFE. One against one nobody passes: eyes and hands that sell a pass sell a fake
@@ -36,7 +37,7 @@ export function effect(p, q = p) {
     // how he handles under the thumb
     acc: lim(1 - .075 * d.ath + .09 * u + t.acc, .6, 2.2),          // how long he takes to get going, to stop and to turn
     tempo: lim(1 + .045 * d.hdl - .025 * u + t.tempo, .68, 1.28),   // how fast his moves with the ball are played
-    fancy: own('hdl') >= 45,                                          // behind the back and spins
+    can: canOf(raw.ab),                                              // the moves he is good enough for (skills.js)
     loose: Math.max(0, -d.hdl - t.hdl * 2) * .028,                  // the ball slips away: chance for every change of hands on top of another one
     power: .22 * u + .10 * d.ath + t.power,                         // m/s with which he gets through somebody, or holds him up
     help: lim(1 + .035 * d.def, .75, 1.15),                         // on guard, under the thumb: how well he follows by himself
