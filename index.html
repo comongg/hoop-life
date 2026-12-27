@@ -1100,7 +1100,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-pvp.css?v=3">
 <link rel="stylesheet" href="fx/hl-ui.css?v=26">
 <link rel="stylesheet" href="fx/hl-wide.css?v=6">
-<link rel="stylesheet" href="fx/hl-one.css?v=4">
+<link rel="stylesheet" href="fx/hl-one.css?v=5">
 </head>
 <body>
 <div id="ab" hidden role="dialog" aria-modal="true" aria-label="奈落スカウト"><canvas class="ab-gl" aria-hidden="true"></canvas><div class="ab-vg" aria-hidden="true"></div><div class="ab-ey" aria-hidden="true"></div>
@@ -1137,10 +1137,10 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <script src="fx/hl-fusion.js?v=11"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=19"></script>
-<script src="fx/hl-one-moves.js?v=1"></script>
+<script src="fx/hl-one-moves.js?v=2"></script>
 <script src="fx/hl-one-ladder.js?v=1"></script>
-<script src="fx/hl-one.js?v=4"></script>
-<script src="fx/hl-news.js?v=4"></script>
+<script src="fx/hl-one.js?v=5"></script>
+<script src="fx/hl-news.js?v=5"></script>
 <script src="fx/hl-fusion-ui.js?v=11"></script>
 <script>
 {
@@ -1520,7 +1520,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.9.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v4.0.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2971,7 +2971,7 @@ ${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#o1O").onclick=()=>{ac();SFX.tick();oneScreen()};$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};if($("#bxO"))$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire()}
 /* v3.5.0 1v1 (owner: the cartoon game inside 対戦, the present matches stay, no reward for now): fx/hl-one.js draws it and only reads the team */
 function oneScreen(op,pick){const all=()=>{const M=new Map();["PG","SG","SF","PF","C"].map(k=>TEAM.slots[k]).filter(Boolean).concat(TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr)).forEach(c=>{if(!M.has(recId(c)))M.set(recId(c),c)});return[...M.values()]};
-  HoopOne.page({AB,esc,SFX,ac,BK,RULE,lad:(i,o)=>{if(o){while(TEAM.one.length<i)TEAM.one.push(0);TEAM.one[i]=o;saveTeam()}return TEAM.one},wire:tabWire,tabs:()=>tabBar("bat"),show:h=>ovShow(h,"bg_final"),back:battleScreen,cards:all,idOf:recId,plus:eqOf,gear:gearOf,look:cardLook,cut:n=>faceCut(n,1),short:nmS,tall:p=>(POS[p]||POS.SF).h,
+  HoopOne.page({name:()=>TEAM.name,AB,esc,SFX,ac,BK,RULE,lad:(i,o)=>{if(o){while(TEAM.one.length<i)TEAM.one.push(0);TEAM.one[i]=o;saveTeam()}return TEAM.one},wire:tabWire,tabs:()=>tabBar("bat"),show:h=>ovShow(h,"bg_final"),back:battleScreen,cards:all,idOf:recId,plus:eqOf,gear:gearOf,look:cardLook,cut:n=>faceCut(n,1),short:nmS,tall:p=>(POS[p]||POS.SF).h,
     cardOf:(o,k)=>o.pvp?pvpCard(o,k):oppCard(o,k),make:(k,o)=>oppCard({id:rnd(1,9e8),rank:1,name:"1v1",P:{[k]:{name:rname(),ovr:o,face:rnd(1,FACE_N),title:ovrTitle(o)}}},k),teams:()=>(teamScore()?[bossNow(),...oppNow()]:[bossNow()]),
     friends:window.HoopPvp&&HoopPvp.ready()?async()=>{const r=await HoopPvp.list();return r.teams.filter(t=>t.id!==r.me).map(pvpOp).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,30)}:null,sound:()=>[volOf(),Math.min(1,musOf()/60)]},op,pick)}
 /* v3.9.0: under the numbers of a finished player stands what he can do in the 1v1, with what nobody of the team could do before in front, and the way to try it at once */
