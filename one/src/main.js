@@ -7,6 +7,7 @@ function seen(p, i) { p = player(p); p.look ??= LOOK0[i]; return p; }   // a man
 // inside HOOP LIFE (fx/hl-one.js there): the page around this one hands over the two men and the place, and hears how it went. Anywhere else HOST is null
 const HOST = (() => { try { return window.parent !== window && window.parent.HOOP_ONE || null; } catch { return null; } })();
 const canvas = $('#c'), stage = $('#stage'), fadeEl = $('#fade'), root = $('#root'), turned = () => getComputedStyle(root).getPropertyValue('--turn').trim() === '1';   // a phone held upright: the page is drawn turned (index.html)
+const RUN = HOST?.run || null;   // 勝ち抜き戦: { at: where he stands, boss, lv: the strength is given, end: the last one }
 const S = { g: null, paused: false, demo: true, t: 0, q: Q.get('q') || keep.get('q', 'high'), dpr: 0, ms: 16, slowFor: 0, view: null, who: HOST ? [seen(HOST.you, 0), seen(HOST.rival, 1)] : [seen(keep.get('you2'), 0), seen(keep.get('rival2'), 1)], hall: HOST ? HOST.hall : keep.get('hall', 'final'), line: false };
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: TEST }); setup(renderer);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(41, 1, .08, 400), input = createInput(stage, { turned }), hud = createHud($('#hud'), { input }), snd = createSound(), R = new Replay(); let court, fx, P;
@@ -27,7 +28,7 @@ const ui = {
   hands(k) { if (!S.demo) document.querySelector('.h-btns')?.classList.toggle('dead', k === 2); },   // 2: his dribble is used up
   rim(v) { court.ring?.shake(clamp(v / 6, .1, 1)); }, net(v, clean) { court.net?.hit(v[0], v[1], v[2], clean); }, crowd(k, v) { court.crowd?.[k]?.(v); }, flash(k) { court.flash?.(k); },
   score(a, b) { if (!S.demo) { hud.score(a, b); hud.hint?.(null); } },
-  over(sc, won) { if (S.demo) return demo(); let n; if (HOST) n = HOST.over(won, sc); else { n = keep.get('rec', [0, 0]); n[won ? 0 : 1]++; keep.set('rec', n); } play(won ? 'win' : 'lose', { v: .9, at: .25 }); hud.hint?.(null); setTimeout(() => { input.enable(false); hud.result({ a: sc[0], b: sc[1], won, rec: n, onAgain: l => { snd.unlock(); start(l ?? S.level); }, host: !!HOST, onPlayers: () => { if (HOST) return quit(); menu(); players(); } }); }, TEST ? 0 : 1100); },
+  over(sc, won) { if (S.demo) return demo(); let n; if (HOST) n = HOST.over(won, sc); else { n = keep.get('rec', [0, 0]); n[won ? 0 : 1]++; keep.set('rec', n); } play(won ? 'win' : 'lose', { v: .9, at: .25 }); hud.hint?.(null); setTimeout(() => { input.enable(false); hud.result({ a: sc[0], b: sc[1], won, rec: n, onAgain: l => { snd.unlock(); start(RUN ? RUN.lv : l ?? S.level); }, host: !!HOST, run: RUN, onPlayers: () => { if (HOST) return quit(); menu(); players(); } }); }, TEST ? 0 : 1100); },
   fade(on) { if (on && wantReplay()) S.next = 'replay'; fadeEl.style.opacity = on ? 1 : 0; }, meter(m) { S.meter = m; },
 };
 // what the game asks of the effects is kept with its time: the slow repetition shows it again
@@ -98,7 +99,7 @@ function quit() { if (S.gone) return; S.gone = S.lost = true; input.enable(false
 // before a match inside HOOP LIFE: the two men stand face to face in front of their colours, what they can do is compared between them (hud.versus), and the level chosen there starts the match
 function versus() {
   S.paused = false; hud.pause?.(false); credits(root, false); input.enable(false); hud.show?.(false); game(1, true); const g = S.g; g.phase = 'over'; g.ball.mode = 'free'; g.ball.v = [0, 0, 0]; snd.volume?.(LOUD[0]); snd.music?.(LOUD[1]); snd.stop?.('match', .6); snd.loop?.('menu', undefined, 1);
-  hud.versus({ you: S.who[0], rival: S.who[1], onStart: l => { snd.unlock(); snd.play('ui_ok'); start(l); }, onBack: () => HOST ? quit() : location.reload() }); S.duel = { t: 0, key: '', back: duelBack() }; scene.add(S.duel.back.mesh); g.men.forEach(m => { m.role = 'off'; m.mood = 'focus'; m.S = m.K.S; }); S.view = duelCam; duelStep(1 / 60);
+  hud.versus({ you: S.who[0], rival: S.who[1], run: RUN, onStart: l => { snd.unlock(); snd.play('ui_ok'); start(RUN ? RUN.lv : l); }, onBack: () => HOST ? quit() : location.reload() }); S.duel = { t: 0, key: '', back: duelBack() }; scene.add(S.duel.back.mesh); g.men.forEach(m => { m.role = 'off'; m.mood = 'focus'; m.S = m.K.S; }); S.view = duelCam; duelStep(1 / 60);
 }
 function duelEnd() { if (!S.duel) return; scene.remove(S.duel.back.mesh); S.duel.back.dispose(); S.duel = null; S.view = null; }
 const DZ = 5.7, DF = 20;   // where they stand, and a long lens: no man leans at the edge of a wide glass

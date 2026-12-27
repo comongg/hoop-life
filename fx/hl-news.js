@@ -1,9 +1,10 @@
 /* HOOP LIFE ▸ アップデートのお知らせ (v3.6.0, owner: whoever opens the game after an update shall be told what is new).
-   LIST: the newest first (shown the other way round: what came first is needed to understand the rest), one entry for every version that brings something a player can see or do; small repairs get none. go: the button leads there (index.html, newsGo).
+   LIST: the newest first (also on the screen: the newest stands where the eye goes first), one entry for every version that brings something a player can see or do; small repairs get none. go: the button leads there (index.html, newsGo).
    What was read is kept on this device by its version number, outside the save. Somebody who has never played gets no notice: to him everything is new. */
 (function () {
   "use strict";
   const KEY = "hooplife_news_v1", LIST = [
+    { v: "v3.9.0", L: [{ t: "1v1 勝ち抜き戦", s: "7つの会場で21人を順に倒していく。会場の3人目は、得意技を持つボス。負けても進んだ分は残る。", pic: "img/one/ladder.webp", go: "one" }, { t: "完成した選手の技", s: "選手が完成すると、1v1で使える技がカードの下に出る。そのまま1v1で試せる。" }] },
     { v: "v3.8.0", L: [{ t: "新しい曲が4つ", s: "ホーム、チームの試合、1v1の試合前と試合中の曲が変わった。4Qに入ると、曲も大詰めに進む。音量は設定の「音楽」で変えられる。" }] },
     { v: "v3.7.0", L: [{ t: "1v1に17の技", s: "360スリーやウィンドミルなど、能力が条件に届くと出せる。1v1の「使える技」で条件を見られる。", pic: "img/one/moves.webp", go: "one" }] },
     { v: "v3.6.0", L: [{ t: "試合前の能力くらべ", s: "1v1の前に、ふたりの能力と身長を見比べられる。", pic: "img/one/vs.webp", go: "one" }] },
@@ -13,7 +14,7 @@
   /* what this player has not been told yet. A device without a mark comes from before the notices: it hears about the two newest versions */
   const fresh = app => { const r = num(read()), a = num(app); return LIST.filter((e, i) => num(e.v) <= a && (r ? num(e.v) > r : i < 2)); };
   function show(app, H) {
-    const E = fresh(app), all = E.flatMap(e => e.L), L = all.slice(0, MAX).reverse(); if (!L.length) { mark(app); return false; }
+    const E = fresh(app), all = E.flatMap(e => e.L), L = all.slice(0, MAX); if (!L.length) { mark(app); return false; }
     const go = L.find(x => x.go && H.can(x.go)), e = document.createElement("div"); e.id = "nws"; e.setAttribute("role", "dialog"); e.setAttribute("aria-modal", "true"); e.setAttribute("aria-labelledby", "nwsH"); let pic = 0;
     e.innerHTML = `<div class="box" tabindex="-1"><header><small>${H.esc(app)}</small><h2 id="nwsH">アップデートのお知らせ</h2></header><div class="nwsl">${L.map(x => `<section>${x.pic && pic++ < 2 ? `<img src="${x.pic}" alt="" draggable="false">` : ""}<h3><i>NEW</i>${H.esc(x.t)}</h3><p>${H.esc(x.s)}</p></section>`).join("")}${all.length > MAX ? `<p class="nwsm">ほかに${all.length - MAX}件</p>` : ""}</div><footer>${go ? `<button type="button" class="y">${H.esc(H.say(go.go))}</button>` : ""}<button type="button" class="${go ? "" : "y"}">${go ? "閉じる" : "OK"}</button></footer></div>`;
     const B = [...e.querySelectorAll("footer button")], end = f => () => { if (!e.isConnected) return; H.ac(); H.tick(); mark(app); e.classList.add("bye"); setTimeout(() => e.remove(), 220); if (f) f(); };
