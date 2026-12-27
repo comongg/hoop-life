@@ -1100,7 +1100,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-pvp.css?v=3">
 <link rel="stylesheet" href="fx/hl-ui.css?v=26">
 <link rel="stylesheet" href="fx/hl-wide.css?v=6">
-<link rel="stylesheet" href="fx/hl-one.css?v=1">
+<link rel="stylesheet" href="fx/hl-one.css?v=2">
 </head>
 <body>
 <div id="ab" hidden role="dialog" aria-modal="true" aria-label="奈落スカウト"><canvas class="ab-gl" aria-hidden="true"></canvas><div class="ab-vg" aria-hidden="true"></div><div class="ab-ey" aria-hidden="true"></div>
@@ -1137,7 +1137,8 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <script src="fx/hl-fusion.js?v=11"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=19"></script>
-<script src="fx/hl-one.js?v=1"></script>
+<script src="fx/hl-one.js?v=2"></script>
+<script src="fx/hl-news.js?v=1"></script>
 <script src="fx/hl-fusion-ui.js?v=11"></script>
 <script>
 {
@@ -1517,7 +1518,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.5.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.6.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2654,7 +2655,11 @@ const phrCut=t=>t.replace(PHR,(m,i,a)=>m.length>1||!/[ぁ-ん]/.test(m)||"をに
 function phrs(root){const L=[],W=document.createTreeWalker(root,4);for(let n;n=W.nextNode();){const e=n.parentElement;if(n.data.length<9||phDone.has(n)||!e||PHNO[e.nodeName]||!(e instanceof HTMLElement)||!/[ぁ-ん]|[ァ-ヺー]{3}[一-龥々]{2}/.test(n.data))continue;const P=phrCut(n.data);phDone.add(n);if(P.length>1&&!/flex|grid/.test(getComputedStyle(e).display))L.push([n,e,P])}
   for(const [n,e,P] of L){const f=document.createDocumentFragment();P.forEach((x,i)=>{if(i)f.append(document.createElement("wbr"));const t=document.createTextNode(x);phDone.add(t);f.append(t)});e.style.wordBreak="keep-all";e.style.overflowWrap="anywhere";n.replaceWith(f)}}
 phrs(document.body);new MutationObserver(R=>{for(const r of R)for(const a of r.addedNodes)if(a.nodeType===1){if(a.nodeName!=="WBR"&&a.isConnected)phrs(a)}else if(a.nodeType===3&&a.data.length>8&&!phDone.has(a)&&a.parentElement)phrs(a.parentElement)}).observe(document.body,{childList:true,subtree:true});
-function showPick(){S=null;setTimeout(()=>{verBar();verCheck();if(!TEAM.nmd&&TEAM.lives&&!$("#ttl"))askTeamName()},0);if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
+/* v3.6.0 (owner): the first time the home screen stands after an update, what is new is told once. Never over the title, another question or a life; the next home screen tries again */
+function newsAsk(){if(!window.HoopNews||window.HL_NOTITLE&&!window.HL_NEWS)return;const played=TEAM.lives||TEAM.coll.length;if(!played){if(!HoopNews.read())HoopNews.mark(APP_VER);return}
+  if(busy||document.hidden||$("#ttl")||$("#nws")||$("#mov")||$("#staleTeam")||$("#tnmp").classList.contains("show")||!document.querySelector("#ovi>.hub"))return;
+  HoopNews.show(APP_VER,{esc,ac,tick:()=>SFX.tick(),can:k=>k==="one"&&!!(SLOTS.some(s=>TEAM.slots[s])||TEAM.coll.length),say:k=>k==="one"?"1v1を見にいく":"見にいく",go:k=>{if(k==="one")oneScreen()}})}
+function showPick(){S=null;setTimeout(newsAsk,450);setTimeout(()=>{verBar();verCheck();if(!TEAM.nmd&&TEAM.lives&&!$("#ttl"))askTeamName()},0);if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
   const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y0,z]=SPOT[k],y=y0<50?47:y0<80?70:y0;/* the numbers stand over the top of this court, so the back rows are lower */return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（装備+"+eqOf(c)+"込み）":"")+bandSay(wears(c,"w")):"空き"}">${c?`<span class="mc"${look.frame}><i style="${faceCut(c.face,1)}"></i><img src="img/ui/pos_${k}.webp" alt=""><b${eqLv(c)?` class="up ${HoopEquip.keyOf("b",eqLv(c))}"`:eqOf(c)?` class="up"`:""}>${c.ovr+eqOf(c)}</b></span>${gearTok(gearOf(c))}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}"${TEAM.cos.on?` class="dc-${TEAM.cos.on}"`:""} aria-label="チーム名${TEAM.nmd?"（押すと名前を変える）":""}"${TEAM.nmd?" readonly":""}><button type="button" class="ppb${ppLabel(TEAM.pq)?" on":""}" id="ppb" aria-label="練習ポイント ${TEAM.pp}${ppLabel(TEAM.pq)?"・次の人生で "+ppLabel(TEAM.pq):"・店を開く"}">練習<b>${TEAM.pp}</b></button><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
@@ -3727,13 +3732,13 @@ function renameCard(c,v){const old=recId(c),nid=c.id||("rn-"+Date.now().toString
 function askTeamName(){if(TEAM.nmd)return;const p=$("#tnmp"),x=$("#tnmIn"),y=$("#tnmY"),DEF="マイチーム";$("#tnmN").hidden=true;x.hidden=false;
   x.value=TEAM.name&&TEAM.name!==DEF?TEAM.name:"";const upd=()=>{const v=x.value.trim();y.disabled=!v||v===DEF;$("#tnmM").textContent=v===DEF?"ほかの名前にしてください":""};upd();
   x.oninput=upd;x.onkeydown=e=>{if(e.key==="Enter"&&!y.disabled)y.click()};
-  y.onclick=()=>{const v=x.value.trim().slice(0,14);if(!v||v===DEF)return;TEAM.name=v;TEAM.nmd=1;saveTeam();p.classList.remove("show");const t=$("#tmIn");if(t){t.value=v;t.readOnly=true;t.onclick=()=>{ac();SFX.tick();nameChange()};try{fitText($(".tnm"))}catch(e){}}try{SFX.tick()}catch(e){}};
+  y.onclick=()=>{const v=x.value.trim().slice(0,14);if(!v||v===DEF)return;TEAM.name=v;TEAM.nmd=1;saveTeam();p.classList.remove("show");setTimeout(newsAsk,400);const t=$("#tmIn");if(t){t.value=v;t.readOnly=true;t.onclick=()=>{ac();SFX.tick();nameChange()};try{fitText($(".tnm"))}catch(e){}}try{SFX.tick()}catch(e){}};
   p.classList.add("show");setTimeout(()=>{try{x.focus()}catch(e){}},250)}
 /* the title waits for the first tap (without one a browser lets no sound out). Somebody who opens the game for the first time goes straight into the first life; the team gets its name when its first player has arrived */
 function titleOpen(){const t=$("#ttl"),has=SLOTS.some(k=>TEAM.slots[k]),fresh=!has&&!TEAM.lives&&!TEAM.coll.length;if(window.HL_NOTITLE||!t){if(t)t.remove();askTeamName();return}
   if(has){const sc=teamScore();t.querySelector(".tm").innerHTML=`<div class="tf" style="--ca:${teamColors({})[0]}">${["SF","PF","PG","C","SG"].map((k,i)=>TEAM.slots[k]?`<i style="--i:${i};background-image:${faceBg(TEAM.slots[k].face)}"></i>`:"").join("")}</div><b>${esc(TEAM.name)}</b><span>チーム力<i>${sc}</i><u>全国</u><i style="margin-left:3px">${teamRank(sc).toLocaleString()}</i>位</span>`}
   t.querySelector(".tv").textContent=APP_VER;t.querySelector(".ts").textContent="タップではじめる";t.classList.add("rdy");
-  const go=()=>{if(t.dataset.x)return;t.dataset.x=1;ac();SFX.whoosh();SFX.swish();buzz(20);t.classList.add("bye");setTimeout(()=>t.remove(),520);if(fresh)$("#tgo").click();else askTeamName()};
+  const go=()=>{if(t.dataset.x)return;t.dataset.x=1;ac();SFX.whoosh();SFX.swish();buzz(20);t.classList.add("bye");setTimeout(()=>t.remove(),520);if(fresh)$("#tgo").click();else{askTeamName();setTimeout(newsAsk,700)}};
   t.onclick=go;t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};try{t.focus({preventScroll:true})}catch(e){}}
 showPick();pvpWake();titleOpen();movIn();addEventListener("hashchange",()=>movIn());
 try{if(sessionStorage.getItem("hl_mv")){sessionStorage.removeItem("hl_mv");movBox("引っ越しが終わりました","選手もカードも、そのまま届いています。ホーム画面に追加していた人は、前のアイコンを消して、この場所をもう一度追加してください。",[["はじめる",movEnd,"y"]])}}catch(e){}
