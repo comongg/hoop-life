@@ -1100,6 +1100,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-pvp.css?v=3">
 <link rel="stylesheet" href="fx/hl-ui.css?v=26">
 <link rel="stylesheet" href="fx/hl-wide.css?v=6">
+<link rel="stylesheet" href="fx/hl-one.css?v=1">
 </head>
 <body>
 <div id="ab" hidden role="dialog" aria-modal="true" aria-label="奈落スカウト"><canvas class="ab-gl" aria-hidden="true"></canvas><div class="ab-vg" aria-hidden="true"></div><div class="ab-ey" aria-hidden="true"></div>
@@ -1136,6 +1137,7 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <script src="fx/hl-fusion.js?v=11"></script>
 <script src="fx/hl-pvp-config.js?v=1"></script>
 <script src="fx/hl-pvp.js?v=19"></script>
+<script src="fx/hl-one.js?v=1"></script>
 <script src="fx/hl-fusion-ui.js?v=11"></script>
 <script>
 {
@@ -1210,7 +1212,7 @@ const SB={last:{},buf:{},go:0,
 function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=6;const m=AC.createGain();ACM=m;m.gain.value=.95*volOf();/* the way out: nothing leaves louder than the loudspeaker can take (before v3.0.0 the loudest moments of the board were cut off) */const l=AC.createDynamicsCompressor(),k=AC.createGain();l.threshold.value=-3;l.knee.value=0;l.ratio.value=20;l.attack.value=.002;l.release.value=.1;k.gain.value=.82;c.connect(m);m.connect(l);l.connect(k);k.connect(AC.destination);OUT=c;SB.load();if(window.HLMusic){HLMusic.ask=musScene;HLMusic.vol=musOf();HLMusic.start(AC,ACM)}}catch(e){AC=null}}wakeAC();return AC}
 /* what is on the screen decides which song plays (fx/hl-music.js asks a few times a second). n: song, lay: how much of its second layer, soft: as if from the next room */
 const musOf=()=>{const v=+FXO.mus;return isFinite(v)&&FXO.mus!==null&&FXO.mus!==undefined?Math.max(0,Math.min(100,v)):60};
-function musScene(){const D=window.DropSnd,ab=$("#ab"),p=$("#ov").classList.contains("show")?$("#ovi").firstElementChild:null,c=p?p.className:"";
+function musScene(){if(window.HoopOne&&HoopOne.on)return{n:"",fade:.5,next:"home"};/* 1v1 has its own music */const D=window.DropSnd,ab=$("#ab"),p=$("#ov").classList.contains("show")?$("#ovi").firstElementChild:null,c=p?p.className:"";
   if(ab&&!ab.hidden)return{n:""};/* the abyss has a sound of its own */
   if(ARN&&ARN.on||document.querySelector(".mvs")){const q=$("#mQ")?$("#mQ").textContent:"1Q",k=$("#mCk"),last=k&&!k.hidden;return /FINAL/.test(q)?{n:"",fade:.5,next:"home"}:{n:"match",lay:last?0:[.4,.6,.8,1][(parseInt(q)||1)-1],soft:last?2:0}}
   if(BRD&&BRD.on)return{n:"board"+(Math.max(0,Math.min(4,D.key||0))+1),lay:D.fv?1:0,soft:!D.play||HLMusic.slow?1:0};
@@ -1515,7 +1517,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v3.4.0";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v3.5.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2937,10 +2939,11 @@ function battleScreen(){if(TEAM.scp){scoutScreen(battleScreen);return}const sc=t
 <div class="b5">${["PG","SG","SF","PF","C"].map(k=>{const c=TEAM.slots[k];return `<button type="button" class="${c?"in":"no"}" data-k="${k}" aria-label="${k}${c?" "+esc(c.name)+" OVR "+(c.ovr+eqOf(c)):" は空き。この枠の選手を育てる"}"><i${c?` style="background-image:${faceBg(c.face)}"`:""}>${c?"":"+"}</i><img src="img/ui/pos_${k}.webp" alt="">${c?`<b>${c.ovr+eqOf(c)}</b>`:""}</button>`}).join("")}</div>
 <div class="b5h"><b>あと${5-n}人</b>そろうと対戦できる</div>
 <button type="button" class="go2 egg" id="bkH">選手を育てる</button>
+${n||TEAM.coll.length?`<div class="modes o1solo"><button type="button" class="tnbtn onebtn" id="o1O"><span><b>1v1</b><small>自分の選手を、自分の指で動かす<br>回数は使わない・報酬なし</small></span></button></div>`:""}
 <h3 class="b5t">5人そろうと開く</h3>
 <div class="modes lk"><div class="tnbtn">${LK}<span><b>トーナメント</b><small>8チームの勝ち抜き戦</small></span></div><div class="tnbtn pvbtn">${LK}<span><b>対人戦</b><small>仲間のチームと戦う</small></span></div></div>
 <div class="op boss lk"><div><div class="tg">最初の相手はボス</div><div class="nm">${nmBr(bo.name)}</div><div class="mt2">チーム力<b>${bo.sc}</b></div></div><span class="fc5">${faceRow(bo.P)}</span><div class="drw"><small>初めて倒すと</small><span class="dc">${icon(bo.gift,"sm")}確定</span></div></div>
-${note}${tabBar("bat")}</div>`,"bg_final");document.querySelectorAll(".b5 button").forEach(b=>b.onclick=()=>{ac();SFX.tick();TEAM.sel=b.dataset.k;saveTeam();showPick()});$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire();return}
+${note}${tabBar("bat")}</div>`,"bg_final");document.querySelectorAll(".b5 button").forEach(b=>b.onclick=()=>{ac();SFX.tick();TEAM.sel=b.dataset.k;saveTeam();showPick()});$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};if($("#o1O"))$("#o1O").onclick=()=>{ac();SFX.tick();oneScreen()};tabWire();return}
   fxSoon();const ops=oppNow(),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
   const myc=`<div class="cmy"><span>自分の型<b>${ms?STY[ms.i][0]:"-"}</b></span><span>適性<b>${sgn(mf)}</b></span></div>`;
   /* v1.6: the boss card (see BOSS): its sure item until it is beaten, then the stronger opponent's table */
@@ -2950,14 +2953,19 @@ ${note}${tabBar("bat")}</div>`,"bg_final");document.querySelectorAll(".b5 button
     return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${tierTx(o,p)}${ce.b?`・<span class="tys">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${nmBr(o.name)}</div><div class="mt2">全国<b>${o.rank.toLocaleString()}</b>位・チーム力<b>${o.sc}</b></div></div><div class="wp"><small>予想勝率</small><b>${wpTxt(o,p)}</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${bt?"":" disabled"}>${bt?"対戦する":"回数なし"}</button><div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}${gch(t)}</div></div>`};
   ovShow(`<div class="pg">${head}
 ${bt?"":`<div class="bnr">対戦できる回数がない。人生を1回終えると3回ふえる</div>`}
-<div class="modes"><button type="button" class="tnbtn" id="tnO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v1a4 4 0 0 0 3.4 4M17 5h3v1a4 4 0 0 1-3.4 4M12 14v4M8.5 20.5h7M10 18h4v2.5h-4z"/></svg><span><b>トーナメント</b><small>8チームの勝ち抜き戦<br>回数を3回使う</small></span></button>
+<div class="modes"><button type="button" class="tnbtn onebtn" id="o1O"><span><b>1v1</b><small>自分の選手を、自分の指で動かす<br>回数は使わない・報酬なし</small></span></button><button type="button" class="tnbtn" id="tnO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v1a4 4 0 0 0 3.4 4M17 5h3v1a4 4 0 0 1-3.4 4M12 14v4M8.5 20.5h7M10 18h4v2.5h-4z"/></svg><span><b>トーナメント</b><small>8チームの勝ち抜き戦<br>回数を3回使う</small></span></button>
 ${window.HoopPvp&&HoopPvp.ready()?`<button type="button" class="tnbtn pvbtn" id="pvO"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M2.5 19c0-3.6 2.4-5.8 5.500-5.800s5.500 2.200 5.500 5.800"/><circle cx="17" cy="9" r="2.600"/><path d="M16 13.600c3.200-.4 5.500 1.700 5.500 5.400"/></svg><span><b>対人戦</b><small>仲間のチームと戦う<br>回数は使わない</small></span></button>`:""}</div>
 ${myc}<div class="opl">${bcard(bo)}${ops.map(card).join("")}</div>
 ${R.h.length?`<div class="rec5">${R.h.slice(0,8).map(h=>`<span class="${h.w?"w":"l"}">${h.w?"勝":"負"} ${h.s[0]}-${h.s[1]}</span>`).join("")}</div>`:""}
 ${note}
 ${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".go3").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.disabled)return;startMatch(pickOp(b.dataset.i))});
-  document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};if($("#bxO"))$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire()}
+  document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#o1O").onclick=()=>{ac();SFX.tick();oneScreen()};$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};if($("#bxO"))$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire()}
+/* v3.5.0 1v1 (owner: the cartoon game inside 対戦, the present matches stay, no reward for now): fx/hl-one.js draws it and only reads the team */
+function oneScreen(op){const all=()=>{const M=new Map();["PG","SG","SF","PF","C"].map(k=>TEAM.slots[k]).filter(Boolean).concat(TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr)).forEach(c=>{if(!M.has(recId(c)))M.set(recId(c),c)});return[...M.values()]};
+  HoopOne.page({AB,esc,SFX,ac,BK,RULE,wire:tabWire,tabs:()=>tabBar("bat"),show:h=>ovShow(h,"bg_final"),back:battleScreen,cards:all,idOf:recId,plus:eqOf,gear:gearOf,look:cardLook,cut:n=>faceCut(n,1),short:nmS,tall:p=>(POS[p]||POS.SF).h,
+    cardOf:(o,k)=>o.pvp?pvpCard(o,k):oppCard(o,k),make:(k,o)=>oppCard({id:rnd(1,9e8),rank:1,name:"1v1",P:{[k]:{name:rname(),ovr:o,face:rnd(1,FACE_N),title:ovrTitle(o)}}},k),teams:()=>(teamScore()?[bossNow(),...oppNow()]:[bossNow()]),
+    friends:window.HoopPvp&&HoopPvp.ready()?async()=>{const r=await HoopPvp.list();return r.teams.filter(t=>t.id!==r.me).map(pvpOp).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,30)}:null,sound:()=>[volOf(),Math.min(1,musOf()/60)]},op)}
 /* v1.5.2: one opponent's starters next to mine, position by position; the numbers are OVR, mine with the badge added */
 function oppView(o,from){const rk=from==="rank",sc=teamScore(),my=teamRank(sc),p=sc?wpOf(o):winP(sc,o.sc),t=o.top?"up":tierOf(p),bt=o.pvp?1:TEAM.bt;
   const pl=(x,side,v,e)=>x?`<div class="pp ${side}"><i style="background-image:${faceBg(x.face)}"></i><div><em>${v}${e?`<small>+${e}</small>`:""}</em><b>${esc(x.name).replace(/・/g,"・<wbr>")}</b></div></div>`:`<div class="pp ${side} none">-</div>`;
@@ -2969,7 +2977,9 @@ ${oppCourt(o)}
 ${sc?compText(o):""}<div class="mul">${rows}</div>
 <p class="nt">コートと右の列の選手をタップすると、その選手のカードを見られる。下はポジションごとに、左に自分のスタメン、右に相手のスタメンを並べている。数字は装備込みの OVR で、高いほうに色がつく。黄色の +の数字は、そのうち装備の分。</p>
 ${o.boss||o.pvp?"":`<div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}${gch(t)}</div>`}
+<button type="button" class="o1k" id="opO">この相手と1v1<small>回数を使わない</small></button>
 <div class="btns"><button type="button" id="opB">${rk?"ランキングへ戻る":"戻る"}</button><button type="button" class="y" id="opG"${bt&&sc?"":" disabled"}>${!sc?"スタメンがいない":o.pvp?"対戦する<small>回数を使わない</small>":bt?`${rk?"挑戦する":"対戦する"}<small>残り${bt}回</small>`:"回数なし"}</button></div></div>`,"bg_final");
+  if($("#opO"))$("#opO").onclick=()=>{ac();SFX.tick();oneScreen(o)};
   $("#opB").onclick=()=>{ac();SFX.tick();if(rk)rankScreen();else if(o.pvp)pvpScreen();else battleScreen()};
   const open=k=>{ac();SFX.tick();viewCard(o.pvp?pvpCard(o,k):oppCard(o,k))};document.querySelectorAll(".opc .tok").forEach(b=>b.onclick=()=>open(b.dataset.k));
   document.querySelectorAll(".mul .mur").forEach((m,i)=>{const k=["PG","SG","SF","PF","C"][i],e=m.querySelector(".pp.b:not(.none)");if(e){e.setAttribute("role","button");e.tabIndex=0;e.setAttribute("aria-label",esc(o.P[k].name)+"のカードを見る");e.onclick=()=>open(k);e.onkeydown=x=>{if(x.key==="Enter"||x.key===" "){x.preventDefault();open(k)}}}});$("#opG").onclick=e=>{e.stopPropagation();if((!o.pvp&&!TEAM.bt)||!teamScore())return;o.pvp?tacPick(o,()=>oppView(o)):startMatch(o)}}
