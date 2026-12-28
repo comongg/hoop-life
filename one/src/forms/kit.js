@@ -1,5 +1,5 @@
 // the shapes of the moves. A move (cross, dunk, fall …) decides what happens in the game; a shape decides how it looks. The first shape of every move is the plain one in clips.js, the others come from the files in this folder
-import { CLIPS } from '../clips.js?v=737424f9b9'; import { BY_FORM, SKILL } from '../skills.js?v=737424f9b9';
+import { CLIPS } from '../clips.js?v=0a29e8927b'; import { BY_FORM, SKILL } from '../skills.js?v=0a29e8927b';
 // win and lose: joy and grief at the end of the game
 export function collect(parts) {
   const FORM = {}; for (const k in CLIPS) { CLIPS[k].form = 'plain'; FORM[k] = [CLIPS[k]]; } FORM.win = []; FORM.lose = [];

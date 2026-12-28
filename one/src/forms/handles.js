@@ -1,5 +1,5 @@
 // further shapes of the moves with the ball: change of hands, round the back, spin, hesitation, step back, burst, pump fake
-import { clip, arc } from '../clips.js?v=737424f9b9';
+import { clip, arc } from '../clips.js?v=0a29e8927b';
 export const FORMS = {
   cross: {
     // between his legs: a long split step, the ball bounces between the shoes and goes on under the front thigh

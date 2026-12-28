@@ -1,6 +1,6 @@
 // one player: where he is, how fast, which move he is in, and the pose of this picture. Wishes (from the thumb or from the computer) come in through ctl. Real seconds, metres
-import { FIELD as F, N, newParts, solve, GRIP, dress, palmOf, jointOf, headOf, pose, mirror, measure } from './rig.js?v=737424f9b9'; import { loco, cycle } from './loco.js?v=737424f9b9'; import { CLIPS } from './clips.js?v=737424f9b9';
-import { clamp, lerp, sstep, wrap, damp, decay } from './m3.js?v=737424f9b9';
+import { FIELD as F, N, newParts, solve, GRIP, dress, palmOf, jointOf, headOf, pose, mirror, measure } from './rig.js?v=0a29e8927b'; import { loco, cycle } from './loco.js?v=0a29e8927b'; import { CLIPS } from './clips.js?v=0a29e8927b';
+import { clamp, lerp, sstep, wrap, damp, decay } from './m3.js?v=0a29e8927b';
 const hyp = Math.hypot, PI = Math.PI, sin = Math.sin, cos = Math.cos;
 // how it feels. run: full speed with the ball, go: after the burst, out: out of a change of hands; acc, stop, turn: half-lives (s) of getting faster, of stopping, of turning round
 export const FEEL = { run: 6.7, tired: 4.1, go: 8.8, out: 7.9, guard: 5.9, chase: 6.9, acc: .045, stop: .050, turn: .042, near: 2.3 };
