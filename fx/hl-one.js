@@ -103,18 +103,18 @@ ${H.RULE("7つの会場で、21人を順に倒していく。会場の3人目は
     if (fresh >= 0) { H.SFX.star && H.SFX.star(3); }
   }
   // ---------------------------------------------- v4.3.0 1v1 KING, the last boss (window.HOOP_ONE_KING). Open from the start; every win pays, as often as it comes (owner). H.prize pays and says what it was, before the picture of the result, so that nothing is lost when the page is closed
-  const KG = window.HOOP_ONE_KING, now = () => run.king ? KG : ALL[run.i], isKing = () => { const c = Object.assign({}, H.make(KG.pos, KG.ovr), { name: KG.name, face: KG.face, h: KG.cm, st: KG.st, pos: KG.pos }); return Object.assign(man(c, 0, null, false), { style: KG.style, gear: { h: 4, w: 4, j: 5 } }); };
+  const KG = window.HOOP_ONE_KING, now = () => run.king ? KG : ALL[run.i], kingOvr = () => Math.min(999, Math.max(700, Math.round((me ? me.ovr : 0) * 1.25))) /* v4.3.1 (owner: he is too weak): 700 at least, and always a quarter above the man he meets, so that he stays the strongest however far the cards grow */, isKing = () => { const o = kingOvr(), st = Object.fromEntries(Object.entries(KG.st).map(([k, v]) => [k, Math.min(999, Math.round(v * o / KG.ovr))])), c = Object.assign({}, H.make(KG.pos, o), { name: KG.name, face: KG.face, h: KG.cm, st, pos: KG.pos }); return Object.assign(man(c, 0, null, false), { style: KG.style, gear: { h: 4, w: 4, j: 5 } }); };
   const kingDoor = () => KG ? `<button type="button" class="kg-door" id="o1K"><span><small>ラスボス</small><b>1v1 KING</b><em>${num(mem.kw) ? `${num(mem.kw)}回 倒した` : "勝つたびに豪華報酬"}</em></span><i aria-hidden="true">›</i></button>` : "";
   function king() {
     const got = run && run.king && run.prize; ready(); SZ = 1; run = { king: 1 }; foe = isKing(); const w = num(mem.kw), l = num(mem.kl);
     H.show(`<div class="pg o1 kg-pg"><div class="pgh">${H.BK("o1B", "1v1")}<h2>1v1 KING</h2>${w + l ? `<small>${w}勝${l}敗</small>` : ""}</div>
-${got ? `<section class="kg-got"><h3>1v1 KING を倒した</h3><div>${got.map((g, i) => `<span style="--i:${i}"${g.big ? ' class="big"' : ""}>${g.html}<b>${g.name}</b><u>${g.n}</u></span>`).join("")}</div><p>報酬は持ち物に入った。何回でももらえる</p></section>` : `<div class="kg-hero"><small>ラスボス</small><b>1v1 KING</b><span>${H.esc(KG.name)}</span><em>PG　210cm　OVR ${KG.ovr}</em></div>`}
+${got ? `<section class="kg-got"><h3>1v1 KING を倒した</h3><div>${got.map((g, i) => `<span style="--i:${i}"${g.big ? ' class="big"' : ""}>${g.html}<b>${g.name}</b><u>${g.n}</u></span>`).join("")}</div><p>報酬は持ち物に入った。何回でももらえる</p></section>` : `<div class="kg-hero"><small>ラスボス</small><b>1v1 KING</b><span>${H.esc(KG.name)}</span><em>PG　210cm　OVR ${foe.ovr}</em></div>`}
 <div class="o1v">${who(me, "a")}<i aria-hidden="true">VS</i>${who(foe, "b").replace(/<em>.*?<\/em>/, '<em class="bs">1v1 KING</em>').replace("<button", "<button disabled").replace(/をかえる。いまは /, "は ")}</div>
 <button type="button" class="go2 o1g" id="o1G">${got ? "もう一度挑む" : "挑戦する"}<small>何回でも報酬</small></button>
 <section class="kg-pay"><h3>勝つたびにもらえる</h3><div>${H.prizes().map(g => `<span>${g.html}<b>${g.name}</b><u>${g.n}</u></span>`).join("")}</div></section>
 <p class="o1x"><b>攻め方が毎回変わる</b>　3点、中距離、ダンクを打ち分け、同じ攻めを続けない。股抜きは、球が足の間を通る瞬間にスティールを押すと取れる</p>
 <div class="o1a">${H.AB.map(([k, n]) => bar(me.ab[k], foe.ab[k], n)).join("")}</div>
-${H.RULE("1v1 KING は、1v1でいちばん強い相手。最初から挑戦できる。11点先取で、10対10からは2点差がつくまで続く。強さは決まっていて、選べない。KING だけの技が2つある。相手の足の間に球を通して抜く「股抜き」と、ボードに当てた球を自分で受けて決める「ひとりアリウープ」。勝つと、その場で報酬が入る。何回勝っても同じようにもらえる。負けても何も減らない。対戦の回数も使わない。")}${H.tabs()}</div>`);
+${H.RULE("1v1 KING は、1v1でいちばん強い相手。最初から挑戦できる。11点先取で、10対10からは2点差がつくまで続く。KING の OVR は700から。挑む選手の装備込みの OVR が560を超えると、いつもその1.25倍になる（上限999）。KING だけの技が2つある。相手の足の間に球を通して抜く「股抜き」と、ボードに当てた球を自分で受けて決める「ひとりアリウープ」。勝つと、その場で報酬が入る。何回勝っても同じようにもらえる。負けても何も減らない。対戦の回数も使わない。")}${H.tabs()}</div>`);
     const tick = f => () => { H.ac(); H.SFX.tick(); f(); }; $("#o1B").onclick = tick(() => { foe = null; run = null; main(); }); $(".o1c[data-s=a]").onclick = tick(choose); $("#o1G").onclick = () => { H.ac(); H.SFX.hit(); play(); }; H.wire(); if (got && H.SFX.star) H.SFX.star(3);
   }
   const home = () => run ? run.king ? king() : ladder() : where === "rank" ? RK.page() : main();
@@ -188,7 +188,7 @@ ${MV.KINDS.map(([k, n]) => `<section><h3>${n}</h3><div class="o1q">${MV.SKILLS.f
       load: p => { bar.style.width = Math.round(20 + p * 80) + "%"; }, ready: () => { if (frame !== f) return; bar.style.width = "100%"; load.classList.add("bye"); setTimeout(() => load.remove(), 320); try { i.contentWindow.focus(); } catch (e) { } },
       fail: () => { if (frame !== f) return; load.querySelector("p").textContent = "読み込めなかった。通信を確かめて、もう一度試す"; load.querySelector("button").textContent = "もどる"; },
       over: (won, score, stat) => { if (o.drill) return rec(1); if (n === 1) RK.tally(won, stat); if (rated) return rated.over(won, score); const k = (won ? "w" : "l") + (n > 1 ? n : ""); if (run && run.king) { mem[won ? "kw" : "kl"] = num(mem[won ? "kw" : "kl"]) + 1; if (won && !run.prize) run.prize = H.prize(); } else if (run && won) { const w = got(run.i); run.won = true; if (!w || me.ovr < w) H.lad(run.i, me.ovr); } mem[k] = num(mem[k]) + 1; save(); return rec(n); }, exit: () => { if (frame === f) close(); } };
-    const i = document.createElement("iframe"); i.title = TITLE[n]; i.allow = "autoplay; gamepad"; i.src = "one/index.html"; i.onerror = () => window.HOOP_ONE && window.HOOP_ONE.fail(); f.prepend(i); document.body.appendChild(f); document.body.classList.add("o1on"); requestAnimationFrame(() => { bar.style.width = "20%"; });
+    const i = document.createElement("iframe"); i.title = TITLE[n]; i.allow = "autoplay; gamepad"; i.src = "one/index.html?v=" + (window.APP_VER_SHOWN || ""); i.onerror = () => window.HOOP_ONE && window.HOOP_ONE.fail(); f.prepend(i); document.body.appendChild(f); document.body.classList.add("o1on"); requestAnimationFrame(() => { bar.style.width = "20%"; });
   }
 
   /* v3.9.0: what a card can do in the 1v1, for the page of the card itself. st: its numbers (with the equipment), before: the numbers of all the others, to tell what nobody of the team could do so far. Nothing for a man who is far from the first one */

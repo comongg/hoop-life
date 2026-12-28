@@ -1,7 +1,7 @@
 // the place: a small street court on a terrace of a hillside town by the sea. Floor, hoop, net, fence, town, railway, sky and the people who watch.
 // Everything is made here in code, always the same (fixed seeds). The hill with its houses lies behind the hoop and to its left, the sea to the right and behind the camera
 import * as THREE from 'three';
-import { PAL, SUN, lamp, toon, ink } from './look.js';
+import { PAL, SUN, lamp, toon, ink } from './look.js?v=95ad5ce0df';
 const PI = Math.PI, TAU = PI * 2, { sin, cos, abs, min, max, sqrt, floor, hypot: hyp } = Math, RAD = PI / 180;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const rgb = h => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255], hex = c => (Math.round(clamp(c[0], 0, 1) * 255) << 16) | (Math.round(clamp(c[1], 0, 1) * 255) << 8) | Math.round(clamp(c[2], 0, 1) * 255);
