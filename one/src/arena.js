@@ -2,7 +2,7 @@
 // Everything is made here in code, always the same (fixed seeds). How big a hall is, its colours and light stand in the table HALLS; what stands in a room is built by ROOMS. Floor, hoop, people and lights are the same for all.
 // The interface is that of court.js. The half with the hoop lies like the court there; the other half is its mirror
 import * as THREE from 'three';
-import { PAL, SUN, lamp, toon, ink, setLight, lightNow } from './look.js?v=67206166d0';
+import { PAL, SUN, lamp, toon, ink, setLight, lightNow } from './look.js?v=ce9768d135';
 const PI = Math.PI, TAU = PI * 2, { sin, cos, abs, min, max, sqrt, floor, hypot: hyp } = Math, RAD = PI / 180;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const rgb = h => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255];

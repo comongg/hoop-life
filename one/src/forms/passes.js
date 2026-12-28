@@ -2,7 +2,7 @@
 // pass: the ball starts at his right side (or in both hands), leaves at ev.pass. turn2 true: the engine has turned him to the receiver by then, the ball leaves to the front. false: he keeps his heading, the ball leaves to HIS RIGHT (across: it starts right, goes round his back and leaves to HIS LEFT)
 // take: from 0 to ready he shows both hands to the man with the ball (the engine may wait there: a.hold), at ev.cat the ball is in them, the end is the hold pose of loco.js. Written for a ball that comes from the front or from HIS RIGHT
 // stride: the engine takes the legs from the run as soon as he moves (Man.stride); the legs written here are those of a man who stands
-import { CLIPS, clip } from '../clips.js?v=67206166d0';
+import { CLIPS, clip } from '../clips.js?v=ce9768d135';
 const PASS = { len: .40, ev: { pass: .13, free: .25 }, stride: true }, TAKE = { len: .30, ev: { cat: .13, free: .16 }, stride: true, ready: .04 };
 // where every pass begins: low over his feet, the ball in the right hand
 const FROM = { hip: [0, -.17, 0], hipR: [.16, -.10, 0], ch: [.36, -.12, 0], hd: [-.04, 0, 0], lf: [.20, 0, .10, .15, 0], rf: [-.22, 0, -.14, -.35, 0], lh: [.06, -.34, .32], lp: [-1, 0, .1], le: [.9, -.4, -.3], lb: 0, rh: [-.14, -.36, .26], rp: [.4, -.9, .1], re: [-.8, -.1, -.5], rb: -.1, ball: [-.32, .72, .30], hold: [.2, 1], sq: 1 };

@@ -1,6 +1,6 @@
 // 1v1 KING, the last boss (owner: the strongest numbers, the strongest attack and defence, moves of his own, threes, dunks and the middle, never to be foreseen). Mixed into Game (game.js); nothing in here runs for anybody else (style.king)
 // He plays from a deck of short plans and never takes one of the last two again; what went in comes a little more often, what failed less. Two moves nobody else has: 股抜き (the ball through the legs of the guard, he runs round him and takes it up again) and ひとりアリウープ (off the glass to himself)
-import { FIELD as F } from './rig.js?v=67206166d0'; import { BOARD, R as BR } from './ball.js?v=67206166d0'; import { HOPS } from './players.js?v=67206166d0'; import { late } from './game.js?v=67206166d0'; import { clamp, lerp, sstep } from './m3.js?v=67206166d0';
+import { FIELD as F } from './rig.js?v=ce9768d135'; import { BOARD, R as BR } from './ball.js?v=ce9768d135'; import { HOPS } from './players.js?v=ce9768d135'; import { late } from './game.js?v=ce9768d135'; import { clamp, lerp, sstep } from './m3.js?v=ce9768d135';
 const hyp = Math.hypot, un = (x, z) => { const l = hyp(x, z) || 1; return [x / l, z / l]; };
 // how well the computer plays him (see LEVELS in game.js)
 export const LV = { name: 'KING', delay: .115, speed: 1.02, bite: .30, hold: 1.8, jumper: .84, lay: .92, green: .42, press: 1.28, think: .42, steal: .32, contest: .97, block: .46, drive: 1, see: .2, dunk: 1, body: 1, push: 4.5, adapt: .95, atk: 1, slip: .15, close: .47, reb: .5 };

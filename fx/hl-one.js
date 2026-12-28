@@ -162,11 +162,11 @@ ${MV.KINDS.map(([k, n]) => `<section><h3>${n}</h3><div class="o1q">${MV.SKILLS.f
     $("#o1B").onclick = () => { H.ac(); H.SFX.tick(); main(); }; document.querySelectorAll(".o1t button").forEach(b => b.onclick = () => { H.ac(); H.SFX.tick(); movesTeam(+b.dataset.i); });
   }
 
-  /* v4.6.0: what each own card has done one against one. mem.pc = { id: [won, lost, row now, best row, points, dunks, blocks, ankle breakers] }; cards that are gone are forgotten */
-  const pcs = () => mem.pc && typeof mem.pc === "object" && !Array.isArray(mem.pc) ? mem.pc : {}, pc = m => { const a = pcs()[m.id]; return Array.from({ length: 8 }, (_, i) => Array.isArray(a) ? num(a[i]) : 0); };
+  /* v4.6.0: what each own card has done one against one. kept in the save of the team (TEAM.opc, v4.6.2, before that mem.pc) = { id: [won, lost, row now, best row, points, dunks, blocks, ankle breakers] }; cards that are gone are forgotten */
+  const pcs = () => Object.assign({}, mem.pc && typeof mem.pc === "object" && !Array.isArray(mem.pc) ? mem.pc : null, H.pc()), pc = m => { const a = pcs()[m.id]; return Array.from({ length: 8 }, (_, i) => Array.isArray(a) ? num(a[i]) : 0); };
   function career(m, won, score, stat) {
     const L = mine(), all = pcs(), a = pc(m), y = stat && stat.you || {}; if (!L.some(x => x.id === m.id)) return; if (won) { a[0]++; a[2]++; a[3] = Math.max(a[3], a[2]); } else { a[1]++; a[2] = 0; } a[4] += num(score && score[0]); a[5] += num(y.dunk); a[6] += num(y.blk); a[7] += num(y.ank);
-    mem.pc = Object.fromEntries(L.filter(x => x.id === m.id || all[x.id]).map(x => [x.id, x.id === m.id ? a : all[x.id]])); save();
+    H.pc(Object.fromEntries(L.filter(x => x.id === m.id || all[x.id]).map(x => [x.id, x.id === m.id ? a : all[x.id]]))); delete mem.pc; save();
   }
   const pcTag = m => { const a = pc(m); return a[0] + a[1] ? `<small class="pc-t">${a[0]}勝${a[1]}敗</small>` : '<small class="pc-t">&nbsp;</small>'; },
     pcBox = m => { const a = pc(m); return a[0] + a[1] ? `<section class="pc-b"><h3>この選手の1v1</h3><dl>${[["勝敗", `${a[0]}勝${a[1]}敗`], ["最多連勝", a[3]], ["得点", a[4]], ["ダンク", a[5]], ["ブロック", a[6]], ["アンクルブレイク", a[7]]].map(([n, v]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl></section>` : ""; };

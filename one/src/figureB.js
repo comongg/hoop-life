@@ -1,6 +1,6 @@
 // the two players, design B: modelled by script in Blender (work/figB/), one skinned body each, its ink line, a face drawn on a small canvas, tails of the headband that fly.
 // 2 draw calls for each man (body, line) + 1 for his shadow
-import * as THREE from 'three'; import { toon, ink, PAL } from './look.js?v=67206166d0'; import { BONES, restOf, J } from './rig.js?v=67206166d0';
+import * as THREE from 'three'; import { toon, ink, PAL } from './look.js?v=ce9768d135'; import { BONES, restOf, J } from './rig.js?v=ce9768d135';
 // colours: [colour, gloss, skin, rim, 128 = blond: its shade is golden] in the order of PAL in work/figB/build.py
 const NAMES = ['skin', 'face', 'skinD', 'hair', 'hairL', 'shave', 'main', 'mainD', 'trim', 'num', 'numE', 'side', 'sleeve', 'sleeveT', 'wrist', 'wristL', 'sock', 'sockT', 'sole', 'soleD', 'shoe', 'toe', 'collar', 'lace', 'band', 'bandD', 'ink', 'tongue', 'strap', 'root', 'fade'];
 const cream = PAL.you.light, VIO = 0x43307a, NAVY = 0x1d2c78, orange = PAL.you.main, blue = PAL.rival.main, LOOKS = {

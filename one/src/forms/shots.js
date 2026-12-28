@@ -1,5 +1,5 @@
 // further shapes of the jump shot. The clock stands still at .43 until the ball may go: the pose there has to be a good picture by itself
-import { clip, arc } from '../clips.js?v=67206166d0';
+import { clip, arc } from '../clips.js?v=ce9768d135';
 const EV = { set: .26, wait: .43, shot: .48, land: .82, free: .88 }, len = .98, up = arc(.20, .47, .82, .46);
 export const FORMS = { shot: {
   // falls away from the guard: feet to the front, head to the back, the ball behind the forehead
