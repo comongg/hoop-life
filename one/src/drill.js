@@ -3,7 +3,7 @@
 //   const g = new Drill({ …what Game takes, kind, lvA, lvG, breath, slow, all })
 //   g.setKind(k)  g.setLevel(l)  l: 0 1 2, for 'attack' also -1 = he only stands there     g.goto('low' | 'mid' | 'far')  puts him there with the ball     g.setOpt('breath' | 'slow' | 'all', on)     g.aimAt(id | null)  a move of skills.js that shall come whenever it can     g.clear()  the numbers of this kind from 0
 //   g.rec   the numbers of the present kind; g.fb what is to be said about the last shot (or the last defence); g.done the moves seen so far; g.news { id, t } the newest of them
-import { Game, LEVELS } from './game.js?v=7ef70030de'; import { SKILLS, SKILL } from './skills.js?v=7ef70030de'; import { clamp } from './m3.js?v=7ef70030de';
+import { Game, LEVELS } from './game.js?v=737424f9b9'; import { LV as KLV } from './king.js?v=737424f9b9'; import { SKILLS, SKILL } from './skills.js?v=737424f9b9'; import { clamp } from './m3.js?v=737424f9b9';
 const hyp = Math.hypot, SLOW = .6, FREE = Object.fromEntries(SKILLS.map(s => [s.id, true])), STAND = { ...LEVELS[0], name: '立つだけ', speed: 0, bite: -9, steal: 0, contest: 0, block: 0, body: .5 };
 export const MOVES = SKILLS.filter(s => !s.team), NEAR = new Set(['euro', 'clutch', 'knee']);   // NEAR: these want a man in front of him, so they never come where nobody guards
 const shots = () => ({ n: 0, in: 0, green: 0, row: 0, best: 0, zone: { low: [0, 0], mid: [0, 0], far: [0, 0] } }), stops = () => ({ n: 0, in: 0, blk: 0, stl: 0, miss: 0, row: 0, best: 0 });
@@ -24,7 +24,7 @@ export class Drill extends Game {
   own(id) { return !!this.K0.can[id]; }   // is it his in a real match?
   // every move for everybody: also the jump that a dunk needs
   lend() { this.men[0].K = this.opt.all ? { ...this.K0, can: FREE, dunk: Math.max(this.K0.dunk, 0) } : this.K0; }
-  restart() { const l = this.kind === 'guard' ? this.lvG : this.lvA; this.lv = l < 0 ? STAND : LEVELS[l]; this.level = Math.max(0, l); this.slow = null; this.ts = 1; this.faded = false; this.shotIs = null; this.newPoint(0); }
+  restart() { const l = this.kind === 'guard' ? this.lvG : this.lvA; this.lv = l < 0 ? STAND : this.men[1].sty?.king ? KLV : LEVELS[l];   /* against 1v1 KING there is only his own strength */ this.level = Math.max(0, l); this.slow = null; this.ts = 1; this.faded = false; this.shotIs = null; this.newPoint(0); }
   // ------------------------------------------------ where a point begins
   newPoint(off) {
     if (!this.kind) return super.newPoint(off); super.newPoint(this.kind === 'guard' ? 1 : 0); this.fell = false; this.scorer = null; this.told = false; this.missT = 0; this.early = false; this.leap = null; this.score[0] = this.score[1] = 0; this.men[1].gone = this.alone; const p = this.spot[this.kind], a = this.A, d = this.D;
