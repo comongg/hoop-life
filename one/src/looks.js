@@ -1,4 +1,4 @@
-import { MEN, HAIR, KIT } from './faces.js?v=c17e073424'; import { bodyOf } from './body.js?v=c17e073424';
+import { MEN, HAIR, KIT } from './faces.js?v=7ef70030de'; import { bodyOf } from './body.js?v=7ef70030de';
 // how the players of HOOP LIFE look as men of four heads: one entry for each face picture (its number in img/face), 1 … 141. Data only; src/figureC.js builds the man from it. The six of the trial are written out here, the others are lines in faces.js; a new player is one more line there
 // hair: a shape (assets/figC/hair_<shape>.bin), hairCol / rootCol: colours (hairL: the lighter strands), skin: index in SKIN, beard, band (headband), glasses, ring (ear): extras, mood: how he looks when nothing happens (stern | cool | grin | smirk | smile: with closed lips), moods: { focus: 'smirk' }: his own face for a mood, body: see body.js,
 // kit: the jersey of his picture: main, trim, line; pipe: the three stripes round neck and arms from the skin on (edge, wide one, thin one), num2: outline of the number, mark: a drawing on the chest

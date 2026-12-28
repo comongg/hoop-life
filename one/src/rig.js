@@ -1,7 +1,7 @@
 // the body of a player, four heads tall: where its joints are, how a pose is written down, and how a pose becomes the places of the 15 parts.
 // Metres. The frame of the player: origin on the floor under him, +z to the front, +y up, +x to HIS LEFT. Angles in radians.
 // Rest: he stands straight in a T: legs down, arms out to the sides, palms to the floor, fingers outwards, thumbs to the front, shoes to the front.
-import { clamp, sstep, qmul, qrot, qexp, qyaw, qaxes, nlerp } from './m3.js?v=c17e073424';
+import { clamp, sstep, qmul, qrot, qexp, qyaw, qaxes, nlerp } from './m3.js?v=7ef70030de';
 const hyp = Math.hypot;
 // joint of every part in the rest pose (left side; the right side has -x)
 export const J = { hips: [0, .80, 0], chest: [0, .94, 0], head: [0, 1.43, 0], arm: [.205, 1.31, -.01], fore: [.470, 1.31, -.01], hand: [.720, 1.31, -.01], thigh: [.10, .77, 0], calf: [.10, .425, 0], foot: [.10, .09, 0] };

@@ -1,5 +1,5 @@
 // what happens to the guard when he is fooled: heavy (he only tips the wrong way), stumble, fall. He is thrown to HIS LEFT, the engine slides and brakes him
-import { clip, arc } from '../clips.js?v=c17e073424'; import { N, solve, newParts, jointOf } from '../rig.js?v=c17e073424';
+import { clip, arc } from '../clips.js?v=7ef70030de'; import { N, solve, newParts, jointOf } from '../rig.js?v=7ef70030de';
 const { sin, cos } = Math;
 // a shoe, given by the place of the ankle; h: how high its lowest point is over the floor
 const foot = (x, z, yaw = 0, p = 0, h = 0) => { const c = cos(p), s = sin(p), d = p > 0 ? .12 - .12 * c + .09 * s : -.06 + .06 * c + .09 * s; return [x - sin(yaw) * d, h, z - cos(yaw) * d, yaw, p]; };

@@ -32,8 +32,8 @@
 //   hud.at(k)                                     [x, y, radius] of a button in px of the hud, 'stick' for the resting place of the stick
 //   hud.layout()                                  after a change of size (it also listens by itself);  hud.destroy()
 
-import { badge } from './badge.js?v=c17e073424'; import { bodyIcon } from './bodyicon.js?v=c17e073424'; import { traitsOf } from './body.js?v=c17e073424';
-import { ABIL, POS, TYPES, CM, AB, BASE, player, mean, canDunk, FACES as MEN, GEARS, HALLS } from './players.js?v=c17e073424';
+import { badge } from './badge.js?v=7ef70030de'; import { bodyIcon } from './bodyicon.js?v=7ef70030de'; import { traitsOf } from './body.js?v=7ef70030de';
+import { ABIL, POS, TYPES, CM, AB, BASE, player, mean, canDunk, FACES as MEN, GEARS, HALLS } from './players.js?v=7ef70030de';
 
 const EASE = 'cubic-bezier(.16,.84,.24,1)', IN = 'cubic-bezier(.5,0,.8,.4)', LEVELS = [['easy', 'やさしい'], ['normal', 'ふつう'], ['hard', '強い']];
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -185,7 +185,7 @@ export function createHud(root, opt = {}) {
 
   // style sheet and fonts
   const sheet = [...document.styleSheets].some(s => /hud\.css/.test(s.href || '')) || [...document.querySelectorAll('link[rel=stylesheet]')].some(l => /hud\.css/.test(l.href)) || getComputedStyle(document.documentElement).getPropertyValue('--hoop-hud');
-  const css = sheet ? Promise.resolve() : new Promise(ok => { const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./hud.css?v=c17e073424', import.meta.url); l.onload = l.onerror = ok; document.head.appendChild(l); });
+  const css = sheet ? Promise.resolve() : new Promise(ok => { const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./hud.css?v=7ef70030de', import.meta.url); l.onload = l.onerror = ok; document.head.appendChild(l); });
   root.appendChild(hud);
   const ready = css.then(() => Promise.all([['40px HoopPop', '完0'], ['800 14px HoopJP', '完0']].map(([f, c]) => document.fonts ? document.fonts.load(f, c).catch(() => 0) : 0))).then(() => { layout(); });
 
