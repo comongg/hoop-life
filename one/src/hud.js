@@ -32,8 +32,8 @@
 //   hud.at(k)                                     [x, y, radius] of a button in px of the hud, 'stick' for the resting place of the stick
 //   hud.layout()                                  after a change of size (it also listens by itself);  hud.destroy()
 
-import { badge } from './badge.js?v=ce9768d135'; import { bodyIcon } from './bodyicon.js?v=ce9768d135'; import { traitsOf } from './body.js?v=ce9768d135';
-import { ABIL, POS, TYPES, CM, AB, BASE, player, mean, canDunk, FACES as MEN, GEARS, HALLS } from './players.js?v=ce9768d135';
+import { badge } from './badge.js?v=93e96c72f3'; import { bodyIcon } from './bodyicon.js?v=93e96c72f3'; import { traitsOf } from './body.js?v=93e96c72f3';
+import { ABIL, POS, TYPES, CM, AB, BASE, player, mean, canDunk, FACES as MEN, GEARS, HALLS } from './players.js?v=93e96c72f3';
 
 const EASE = 'cubic-bezier(.16,.84,.24,1)', IN = 'cubic-bezier(.5,0,.8,.4)', LEVELS = [['easy', 'やさしい'], ['normal', 'ふつう'], ['hard', '強い']];
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -185,7 +185,7 @@ export function createHud(root, opt = {}) {
 
   // style sheet and fonts
   const sheet = [...document.styleSheets].some(s => /hud\.css/.test(s.href || '')) || [...document.querySelectorAll('link[rel=stylesheet]')].some(l => /hud\.css/.test(l.href)) || getComputedStyle(document.documentElement).getPropertyValue('--hoop-hud');
-  const css = sheet ? Promise.resolve() : new Promise(ok => { const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./hud.css?v=ce9768d135', import.meta.url); l.onload = l.onerror = ok; document.head.appendChild(l); });
+  const css = sheet ? Promise.resolve() : new Promise(ok => { const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./hud.css?v=93e96c72f3', import.meta.url); l.onload = l.onerror = ok; document.head.appendChild(l); });
   root.appendChild(hud);
   const ready = css.then(() => Promise.all([['40px HoopPop', '完0'], ['800 14px HoopJP', '完0']].map(([f, c]) => document.fonts ? document.fonts.load(f, c).catch(() => 0) : 0))).then(() => { layout(); });
 
@@ -450,7 +450,7 @@ export function createHud(root, opt = {}) {
     leave(startEl); leave(endEl); endEl = null; leave(plEl); plEl = null; loading(null); hint(null); calm(); const P = [player(o.you), player(o.rival)], M = P.map(total), top = Math.max(1, ...P.flatMap(p => ABIL.map(([k]) => p.ab[k]))), win = d => d > 0 ? ' aw' : d < 0 ? ' bw' : '';
     const tip = (i, l) => `<p class="${'ab'[i]}"><em>${i ? '注意' : '狙い目'}</em>${l?.t ? `<b class="t">${bodyIcon(l.t.id)}${l.t.name}</b><span>${(i ? THEED : TGO)[l.t.id]}</span>` : l ? `<b>${l.n}<i class="num">+${l.d}${l.u || ''}</i></b><span>${(i ? HEED : GO)[l.k]}</span>` : `<span>${i ? '相手が大きく上回る能力はない' : '大きく勝る能力はない。フェイクで崩す'}</span>`}</p>`, up = edge(P[0], P[1], lead(P[0], P[1])), down = edge(P[1], P[0], lead(P[1], P[0]));
     const s = startEl = screen('h-duel', `${[0, 1].map(i => `<div class="h-id ${'ab'[i]}"><b></b><span class="num">${P[i].pos}<i>${P[i].cm}<small>cm</small></i>${chips(P[i])}</span></div>`).join('')}<div class="h-mid2${o.rank ? ' rk' : ''}"><div class="h-cmp"><div class="h-tot${win(M[0] - M[1])}"><b class="num">${M[0]}</b><strong><i>VS</i><small>総合</small></strong><b class="num">${M[1]}</b></div>${ABIL.map(([k, n]) => { const [a, b] = P.map(p => p.ab[k]); return `<div class="h-duo${win(a - b)}"><b class="num">${a}</b><u><s style="--v:${two(a / top)}"></s></u><span>${n}</span><u><s style="--v:${two(b / top)}"></s></u><b class="num">${b}</b></div>`; }).join('')}</div>
-<div class="h-tips">${!up && !down ? '<p class="e"><em>互角</em><span>大きな差はない。腕の勝負</span></p>' : tip(0, up) + tip(1, down)}</div>${o.rank ? stake(o.rank) : `<div class="h-take${o.run ? ' run' : ''}"><h3>${o.run ? '' : '相手の強さを選ぶと試合開始'}</h3><button type="button" class="h-go quiet h-back"><i></i><div>もどる</div></button>${o.run ? '<button type="button" class="h-go h-off"><i></i><div>試合開始</div></button>' : pick(true).replace(/role="radio" aria-checked/g, 'aria-current')}</div>`}</div>`); veil(); if (o.run) s.querySelector('.h-take h3').textContent = o.run.king ? `${o.run.at}　${o.run.boss}` : o.run.boss ? `${o.run.at}　ボス　${o.run.boss}` : o.run.at;
+<div class="h-tips">${!up && !down && !o.rival.style?.arts ? '<p class="e"><em>互角</em><span>大きな差はない。腕の勝負</span></p>' : tip(0, up) + (o.rival.style?.arts?.includes('nut') ? '<p class="b"><em>注意</em><b>股抜き</b><span>ボタンが光ったらスティール</span></p>' : tip(1, down))}</div>${o.rank ? stake(o.rank) : `<div class="h-take${o.run ? ' run' : ''}"><h3>${o.run ? '' : '相手の強さを選ぶと試合開始'}</h3><button type="button" class="h-go quiet h-back"><i></i><div>もどる</div></button>${o.run ? '<button type="button" class="h-go h-off"><i></i><div>試合開始</div></button>' : pick(true).replace(/role="radio" aria-checked/g, 'aria-current')}</div>`}</div>`); veil(); if (o.run) s.querySelector('.h-take h3').textContent = o.run.king ? `${o.run.at}　${o.run.boss}` : o.run.boss ? `${o.run.at}　ボス　${o.run.boss}` : o.run.at;
     all(s, '.h-id b').forEach((e, i) => { e.textContent = P[i].name || (i ? '相手' : 'あなた'); }); if (o.rank) { const l = s.querySelector('.h-rk b'); if (l) l.textContent = o.rank.place ? `ランク決定戦 ${o.rank.place}/5` : o.rank.tier?.label || ''; if (o.rank.name) { const e = el('em', 'h-fr'); e.textContent = o.rank.name; s.querySelector('.h-id.b').appendChild(e); } } if (o.run?.king) { const c = s.querySelector('.h-id.b'), n = el('em', 'h-fr'); c.classList.add('kg'); n.textContent = c.querySelector('b').textContent; c.querySelector('b').textContent = '1v1 KING'; c.appendChild(n); } enter_(s, o);
   }
   // a rated match: the own rank and rate, both rates, and the one button with what it is about

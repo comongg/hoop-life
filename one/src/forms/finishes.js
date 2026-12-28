@@ -1,5 +1,5 @@
 // further shapes of the layup. Written with the ball in the right hand; times as in the plain one (clips.js)
-import { clip, arc } from '../clips.js?v=ce9768d135';
+import { clip, arc } from '../clips.js?v=93e96c72f3';
 const EV = { off: .27, shot: .54, land: .84, free: .90 }, STEPS = { r: [[.05, .15]], l: [[.17, .29]] };
 // the start is the same for all: the last dribble comes up into both hands. The end too: down on both feet, the knees take it
 const START = { hip: [0, -.13, .02], hipR: [.20, .1, 0], ch: [.38, -.05, 0], hd: [-.10, 0, 0], lf: [.09, .24, -.30, 0, 1.0], rf: [-.09, 0, .36, 0, 0], lh: [.0, -.30, .34], lp: [-1, -.2, 0], le: [.8, -.3, -.4], rh: [-.06, -.34, .30], rp: [.7, -.6, .2], re: [-.8, -.1, -.5], rb: -.1, ball: [-.22, .74, .42], hold: [.7, 1], sq: 1 };

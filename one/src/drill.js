@@ -3,7 +3,7 @@
 //   const g = new Drill({ …what Game takes, kind, lvA, lvG, breath, slow, all })
 //   g.setKind(k)  g.setLevel(l)  l: 0 1 2, for 'attack' also -1 = he only stands there     g.goto('low' | 'mid' | 'far')  puts him there with the ball     g.setOpt('breath' | 'slow' | 'all', on)     g.aimAt(id | null)  a move of skills.js that shall come whenever it can     g.clear()  the numbers of this kind from 0
 //   g.rec   the numbers of the present kind; g.fb what is to be said about the last shot (or the last defence); g.done the moves seen so far; g.news { id, t } the newest of them
-import { Game, LEVELS } from './game.js?v=ce9768d135'; import { LV as KLV } from './king.js?v=ce9768d135'; import { SKILLS, SKILL } from './skills.js?v=ce9768d135'; import { clamp } from './m3.js?v=ce9768d135';
+import { Game, LEVELS } from './game.js?v=93e96c72f3'; import { LV as KLV } from './king.js?v=93e96c72f3'; import { SKILLS, SKILL } from './skills.js?v=93e96c72f3'; import { clamp } from './m3.js?v=93e96c72f3';
 const hyp = Math.hypot, SLOW = .6, FREE = Object.fromEntries(SKILLS.map(s => [s.id, true])), STAND = { ...LEVELS[0], name: '立つだけ', speed: 0, bite: -9, steal: 0, contest: 0, block: 0, body: .5 };
 export const MOVES = SKILLS.filter(s => !s.team), NEAR = new Set(['euro', 'clutch', 'knee']);   // NEAR: these want a man in front of him, so they never come where nobody guards
 const shots = () => ({ n: 0, in: 0, green: 0, row: 0, best: 0, zone: { low: [0, 0], mid: [0, 0], far: [0, 0] } }), stops = () => ({ n: 0, in: 0, blk: 0, stl: 0, miss: 0, row: 0, best: 0 });

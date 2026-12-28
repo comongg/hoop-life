@@ -1,6 +1,6 @@
 // effects in the world: dust, hits, splashes, ribbons, paper. They exaggerate what the bodies do: big at once, then eaten up or broken to pieces. Nothing fades, nothing glows.
 // Every piece is one quad of one instanced mesh; its outline is worked out from distances in the fragment shader, so it is crisp at every size. All effects together: 1 draw call, 1 shader program
-import * as THREE from 'three'; import { PAL, SUN, ink } from './look.js?v=ce9768d135';
+import * as THREE from 'three'; import { PAL, SUN, ink } from './look.js?v=93e96c72f3';
 // what a quad can show. 0-6 face the eye, 7-10 run between two ends, 11-12 lie on the floor
 const PUFF = 0, STAR = 1, BURST = 2, RING = 3, BANG = 4, BIRD = 5, PAPER = 6, LINE = 7, CAP = 8, DROP = 9, FLAME = 10, WAVE = 11, MARK = 12;
 // with its own line | only the line (all ink, a little bigger) | only the paint | only the part in the light. First the lines of all pieces, then all paint, then all light: pieces that touch become one shape with one line round it and one shade

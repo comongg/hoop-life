@@ -1,5 +1,5 @@
 // 2対2 and 3対3: what the 1v1 does not need. Passes, the places of the men without the ball, help on guard, the wider camera. Mixed into Game (game.js); nothing in here runs with one man a side
-import { FEEL } from './man.js?v=ce9768d135'; import { FIELD as F } from './rig.js?v=ce9768d135'; import { HOPS } from './players.js?v=ce9768d135'; import { clamp, lerp, sstep, wrap, damp } from './m3.js?v=ce9768d135';
+import { FEEL } from './man.js?v=93e96c72f3'; import { FIELD as F } from './rig.js?v=93e96c72f3'; import { HOPS } from './players.js?v=93e96c72f3'; import { clamp, lerp, sstep, wrap, damp } from './m3.js?v=93e96c72f3';
 const hyp = Math.hypot, un = (x, z) => { const l = hyp(x, z) || 1; return [x / l, z / l]; }, dist = (a, b) => hyp(a.x - b.x, a.z - b.z);
 // where a man without the ball may wait. in: near the hoop, for those who cannot shoot
 const SPOTS = [[0, 7.7], [4.5, 6.1], [-4.5, 6.1], [6.3, 3.4], [-6.3, 3.4], [7.0, .8], [-7.0, .8], [2.3, 4.6, 1], [-2.3, 4.6, 1], [2.4, 1.2, 1], [-2.4, 1.2, 1]].map(([x, z, near]) => ({ x, z, near: !!near }));

@@ -1,5 +1,5 @@
 // the ball: free flight with floor, rim, board and net; and the planning of a shot so that it really goes in, or really rims out
-import { G, clamp, lerp, add, sub, mulv, dot, cross, len, unit, qmul, qnorm, qexp } from './m3.js?v=ce9768d135';
+import { G, clamp, lerp, add, sub, mulv, dot, cross, len, unit, qmul, qnorm, qexp } from './m3.js?v=93e96c72f3';
 export const R = .12, RIM = [0, 3.05, 0], RR = .2286 + .009, TUBE = .009, BOARD = { z: -.381, x: .915, y0: 2.90, y1: 3.97, t: .04 };
 const E = { floor: .80, rim: .56, board: .74 };
 // one small step of free flight. ev collects what was touched
