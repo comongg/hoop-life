@@ -1,0 +1,9 @@
+/* v4.2.0 the icons of the body (fx/hl-body.js): always in the upper left corner of the picture, one below the other. The marks of the equipment hang outside of the card, the number and the position stand at the bottom */
+.hbd{position:absolute;z-index:3;left:calc(var(--wx) - 10%);top:calc(var(--wy) + 1%);display:flex;flex-direction:column;gap:1px;width:23%;min-width:14px;max-width:29px;line-height:0;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.hbi{display:block;width:100%;height:auto;aspect-ratio:1;overflow:visible}
+.front .hbd{left:calc(var(--wx) - 2%);top:calc(var(--wy) + 2%);width:13.5%;max-width:none;gap:4px}
+.court2 .tok .hbd{top:calc(var(--wy) - 3%);gap:0}.court2 .tok:has(.tq:not(.th,.tw,.tj)) .hbd{left:calc(var(--wx) - 1%);width:22%}
+.hbh{display:flex;align-items:baseline;justify-content:space-between;margin:15px 0 7px;font:700 12px/1.2 var(--u-f);letter-spacing:.1em;color:#9aa6bd}.hbh small{font:700 11.5px/1.2 var(--u-f);letter-spacing:0;color:#8d9ab3}
+.hbp>div{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:11px;padding:7px 0}.hbp>div+div{border-top:1px solid var(--u-line)}
+.hbp p{display:grid;gap:2px;margin:0;font:500 12.5px/1.45 var(--u-f)}.hbp b{font:900 14.5px/1.3 var(--u-f);color:#fff}.hbp span{color:#d6deed}.hbp em{font-style:normal;color:#98a5bd}
+@media(min-width:700px) and (min-height:900px) and (max-aspect-ratio:1/1){.hbp>div{grid-template-columns:46px minmax(0,1fr)}.hbp p{font-size:14px}.hbp b{font-size:16.5px}}

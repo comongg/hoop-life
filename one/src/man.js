@@ -1,5 +1,5 @@
 // one player: where he is, how fast, which move he is in, and the pose of this picture. Wishes (from the thumb or from the computer) come in through ctl. Real seconds, metres
-import { FIELD as F, N, newParts, solve, GRIP, dress, palmOf, jointOf, headOf, pose, mirror } from './rig.js'; import { loco, cycle } from './loco.js'; import { CLIPS } from './clips.js';
+import { FIELD as F, N, newParts, solve, GRIP, dress, palmOf, jointOf, headOf, pose, mirror, measure } from './rig.js'; import { loco, cycle } from './loco.js'; import { CLIPS } from './clips.js';
 import { clamp, lerp, sstep, wrap, damp, decay } from './m3.js';
 const hyp = Math.hypot, PI = Math.PI, sin = Math.sin, cos = Math.cos;
 // how it feels. run: full speed with the ball, go: after the burst, out: out of a change of hands; acc, stop, turn: half-lives (s) of getting faster, of stopping, of turning round
@@ -77,7 +77,7 @@ export class Man {
   meet() { const a = this.a, b = this.g.ball; if (!a || this.has || b.mode !== 'free') return; if (a.c.name === 'take') return this.greet(a, b); if (!/grab|pick/.test(a.c.name)) return; const w = clamp(a.tc / a.c.ev.cat, 0, 1), q = this.into(b.p[0], b.p[2]), P = this.P, y = (b.p[1] - this.y) / P[SQ] / this.S; if (a.tc > a.c.ev.cat + .1 || hyp(q[0], q[1]) > 1.6) return; const k = w * w * (3 - 2 * w); P[B] += (q[0] - P[B]) * k; P[B + 1] += (y - P[B + 1]) * k; P[B + 2] += (q[1] - P[B + 2]) * k; }
   // ---- one picture
   update(dt) {
-    if (dt <= 0) return; this.t += dt; const { P, L, G, D, DV, V } = this; if (this.mode === 'act') this.act(dt); else this.walk(dt); this.eyes(dt); const want = this.handsUp && !this.has ? 1 : 0; this.up = damp(this.up, want, want ? .04 : .07, dt);
+    if (dt <= 0) return; if (this.K && this.K.body !== this.b_) this.T.rest = measure(this.b_ = this.K.body); this.t += dt; const { P, L, G, D, DV, V } = this; if (this.mode === 'act') this.act(dt); else this.walk(dt); this.eyes(dt); const want = this.handsUp && !this.has ? 1 : 0; this.up = damp(this.up, want, want ? .04 : .07, dt);
     if (this.mode === 'act') { this.sample(G, this.a.tc); this.y = this.a.c.height(this.a.tc) * (this.a.high || 1); } else this.aim(G);
     decay(D, DV, 0, F.lf[0], HL.body, dt); decay(D, DV, F.lf[0], F.lh[0] - F.lf[0], HL.feet, dt); decay(D, DV, F.lh[0], B - F.lh[0], HL.body, dt); decay(D, DV, B, HOLD - B, HL.ball, dt); decay(D, DV, HOLD, N - HOLD, HL.ball, dt); for (let i = 0; i < N; i++) P[i] = G[i] + D[i]; P[HOLD] = clamp(P[HOLD], 0, 1); P[HOLD + 1] = clamp(P[HOLD + 1], 0, 1); this.plant(dt); this.G0.set(G); this.meet(); const lf = F.lf[0] + 1, rf = F.rf[0] + 1; if (P[lf] < 0) P[lf] = 0; if (P[rf] < 0) P[rf] = 0; { const lo = .12 / this.S; if (P[B + 1] < lo) P[B + 1] = lo; }
     for (let i = 0; i < N; i++) { V[i] = (P[i] - L[i]) / dt; L[i] = P[i]; } solve(P, this.T, GRIP / this.S); this.breathe(dt);
