@@ -1,5 +1,5 @@
 // further shapes of the dunk. Times as in the plain one: off the floor at .25, ball through the ring at .62, both or one hand on the ring from .66 to 1.02, down at 1.24
-import { clip } from '../clips.js?v=93e96c72f3'; import { FIELD as F, newParts, solve, GRIP } from '../rig.js?v=93e96c72f3'; import { sstep, lerp } from '../m3.js?v=93e96c72f3';
+import { clip } from '../clips.js?v=2f70409bab'; import { FIELD as F, newParts, solve, GRIP } from '../rig.js?v=2f70409bab'; import { sstep, lerp } from '../m3.js?v=2f70409bab';
 const EV = { off: .25, shot: .62, hang: .66, let: 1.02, land: 1.24, free: 1.36 }, UP = [[0, 0], [.25, 0], [.31, .32], [.38, .68], [.46, .98], [.54, 1.14], [.60, 1.17], [.66, 1.12], [.76, 1.08], [.90, 1.10], [1.02, 1.08], [1.08, .98], [1.15, .62], [1.20, .28], [1.24, 0]];
 const T = newParts(), SQ = F.sq[0], B = F.ball[0], HO = F.hold[0], RP = F.rp[0], LN2 = Math.LN2, ARM = { l: 3 * 8, r: 6 * 8 }, wrapOf = (c, f) => { const s = c.sample; c.sample = (t, P) => { s(t, P); f(t, P, s); return P; }; return c; };
 // the hands on the ring stay at one place in the world, whatever the body does under them. l, r: [x, y, z] of the palm from the middle of the ring (x to his left on the way in, z away from him), w: [from, there, still there, gone]

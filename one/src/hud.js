@@ -32,8 +32,8 @@
 //   hud.at(k)                                     [x, y, radius] of a button in px of the hud, 'stick' for the resting place of the stick
 //   hud.layout()                                  after a change of size (it also listens by itself);  hud.destroy()
 
-import { badge } from './badge.js?v=93e96c72f3'; import { bodyIcon } from './bodyicon.js?v=93e96c72f3'; import { traitsOf } from './body.js?v=93e96c72f3';
-import { ABIL, POS, TYPES, CM, AB, BASE, player, mean, canDunk, FACES as MEN, GEARS, HALLS } from './players.js?v=93e96c72f3';
+import { badge } from './badge.js?v=2f70409bab'; import { bodyIcon } from './bodyicon.js?v=2f70409bab'; import { traitsOf } from './body.js?v=2f70409bab';
+import { ABIL, POS, TYPES, CM, AB, BASE, player, mean, canDunk, FACES as MEN, GEARS, HALLS } from './players.js?v=2f70409bab';
 
 const EASE = 'cubic-bezier(.16,.84,.24,1)', IN = 'cubic-bezier(.5,0,.8,.4)', LEVELS = [['easy', 'やさしい'], ['normal', 'ふつう'], ['hard', '強い']];
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
@@ -185,7 +185,7 @@ export function createHud(root, opt = {}) {
 
   // style sheet and fonts
   const sheet = [...document.styleSheets].some(s => /hud\.css/.test(s.href || '')) || [...document.querySelectorAll('link[rel=stylesheet]')].some(l => /hud\.css/.test(l.href)) || getComputedStyle(document.documentElement).getPropertyValue('--hoop-hud');
-  const css = sheet ? Promise.resolve() : new Promise(ok => { const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./hud.css?v=93e96c72f3', import.meta.url); l.onload = l.onerror = ok; document.head.appendChild(l); });
+  const css = sheet ? Promise.resolve() : new Promise(ok => { const l = el('link'); l.rel = 'stylesheet'; l.href = new URL('./hud.css?v=2f70409bab', import.meta.url); l.onload = l.onerror = ok; document.head.appendChild(l); });
   root.appendChild(hud);
   const ready = css.then(() => Promise.all([['40px HoopPop', '完0'], ['800 14px HoopJP', '完0']].map(([f, c]) => document.fonts ? document.fonts.load(f, c).catch(() => 0) : 0))).then(() => { layout(); });
 
@@ -443,7 +443,7 @@ export function createHud(root, opt = {}) {
   const lead = (a, b) => { const base = Math.max(30, (mean(a) + mean(b)) / 2), L = ABIL.map(([k, n]) => ({ k, n, d: a.ab[k] - b.ab[k], v: (a.ab[k] - b.ab[k]) / base * 100 })); L.push({ k: 'cm', n: '身長', d: a.cm - b.cm, v: (a.cm - b.cm) * 1.1, u: 'cm' }); L.sort((x, y) => y.v - x.v); return L[0].v >= 3 ? L[0] : null; };
   // the body, where it tells more than the abilities (v: on the scale of lead; a trait both men have cancels out). One word more when a heavy man meets a light one
   const TGO = { strong: 'ゴールへ押しこめる', light: '出足で前に出られる', wing: '離れていても手が届く', hand: 'リバウンドへ行く', leg: '高く跳んで上から決める' }, THEED = { strong: '正面からぶつからない', light: '出足が速い。少し下がって守る', wing: '離れていても手が届く', hand: 'ボールを奪いにくい', leg: '高く跳ぶ。早めに打つ' };
-  const bodyOfMan = p => traitsOf(p.look || 0).slice(0, 2), chips = p => { const L = bodyOfMan(p); return L.length ? `<em class="h-bod" role="img" aria-label="${L.map(t => t.name).join('、')}">${L.map(t => bodyIcon(t.id)).join('')}</em>` : ''; };
+  const bodyOfMan = p => traitsOf(p.look || 0, p.bt).slice(0, 2), chips = p => { const L = bodyOfMan(p); return L.length ? `<em class="h-bod" role="img" aria-label="${L.map(t => t.name).join('、')}">${L.map(t => bodyIcon(t.id)).join('')}</em>` : ''; };
   const edge = (a, b, l) => { const B = bodyOfMan(b).map(t => t.id), t = bodyOfMan(a).filter(t => !B.includes(t.id)).map(t => ({ t, v: t.id === 'strong' && B.includes('light') || t.id === 'light' && B.includes('strong') ? 12 : 8 })).sort((x, y) => y.v - x.v)[0]; return t && (!l || t.v > l.v) ? t : l; };
   function versus(o) {
     rated = o.rank || null; if (o.team) return clash(o); mode(1);

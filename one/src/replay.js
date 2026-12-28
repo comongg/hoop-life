@@ -1,5 +1,5 @@
 // the last seconds once more, slower and from the side. Keeps what was drawn, not the game
-import { N, solve } from './rig.js?v=93e96c72f3'; import { clamp, lerp, sstep, damp } from './m3.js?v=93e96c72f3';
+import { N, solve } from './rig.js?v=2f70409bab'; import { clamp, lerp, sstep, damp } from './m3.js?v=2f70409bab';
 const LEN = 420, M = N + 4, hyp = Math.hypot;
 export class Replay {
   constructor() { this.d = Array.from({ length: LEN }, () => ({ t: -1, m: [new Float32Array(M), new Float32Array(M)], mood: ['', ''], stars: [false, false], ball: new Float32Array(8) })); this.i = 0; this.n = 0; this.on = false; this.aspect = 2; }

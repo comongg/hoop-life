@@ -1,5 +1,5 @@
 // the players of HOOP LIFE: its long transfer code (HL2: gzip, HL1: plain) holds the whole save. Only name, position, height, the eight abilities, the number of the face and what he wears are taken out of it; nothing leaves this page
-import { ABIL, POS, player, mean } from './players.js?v=93e96c72f3';
+import { ABIL, POS, player, mean } from './players.js?v=2f70409bab';
 const MAX = 200, lv = (o, id) => Math.min(4, Math.max(0, Math.round(+(o && typeof o === 'object' && Object.hasOwn(o, id) ? o[id] : 0)) || 0)), fail = why => Object.assign(new Error(why), { why });
 const bytes = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
 async function open(code) {

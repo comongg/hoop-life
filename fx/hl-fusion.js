@@ -105,7 +105,7 @@
       const own = Array.isArray(c.fusion?.fac) ? c.fusion.fac : (c.fusion?.parents || []).slice(0, 2).map(x => ({k: x.skill, s: 1})), seen = new Set();
       return own.filter(f => f && typeof f.k === "string" && (isBody(f.k) || skills.includes(f.k)) && !seen.has(f.k) && seen.add(f.k)).slice(0, SKILL_MAX + 1).map(f => ({k: f.k, s: clamp(+f.s || 1, 1, STAR_MAX)}));
     }
-    return [{k: skills.reduce((p, x) => skill(c, x) > skill(c, p) ? x : p), s: 1}, ...(traits ? traits(+c.face || 1) : []).slice(0, 2).map(t => ({k: "b:" + t, s: 1}))];
+    return [{k: skills.reduce((p, x) => skill(c, x) > skill(c, p) ? x : p), s: 1}, ...(traits ? traits(+c.face || 1, c) : []).slice(0, 2).map(t => ({k: "b:" + t, s: 1}))];
   };
   function blend(order, traits) {
     const all = [];

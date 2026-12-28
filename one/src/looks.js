@@ -1,4 +1,4 @@
-import { MEN, HAIR, KIT } from './faces.js?v=93e96c72f3'; import { bodyOf } from './body.js?v=93e96c72f3';
+import { MEN, HAIR, KIT } from './faces.js?v=2f70409bab'; import { bodyOf } from './body.js?v=2f70409bab';
 // how the players of HOOP LIFE look as men of four heads: one entry for each face picture (its number in img/face), 1 … 141. Data only; src/figureC.js builds the man from it. The six of the trial are written out here, the others are lines in faces.js; a new player is one more line there
 // hair: a shape (assets/figC/hair_<shape>.bin), hairCol / rootCol: colours (hairL: the lighter strands), skin: index in SKIN, beard, band (headband), glasses, ring (ear): extras, mood: how he looks when nothing happens (stern | cool | grin | smirk | smile: with closed lips), moods: { focus: 'smirk' }: his own face for a mood, body: see body.js,
 // kit: the jersey of his picture: main, trim, line; pipe: the three stripes round neck and arms from the skin on (edge, wide one, thin one), num2: outline of the number, mark: a drawing on the chest
@@ -49,7 +49,8 @@ export const UNIFORMS = [null,
 // ---- 1 against 1: both wear the colour of their own picture, and two in red cannot be told apart. The other one then takes his second set: white with his colour, or his colour (navy if that does not help) against a man in white
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), lab = c => { const [r, g, l] = hex(c).map(v => (v /= 255) > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92), f = v => v > .008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116, x = f((.4124 * r + .3576 * g + .1805 * l) / .9505), y = f(.2126 * r + .7152 * g + .0722 * l), z = f((.0193 * r + .1192 * g + .9505 * l) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; }, gap = (a, b) => { const A = lab(a), B = lab(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); }, SAME = 30;
 const shown = p => { const m = UNIFORMS[p.gear?.j]?.main ?? LOOKS[p.look].kit.main; return typeof m === 'string' ? m.replace('*', '') : null; };
-export function lookOf(who, i) {
+export function lookOf(who, i) { const L = kitOf(who, i), p = who[i]; return L && p.bt ? { ...L, body: bodyOf(p.look, p.bt) } : L; }
+function kitOf(who, i) {
   const p = who[i], L = LOOKS[p.look], o = who[1 - i]; if (i !== 1 || !L || !LOOKS[o?.look] || p.gear?.j) return L; const you = shown(o), K = L.kit; if (!you || gap(you, K.main) >= SAME) return L;
   const own = K.trim, light = hex(you).reduce((a, b) => a + b) > 560, main = !light ? '#f4f1f7' : gap(you, own) > 45 ? own : '#2b3a68', ink = light ? '#ffffff' : hex(K.main).reduce((a, b) => a + b) > 560 ? '#2b3a68' : K.main;
   return { ...L, kit: { main, trim: ink, line: ink, num: K.num, pipe: [ink, ink, main], num2: light ? '#140a28' : '#ffffff', ...(!light && { dark: '#cbc6da' }) } };

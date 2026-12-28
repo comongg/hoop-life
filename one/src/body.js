@@ -30,4 +30,8 @@ export const BODY = {
   129: b(.8, .99, 1.08, 1.02, 1.03), 130: b(.2, .94, 1.055, 1.02), 131: b(1.3, 1.04, .99), 132: b(.6, .98, 1.02, 1, 1.12), 133: b(.7, .97, 1, 1.05), 134: b(1.55, 1.06, .98, .98, 1.03), 135: b(.8, .99, 1.07, 1.01, 1.05), 136: b(.75),
   137: b(1.3, 1.05, .99), 138: b(.85, 1, 1.01), 139: b(1.4, 1.05, .99, .98), 140: b(.6, .98), 141: b(1.1, 1.01, 1.02, 1.05),
 };
-export const bodyOf = n => ({ ...PLAIN, ...BODY[n] }), traitsOf = n => { const b = bodyOf(n); return TRAITS.filter(t => t.at(b)); };
+// a body given to one card by hand (bt: ids of TRAITS, [] = none), in place of the one of his picture. Not more than a man can be born with: two traits, never heavy and light at once, and each only as strong as those have it who were born with it
+export const given = bt => { if (!Array.isArray(bt)) return null; const L = []; for (const k of bt) if (L.length < 2 && TRAITS.some(t => t.id === k) && !L.includes(k) && !(k === 'strong' && L.includes('light')) && !(k === 'light' && L.includes('strong'))) L.push(k); return L; };
+export const bodyOf = (n, bt) => { const o = { ...PLAIN, ...BODY[n] }, L = given(bt); if (!L) return o; const has = k => L.includes(k), up = (k, at, v, max) => has(k) ? at ? o[k === 'wing' ? 'arm' : k] : v : Math.min(o[k === 'wing' ? 'arm' : k], max);
+  if (has('strong')) { if (o.build < 1.3) { o.build = 1.4; o.sh = 1.05; } } else if (has('light')) { if (o.build > .35) { o.build = .25; o.sh = .95; } } else if (o.build >= 1.3) { o.build = 1.15; o.sh = 1.03; } else if (o.build <= .35) { o.build = .55; o.sh = .97; }
+  o.arm = up('wing', o.arm >= 1.05, 1.07, 1.04); o.hand = up('hand', o.hand >= 1.1, 1.13, 1.07); o.leg = up('leg', o.leg >= 1.04, 1.05, 1.03); return o; }, traitsOf = (n, bt) => { const b = bodyOf(n, bt); return TRAITS.filter(t => t.at(b)); };

@@ -6,7 +6,7 @@
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
   const skillIcon = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M11 0L0 14h8L5 24l15-15h-9l4-9Z" fill="currentColor"/></svg>';
   /* v4.3.0 因子: the factors of a card in words. K: names of the skills, B: the bodies (fx/hl-one-body.js), T(face): the bodies of a face */
-  const bodies = () => window.HOOP_ONE_BODY && window.HoopBodyIcon ? window.HOOP_ONE_BODY : null, T = n => { const B = bodies(); return B && B.MEN[n] || []; };
+  const bodies = () => window.HOOP_ONE_BODY && window.HoopBodyIcon ? window.HOOP_ONE_BODY : null, T = (n, c) => { const B = bodies(); return B && c && window.HoopBody && HoopBody.fix(c.bt) || B && B.MEN[n] || []; };
   const K = {fin: "決定力", sht: "シュート", hdl: "ドリブル", pas: "パス", def: "守備", reb: "リバウンド", ath: "身体能力", iq: "IQ"};
   const bodyOf = k => k.startsWith("b:") ? bodies()?.TRAITS.find(t => t.id === k.slice(2)) : null, facName = k => K[k] || bodyOf(k)?.name || "";
   const stars = (n, up) => `<u class="fuSt" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i > n ? "" : up && i === n ? "on up" : "on"}">★</i>`).join("")}</u><span class="fuSr">星${n}つ</span>`;

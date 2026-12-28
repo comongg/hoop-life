@@ -30,8 +30,10 @@
   window.HoopOneRank = K => {
     const S = () => K.H.rk.s(), esc = t => K.H.esc(t), br = t => esc(t).replace(/・/g, "・<wbr>"), last = n => { const p = String(n).split("・"); return n.length > 5 && p.length > 1 ? p[p.length - 1] : K.H.short(n); }, tick = f => () => { K.H.ac(); K.H.SFX.tick(); f(); };
     let net = null, wait = null, bad = "", pick = 1, seen = 0, fromTab = false, all = false;   /* all: every friend is listed, not only the nearest six. net: { me, L, at }; wait: the reading that is on its way; pick: which of the three; seen: up to when 挑まれた記録 was read before this visit */
-    const from = m => { const d = String(m[6] || "").padEnd(4, "0"), ab = Object.fromEntries(K.H.AB.map(([k], i) => [k, m[5][i]])); return { c: { name: m[0], pos: m[1], ovr: m[2], face: m[3], h: m[4], st: ab, title: m[7] }, own: false, id: "", name: m[0], pos: m[1], cm: m[4], face: m[3], ovr: m[2], ab, gear: { h: +d[1] || 0, w: +d[2] || 0, j: +d[3] || 0 } }; };
-    const pack = m => R.pack(R.unpack([m.name, m.pos, m.ovr, m.face, m.cm, K.H.AB.map(([k]) => m.ab[k]), "0" + m.gear.h + m.gear.w + m.gear.j, K.H.rk.title(m.c)]));
+    /* v4.8.0: a body given to a card travels behind the four digits of the equipment, a letter for each trait (n: none); older pages do not read it */
+    const BC = { strong: "s", light: "l", wing: "w", hand: "h", leg: "g" }, BT = Object.fromEntries(Object.entries(BC).map(([k, v]) => [v, k]));
+    const from = m => { const d = String(m[6] || "").padEnd(4, "0"), ab = Object.fromEntries(K.H.AB.map(([k], i) => [k, m[5][i]])); return { c: { name: m[0], pos: m[1], ovr: m[2], face: m[3], h: m[4], st: ab, title: m[7] }, own: false, id: "", name: m[0], pos: m[1], cm: m[4], face: m[3], bt: window.HoopBody && d[4] ? HoopBody.fix([...d.slice(4)].map(k => BT[k])) : undefined, ovr: m[2], ab, gear: { h: +d[1] || 0, w: +d[2] || 0, j: +d[3] || 0 } }; };
+    const pack = m => R.pack(R.unpack([m.name, m.pos, m.ovr, m.face, m.cm, K.H.AB.map(([k]) => m.ab[k]), "0" + m.gear.h + m.gear.w + m.gear.j + (m.bt ? m.bt.map(k => BC[k]).join("") || "n" : ""), K.H.rk.title(m.c)]));
 
     /* the three opponents. They stay the same until a match is over, also when the page is left, the man is changed and changed back, or the game is opened again */
     function three() {
