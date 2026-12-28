@@ -1,5 +1,5 @@
 // joy after a point and at the end of the game: he looks at the camera, so everything is made for the view from the front. His left = right in the picture
-import { clip, arc } from '../clips.js?v=0a29e8927b';
+import { clip, arc } from '../clips.js?v=67206166d0';
 // both arms the same, written for the left one: h place of the hand, e elbow, p palm, b wrist, s shoulder
 const both = (h, e, p, b = .3, s = 0) => ({ lh: h, le: e, lp: p, lb: b, ls: s, rh: [-h[0], h[1], h[2]], re: [-e[0], e[1], e[2]], rp: [-p[0], p[1], p[2]], rb: b, rs: s });
 const L = (h, e, p, b = .3, s = 0) => ({ lh: h, le: e, lp: p, lb: b, ls: s }), R = (h, e, p, b = .3, s = 0) => ({ rh: h, re: e, rp: p, rb: b, rs: s });
