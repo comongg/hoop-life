@@ -18,6 +18,7 @@
   /* somebody of the same level: the first one meets you eye to eye, the others are up to a tenth better or worse */
   function level() { const o = me ? me.ovr : 60, L = []; for (let i = 0; i < 8; i++) L.push(man(H.make(i ? PG[(i - 1) % 5] : me ? me.pos : "SF", Math.max(20, Math.round(o * (i ? 1 + [.02, -.03, .06, -.06, .1, -.1, 0][i - 1] : 1)))), 0, null)); return L; }
   const evens = fresh => { const k = me ? me.id + me.ovr : ""; if (fresh || !even || evenFor !== k) { even = level(); evenFor = k; } return even; };
+  let where = "main";   /* v4.1.0: "rank" while the pages of the ランク戦 are open: choosing a man leads back there */
   function ready() { const L = mine(); SZ = Math.min(L.length || 1, Math.max(1, Math.min(3, num(mem.mode)))); if (!L.length) { me = foe = null; return; } if (SZ > 1) readyTeam(L); const k = me ? me.id : mem.me; me = L.find(m => m.id === k) || L[0]; if (foe && foe.own) foe = L.find(m => m.id === foe.id) || null; if (!foe) foe = evens()[0]; }
 
   /* v4.0.0: the men of a team. Nobody is made up for the own side: with fewer cards the mode stays closed */
@@ -70,16 +71,18 @@ ${H.RULE(RULET(SZ))}${H.tabs()}</div>`); wireTop();
   const bar = (a, b, n) => { const t = Math.max(a, b, 1); return `<div class="${a > b ? "aw" : a < b ? "bw" : ""}"><b>${a}</b><s><u style="width:${Math.round(a / t * 100)}%"></u></s><span>${n}</span><s><u style="width:${Math.round(b / t * 100)}%"></u></s><b>${b}</b></div>`; };
   function main() {
     ready(); const [w, l] = rec(SZ), head = `<div class="pgh">${H.BK("o1B", "対戦")}<h2>${TITLE[SZ]}</h2>${w + l ? `<small>${w}勝${l}敗</small>` : ""}</div>`;
-    run = null; if (!me) { H.show(`<div class="pg o1">${head}<div class="pres">まだ選手がいない。1人育てると遊べる</div><button type="button" class="go2 egg" id="bkH">選手を育てる</button>${H.tabs()}</div>`); $("#o1B").onclick = () => { H.ac(); H.SFX.tick(); H.back(); }; H.wire(); return; }
+    run = null; where = "main"; if (!me) { H.show(`<div class="pg o1">${head}<div class="pres">まだ選手がいない。1人育てると遊べる</div><button type="button" class="go2 egg" id="bkH">選手を育てる</button>${H.tabs()}</div>`); $("#o1B").onclick = () => { H.ac(); H.SFX.tick(); H.back(); }; H.wire(); return; }
     if (SZ > 1) return teamMain(head);
+    /* v4.1.0: the four ways to play in the order of what counts: ランク戦, 勝ち抜き戦 and 練習場 side by side, the free match with its two men */
     const n = done(); H.show(`<div class="pg o1 ot-pg ot-1">${head}${SWITCH()}
-<button type="button" class="o1d" id="o1D"><b>勝ち抜き戦</b><span>${n < ALL.length ? `次は ${H.esc(ALL[n].at)}` : "制覇"}</span><em>${n}<small>/${ALL.length}</small></em></button>
+${RK.door()}
+<div class="o1two"><button type="button" class="o1d" id="o1D"><b>勝ち抜き戦</b><span>${n < ALL.length ? H.esc(ALL[n].at) : "制覇"}</span><em>${n}<small>/${ALL.length}</small></em></button><button type="button" class="o1d o1pr" id="o1T"><b>練習場</b><span>好きなだけ打てる</span></button></div>
 <div class="o1v">${who(me, "a")}<i aria-hidden="true">VS</i>${who(foe, "b")}</div>
-<button type="button" class="go2 o1g" id="o1G">試合開始<small>報酬なし・回数は使わない</small></button>
+<button type="button" class="go2 o1g" id="o1G">試合開始<small>レートは動かない・報酬なし</small></button>
 ${HALL()}
 <div class="o1a">${H.AB.map(([k, n]) => bar(me.ab[k], foe.ab[k], n)).join("")}</div>
 <button type="button" class="o1m" id="o1M"><b>使える技</b><span>${have(me)}<small>/${ONE.length}</small></span><em>相手 ${have(foe)}</em><i aria-hidden="true">›</i></button>
-${H.RULE(RULE)}${H.tabs()}</div>`); $("#o1M").onclick = () => { H.ac(); H.SFX.tick(); moves(me); }; $("#o1D").onclick = () => { H.ac(); H.SFX.hit(); ladder(); };
+${H.RULE(RULE)}${H.tabs()}</div>`); $("#o1M").onclick = () => { H.ac(); H.SFX.tick(); moves(me); }; $("#o1D").onclick = () => { H.ac(); H.SFX.hit(); ladder(); }; $("#o1T").onclick = () => { H.ac(); H.SFX.hit(); play({ drill: true }); }; RK.wireDoor();
     const tick = f => () => { H.ac(); H.SFX.tick(); f(); }; wireTop(); document.querySelectorAll(".o1c").forEach(b => b.onclick = tick(() => b.dataset.s === "a" ? choose() : rivals()));
   }
 
@@ -98,7 +101,7 @@ ${H.RULE("7つの会場で、21人を順に倒していく。会場の3人目は
     document.querySelectorAll(".o1p").forEach(b => b.onclick = tick(() => { ladder(+b.dataset.i); const v = $("#ov"); if (v) v.scrollTop = 0; }));
     if (fresh >= 0) { H.SFX.star && H.SFX.star(3); }
   }
-  const home = () => run ? ladder() : main();
+  const home = () => run ? ladder() : where === "rank" ? RK.page() : main();
 
   // ---------------------------------------------- the moves that ask for an ability (the list comes from the game itself: fx/hl-one-moves.js)
   const MV = window.HOOP_ONE_MOVES || { KINDS: [], SKILLS: [] }, ONE = MV.SKILLS.filter(s => !s.team), lack = (m, s) => Object.entries(s.need).map(([k, v]) => [k, v, Math.max(0, v - m.ab[k])]), can = (m, s) => lack(m, s).every(x => !x[2]), have = m => ONE.filter(s => can(m, s)).length, near = m => ONE.map(s => [lack(m, s).reduce((a, x) => a + x[2], 0), s]).filter(x => x[0]).sort((a, b) => a[0] - b[0])[0];
@@ -158,15 +161,17 @@ ${MV.KINDS.map(([k, n]) => `<section><h3>${n}</h3><div class="o1q">${MV.SKILLS.f
   }
 
   // ---------------------------------------------- the game in its frame
-  function close() { if (!frame) return; const f = frame; frame = null; window.HOOP_ONE = null; document.body.classList.remove("o1on"); const i = f.querySelector("iframe"); if (i) i.src = "about:blank"; f.remove(); home(); }
-  function play() {
-    if (frame) return; const n = run ? 1 : SZ, A = n > 1 ? line(crew) : [me], B = n > 1 ? line(foes.L) : [foe], T = m => ({ name: m.name, pos: m.pos, cm: m.cm, ovr: m.ovr, ab: m.ab, look: m.face, gear: m.gear }), S = H.sound(), f = frame = document.createElement("div"); f.id = "o1F";
-    f.innerHTML = `<div class="o1load">${n > 1 ? `<div class="ot-ld ot-${n}">${[A, B].map((L, i) => `<div class="ot-l ${"ab"[i]}"><div class="ot-c">${L.map(m => one(m)).join("")}</div></div>`).join('<i aria-hidden="true">VS</i>')}</div>` : `<div class="o1v">${[me, foe].map((m, i) => `<div class="o1w ${"ab"[i]}">${card(m)}<b>${H.esc(H.short(m.name))}</b></div>`).join("<i>VS</i>")}</div>`}<p>スマホを横に持つと、大きく遊べる</p><div class="o1bar"><u></u></div><button type="button">やめる</button></div>`; const load = f.firstChild, bar = f.querySelector(".o1bar u"); load.querySelector("button").onclick = () => { H.SFX.tick(); close(); };
+  let match = null;   /* the rated match in the frame (fx/hl-one-rank.js); going away in the middle of it is a loss */
+  function close() { if (!frame) return; const f = frame; frame = null; const rated = match; if (match) match.quit(); match = null; window.HOOP_ONE = null; document.body.classList.remove("o1on"); const i = f.querySelector("iframe"); if (i) i.src = "about:blank"; f.remove(); home(); if (rated && $("#ovi")) $("#ovi").scrollTop = 0; }
+  /* o.drill: the practice court; o.match: a rated one, against o.foe */
+  function play(o) {
+    if (frame) return; o = o || {}; match = o.match || null; const rated = match, foe1 = o.foe || foe, n = run || rated || o.drill ? 1 : SZ, A = n > 1 ? line(crew) : [me], B = n > 1 ? line(foes.L) : [foe1], T = m => ({ name: m.name, pos: m.pos, cm: m.cm, ovr: m.ovr, ab: m.ab, look: m.face, gear: m.gear }), S = H.sound(), f = frame = document.createElement("div"); f.id = "o1F";
+    f.innerHTML = `<div class="o1load">${n > 1 ? `<div class="ot-ld ot-${n}">${[A, B].map((L, i) => `<div class="ot-l ${"ab"[i]}"><div class="ot-c">${L.map(m => one(m)).join("")}</div></div>`).join('<i aria-hidden="true">VS</i>')}</div>` : `<div class="o1v">${[me, foe1].map((m, i) => `<div class="o1w ${"ab"[i]}">${card(m)}<b>${H.esc(H.short(m.name))}</b></div>`).join("<i>VS</i>")}</div>`}<p>スマホを横に持つと、大きく遊べる</p><div class="o1bar"><u></u></div><button type="button">やめる</button></div>`; const load = f.firstChild, bar = f.querySelector(".o1bar u"); load.querySelector("button").onclick = () => { H.SFX.tick(); close(); };
     window.HOOP_ONE = {
-      you: T(A[0]), rival: Object.assign(T(B[0]), B[0].style ? { style: B[0].style } : null), ...(n > 1 ? { team: { n, you: A.map(T), rival: B.map(T), names: [H.name ? String(H.name() || "自分のチーム") : "自分のチーム", foes.name] } } : null), hall: run ? ALL[run.i].hall : mem.hall, run: run ? { at: ALL[run.i].at, boss: ALL[run.i].boss || "", lv: ALL[run.i].lv, end: run.i === ALL.length - 1 } : null, vol: S[0], mus: S[1], pic: n => new URL(`img/cut/s/${n}.webp`, document.baseURI).href,
+      you: T(A[0]), rival: Object.assign(T(B[0]), B[0].style ? { style: B[0].style } : null), ...(n > 1 ? { team: { n, you: A.map(T), rival: B.map(T), names: [H.name ? String(H.name() || "自分のチーム") : "自分のチーム", foes.name] } } : null), hall: run ? ALL[run.i].hall : mem.hall, run: run ? { at: ALL[run.i].at, boss: ALL[run.i].boss || "", lv: ALL[run.i].lv, end: run.i === ALL.length - 1 } : null, ...(rated ? { rank: rated.info, begin: rated.begin } : null), ...(o.drill ? { drill: true } : null), vol: S[0], mus: S[1], pic: n => new URL(`img/cut/s/${n}.webp`, document.baseURI).href,
       load: p => { bar.style.width = Math.round(20 + p * 80) + "%"; }, ready: () => { if (frame !== f) return; bar.style.width = "100%"; load.classList.add("bye"); setTimeout(() => load.remove(), 320); try { i.contentWindow.focus(); } catch (e) { } },
       fail: () => { if (frame !== f) return; load.querySelector("p").textContent = "読み込めなかった。通信を確かめて、もう一度試す"; load.querySelector("button").textContent = "もどる"; },
-      over: won => { const k = (won ? "w" : "l") + (n > 1 ? n : ""); if (run && won) { const w = got(run.i); run.won = true; if (!w || me.ovr < w) H.lad(run.i, me.ovr); } mem[k] = num(mem[k]) + 1; save(); return rec(n); }, exit: () => { if (frame === f) close(); } };
+      over: (won, score, stat) => { if (o.drill) return rec(1); if (n === 1) RK.tally(won, stat); if (rated) return rated.over(won, score); const k = (won ? "w" : "l") + (n > 1 ? n : ""); if (run && won) { const w = got(run.i); run.won = true; if (!w || me.ovr < w) H.lad(run.i, me.ovr); } mem[k] = num(mem[k]) + 1; save(); return rec(n); }, exit: () => { if (frame === f) close(); } };
     const i = document.createElement("iframe"); i.title = TITLE[n]; i.allow = "autoplay; gamepad"; i.src = "one/index.html"; i.onerror = () => window.HOOP_ONE && window.HOOP_ONE.fail(); f.prepend(i); document.body.appendChild(f); document.body.classList.add("o1on"); requestAnimationFrame(() => { bar.style.width = "20%"; });
   }
 
@@ -177,6 +182,9 @@ ${MV.KINDS.map(([k, n]) => `<section><h3>${n}</h3><div class="o1q">${MV.SKILLS.f
     return { first: first.length, html: `<div class="c1v"><h5 class="c1h">1v1で使える技<b>${ok.length}<small>/${ONE.length}</small></b></h5>${L.length ? `<div class="c1t">${L.map((s, i) => `<span${i < first.length ? ' class="new"' : ""} style="--i:${i}">${i < first.length ? "<i>初</i>" : ""}${s.name}</span>`).join("")}</div>` : ""}${low ? `<p>次は <b>${low[1].name}</b> ${lack(m, low[1]).filter(x => x[2]).map(x => `${N[x[0]]}あと${x[2]}`).join("、")}</p>` : ""}<button type="button" class="c1b">この選手で1v1</button></div>` };
   }
 
-  const api = { part, get on() { return !!frame; }, page(h, op, pick) { H = h; run = null; nudge = 0; if (pick) { mem.me = pick; mem.mode = 1; save(); me = foe = null; } /* "この選手で1v1" on a card means one against one */ if (op) { foes = { op, L: [] }; /* readyTeam takes the men of this mode out of it */ const L = of(op); if (L.length) { ready(); foe = me && L.find(m => m.pos === me.pos) || L[0]; } } main(); }, close, qa: { moves: () => SZ > 1 ? movesTeam(0) : moves(me), get crew() { return crew; }, get foes() { return foes; }, get me() { return me; }, get foe() { return foe; }, play, choose, ladder, get run() { return run; }, rivals: k => { if (k) tab = k; rivals(); }, set foe(m) { foe = m; } } };
+  // ---------------------------------------------- v4.1.0 ランク戦, ランキング, 挑まれた記録: fx/hl-one-rank.js, which gets what it needs of this file here
+  const RK = window.HoopOneRank({ get H() { return H; }, get me() { return me; }, mem, save, card, of, man, main: () => main(), ready: () => { ready(); SZ = 1; run = null; where = "rank"; }, choose: () => choose(), play });
+
+  const api = { part, entry: RK.entry, settle: RK.settle, get on() { return !!frame; }, page(h, op, pick, to) { H = h; run = null; nudge = 0; RK.settle(h.rk.s(), h.rk.save); if (to === "board") return RK.board(true); if (pick) { mem.me = pick; mem.mode = 1; save(); me = foe = null; } /* "この選手で1v1" on a card means one against one */ if (op) { foes = { op, L: [] }; /* readyTeam takes the men of this mode out of it */ const L = of(op); if (L.length) { ready(); foe = me && L.find(m => m.pos === me.pos) || L[0]; } } main(); }, close, qa: { moves: () => SZ > 1 ? movesTeam(0) : moves(me), get crew() { return crew; }, get foes() { return foes; }, get me() { return me; }, get foe() { return foe; }, play, choose, ladder, rank: RK, get run() { return run; }, rivals: k => { if (k) tab = k; rivals(); }, set foe(m) { foe = m; } } };
   window.HoopOne = api;
 })();

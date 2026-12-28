@@ -8,6 +8,7 @@
 //   input.touching                         a finger is on the right side, or a button is down
 //   input.device                           'touch' | 'keys' | 'pad' (what was used last)
 //   input.pads({ on, rest, list })         from the HUD: on = shown, rest = [x, y] where the stick waits, list = [{ k, x, y, r, el }] middle and radius in px of the box; el gets the class 'on' while it is down
+//                                          flip = the stick is at the right and the buttons at the left (left-handed); k = how much bigger the touch areas round the buttons are (1)
 //   input.role(side)                       0 = he has the ball, 1 = he guards: which buttons the keys and the gamepad mean. What is down is let go of (cancelled) when it changes
 //   input.team(on)                         two or three men a side: O, L1 and L2 mean パス ('pass') with the ball and 切り替え ('swap') without it; off (one against one) they do nothing
 //   input.enable(on)                       off: everything is let go of without events, fingers still on the glass stay ignored until they lift
@@ -35,7 +36,7 @@ const PADS = { 2: 'big', 0: 'side', 1: 'back', 5: 'go', 7: 'go', 3: 'trick', 4: 
 export function createInput(el, opt = {}) {
   const F = { ...FEEL, ...opt.feel }, now = opt.now || (() => performance.now()), win = window, doc = document, turned = opt.turned || (() => false);
   const move = { x: 0, y: 0, run: false }, fingers = new Map(), keys = new Set(), held = new Map(), watchers = new Set(), PAD = { m: 0, b: {}, s: 0 };
-  let out = [], on = true, side = 0, team = false, stick = null, padOn = false, device = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', timer = 0, box = null, clock = null, P = { on: false, rest: null, list: NONE };
+  let out = [], on = true, side = 0, team = false, stick = null, padOn = false, device = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', timer = 0, box = null, clock = null, P = { on: false, rest: null, list: NONE, flip: false, k: 1 };
 
   // the time of the finger, not of the handler. Another time base (old engines) is mapped by the smallest difference seen
   const stamp = e => { const n = now(), t = e.timeStamp; if (!t) return n; const d = n - t; if (d > -5 && d < 1500) return Math.min(n, t); clock = clock === null ? d : Math.min(clock, d); return Math.min(n, t + clock); };
@@ -51,7 +52,7 @@ export function createInput(el, opt = {}) {
   function release(k, src, t, cancelled) { const h = held.get(k); if (!h || h.src !== src) return; held.delete(k); t = Math.max(t, h.t); const e = { type: 'btn', k, on: false, t, dur: t - h.t }; if (cancelled) e.cancelled = true; out.push(e); light(k, false); }
   const light = (k, v) => { for (const b of P.list) if (b.k === k && b.el) b.el.classList.toggle('on', v); };
   // the nearest button under a finger that lands (between two: the nearer edge), and the one a sliding finger is really on
-  function pick(x, y) { let q = null, best = 1e9; for (const b of P.list) { const d = Math.hypot(x - b.x, y - b.y) - b.r; if (d < best && d <= (BIG(b.k) && (x > b.x || y > b.y) ? F.corner : F.near)) { best = d; q = b; } } return q && q.k; }
+  function pick(x, y) { let q = null, best = 1e9; for (const b of P.list) { const d = Math.hypot(x - b.x, y - b.y) - b.r; if (d < best && d <= (BIG(b.k) && ((P.flip ? x < b.x : x > b.x) || y > b.y) ? F.corner : F.near) * P.k) { best = d; q = b; } } return q && q.k; }
   function under(x, y) { for (const b of P.list) if (Math.hypot(x - b.x, y - b.y) <= b.r * F.slide) return b.k; return null; }
 
   // ---- the stick: a ring where the thumb lands, faint in its resting place until then. Only for the eye (class names in hud.css)
@@ -60,7 +61,7 @@ export function createInput(el, opt = {}) {
   const room = (v, r) => Math.min(r, Math.max(26, v - 10));                                                     // less way to the edge of the glass = shorter push on that side
   function steer(x, y) {
     const s = stick; s.x = x; s.y = y;
-    let rx = x < s.ox ? room(s.ox, F.ring) : F.ring, ry = y > s.oy ? room(box.h - s.oy, F.ring) : F.ring, nx = (x - s.ox) / rx, ny = (y - s.oy) / ry, m = Math.hypot(nx, ny);
+    let rx = P.flip ? x > s.ox ? room(box.w - s.ox, F.ring) : F.ring : x < s.ox ? room(s.ox, F.ring) : F.ring, ry = y > s.oy ? room(box.h - s.oy, F.ring) : F.ring, nx = (x - s.ox) / rx, ny = (y - s.oy) / ry, m = Math.hypot(nx, ny);
     if (m > 1) { nx /= m; ny /= m; m = 1; s.ox = x - nx * rx; s.oy = y - ny * ry; }                             // the ring follows the thumb
     s.nx = nx; s.ny = ny; const k = m < F.dead ? 0 : (m - F.dead) / (1 - F.dead) / m; move.x = nx * k; move.y = -ny * k; move.run = m >= (move.run ? F.runOff : F.run);
   }
@@ -76,7 +77,7 @@ export function createInput(el, opt = {}) {
     if (e.cancelable) e.preventDefault(); measure(); const t = stamp(e), [x, y] = place(e.clientX, e.clientY), rim = Math.min(x, box.w - x, box.h - y); out.push({ type: 'down', t });
     if (e.pointerType === 'mouse') { if (device !== 'touch') return; } else device = 'touch';
     const k = pick(x, y);
-    if (!k && x < box.w * .45) { if (stick || rim < 8 || y < box.h * (box.w > box.h ? .3 : .5)) return; stick = { id: e.pointerId, ox: x, oy: y, x, y, nx: 0, ny: 0, touch: e.pointerType === 'touch' }; move.x = move.y = 0; move.run = false; }
+    if (!k && (P.flip ? x > box.w * .55 : x < box.w * .45)) { if (stick || rim < 8 || y < box.h * (box.w > box.h ? .3 : .5)) return; stick = { id: e.pointerId, ox: x, oy: y, x, y, nx: 0, ny: 0, touch: e.pointerType === 'touch' }; move.x = move.y = 0; move.run = false; }
     else fingers.set(e.pointerId, { k: press(k, e.pointerId, t) ? k : null, dead: false, touch: e.pointerType === 'touch' });
     draw(); try { el.setPointerCapture(e.pointerId); } catch { }                                                 // made-up events of tests have no real pointer
   }
@@ -123,7 +124,7 @@ export function createInput(el, opt = {}) {
   const api = {
     move, get held() { return held.has('shoot') || held.has('block'); }, get device() { return device; }, get touching() { return !!(fingers.size || held.size); }, get stick() { return stick; }, get list() { return P.list; },
     poll() { if (padOn) readPad(); draw(); const list = out.length ? out.splice(0) : NONE; for (const f of watchers) f(list, move); return list; },
-    pads(p) { for (const b of P.list) if (b.el) b.el.classList.remove('on'); P = { on: !!p.on, rest: p.rest || null, list: p.list || NONE }; for (const k of held.keys()) light(k, true); draw(); },
+    pads(p) { for (const b of P.list) if (b.el) b.el.classList.remove('on'); P = { on: !!p.on, rest: p.rest || null, list: p.list || NONE, flip: !!p.flip, k: p.k || 1 }; for (const k of held.keys()) light(k, true); draw(); },
     role(s) { if (s === side) return; loose(); side = s; }, team(v) { v = !!v; if (v === team) return; loose(); team = v; }, place(x, y) { measure(); return place(x, y); },
     enable(v) { if (!v) reset(true); on = !!v; draw(); }, get on() { return on; }, drop() { reset(false); },
     watch(f) { watchers.add(f); return () => watchers.delete(f); },
