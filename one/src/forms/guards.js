@@ -1,5 +1,5 @@
 // the man on guard: further shapes of his jump at the shot, the step into the way, the reach for the ball and the hit he takes
-import { clip, arc } from '../clips.js?v=95ad5ce0df';
+import { clip, arc } from '../clips.js?v=c17e073424';
 export const FORMS = {
   block: {
     // straight up like a wall: chest to the shooter, both arms high, legs together

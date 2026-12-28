@@ -1,0 +1,14 @@
+/* HOOP LIFE ▸ 育成の続き: the card that takes the place of the name and はじめる while a life waits (fx/hl-resume.js) */
+.hub.rsm-on>.nmr,.hub.rsm-on>.gorow:not(.rsm-row){display:none}
+.rsm-card{flex:1;min-width:0;display:grid;gap:10px;padding:11px 12px 14px;border:1px solid rgba(255,138,77,.6);border-radius:var(--u-r);background:#131a2e}
+.rsm-card p{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:3px 10px;margin:0;color:#fff;font:700 14px/1.35 var(--u-f)}
+.rsm-card p small{font-size:13px;color:var(--u-mut)}
+.rsm-card p b{grid-column:1/-1;font-weight:900;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rsm-card p span{white-space:nowrap;color:#d3dcee}
+.rsm-ask p{grid-template-columns:minmax(0,1fr)}
+.rsm-btn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px}
+.rsm-btn>button{min-width:0;height:54px;min-height:0;margin:0;padding:0 6px;border:1px solid var(--u-line);border-radius:14px;background:var(--u-card2);color:#fff;font:700 15px/1.2 var(--u-f);white-space:nowrap}
+.rsm-row .rsm-btn>.go2{height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,#ff7443,#e2431f);font-weight:900;font-size:22px}
+.rsm-ask .rsm-btn{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-height:760px) and (max-width:480px){.rsm-card{gap:8px;padding:8px 11px 12px}.rsm-btn>button,.rsm-row .rsm-btn>.go2{height:48px}}
+@media(max-height:480px){.rsm-card{gap:8px;padding:8px 11px 11px}.rsm-btn>button,.rsm-row .rsm-btn>.go2{height:46px}}

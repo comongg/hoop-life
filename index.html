@@ -1105,9 +1105,10 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <link rel="stylesheet" href="fx/hl-pvp.css?v=3">
 <link rel="stylesheet" href="fx/hl-ui.css?v=26">
 <link rel="stylesheet" href="fx/hl-wide.css?v=6">
-<link rel="stylesheet" href="fx/hl-one.css?v=7">
-<link rel="stylesheet" href="fx/hl-one-rank.css?v=1">
+<link rel="stylesheet" href="fx/hl-one.css?v=8">
+<link rel="stylesheet" href="fx/hl-one-rank.css?v=2">
 <link rel="stylesheet" href="fx/hl-body.css?v=1">
+<link rel="stylesheet" href="fx/hl-resume.css?v=1">
 </head>
 <body>
 <div id="ab" hidden role="dialog" aria-modal="true" aria-label="奈落スカウト"><canvas class="ab-gl" aria-hidden="true"></canvas><div class="ab-vg" aria-hidden="true"></div><div class="ab-ey" aria-hidden="true"></div>
@@ -1148,11 +1149,13 @@ body.calm .mt.ar .ev,body.calm .mt.ar .msc b.hit,body.calm .mt.ar .mck.z{animati
 <script src="fx/hl-one-body.js?v=1"></script>
 <script src="fx/hl-body.js?v=1"></script>
 <script src="fx/hl-one-ladder.js?v=2"></script>
-<script src="fx/hl-one-rate.js?v=1"></script>
+<script src="fx/hl-one-rate.js?v=2"></script>
 <script src="fx/hl-one-badge.js?v=1"></script>
-<script src="fx/hl-one-rank.js?v=1"></script>
-<script src="fx/hl-one.js?v=10"></script>
-<script src="fx/hl-news.js?v=8"></script>
+<script src="fx/hl-one-rank.js?v=2"></script>
+<script src="fx/hl-one-day.js?v=1"></script>
+<script src="fx/hl-one.js?v=11"></script>
+<script src="fx/hl-resume.js?v=1"></script>
+<script src="fx/hl-news.js?v=9"></script>
 <script src="fx/hl-fusion-ui.js?v=12"></script>
 <script>
 {
@@ -1495,18 +1498,18 @@ async function blindShow(Y,r){const ev=blindLog.splice(0),o=ovr(),d=Y.line?Y.lin
 const GEAR_RR=3;
 const gearPics=(G,n)=>[...new Set(G)].map(k=>`<span class="grp" title="${HoopGear.GEARS[k].nm}"><img src="img/gear/${k}.webp" alt="${HoopGear.GEARS[k].nm}" width="${n||30}" height="${n||30}">${HoopGear.count(G,k)>1?`<i>${HoopGear.count(G,k)}</i>`:""}</span>`).join("");
 /* g: { G gears, gq waiting }; asks once for every gauge filled */
-async function gearAsk(g,where,R,talent){if(g.gq>0)await boardRest();let rr=0;while(g.gq>0){const cs=HoopGear.offer(g.G,where,R(),talent()),lg=cs.some(k=>HoopGear.GEARS[k].rar),re=where!=="day"&&TEAM.pp>=GEAR_RR+rr;if(!cs.length){g.gq--;continue}
+async function gearAsk(g,where,R,talent){if(g.gq>0)await boardRest();let rr=where==="day"?0:HoopResume.rr;while(g.gq>0){const cs=HoopGear.offer(g.G,where,R(),talent()),lg=cs.some(k=>HoopGear.GEARS[k].rar),re=where!=="day"&&TEAM.pp>=GEAR_RR+rr;if(!cs.length){g.gq--;continue}
     ovShow(`<div class="trn ger" id="trn"><div class="trt"><h2>ギアを選ぶ</h2><span><b>${g.G.length+1}</b>個目</span></div>${g.G.length?`<div class="trh"><small>いまのギア</small>${gearPics(g.G)}</div>`:`<p class="nt">リングに入るとゲージがたまり、満タンになるたびに1つ選べる。この人生の最後まで効く。</p>`}<div class="trs">${cs.map(k=>{const c=HoopGear.GEARS[k],n=HoopGear.count(g.G,k);return `<button type="button" class="tcd gcd${c.rar?" leg":""}" data-t="${k}" aria-pressed="false"><img src="img/gear/${k}.webp" alt="" width="72" height="72"><span><b>${c.nm}${c.rar?`<em>伝説</em>`:n?`<em>${n+1}個目</em>`:""}</b><i>${c.d}</i></span></button>`}).join("")}${where!=="day"?`<button type="button" class="tcd grr" data-t="_re"${re?"":" disabled"}><span><b>引き直す</b><i>練習 ${GEAR_RR+rr}（いま ${TEAM.pp}）</i></span></button>`:""}</div></div>`,"bg_zone");
     if(lg){SFX.rainbow();flash("rain",350);buzz([40,30,90]);const e=document.querySelector(".gcd.leg");if(e){const [x,y]=at(e);burst(x,y,60,RAINBOW,8)}}
-    const k=await trainWait();if(k==="_re"){TEAM.pp-=GEAR_RR+rr;rr+=2;saveTeam();continue}g.gq--;g.G.push(k);if(!TEAM.gl.gr.includes(k)){TEAM.gl.gr.push(k);HoopGoals.add(TEAM.gl,"gear",TEAM.gl.gr.length)}HoopGoals.add(TEAM.gl,"gears",g.G.length);if(g.pick)g.pick(k)}}
-async function dropYear(p){
-  if(S.gq>0){tbFlush();await gearAsk({G:S.gr,get gq(){return S.gq},set gq(v){S.gq=v},pick:k=>{if(k==="tal"&&S.talent<6)S.talent++}},S.ny?"nba":"life",()=>Math.random,()=>S.talent)}
+    const k=await trainWait();if(k==="_re"){TEAM.pp-=GEAR_RR+rr;rr+=2;saveTeam();HoopResume.re(rr);continue}g.gq--;g.G.push(k);if(!TEAM.gl.gr.includes(k)){TEAM.gl.gr.push(k);HoopGoals.add(TEAM.gl,"gear",TEAM.gl.gr.length)}HoopGoals.add(TEAM.gl,"gears",g.G.length);if(g.pick)g.pick(k)}}
+async function dropYear(p){HoopResume.year(p);
+  if(S.gq>0){tbFlush();await gearAsk({G:S.gr,get gq(){return S.gq},set gq(v){S.gq=v},pick:k=>{if(k==="tal"&&S.talent<6)S.talent++;HoopResume.year()}},S.ny?"nba":"life",()=>HoopResume.dice("gear"+S.gr.length+"."+HoopResume.rr),()=>S.talent)}
   tbFlush();S.rush=p.rush;S.gain=0;if(p.rs==="done")tbLog("成長期が4年続いた","hot");
   const fever=S.fv>0;if(fever)S.fv--;const F=fever||p.rush>0,yi=yearIx(),last=yi===4||yi===7||yi===11||yi===15||yi===18;
-  const P=HoopTrain.plan({T:S.tr||[],stage:S.ny?"nba":S.cy?"col":S.grade<=5?"es":S.grade<=8?"ms":"hs",talent:S.talent,F,form:envOf()==="elite"?(roleOf()?1:-1):0,apt:POS[S.pos].apt},Math.random);const CT=HoopCourts.COURTS[S.crt]||HoopCourts.COURTS.gym;P.board=HoopCourts.on(S.crt,P.board);P.look=CT.look;P.rate=CT.rate;P.F2=F;HoopGear.apply(S.gr,P,{last,cmb:S.cm20},Math.random);P.gx=S.gx;P.gl=S.gl;P.gn=HoopGear.need(S.gl);P.gear=S.gr.join(" ");
+  HoopResume.dice("year");const P=HoopTrain.plan({T:S.tr||[],stage:S.ny?"nba":S.cy?"col":S.grade<=5?"es":S.grade<=8?"ms":"hs",talent:S.talent,F,form:envOf()==="elite"?(roleOf()?1:-1):0,apt:POS[S.pos].apt},Math.random);const CT=HoopCourts.COURTS[S.crt]||HoopCourts.COURTS.gym;P.board=HoopCourts.on(S.crt,P.board);P.look=CT.look;P.rate=CT.rate;P.F2=F;HoopGear.apply(S.gr,P,{last,cmb:S.cm20},Math.random);P.gx=S.gx;P.gl=S.gl;P.gn=HoopGear.need(S.gl);P.gear=S.gr.join(" ");
   const sk=S.ny?"nba":S.cy?"col":S.grade<=5?"es":S.grade<=8?"ms":"hs",line=DLINE[sk]?{at:TRS[sk][2](),...DLINE[sk]}:null;
   const Y=Object.assign(P,{st:AB.map(([k])=>S.st[k]),yi,label:label().replace(/ (.)年$/,"$1").replace("小学","小").replace("中学","中").replace("高校","高").replace("大学","大").replace(/UBA (\d)年目/,"UBA$1"),cm:S.h,stage:["es","ms","hs","col","nba"].indexOf(sk),F,grow:p.rs==="start",last,line});
-  let r;if(BRD){BRD.talent(S.talent);BRD.show();if(p.force)BRD.qa.force(p.force);r=await BRD.year(Y)}else r=blindYear(Y);
+  if(HoopResume.log){Y.seed=HoopResume.seed;Y.log=HoopResume.log;Y.onball=HoopResume.ball}let r;if(BRD){BRD.talent(S.talent);BRD.show();if(p.force)BRD.qa.force(p.force);r=await BRD.year(Y)}else r=blindYear(Y);
   p.res=AB.map(([k],i)=>{S.st[k]+=r.gain[i];S.gain+=r.gain[i];return{r:[0,1,2,3,5,6][r.top[i]],g:r.gain[i]}});p.bloom=!r.miss&&!r.up&&r.balls>=BLOOM_N;if(r.rainbow)S.fv=2+(HoopGear.has(S.gr,"fev")?1:0);S.cm20=(r.cy||0)>=20;HoopGear.fill(S,S.gain);S.bk=(S.bk||0)+r.rainbow;S.gk=(S.gk||0)+r.gold;
   {const g=TEAM.gl;HoopGoals.add(g,"rb",r.rainbow);HoopGoals.add(g,"gd",r.gold);HoopGoals.add(g,"year",S.gain);HoopGoals.add(g,"combo",r.combo||0);if(r.up)HoopGoals.add(g,"up",1);if(!r.miss&&r.balls>7)HoopGoals.add(g,"clean",1);goalNews()}
   if(!BRD)await blindShow(Y,r);
@@ -1516,10 +1519,10 @@ const BLOOM_N=15;
 /* a life from はじめる to its card. However it ends (the card, 中断, no board, an error), the home screen follows */
 function turboLife(first){let left=false;return run(async()=>{TB=true;blindLog.length=0;const fresh=!S.grade&&!S.cy&&!S.ny;
     try{/* v3.3.13: the board is still on its way (first visit): the first training is chosen meanwhile */if(!BRD&&!noGL&&fresh&&S.phase==="youth"){skipping=false;dropLoad();await Promise.race([dropLoad.p,tsleep(60)]);if(!BRD&&!noGL)await trainEvent(S.grade+6)}if(!await boardReady())throw Object.assign(Error("left"),{left:1});skipping=false;ovHide();DropSnd.start(AC,ACM);tbSeen={p:(S.path||[]).length,t:(S.tour||[]).length,q:((S.rival&&S.rival.q)||"").length,lb:S.lb?1:0};
-      if(BRD){BRD.begin({resume:!fresh,talent:S.talent,st:AB.map(([k])=>S.st[k]),face:faceUrl(S.face),calm:FXO.calm,flash:FXO.flash,short:FXO.short});BRD.show();if(fresh&&S.talent>4)await BRD.moment("tal"+S.talent)}
+      if(BRD){BRD.begin({resume:!fresh,carry:HoopResume.carry,talent:S.talent,st:AB.map(([k])=>S.st[k]),face:faceUrl(S.face),calm:FXO.calm,flash:FXO.flash,short:FXO.short});BRD.show();if(fresh&&S.talent>4)await BRD.moment("tal"+S.talent)}
       if(first)tbLog(first,"rb");
-      while(S){const ph=S.phase;if(ph==="youth")await yearTurn();else if(ph==="college")await collegeTurn();else if(ph==="nba")await nbaTurn();else break}tbFlush()}
-    catch(e){if(!e||!e.left)throw e;left=true}finally{TB=false;tapOnly=false;tbClear();if(BRD)BRD.hide()}}).then(()=>{if(busy)return;if(left){tapRes=null;cleanup()}ovHide();showPick();const o1=one1;one1=null;if(o1&&!left){const r=TEAM.coll.find(x=>x.name===o1.name&&x.ovr===o1.ovr&&x.pos===o1.pos);if(r)oneScreen(null,recId(r))}})}
+      while(S){HoopResume.turn();const ph=S.phase;if(ph==="youth")await yearTurn();else if(ph==="college")await collegeTurn();else if(ph==="nba")await nbaTurn();else break}tbFlush()}
+    catch(e){if(!e||!e.left)throw e;left=true}finally{HoopResume.end();TB=false;tapOnly=false;tbClear();if(BRD)BRD.hide()}}).then(()=>{if(busy)return;if(left){tapRes=null;cleanup()}ovHide();showPick();const o1=one1;one1=null;if(o1&&!left){const r=TEAM.coll.find(x=>x.name===o1.name&&x.ovr===o1.ovr&&x.pos===o1.pos);if(r)oneScreen(null,recId(r))}})}
 /* whatever ran and however it ended, an empty screen turns into the home screen */
 async function run(fn){if(busy)return;busy=true;skipping=false;try{await fn()}catch(e){console.error(e)}finally{busy=false;skipping=false;tapRes=null;cleanup();setTimeout(()=>{if(!busy&&!$("#ov").classList.contains("show")&&!(BRD&&BRD.on))showPick()},60)}}
 
@@ -1534,7 +1537,7 @@ const ovr=()=>Math.round(AB.reduce((a,[k])=>a+S.st[k],0)/8);
 const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
 /* demo-only class rank: a rough normal model of the same-year population */
 /* shown in the admin menu so a player can tell whether the page has updated: raise it on every release */
-const APP_VER="v4.3.1";window.APP_VER_SHOWN=APP_VER;
+const APP_VER="v4.4.0";window.APP_VER_SHOWN=APP_VER;
 /* v1.7.0 (owner): nothing stops at 99 any more; this only keeps a broken save from holding nonsense */
 const OMAX=999;
 const GRADE_N=130000;
@@ -2088,7 +2091,7 @@ const TOURS={
 /* awards, best first: [label, colour] */
 const AWD=[["奈落突破","rb"],["シーズンMVP","rb"],["ファイナルMVP","rb"],["UBA優勝","g"],["得点王","g"],["最優秀守備選手","g"],["オールUBA 1st","g"],["オールUBA 2nd","r"],["オールUBA 3rd","r"],["オールスター","r"],["新人王","r"],
   ["大学最優秀選手","g"],["UCAA 大会MVP","r"],["大学オールアメリカン","r"],["高校最優秀選手","g"],["高校オールアメリカン","b"],["高校大会MVP","b"],["中学大会MVP","b"],["小学大会MVP","b"]];
-function giveAwards(key,champ,ppg,starter){const A=[],o=ovr(),rk=rankOf(),R=Math.random;
+function giveAwards(key,champ,ppg,starter){const A=[],o=ovr(),rk=rankOf(),R=HoopResume.dice("award");
   if(key==="nba"){const ace=o>=94,top=(n,ps)=>rk<=n&&R()<ps[rk-1];
     /* the league holds about fifteen years of players, so the best of one year is an all-star, not automatically the MVP */
     if(S.ny===1&&top(3,[1,.6,.3]))A.push("新人王");
@@ -2124,7 +2127,7 @@ async function quitEvent(stg,demo){await boardRest();
     await (extraScene(window.Encore,"quit",{title:"挫折",sub:why})??stamp("挫折","dim",1000));
   ovShow(`<div class="quit"><div class="qzw">${stg==="es"?"小学5年の終わり":"中学3年の終わり"}</div><div class="qzt">挫折</div><div class="qzy">${esc(why)}</div><div class="qzn">${esc(name)}はバスケをやめた</div><div class="qzo">最後の OVR ${o}</div></div>`,"bg_sunset");
   await wait(600);await waitTap();ovHide()}
-async function quitCheck(stg){const q=QUIT[stg];if(!(S.forceQuit===stg||(ovr()<=q[0]&&!HoopGear.has(S.gr,"omr")&&Math.random()<q[1]))){if(ovr()<=q[0]&&TB&&BRD&&BRD.on)await BRD.moment("stay");return false}
+async function quitCheck(stg){const q=QUIT[stg];if(!(S.forceQuit===stg||(ovr()<=q[0]&&!HoopGear.has(S.gr,"omr")&&HoopResume.dice("quit")()<q[1]))){if(ovr()<=q[0]&&TB&&BRD&&BRD.on)await BRD.moment("stay");return false}
   /* from here the life is over: leaving during the word 挫折 goes home at once, with the player kept in the collection */
   let out=null;delete S.forceQuit;S.over=1;try{await quitEvent(stg)}catch(e){if(!e||!e.left)throw e;out=e}
   S.quit=stg;S.path.push(stg==="es"?"小学校でバスケをやめた":"中学でバスケをやめた");
@@ -2161,8 +2164,8 @@ async function rivalVS(win,round,stage){if(skipping||!S||!S.rival)return;const R
   document.body.appendChild(d);SFX.whoosh();buzz([30,40,30]);await wait(380);SFX.hit();if(v[0]!=="blue")shake();if(v[0]==="gold"){SFX.kyuin();flash("gold",300)}else if(v[0]==="red")flash("red",200);
   await wait(v[0]==="gold"?1900:1500);d.classList.add("out");await wait(260);d.remove()}
 async function tourEvent(key,o){
-  o=o||{};hold();if(S&&!S.rival&&!o.demo&&S.rivalAt===key){makeRival();S.rival.at=key;rivalUp();await rivalIntro(TOURS[key].t)}
-  if(S&&!S.rival&&o.demo&&o.rival){makeRival();await rivalIntro(TOURS[key].t)}skipping=false;const T=TOURS[key],N=T.R.length,z=zOf(),elite=envOf()==="elite",nr=T.nba?NBAROLE(ovr()):null,st=nr?nr[1]>=15:roleOf();
+  o=o||{};hold();if(S&&!S.rival&&!o.demo&&S.rivalAt===key){HoopResume.dice("rival");makeRival();S.rival.at=key;rivalUp();await rivalIntro(TOURS[key].t)}
+  if(S&&!S.rival&&o.demo&&o.rival){makeRival();await rivalIntro(TOURS[key].t)}skipping=false;HoopResume.dice("tour");const T=TOURS[key],N=T.R.length,z=zOf(),elite=envOf()==="elite",nr=T.nba?NBAROLE(ovr()):null,st=nr?nr[1]>=15:roleOf();
   let w=0;if(o.wins!=null)w=o.wins;else{const team=nr?(ovr()-NBA_TEAM0)/5+gauss()*.8:1.15*2.6*Math.tanh(z/2.6)+(elite?.5:0)+gauss()*.55;/* one player alone cannot carry a team: the strength levels off at the top */for(let i=0;i<N;i++){if(Math.random()<1/(1+Math.exp(-(team+1-.42*i))))w++;else break}}
   const meet=!S.rival?-1:w>=N?N-1:(w>=Math.min(T.ms,N-2)||Math.random()<.35)?w:-1;
   const champ=w>=N,games=w+(champ?0:1),ppg=nr?Math.max(1.5,nr[1]+(ovr()-88)*.35+gauss()*1.5):Math.max(1.5,(7+4.2*z)*(st?1:.42)+gauss()*1.5),pr=POSR[S.pos];
@@ -2227,7 +2230,7 @@ function storyHtml(){const t=(S.tour||[])[(S.tour||[]).length-1],k=t&&STORY[t.k]
   if(R&&(met||q))A.push(`<div class="s2 rv"><i class="fc" style="background-image:${faceBg(R.f)}"></i><div><small>${met?"ライバル出現":"ライバル"}</small><b>${nmBr(R.name)}</b></div><span>${met&&S.tup?"<em>素質が1段階上がった</em>":""}${q?`${R.w}勝${R.l}敗`:"まだ戦っていない"}</span></div>`);
   return`<div class="sty c${Math.max(1,Math.min(6,t.tier||1))}"><div class="s1"><i class="fc" style="background-image:${faceBg(S.face)}"></i><div><small>${TOURS[k].t}</small><b>${esc(t.r)}</b><span>平均${(+t.p||0).toFixed(1)}点・${esc(t.role)}</span></div><div class="rk"><small>同学年</small><b>${rk.toLocaleString()}<i>位</i></b></div></div>${A.join("")}</div>`}
 async function trainEvent(age){const st=trainStage();if(S.trs===st)return;await boardRest();if(TB)tbFlush();if(window.HLWords){if(st==="ms")HLWords.person(S.face);if(!S.rival&&S.rivalAt){HLWords.load("rival");HLWords.ground("red")}}if(window.HLPeak)HLPeak.load(...(st==="es"?["national"]:st==="col"?["draft","uba","mvp","limit"]:st==="ms"?["monster","otherdim"]:[]));
-  S.tr=HoopTrain.norm(S.tr);const D=TRS[st],done=S.ny?16+S.ny:S.cy?12+S.cy:S.grade,o=ovr(),pace=Math.round(o+(D[1]-done)*TR_YEAR),line=D[2](),gap=pace-line,cs=HoopTrain.offer(S.tr,st,{rival:!!S.rival},Math.random);
+  S.tr=HoopTrain.norm(S.tr);HoopResume.dice("offer");const D=TRS[st],done=S.ny?16+S.ny:S.cy?12+S.cy:S.grade,o=ovr(),pace=Math.round(o+(D[1]-done)*TR_YEAR),line=D[2](),gap=pace-line,cs=HoopTrain.offer(S.tr,st,{rival:!!S.rival},Math.random);
   ovShow(`<div class="trn" id="trn"><div class="trt"><h2>${D[0]}</h2><span>いまの OVR<b>${o}</b></span></div>
   ${storyHtml()}<div class="trg ${gap<0?"low":gap>=4?"hi":"mid"}"><div><small>ふつうに伸びた場合</small><b>${pace}</b></div><i>${gap<0?"届かない":gap>=4?"余裕がある":"ぎりぎり"}</i><div><small>${D[3]}</small><b>${line}</b></div></div>
   ${S.tr.length?`<div class="trh"><small>これまで</small>${trainPics(S.tr)}</div>`:""}
@@ -2285,7 +2288,7 @@ async function nbaTurn(){
   await trainEvent(23+S.ny);
   S.ny++;const p=admPlan(22+S.ny)||S.plan||planYear(22+S.ny);S.plan=null;
   await dropYear(p);
-  if(ovr()>=LIMIT.o&&Math.random()<LIMIT.p)await limitBreak();
+  if(ovr()>=LIMIT.o&&HoopResume.dice("limit")()<LIMIT.p)await limitBreak();
   await tourEvent("nba");
   /* the awards were drawn when the season ended (giveAwards); the big ones get their own moment here */
   const aw=S.lastAw||[];S.lastAw=null;
@@ -2350,7 +2353,7 @@ function normTeam(T){const D={name:"マイチーム",slots:{},coll:[],lives:0,be
   const ids=new Set(Object.values(slots).map(c=>c.id||(c.name+"|"+c.pos+"|"+c.ovr)));
   /* what is worn: a level by the card's id for each kind. Anything on a card that is not a starter goes back to the bag */
   const worn=(v,q)=>{const o={};if(v&&typeof v==="object"&&!Array.isArray(v))for(const [id,x] of Object.entries(v)){const L=Math.floor(+x),k=L>=1&&HoopEquip.keyOf(q,L);if(!k)continue;if(ids.has(id))o[id]=L;else inv[k]=Math.min(99,inv[k]+1)}return o},eq=worn(T.eq,"b"),eh=worn(T.eh,"h"),ew=worn(T.ew,"w"),ej=worn(T.ej,"j");
-  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,eh,ew,ej,tk:T.tk===2?2:T.tk?1:0,boss:Math.max(0,Math.min(9999,Math.floor(+T.boss||0))),dy:HoopDaily.norm(T.dy),...glNorm(T,slots,coll,lives),one:(Array.isArray(T.one)?T.one:[]).slice(0,60).map(x=>Math.max(0,Math.min(9999,Math.floor(+x||0)))),ork:HoopOneRate.norm(T.ork),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):"",nmd:T.nmd?1:0,
+  return{name:typeof T.name==="string"&&T.name.trim()?T.name.slice(0,24):D.name,slots,coll,lives,best:Math.max(0,+T.best||0),sel:SLOTS.includes(T.sel)?T.sel:"PG",rec:normRec(T.rec),pvp:pvpNorm(T.pvp),bt:T.bt===undefined?Math.min(9,3*lives):Math.min(9,n(T.bt)),inv,eq,eh,ew,ej,tk:T.tk===2?2:T.tk?1:0,boss:Math.max(0,Math.min(9999,Math.floor(+T.boss||0))),dy:HoopDaily.norm(T.dy),...glNorm(T,slots,coll,lives),one:(Array.isArray(T.one)?T.one:[]).slice(0,60).map(x=>Math.max(0,Math.min(9999,Math.floor(+x||0)))),ork:HoopOneRate.norm(T.ork),o1d:HoopOneDay.norm(T.o1d),nkc:nickCounts(T.nkc),tn:tnNorm(T.tn),pn:typeof T.pn==="string"?T.pn.trim().slice(0,16):"",nmd:T.nmd?1:0,
     scp:T.scp&&typeof T.scp==="object"&&Array.isArray(T.scp.cards)&&T.scp.cards.filter(ok).length?{from:typeof T.scp.from==="string"?T.scp.from.slice(0,60):"スカウト",cards:T.scp.cards.filter(ok).slice(0,5).map(fix)}:null,r1:T.r1?1:0,pp:Math.max(0,Math.min(9999,Math.floor(+T.pp||0))),nmt:Math.max(0,Math.min(99,Math.floor(+T.nmt||0))),pnt:Math.max(0,Math.min(99,Math.floor(+T.pnt||0))),cos:cosNorm(T.cos),aby:HoopAbyss.norm(T.aby,[T.name,T.lives,T.pp,...(Array.isArray(T.coll)?T.coll.slice(0,9):[]).map(c=>c&&(c.id||c.name))].join("|")),btd:T.btd&&typeof T.btd==="object"&&typeof T.btd.d==="string"?{d:T.btd.d.slice(0,10),n:n(T.btd.n)}:{d:"",n:0},pq:ppNorm(T.pq)||{sc:0,rv:0},pku:ppNorm(T.pku)}}
 let teamSaved=null;
 /* v1.6.46: the team name colours bought in the 店 (own: bought, on: shown) */
@@ -2680,7 +2683,7 @@ phrs(document.body);new MutationObserver(R=>{for(const r of R)for(const a of r.a
 function newsAsk(){if(!window.HoopNews||window.HL_NOTITLE&&!window.HL_NEWS)return;const played=TEAM.lives||TEAM.coll.length;if(!played){if(!HoopNews.read())HoopNews.mark(APP_VER);return}
   if(busy||document.hidden||$("#ttl")||$("#nws")||$("#mov")||$("#staleTeam")||$("#tnmp").classList.contains("show")||!document.querySelector("#ovi>.hub"))return;
   HoopNews.show(APP_VER,{esc,ac,tick:()=>SFX.tick(),can:k=>k==="one"?!!(SLOTS.some(s=>TEAM.slots[s])||TEAM.coll.length):k==="fus"||k==="shop",say:k=>k==="one"?"1v1を見にいく":k==="fus"?"合成を見にいく":"見にいく",go:k=>{if(k==="one")oneScreen();else if(k==="fus")fusionScreen();else if(k==="shop"){try{sessionStorage.setItem("hl_shopTab","look");sessionStorage.setItem("hl_shopY","0")}catch(e){}shopScreen()}}})}
-function showPick(){S=null;setTimeout(newsAsk,450);setTimeout(()=>{verBar();verCheck();if(!TEAM.nmd&&TEAM.lives&&!$("#ttl"))askTeamName()},0);if(TEAM.tk){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
+function showPick(){S=null;setTimeout(newsAsk,450);setTimeout(()=>{verBar();verCheck();if(!TEAM.nmd&&TEAM.lives&&!$("#ttl"))askTeamName()},0);if(TEAM.tk&&!HoopResume.wait){const k=TEAM.tk===2?"u":"t";TEAM.tk=0;TEAM.inv[k]=Math.min(99,TEAM.inv[k]+1);saveTeam()}if(TEAM.pku&&!HoopResume.wait){TEAM.pp=Math.min(9999,TEAM.pp+ppCost(TEAM.pku));TEAM.pq=TEAM.pku;TEAM.pku=null;saveTeam()}SLOTS.forEach(k=>keepInColl(TEAM.slots[k]));if(TEAM.slots[TEAM.sel]){const e=["PG","SG","SF","PF","C"].find(k=>!TEAM.slots[k]);if(e){TEAM.sel=e;saveTeam()}}
   const sc=teamScore(),g=gradeOf(sc),gi=GRADES.indexOf(g),nx=GRADES[gi-1],pc=nx?Math.max(0,Math.min(100,Math.round(100*(sc-g[1])/(nx[1]-g[1])))):100,R=TEAM.rec,n=SLOTS.filter(k=>TEAM.slots[k]).length;
   const tok=(k,i)=>{const c=TEAM.slots[k],look=c&&cardLook(c),[x,y0,z]=SPOT[k],y=y0<50?47:y0<80?70:y0;/* the numbers stand over the top of this court, so the back rows are lower */return `<button type="button" class="slot tok${c?" has "+look.tc:" empty"}${TEAM.sel===k?" sel":""}" data-p="${k}" style="--x:${x}%;--y:${y}%;--s:${z};--i:${i}" aria-label="${k} ${c?esc(c.name)+" OVR "+(c.ovr+eqOf(c))+(eqOf(c)?"（装備+"+eqOf(c)+"込み）":"")+bandSay(wears(c,"w"))+bodySay(c.face):"空き"}">${c?`<span class="mc"${look.frame}><i style="${faceCut(c.face,1)}"></i>${bodyChips(c.face)}<img src="img/ui/pos_${k}.webp" alt=""><b${eqLv(c)?` class="up ${HoopEquip.keyOf("b",eqLv(c))}"`:eqOf(c)?` class="up"`:""}>${c.ovr+eqOf(c)}</b></span>${gearTok(gearOf(c))}`:`<span class="gh"><em>+</em><img src="img/ui/pos_${k}.webp" alt=""></span>`}</button>`};
   ovShow(`<div class="hub"><div class="tnm"><input id="tmIn" maxlength="14" value="${esc(TEAM.name)}"${TEAM.cos.on?` class="dc-${TEAM.cos.on}"`:""} aria-label="チーム名${TEAM.nmd?"（押すと名前を変える）":""}"${TEAM.nmd?" readonly":""}><button type="button" class="ppb${ppLabel(TEAM.pq)?" on":""}" id="ppb" aria-label="練習ポイント ${TEAM.pp}${ppLabel(TEAM.pq)?"・次の人生で "+ppLabel(TEAM.pq):"・店を開く"}">練習<b>${TEAM.pp}</b></button><button type="button" class="hset" id="hset" aria-label="設定を開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
@@ -2690,8 +2693,8 @@ function showPick(){S=null;setTimeout(newsAsk,450);setTimeout(()=>{verBar();verC
 <div class="tsel2" id="tsel"></div></div>
 ${homeRow()}<div class="nmr"><label for="nmIn">名前</label><input id="nmIn" maxlength="16" value="${esc(TEAM.pn||rname())}"><button type="button" id="reroll">別の名前</button></div>
 <div class="gorow">${TEAM.inv.t||TEAM.inv.u?`<button type="button" class="tkb" id="tkb" aria-pressed="false" aria-label="素質確定チケットを使う（4以上 ${TEAM.inv.t}枚・5以上 ${TEAM.inv.u}枚）">${icon(TEAM.inv.t?"t":"u")}<span>使わない<b>×${TEAM.inv.t+TEAM.inv.u}</b></span></button>`:""}<button type="button" class="go2" id="tgo">はじめる<small id="tgoS"></small></button></div>
-${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */requestAnimationFrame(gorowStuck);
-  let tkOn=0;const tkOrder=[0,...(TEAM.inv.t?[1]:[]),...(TEAM.inv.u?[2]:[])];const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質${tkOn===2?5:4}以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
+${tabBar("home")}</div>`,"bg_col","#0a0e18");/* v1.6.25: the team's home stands in the owner's training gym (bg_col) in place of flat dark, which on an iPad showed as empty sides */o1Show();requestAnimationFrame(gorowStuck);
+  HoopResume.home();let tkOn=0;const tkOrder=[0,...(TEAM.inv.t?[1]:[]),...(TEAM.inv.u?[2]:[])];const tsel=()=>{const k=TEAM.sel,c=TEAM.slots[k];$("#tgoS").textContent=tkOn?`${k}・素質${tkOn===2?5:4}以上確定`:`${k}・${TEAM.lives+1}回目の人生`;
     $("#tsel").innerHTML=c?`<img src="img/ui/pos_${k}.webp" alt="${k}"><div><span class="fit"><span class="nmt">${esc(c.name)}</span></span><small${eqOf(c)?` class="bd"`:""}>OVR ${c.ovr+eqOf(c)}${eqOf(c)?`<em class="eqv ${eqLv(c)?HoopEquip.keyOf("b",eqLv(c)):"h"}">（${c.ovr} +${eqOf(c)}）</em>`:""} <span class="apf" data-f="${Math.sign(fitPct(k,c.st,c.h))}">適性 ${pctTx(fitPct(k,c.st,c.h))}</span></small></div><div class="acts"><button type="button" class="eqb" id="teq">装備</button><button type="button" id="tcard">カード</button><button type="button" class="rm" id="tout">外す</button></div>`
       :`<img src="img/ui/pos_${k}.webp" alt="${k}"><p>${k}は空き。${k}の選手を育てると、人生の最後にこの枠に入る${(q=>q>0?`。あと${q}人で対戦できる`:"")(SLOTS.filter(x=>!TEAM.slots[x]).length)}</p>`;
     fitText($("#tsel"));
@@ -2970,11 +2973,11 @@ function battleScreen(){if(TEAM.scp){scoutScreen(battleScreen);return}const sc=t
 <div class="b5">${["PG","SG","SF","PF","C"].map(k=>{const c=TEAM.slots[k];return `<button type="button" class="${c?"in":"no"}" data-k="${k}" aria-label="${k}${c?" "+esc(c.name)+" OVR "+(c.ovr+eqOf(c)):" は空き。この枠の選手を育てる"}"><i${c?` style="background-image:${faceBg(c.face)}"`:""}>${c?"":"+"}</i><img src="img/ui/pos_${k}.webp" alt="">${c?`<b>${c.ovr+eqOf(c)}</b>`:""}</button>`}).join("")}</div>
 <div class="b5h"><b>あと${5-n}人</b>そろうと対戦できる</div>
 <button type="button" class="go2 egg" id="bkH">選手を育てる</button>
-${n||TEAM.coll.length?`<div class="modes o1solo"><button type="button" class="tnbtn onebtn" id="o1O"><span><b>1v1</b><small>自分の選手を、自分の指で動かす<br>回数は使わない・報酬なし</small></span></button></div>`:""}
+${n||TEAM.coll.length?`<div class="modes o1solo"><button type="button" class="tnbtn onebtn" id="o1O"><span><b>1v1</b><small>自分の選手を、自分の指で動かす<br>${o1Say()}</small></span></button></div>`:""}
 <h3 class="b5t">5人そろうと開く</h3>
 <div class="modes lk"><div class="tnbtn">${LK}<span><b>トーナメント</b><small>8チームの勝ち抜き戦</small></span></div><div class="tnbtn pvbtn">${LK}<span><b>対人戦</b><small>仲間のチームと戦う</small></span></div></div>
 <div class="op boss lk"><div><div class="tg">最初の相手はボス</div><div class="nm">${nmBr(bo.name)}</div><div class="mt2">チーム力<b>${bo.sc}</b></div></div><span class="fc5">${faceRow(bo.P)}</span><div class="drw"><small>初めて倒すと</small><span class="dc">${icon(bo.gift,"sm")}確定</span></div></div>
-${note}${tabBar("bat")}</div>`,"bg_final");document.querySelectorAll(".b5 button").forEach(b=>b.onclick=()=>{ac();SFX.tick();TEAM.sel=b.dataset.k;saveTeam();showPick()});$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};if($("#o1O"))$("#o1O").onclick=()=>{ac();SFX.tick();oneScreen()};tabWire();return}
+${note}${tabBar("bat")}</div>`,"bg_final");document.querySelectorAll(".b5 button").forEach(b=>b.onclick=()=>{ac();SFX.tick();TEAM.sel=b.dataset.k;saveTeam();showPick()});$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};if($("#o1O"))$("#o1O").onclick=()=>{ac();SFX.tick();oneScreen()};tabWire();o1Show();return}
   fxSoon();const ops=oppNow(),bo=bossNow(),pickOp=i=>i==="b"?bo:ops[+i],ms=styleOf(SLOTS.map(k=>TEAM.slots[k].st)),mf=Math.round(fitBonus(TEAM.slots));
   const myc=`<div class="cmy"><span>自分の型<b>${ms?STY[ms.i][0]:"-"}</b></span><span>適性<b>${sgn(mf)}</b></span></div>`;
   /* v1.6: the boss card (see BOSS): its sure item until it is beaten, then the stronger opponent's table */
@@ -2984,23 +2987,31 @@ ${note}${tabBar("bat")}</div>`,"bg_final");document.querySelectorAll(".b5 button
     return `<div class="op ${t}" data-i="${i}"><div><div class="tg">${tierTx(o,p)}${ce.b?`・<span class="tys">${STY[ce.b.i][0]}型</span>`:""}</div><div class="nm">${nmBr(o.name)}</div><div class="mt2">全国<b>${o.rank.toLocaleString()}</b>位・チーム力<b>${o.sc}</b></div></div><div class="wp"><small>予想勝率</small><b>${wpTxt(o,p)}</b><small class="cm">組み方 ${sgn(ce.e)}</small></div><button type="button" class="fc5" data-i="${i}" aria-label="${esc(o.name)}の選手を見る">${faceRow(o.P)}<b class="vw" aria-hidden="true">›</b></button><button type="button" class="go3" data-i="${i}"${bt?"":" disabled"}>${bt?"対戦する":"回数なし"}</button><div class="drw"><small>勝つと</small>${DROP[t].map(([k,q])=>`<span class="dc" role="img" aria-label="${ITEM[k][0]} ${q}%">${icon(k,"sm")}${q}%</span>`).join("")}${gch(t)}</div></div>`};
   ovShow(`<div class="pg">${head}
 ${bt?"":`<div class="bnr">対戦できる回数がない。人生を1回終えると3回ふえる</div>`}
-<div class="modes"><button type="button" class="tnbtn onebtn" id="o1O"><span><b>1v1</b><small>自分の選手を、自分の指で動かす<br>回数は使わない・報酬なし</small></span></button><button type="button" class="tnbtn" id="tnO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v1a4 4 0 0 0 3.4 4M17 5h3v1a4 4 0 0 1-3.4 4M12 14v4M8.5 20.5h7M10 18h4v2.5h-4z"/></svg><span><b>トーナメント</b><small>8チームの勝ち抜き戦<br>回数を3回使う</small></span></button>
+<div class="modes"><button type="button" class="tnbtn onebtn" id="o1O"><span><b>1v1</b><small>自分の選手を、自分の指で動かす<br>${o1Say()}</small></span></button><button type="button" class="tnbtn" id="tnO"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4v1a4 4 0 0 0 3.4 4M17 5h3v1a4 4 0 0 1-3.4 4M12 14v4M8.5 20.5h7M10 18h4v2.5h-4z"/></svg><span><b>トーナメント</b><small>8チームの勝ち抜き戦<br>回数を3回使う</small></span></button>
 ${window.HoopPvp&&HoopPvp.ready()?`<button type="button" class="tnbtn pvbtn" id="pvO"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M2.5 19c0-3.6 2.4-5.8 5.500-5.800s5.500 2.200 5.500 5.800"/><circle cx="17" cy="9" r="2.600"/><path d="M16 13.600c3.200-.4 5.500 1.700 5.500 5.400"/></svg><span><b>対人戦</b><small>仲間のチームと戦う<br>回数は使わない</small></span></button>`:""}</div>
 ${myc}<div class="opl">${bcard(bo)}${ops.map(card).join("")}</div>
 ${R.h.length?`<div class="rec5">${R.h.slice(0,8).map(h=>`<span class="${h.w?"w":"l"}">${h.w?"勝":"負"} ${h.s[0]}-${h.s[1]}</span>`).join("")}</div>`:""}
 ${note}
 ${tabBar("bat")}</div>`,"bg_final");
   document.querySelectorAll(".go3").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.disabled)return;startMatch(pickOp(b.dataset.i))});
-  document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#o1O").onclick=()=>{ac();SFX.tick();oneScreen()};$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};if($("#bxO"))$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire()}
+  document.querySelectorAll(".op").forEach(c=>c.onclick=()=>{ac();SFX.tick();oppView(pickOp(c.dataset.i))});$("#o1O").onclick=()=>{ac();SFX.tick();oneScreen()};$("#tnO").onclick=()=>{ac();SFX.tick();tnScreen()};if($("#pvO"))$("#pvO").onclick=()=>{ac();SFX.tick();pvpScreen()};if($("#bxO"))$("#bxO").onclick=()=>{ac();SFX.tick();shopScreen(null,"bdg")};tabWire();o1Show()}
 /* v3.5.0 1v1 (owner: the cartoon game inside 対戦, the present matches stay, no reward for now): fx/hl-one.js draws it and only reads the team */
-const KINGP={pp:50,lg:.05,any:a=>pick(a)},PTI='<i class="kg-pt" aria-hidden="true">PT</i>';function oneScreen(op,pick,to){const all=()=>{const M=new Map();["PG","SG","SF","PF","C"].map(k=>TEAM.slots[k]).filter(Boolean).concat(TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr)).forEach(c=>{if(!M.has(recId(c)))M.set(recId(c),c)});return[...M.values()]};
-  HoopOne.page({name:()=>TEAM.name,AB,esc,SFX,ac,BK,RULE,lad:(i,o)=>{if(o){while(TEAM.one.length<i)TEAM.one.push(0);TEAM.one[i]=o;saveTeam()}return TEAM.one},wire:tabWire,tabs:()=>tabBar(to?"rank":"bat"),show:h=>ovShow(h,"bg_final"),back:battleScreen,top:rankScreen,cards:all,
+const KINGP={at:n=>50+10*Math.min(5,Math.max(0,(n||1)-1)),lg:.05,any:a=>pick(a)},PTI='<i class="kg-pt" aria-hidden="true">PT</i>';function oneScreen(op,pick,to){const all=()=>{const M=new Map();["PG","SG","SF","PF","C"].map(k=>TEAM.slots[k]).filter(Boolean).concat(TEAM.coll.slice().sort((a,b)=>b.ovr-a.ovr)).forEach(c=>{if(!M.has(recId(c)))M.set(recId(c),c)});return[...M.values()]};
+  HoopOne.page({name:()=>TEAM.name,AB,esc,SFX,ac,BK,RULE,lad:(i,o)=>{if(o){while(TEAM.one.length<i)TEAM.one.push(0);TEAM.one[i]=o;saveTeam()}return TEAM.one},/* 今日の1v1 (fx/hl-one-day.js): the record of the last day */day:v=>{if(v!==undefined){TEAM.o1d=v;saveTeam()}return TEAM.o1d},wire:tabWire,tabs:()=>tabBar(to?"rank":"bat"),show:h=>ovShow(h,"bg_final"),back:battleScreen,top:rankScreen,cards:all,
     /* v4.1.0 ランク戦 (fx/hl-one-rank.js): the state in the save, everybody who is registered, and the way to register */rk:{s:()=>TEAM.ork,save:saveTeam,on:()=>!!TEAM.pvp.on,lack:()=>SLOTS.filter(k=>!TEAM.slots[k]).length,why:e=>HoopPvp.why(e),title:c=>cardLook(c).title,
       list:window.HoopPvp&&HoopPvp.ready()?async f=>{const r=await HoopPvp.list(f);return{me:r.me,L:r.teams.filter(t=>t.id!==r.me).map(pvpOp).filter(Boolean).slice(0,60)}}:null,join:async()=>{await HoopPvp.register(pvpDoc());TEAM.pvp.on=1;saveTeam()}},idOf:recId,plus:eqOf,gear:gearOf,look:cardLook,cut:n=>faceCut(n,1),short:nmS,tall:p=>(POS[p]||POS.SF).h,
     cardOf:(o,k)=>o.pvp?pvpCard(o,k):oppCard(o,k),make:(k,o)=>oppCard({id:rnd(1,9e8),rank:1,name:"1v1",P:{[k]:{name:rname(),ovr:o,face:rnd(1,FACE_N),title:ovrTitle(o)}}},k),teams:()=>(teamScore()?[bossNow(),...oppNow()]:[bossNow()]),
     friends:window.HoopPvp&&HoopPvp.ready()?async()=>{const r=await HoopPvp.list();return r.teams.filter(t=>t.id!==r.me).map(pvpOp).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,30)}:null,sound:()=>[volOf(),Math.min(1,musOf()/60)],ball:()=>TEAM.cos.bn||"",
-    /* v4.3.0 1v1 KING: what every win pays, as often as it comes (owner). ppT: 練習ポイント */prizes:()=>[{html:PTI,name:"練習ポイント",n:"+"+KINGP.pp},{html:icon("r"),name:"レインボーバッジ",n:"×1"},{html:icon("u"),name:"素質5以上チケット",n:"×1"},{html:icon("h3"),name:"上級の装備か激レア",n:"どれか1つ"}],
-    prize:()=>{const lg=Math.random()<KINGP.lg,k=KINGP.any(lg?HoopEquip.LEGEND:["h3","w3","j3"]),I=TEAM.inv;TEAM.pp=Math.min(9999,TEAM.pp+KINGP.pp);["r","u",k].forEach(x=>I[x]=Math.min(99,(I[x]||0)+1));saveTeam();return[{html:PTI,name:"練習ポイント",n:"+"+KINGP.pp},{html:icon("r"),name:"レインボーバッジ",n:"×1"},{html:icon("u"),name:"素質5以上チケット",n:"×1"},{html:icon(k),name:ITEM[k][0],n:lg?"激レア":"×1",big:lg}]}},op,pick,to)}
+    /* v4.3.0 1v1 KING: what every win pays, as often as it comes (owner). ppT: 練習ポイント */prizes:n=>[{html:PTI,name:"練習ポイント",n:"+"+KINGP.at(n)},{html:icon("r"),name:"レインボーバッジ",n:"×1"},{html:icon("u"),name:"素質5以上チケット",n:"×1"},n%3===0?{html:icon("h4"),name:"激レアの装備",n:"確定"}:{html:icon("h3"),name:"上級の装備か激レア",n:"どれか1つ"}],
+    prize:n=>{const lg=n%3===0||Math.random()<KINGP.lg,k=KINGP.any(lg?HoopEquip.LEGEND:["h3","w3","j3"]),I=TEAM.inv;TEAM.pp=Math.min(9999,TEAM.pp+KINGP.at(n));["r","u",k].forEach(x=>I[x]=Math.min(99,(I[x]||0)+1));saveTeam();return[{html:PTI,name:"練習ポイント",n:"+"+KINGP.at(n)},{html:icon("r"),name:"レインボーバッジ",n:"×1"},{html:icon("u"),name:"素質5以上チケット",n:"×1"},{html:icon(k),name:ITEM[k][0],n:lg?"激レア":"×1",big:lg}]}},op,pick,to)}
+/* v4.4.0: somebody has played against the own man of the 1v1 ランク戦. The home page says it in one row and the banner of 対戦 counts it, until the page ランク戦 has shown it (TEAM.ork.v).
+   The registered teams are asked for once a start, after the page is drawn; when that fails nothing is said */
+let o1Net=null;const o1Say=()=>TEAM.ork.g>0?HoopOneRank.now(TEAM.ork):"1v1 KING に勝つと豪華報酬";
+function o1Show(){if(!TEAM.pvp.on||!TEAM.ork.m||!window.HoopPvp||!HoopPvp.ready()||movGone())return;
+  if(!o1Net){o1Net={};setTimeout(()=>HoopPvp.list().then(r=>{o1Net={me:r.me,L:r.teams.filter(t=>t.id!==r.me).map(pvpOp).filter(Boolean).slice(0,60)};o1Show()}).catch(()=>{}),1200);return}
+  const C=HoopOneRank.news(TEAM.ork,o1Net),h=document.querySelector("#ovi>.hub>.hrow"),b=$("#o1O");if(!C.length)return;
+  if(h&&!h.querySelector(".or-nw")){h.insertAdjacentHTML("beforeend",HoopOneRank.line(C,esc));h.lastElementChild.onclick=()=>{ac();SFX.hit();oneScreen();HoopOneRank.open()};gorowStuck()}
+  if(b&&!b.querySelector("q"))b.insertAdjacentHTML("beforeend",HoopOneRank.count(C.length))}
 /* v3.9.0: under the numbers of a finished player stands what he can do in the 1v1, with what nobody of the team could do before in front, and the way to try it at once */
 let one1=null;
 const stUp=(c,e)=>Object.fromEntries(AB.map(([k])=>[k,Math.round(+(c.st||{})[k]||0)+(e||0)]));
@@ -3055,7 +3066,7 @@ async function demoMatch(mult,force){const keep=TEAM.slots;
    Everything read back is checked again here: numbers are clamped, a title outside TITLES becomes the OVR title */
 function pvpDoc(){if(SLOTS.some(k=>!TEAM.slots[k]))return null;const P={},s={};let sc=0;
   SLOTS.forEach(k=>{const c=TEAM.slots[k],E=eqOf(c)|0,/* badge and shoes only, so a game still open in v2.5.0 finds its three digits true */e=Math.min(5,HoopEquip.ovr(gearOf(c))),ovr=Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)+E-e));P[k]={name:String(c.name).slice(0,30),ovr,face:Math.max(1,Math.floor(+c.face||1)),title:TITLES[c.title]?c.title:ovrTitle(c.ovr),e};s[k]=AB.map(([a])=>Math.max(1,Math.min(OMAX,Math.round(c.st&&Number.isFinite(+c.st[a])?+c.st[a]:c.ovr))));sc+=ovr+e});
-  const V=TEAM.pvp,O1=HoopOneRate.out(TEAM.ork);return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,...(V.gh&&V.gh.length?{gh:V.gh}:{}),dl:V.dl||"",sr:PVR.id,tc:V.tc|0,aj:TEAM.aby.d[3],ab:SLOTS.map(k=>TEAM.slots[k].aby?1:0).join(""),hh:SLOTS.map(k=>Math.max(0,Math.min(250,Math.round(+TEAM.slots[k].h||0)))),rb:abyOwn().map(c=>Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)))).sort((a,b)=>b-a).slice(0,5),g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join(""),u:SLOTS.map(k=>wears(TEAM.slots[k],"j")).join(""),...(O1?{o1:O1}:{})},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
+  const V=TEAM.pvp,O1=HoopOneRate.out(TEAM.ork);return{v:2,name:TEAM.name.slice(0,24),sc,P,rec:{w:V.w,l:V.l,s,...(V.gh&&V.gh.length?{gh:V.gh}:{}),dl:V.dl||"",sr:PVR.id,tc:V.tc|0,aj:TEAM.aby.d[3],ab:SLOTS.map(k=>TEAM.slots[k].aby?1:0).join(""),hh:SLOTS.map(k=>Math.max(0,Math.min(250,Math.round(+TEAM.slots[k].h||0)))),rb:abyOwn().map(c=>Math.max(1,Math.min(OMAX,Math.round(+c.ovr||1)))).sort((a,b)=>b-a).slice(0,5),g:SLOTS.map(k=>HoopEquip.code(gearOf(TEAM.slots[k]))).join(""),u:SLOTS.map(k=>wears(TEAM.slots[k],"j")).join(""),...(O1?{o1:O1}:{}),...(TEAM.o1d?{o1d:TEAM.o1d}:{})},at:Date.now(),rt:V.rt,rm:V.rm,rg:V.rg,pr:V.pr,pm:V.pm,pg:V.pg}}
 /* v4.1.0: the ranked 1v1 of a team on the server (rec.o1): the man clamped to what the game knows, null when it makes no sense */
 function oneOp(x){const o=HoopOneRate.read(x),m=o&&o.m;if(m){m[2]=Math.min(OMAX,m[2]);m[3]=Math.min(FACE_N,m[3]);m[5]=m[5].map(v=>Math.min(OMAX,v));if(!/^[0-5][0-4]{3}$/.test(m[6]))m[6]="";if(!Object.hasOwn(TITLES,m[7]))m[7]=ovrTitle(m[2])}return o}
 function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return null;const P={},n=x=>Math.max(0,Math.floor(+x||0));let sc=0;
@@ -3063,7 +3074,7 @@ function pvpOp(d){if(!d||typeof d!=="object"||!d.P||typeof d.P!=="object")return
     /* the equipment that is told, when it fits the numbers */const g=HoopEquip.decode(String(d.rec&&d.rec.g||"").slice(SLOTS.indexOf(k)*3,SLOTS.indexOf(k)*3+3),String(d.rec&&d.rec.u||"")[SLOTS.indexOf(k)]),o0=g?HoopEquip.bare(g,ovr+e):0,E=ovr+e-o0,okG=o0>0&&Math.min(5,HoopEquip.ovr(g))===e;if(okG){ovr-=E-e;e=E}
     const cm=d.rec&&Array.isArray(d.rec.hh)?n(d.rec.hh[SLOTS.indexOf(k)]):0;P[k]={pos:k,ovr,e,...(cm>100&&cm<=250?{h:cm}:{}),...(String(d.rec&&d.rec.ab||"")[SLOTS.indexOf(k)]==="1"?{aby:1}:{}),...(okG?{g}:{}),face:Math.max(1,Math.min(FACE_N,n(p.face)||1)),name:String(p.name||"選手").slice(0,30),title:typeof p.title==="string"&&TITLES[p.title]?p.title:ovrTitle(ovr),st:d.rec&&d.rec.s&&Array.isArray(d.rec.s[k])?Object.fromEntries(AB.map(([a],i)=>[a,Math.max(1,Math.min(OMAX,n(d.rec.s[k][i])||ovr))])):p.st&&typeof p.st==="object"?Object.fromEntries(AB.map(([a])=>[a,Math.max(1,Math.min(OMAX,n(p.st[a])||ovr))])):null};sc+=ovr+e}
   const id=String(d.id||""),h=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=d.rec&&typeof d.rec==="object"?d.rec:{};
-  const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},aj:Math.min(999,n(r.aj)),...(Array.isArray(r.rb)?{rb:r.rb.slice(0,5).map(x=>Math.min(OMAX,n(x))).filter(Boolean)}:{}),tc:tcNorm(r.tc),o1:oneOp(r.o1),rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0}}
+  const cur=d.rm===ymKey();return{pvp:id||"?",id:200000+h%700000,name:String(d.name||"チーム").slice(0,24),sc,rank:teamRank(sc),P,at:n(d.at),rec:{w:n(r.w),l:n(r.l)},aj:Math.min(999,n(r.aj)),...(Array.isArray(r.rb)?{rb:r.rb.slice(0,5).map(x=>Math.min(OMAX,n(x))).filter(Boolean)}:{}),tc:tcNorm(r.tc),o1:oneOp(r.o1),o1d:HoopOneDay.read(r.o1d),rt:cur?Math.max(0,Math.min(5000,n(d.rt)||1000)):1000,rg:cur?n(d.rg):0}}
 /* v1.6.43 (owner: a ranking among friends, rewards and the defense record; the numbers are mine, owner-approved). The rating starts at
    1000 every month and moves by Elo (K 32) on the challenger's device; the match goes to the server with the change, and the
    defender takes the opposite change when they next open the game. Last month's top three get their prize once */
@@ -3777,7 +3788,7 @@ function titleOpen(){const t=$("#ttl"),has=SLOTS.some(k=>TEAM.slots[k]),fresh=!h
   t.querySelector(".tv").textContent=APP_VER;t.querySelector(".ts").textContent="タップではじめる";t.classList.add("rdy");
   const go=()=>{if(t.dataset.x)return;t.dataset.x=1;ac();SFX.whoosh();SFX.swish();buzz(20);t.classList.add("bye");setTimeout(()=>t.remove(),520);if(fresh)$("#tgo").click();else{askTeamName();setTimeout(newsAsk,700)}};
   t.onclick=go;t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};try{t.focus({preventScroll:true})}catch(e){}}
-HoopOne.settle&&HoopOne.settle(TEAM.ork,saveTeam);showPick();pvpWake();titleOpen();movIn();addEventListener("hashchange",()=>movIn());
+HoopOne.settle&&HoopOne.settle(TEAM.ork,saveTeam);HoopResume.init({get s(){return S},set s(v){S=v;lastBadge=badgeNow()},team:()=>TEAM,board:()=>BRD,pos:SLOTS,types:TYPES,ab:AB.map(a=>a[0]),esc,tick:()=>{ac();SFX.tick()},home:showPick,go:()=>{ac();SFX.dribble();ovHide();turboLife()}});showPick();pvpWake();titleOpen();movIn();addEventListener("hashchange",()=>movIn());
 try{if(sessionStorage.getItem("hl_mv")){sessionStorage.removeItem("hl_mv");movBox("引っ越しが終わりました","選手もカードも、そのまま届いています。ホーム画面に追加していた人は、前のアイコンを消して、この場所をもう一度追加してください。",[["はじめる",movEnd,"y"]])}}catch(e){}
 }
 </script>

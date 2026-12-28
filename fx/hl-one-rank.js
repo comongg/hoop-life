@@ -14,6 +14,14 @@
   /* the row on the ranking tab of HOOP LIFE, drawn without the hooks */
   const entry = s => `<button type="button" class="or-tab" id="orT">${mark(s, 40)}<span><b>1対1のランキング</b><small>${s.g ? `${label(s)}　レート ${fmt(s.r)}` : "仲間とレートをくらべる"}</small></span><i aria-hidden="true">›</i></button>`;
 
+  /* what stands on the banner of 対戦 once a rated match was played */
+  const now = s => `${label(s)}${s.g < R.PLACE ? ` ${s.g}/${R.PLACE}` : ""}・レート ${fmt(s.r)}`;
+  /* the challenges against the own man that 挑まれた記録 has not shown yet, the newest first: { name, won (the friend won), a (his points), b (the own), at }. s: the state, N: { me, L } as H.rk.list gives it */
+  const news = (s, N) => N && Array.isArray(N.L) ? R.against(N.L.map(o => ({ id: o.pvp, name: o.name, o1: o.o1 })), N.me).filter(c => c.at > s.v) : [];
+  /* the row on the home page that says so, and the count on the banner of 対戦 */
+  const line = (C, esc) => { const c = C[0]; return `<button type="button" class="or-nw"><span><b>${esc(c.name)}</b><i>が1v1で挑戦してきた</i></span><em class="${c.won ? "" : "w"}">${Math.max(c.a, c.b)}対${Math.min(c.a, c.b)}で${c.won ? "負け" : "勝ち"}${C.length > 1 ? `<small>ほか${C.length - 1}件</small>` : ""}</em></button>`; };
+  const count = n => `<q class="or-n or-nb" aria-label="新しく挑まれた試合 ${n}">${n}</q>`;
+
   /* a match that had begun and was never ended (the app was closed) is a loss. What is said about it waits in the memory of this device until a page has shown it */
   const KEY = "hooplife_1v1_left"; let said = "";
   function settle(s, keep) { if (!s || !s.p) return; const n = s.p[2], e = R.end(s, false, [0, 11], true); try { localStorage.setItem(KEY, JSON.stringify([n, e.d])); } catch (x) { } keep(); }
@@ -37,20 +45,21 @@
     const rival = o => { const x = o.o1, m = x && x.m ? from(x.m) : best(o); if (!m) return null; const lv = R.friendLv(x ? x.r : 0, x ? x.g : 0, m.ovr), r = R.of(m.ovr, lv), q = R.gain(S(), r); return { m, lv, r, up: q.up, dn: q.dn, id: o.pvp, name: o.name, o1: x }; };
     const word = d => d < -260 ? "格下" : d < -60 ? "少し下" : d <= 60 ? "互角" : d <= 260 ? "少し上" : "格上", pm = x => `<u class="or-pm"><i>+${x.up}</i><s>−${x.dn}</s></u>`;
 
+    /* the result screen tells a new rank by id and div: the steps of キング travel in div, which the picture of キング does not look at */
+    const step = t => t.id === "king" ? Object.assign({}, t, { div: t.step }) : t;
     /* one rated match, for the frame: hl-one.js puts info, begin and over into window.HOOP_ONE and calls quit when the frame goes */
     function match(x) {
       let open = false; const fields = () => { const s = S(), q = R.gain(s, x.r); return { rate: s.r, tier: R.tier(s.r), up: q.up, dn: q.dn, lv: x.lv, opp: x.r, place: s.g < R.PLACE ? s.g + 1 : 0, name: x.id ? x.name + "の選手" : "" }; }, info = fields();
       const begin = () => { if (open) return; open = true; delete info.res; Object.assign(info, fields()); R.begin(S(), x.r, x.id ? x.name + "の選手" : x.m.name, x.id); K.H.rk.save(); };
       return { info, begin, quit() { if (!open) return; open = false; settle(S(), K.H.rk.save); },
-        over(won, score) { if (!open) begin(); open = false; const s = S(), e = R.end(s, !!won, score); if (e) { info.res = { from: e.from, to: e.to, d: e.d, a: e.a, b: e.b, place: e.place, placed: e.placed, row: e.row, best: e.best }; s.m = pack(K.me); } K.H.rk.save(); return [s.w, s.l]; } };
+        over(won, score) { if (!open) begin(); open = false; const s = S(), e = R.end(s, !!won, score); if (e) { info.res = { from: e.from, to: e.to, d: e.d, a: step(e.a), b: step(e.b), place: e.place, placed: e.placed, row: e.row, best: e.best }; s.m = pack(K.me); } K.H.rk.save(); return [s.w, s.l]; } };
     }
     const start = x => { said = ""; K.H.ac(); K.H.SFX.hit(); K.play({ foe: x.m, match: match(x) }); };
 
     /* everybody who is registered; read again after half a minute, or at once when asked */
     function load(force) { if (!K.H.rk.list) { bad = "この場所では、仲間の選手を読み込めない"; return Promise.resolve(); } if (net && !force && Date.now() - net.at < 3e4) return Promise.resolve(); if (wait) return wait;
       return wait = K.H.rk.list(force).then(r => { net = { me: r.me, L: r.L, at: Date.now() }; bad = ""; }, e => { bad = K.H.rk.why(e); }).then(() => { wait = null; }); }
-    const calls = () => net ? R.against(net.L.map(o => ({ id: o.pvp, name: o.name, o1: o.o1 })), net.me) : [];
-    const fresh = () => { const v = S().v; return calls().filter(c => c.at > v).length; };
+    const calls = () => news({ v: 0 }, net), fresh = () => news(S(), net).length;
 
     // ------------------------------ the way in on the 1v1 page
     const door = () => { const s = S(), n = fresh(); return `${left(esc)}<button type="button" class="or-door" id="orD">${mark(s, 58)}<span><b>ランク戦</b><small>${s.g ? `<strong>${label(s)}</strong>` : ""}<span>${near(s)}</span></small></span>${s.g ? `<em><small>レート</small>${fmt(s.r)}</em>` : `<em class="or-go">›</em>`}<q class="or-n"${n ? "" : " hidden"}>${n}</q></button>`; };
@@ -61,7 +70,7 @@
     function graph(s) { const L = s.h.slice(-12); if (L.length < 2) return ""; const a = Math.min(...L), b = Math.max(...L), w = 104, h = 32, x = i => 4 + i * (w - 8) / (L.length - 1), y = v => h - 4 - (b > a ? (v - a) / (b - a) : .5) * (h - 8);
       return `<svg class="or-gr" viewBox="0 0 ${w} ${h}" role="img" aria-label="最近のレート ${L.join("、")}"><path d="M${L.map((v, i) => x(i).toFixed(1) + " " + y(v).toFixed(1)).join("L")}" fill="none" stroke="#ff9a6b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(L.length - 1).toFixed(1)}" cy="${y(L[L.length - 1]).toFixed(1)}" r="3.8" fill="#fff"/></svg>`; }
     const hero = s => { const t = R.tier(s.r), pl = s.g < R.PLACE; return `<div class="or-me" style="--or-c:${pl ? "#ff7443" : HUE[t.id]}">${mark(s, 92)}<div><h3>${label(s)}${pl ? `<small>${s.g}/${R.PLACE}</small>` : ""}</h3><p class="or-r"><small>レート</small><b>${fmt(s.r)}</b></p>${pl ? pips(s) : `<div class="or-bar"><u style="width:${Math.round(Math.max(.02, Math.min(1, t.p)) * 100)}%"></u></div>`}<p class="or-nx">${near(s)}</p></div><div class="or-side">${s.s > 1 ? `<em>${s.s}連勝中</em>` : ""}${graph(s)}${s.g ? `<small>${s.w}勝${s.l}敗</small>` : ""}${!pl && s.k > s.r ? `<small>最高 ${fmt(s.k)}</small>` : ""}</div></div>`; };
-    const RULE = `自分の選手で相手に勝つとレートが上がり、負けると下がる。自分より強い相手に勝つほど大きく上がり、弱い相手に負けるほど大きく下がる。はじめのレートは、選んだ選手の OVR で決まる。最初の${R.PLACE}試合はランク決定戦で、レートが大きく動き、終わるとランクが決まる。ランクはブロンズからキングまで7つ。試合の途中でやめたり、アプリを閉じたりすると負けになる。3人の相手は、1試合終わると入れかわる。仲間の選手はコンピューターが動かすので、相手がゲームを開いていなくてもよい。挑まれた仲間のレートは下がらない。相手の強さは決まっていて、選べない。どの選手で戦ってもよく、最後に使った選手がランキングに出る。レートは月が変わっても戻らない。報酬はない。対人戦のレートとは別に数える。`;
+    const RULE = `自分の選手で相手に勝つとレートが上がり、負けると下がる。自分より強い相手に勝つほど大きく上がり、弱い相手に負けるほど大きく下がる。はじめのレートは、選んだ選手の OVR で決まる。最初の${R.PLACE}試合はランク決定戦で、レートが大きく動き、終わるとランクが決まる。ランクはブロンズからキングまで7つ。キングになったあとは、レートが200上がるごとに ★1、★2 と進む。試合の途中でやめたり、アプリを閉じたりすると負けになる。3人の相手は、1試合終わると入れかわる。仲間の選手はコンピューターが動かすので、相手がゲームを開いていなくてもよい。挑まれた仲間のレートは下がらない。相手の強さは決まっていて、選べない。どの選手で戦ってもよく、最後に使った選手がランキングに出る。レートは月が変わっても戻らない。報酬はない。対人戦のレートとは別に数える。`;
     function page() {
       K.ready(); const me = K.me; if (!me) return K.main(); fromTab = all = false; const s = R.seed(S(), me.ovr), L = three(), H = K.H; seen = s.v; const x = () => L[pick];
       const small = () => `勝つと +${x().up}・負けると −${x().dn}<br>相手の動き ${LV[x().lv]}`;
@@ -98,7 +107,7 @@ ${H.RULE(RULE)}${H.tabs()}</div>`);
       K.ready(); if (K.me) R.seed(S(), K.me.ovr); fromTab = !!tab; draw(); load().then(() => { if ($(".or-bd")) draw(); });
     }
     function draw() {
-      const H = K.H, s = S(), me = K.me, on = H.rk.on(), rows = (net ? net.L.filter(o => o.o1).map(o => ({ o, s: o.o1, name: o.name, x: rival(o) })) : []).concat(s.g ? [{ own: true, s, name: H.name(), x: s.m || me ? { m: s.m ? from(s.m) : me } : null }] : []).filter(r => r.x);
+      const H = K.H, s = S(), me = K.me, on = H.rk.on(), rows = (net ? net.L.filter(o => o.o1 && o.o1.g).map(o => ({ o, s: o.o1, name: o.name, x: rival(o) })) : []).concat(s.g ? [{ own: true, s, name: H.name(), x: s.m || me ? { m: s.m ? from(s.m) : me } : null }] : []).filter(r => r.x);
       const by = (a, b) => b.s.r - a.s.r || b.s.g - a.s.g, top = rows.filter(r => r.s.g >= R.PLACE).sort(by), low = rows.filter(r => r.s.g < R.PLACE).sort((a, b) => b.s.g - a.s.g || by(a, b)), all = top.concat(low), lack = H.rk.lack();
       const row = (r, i) => `<div class="or-row${r.own ? " own" : ""}"><em class="${i < 3 ? "n" + (i + 1) : ""}">${i >= 0 ? i + 1 : "－"}</em>${K.card(r.x.m)}<div class="or-w"><b>${br(r.name)}</b><span>${esc(H.short(r.x.m.name))}</span><small>${r.s.g < R.PLACE ? `決定戦 ${r.s.g}/${R.PLACE}` : `${r.s.w}勝${r.s.l}敗`}</small></div><div class="or-q">${mark(r.s, 40)}<span>${r.s.g < R.PLACE ? "" : R.tier(r.s.r).label}</span></div><div class="or-e"><b>${fmt(r.s.r)}</b>${r.own ? `<i>${on ? "自分" : "未登録"}</i>` : me ? `<button type="button" class="or-b" data-i="${all.indexOf(r)}" aria-label="${esc(r.name)}の${esc(r.x.m.name)}と戦う">戦う</button>` : ""}</div></div>`;
       const at = top.findIndex(r => r.own), head = on && net && at >= 0 ? `${top.length}人中 ${at + 1}位` : "";
@@ -113,8 +122,9 @@ ${H.RULE(`ランク戦を${R.PLACE}試合以上した人が、レートの高い
       document.querySelectorAll(".or-bd .or-b").forEach(b => b.onclick = () => start(all[+b.dataset.i].x));
       const j = $("#orJ"); if (j) j.onclick = () => { if (j.disabled) return; H.ac(); H.SFX.tick(); j.disabled = true; $("#orM").textContent = "登録しています"; H.rk.join().then(() => { H.SFX.gold && H.SFX.gold(); return load(true); }).then(() => { if ($(".or-bd")) draw(); }, e => { j.disabled = false; if ($("#orM")) $("#orM").textContent = H.rk.why(e); }); };
     }
-    return { door, wireDoor, page, board, tally, settle, entry, get three() { return three(); }, get net() { return net; } };
+    window.HoopOneRank.open = page;   /* the way in from the home page, after HoopOne.page has lent everything */
+    return { door, wireDoor, page, board, load, mark, tally, settle, entry, get three() { return three(); }, get net() { return net; } };
   };
   /* these two are asked for before a page is open */
-  window.HoopOneRank.entry = entry; window.HoopOneRank.settle = settle;
+  window.HoopOneRank.entry = entry; window.HoopOneRank.settle = settle; Object.assign(window.HoopOneRank, { news, line, count, now });
 })();

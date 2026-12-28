@@ -4,6 +4,7 @@
 //   snd.unlock()                                   call it inside the first touch (click, touchend, pointerup). May be called again
 //   snd.play(name, { v = 1, rate = 1, pan = 0, at = 0, pts })   v loudness 0..1 (for hits: how hard, a weak hit is also duller), rate speed and pitch, pan -1 left..1 right, at seconds from now; 'score' with pts 2 is the bigger one, the same as 'score2'. Sounds with notes that fit the music (score, perfect, dizzy …) keep their pitch whatever rate says
 //   snd.loop('match' | 'menu' | 'day', v, fade)    without v it gets the level that fits the other sounds; fade in seconds, without it the music starts at once. 'match' and 'menu' take turns by themselves. ready(name): fetch a piece of music before it is needed. loop before load/unlock is remembered
+//                                                  'king': the music against 1v1 KING; 'hall': the people in a hall, runs beside the music
 //   snd.stop(name, fade)                           stop() without a name ends everything
 //   snd.volume(v)  snd.music(v)  snd.mute(on)      all sounds; only the music (0..1); silence
 //   snd.names                                      fills up when load is done. Wrong names do nothing
@@ -23,7 +24,7 @@ export function createSound({ base = DIR, context = null } = {}) {
   const names = [], live = new Set(), want = new Map(), rings = new Map(), songs = {}, jobs = {}, last = {}, hist = {};
 
   // ---------------------------------------------- files
-  const get = async (f, k) => { const r = await fetch(base + f); if (!r.ok) throw Error(f + ' ' + r.status); return r[k](); }, isSong = n => T.loop[n].f !== 'air';
+  const get = async (f, k) => { const r = await fetch(base + f); if (!r.ok) throw Error(f + ' ' + r.status); return r[k](); }, isSong = n => T.loop[n].f !== 'air', isTune = n => isSong(n) && !T.loop[n].a;   // a: a file of its own that is no music (the people in the hall): it runs beside the music and does not listen to its volume
   const decode = (d, rate = 48000) => new Promise((ok, no) => { let c; try { c = new OC(1, 1, rate); } catch { c = OC ? new OC(1, 1, 48000) : wire(); } const p = c.decodeAudioData(d, ok, no); p?.then?.(ok, no); });
   // decoders differ in how much silence they leave in front. Each file starts with a short pulse at a known time: where it is found tells the shift
   function shift(b, mark) { const d = b.getChannelData(0), r = b.sampleRate, n = Math.min(d.length, Math.floor(r * .19)); let k = 0, p = 0; for (let i = 0; i < n; i++) { const a = Math.abs(d[i]); if (a > p) { p = a; k = i; } } const s = k / r - mark; return p > .2 && s > -.05 && s < .125 ? s : 0; }
@@ -40,7 +41,7 @@ export function createSound({ base = DIR, context = null } = {}) {
     })();
   }
   // a piece of music is a big file and the last thing anybody waits for: it is fetched when it is asked for (or announced by ready), never holds up the start, and if it fails the other sounds stay. The next loop() tries again. 32 kHz saves a third of the memory and a phone does not tell the difference
-  function loadSong(f) { if (!T || !(mus > 0) || songs[f] || jobs[f]) return; jobs[f] = get(T.files[f], 'arrayBuffer').then(d => decode(d, 32000)).then(b => { songs[f] = { b, s: shift(b, T.mark) }; rise(); }).catch(e => { delete jobs[f]; moan(e); }); }
+  function loadSong(f, any) { if (!T || !(mus > 0 || any) || songs[f] || jobs[f]) return; jobs[f] = get(T.files[f], 'arrayBuffer').then(d => decode(d, 32000)).then(b => { songs[f] = { b, s: shift(b, T.mark) }; rise(); }).catch(e => { delete jobs[f]; moan(e); }); }
   const ready = async n => { if (await load() && has(T.loop, n) && isSong(n)) loadSong(T.loop[n].f); };
 
   // ---------------------------------------------- the way to the loudspeaker
@@ -61,7 +62,7 @@ export function createSound({ base = DIR, context = null } = {}) {
   }
   const awake = () => ctx && (ctx === context || ctx.state === 'running');
   function rise() {
-    if (!T || !awake()) return; let m = null; for (const n of want.keys()) if (!has(T.loop, n)) want.delete(n); else if (isSong(n)) { if (m) want.delete(m); m = n; }   // only one piece of music: the one that was asked for last
+    if (!T || !awake()) return; let m = null; for (const n of want.keys()) if (!has(T.loop, n)) want.delete(n); else if (isTune(n)) { if (m) want.delete(m); m = n; }   // only one piece of music: the one that was asked for last
     for (const [n, o] of want) if (!rings.has(n)) ring(n, o.v, o.fade);
   }
   function wake() { if (!ctx || ctx === context || away || ctx.state === 'running' || ctx.state === 'closed') return; try { ctx.resume()?.catch?.(() => { }); } catch { } }
@@ -103,11 +104,11 @@ export function createSound({ base = DIR, context = null } = {}) {
   function fadeOut(n, sec, t = ctx.currentTime) { const r = rings.get(n); rings.delete(n); glide(r.g.gain, 0, sec, t); try { r.s.stop(t + sec * 2 + .05); } catch { } }
   const loud = (n, v) => clamp(num(v, T.loop[n].v), 0, 4) * T.loop[n].g;
   function ring(n, v, fade) {
-    const L = T.loop[n], m = isSong(n), S = songs[L.f]; if (m && !S) return void loadSong(L.f);
+    const L = T.loop[n], m = isSong(n), S = songs[L.f]; if (m && !S) return void loadSong(L.f, L.a);
     const s = ctx.createBufferSource(), g = gain(0), a = L.t + (m ? S.s : sa), i = L.i || 0; let t = ctx.currentTime + .01, pos = Math.random() * L.d, f = num(fade, 1.5);
-    if (m) { const old = [...rings.keys()].filter(isSong); pos = 0; f = num(fade, old.length ? .35 : .03); for (const k of old) fadeOut(k, Math.max(.05, f), t); }   // always from the top; another piece fades under it
+    if (m && !L.a) { const old = [...rings.keys()].filter(isTune); pos = 0; f = num(fade, old.length ? .35 : .03); for (const k of old) fadeOut(k, Math.max(.05, f), t); }   // always from the top; another piece fades under it
     s.buffer = m ? S.b : air; s.loop = true; s.loopStart = a + i; s.loopEnd = a + i + L.d;   // i: what is only heard the first time
-    s.connect(g); g.connect(m ? tune : amb); g.gain.setValueAtTime(0, ctx.currentTime); glide(g.gain, loud(n, v), Math.max(0, f), t); s.start(t, a + pos); rings.set(n, { s, g });
+    s.connect(g); g.connect(m && !L.a ? tune : amb); g.gain.setValueAtTime(0, ctx.currentTime); glide(g.gain, loud(n, v), Math.max(0, f), t); s.start(t, a + pos); rings.set(n, { s, g });
   }
   function loop(name, v, fade) { const n = ALIAS[name] || name; if (T && !has(T.loop, n)) return; want.delete(n); want.set(n, { v, fade }); const r = rings.get(n); if (r) glide(r.g.gain, loud(n, v), Math.max(0, num(fade, .5))); else rise(); }
   function stop(name, fade = .2) {

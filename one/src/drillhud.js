@@ -1,7 +1,7 @@
 // the screen of the practice court 練習場: three tabs at the top edge, a card at the left that says how the last shot was, the numbers, one panel with everything that can be set, and the list of the moves. The rules are in drill.js
 // main.js loads this file only when the practice court is opened (window.HOOP_ONE.drill, or ?drill=1), and gives it what it needs:
 //   const D = createDrill({ hud, snd, S, input, keep, leave })     D.make(o) a new game   D.ui what the game tells the screen, instead of the usual   D.frame() every picture
-import { Drill, MOVES, NEAR } from './drill.js?v=95ad5ce0df'; import { KINDS } from './skills.js?v=95ad5ce0df'; import { ABIL } from './players.js?v=95ad5ce0df';
+import { Drill, MOVES, NEAR } from './drill.js?v=c17e073424'; import { KINDS } from './skills.js?v=c17e073424'; import { ABIL } from './players.js?v=c17e073424';
 const KIND = [['shot', 'シュート'], ['attack', '攻め'], ['guard', '守り']], SPOT = [['low', 'ゴール下'], ['mid', 'ミドル'], ['far', '外 2点']], LV = [[-1, '立つだけ'], [0, 'やさしい'], [1, 'ふつう'], [2, '強い']], ABN = Object.fromEntries(ABIL.map(([k, n]) => [k, n]));
 const OPT = [['breath', 'スタミナが減らない', ''], ['slow', 'ゆっくり', '全部がゆっくり動く'], ['all', '全部の技を試す', '能力が足りない技も出せる']];
 const WORD = { perfect: '完璧', early: '早い', late: '遅い', easy: '早い', none: '緑が出ない', dunk: 'ダンク', block: 'ブロック', steal: 'スティール', drop: '相手がこぼした', time: '時間切れ', miss: '外させた', in: '決められた' };
