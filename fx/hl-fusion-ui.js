@@ -5,11 +5,20 @@
   const cross = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7L25 25M25 7 7 25" fill="none" stroke="currentColor" stroke-width="4"/></svg>';
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
   const skillIcon = '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M11 0L0 14h8L5 24l15-15h-9l4-9Z" fill="currentColor"/></svg>';
+  /* v4.3.0 因子: the factors of a card in words. K: names of the skills, B: the bodies (fx/hl-one-body.js), T(face): the bodies of a face */
+  const bodies = () => window.HOOP_ONE_BODY && window.HoopBodyIcon ? window.HOOP_ONE_BODY : null, T = n => { const B = bodies(); return B && B.MEN[n] || []; };
+  const K = {fin: "決定力", sht: "シュート", hdl: "ドリブル", pas: "パス", def: "守備", reb: "リバウンド", ath: "身体能力", iq: "IQ"};
+  const bodyOf = k => k.startsWith("b:") ? bodies()?.TRAITS.find(t => t.id === k.slice(2)) : null, facName = k => K[k] || bodyOf(k)?.name || "";
+  const stars = (n, up) => `<u class="fuSt" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i > n ? "" : up && i === n ? "on up" : "on"}">★</i>`).join("")}</u><span class="fuSr">星${n}つ</span>`;
+  const bodyPct = s => Math.round(window.HoopFusion.BODY_P[s] * 100) + "%";
+  const chip = f => facName(f.k) ? `<span class="fuFc${K[f.k] ? "" : " body"}">${bodyOf(f.k) ? window.HoopBodyIcon(f.k.slice(2)) : ""}${facName(f.k)}<u aria-hidden="true">${"★".repeat(f.s)}</u><span class="fuSr">星${f.s}つ</span></span>` : "";
+  const chips = c => window.HoopFusion.factors(c, T).map(chip).join("");
+  window.HoopFactor = Object.freeze({traits: T, chips, part: c => `<h5 class="hbh">因子<small>合成で新選手に渡る</small></h5><div class="fuFcs">${chips(c)}</div>`});
   function open(ctx) {
     const {team, expected, key, normalize, options, esc, AB, SFX, back, view, show, fit, accept, stale, burst, reduced, short} = ctx;
     // v1.6.41: opened from its own tab, the select screen carries the tab bar and has no back arrow; done() leaves after a fusion
     const done = ctx.done || back, tabbed = typeof ctx.tabs === "function";
-    const {bench,id,plan,commit,reach,odds,trio,CAP_NONE,CAP_ONE} = window.HoopFusion;
+    const {bench,id,plan,commit,reach,odds,trio,blend,STAR_UP,CAP_NONE,CAP_ONE} = window.HoopFusion;
     const NEED = 3, COLORS = ["ice", "pink", "gold"];
     const pool = bench(team).sort((a, b) => b.ovr - a.ovr);
     const label = Object.fromEntries(AB);
@@ -38,7 +47,7 @@
       return `<button type="button" class="fusionPick" data-id="${esc(id(c))}" aria-pressed="false">
        <img class="fuFace" loading="lazy" alt="" src="${face(c)}">
        <span class="fuOvr"><small>OVR</small>${c.ovr}</span>
-       <span class="fuTitle"><strong>${name(c)}</strong><span><b>${esc(c.pos)}</b> ${label[k]} ${+c.st[k]}${c.fusion?' <i>合成</i>':""} ${fitTag(c.pos, c.st, "適性", c.h)}</span></span>
+       <span class="fuTitle"><strong>${name(c)}</strong><span><b>${esc(c.pos)}</b> ${label[k]} ${+c.st[k]}${c.fusion?' <i>合成</i>':""} ${fitTag(c.pos, c.st, "適性", c.h)}</span><span class="fuFcs">${chips(c)}</span></span>
        <span class="fuCheck" aria-hidden="true">＋</span></button>`;
     };
     function slot(index, card, locked) {
@@ -56,6 +65,9 @@
     // v1.6.41: a donor that covers a weak skill of the base is marked with how much it adds there
     const inherit = p => { const cv = reach(trio(team, keys())).covers; return donors(p).map((d, i) => { const c = cv.find(x => x.key === d.key && x.skill === d.skill);
       return `<div class="fuTrait ${COLORS[i]}"><span>${esc(d.name)}</span><b>${skillIcon}${label[d.skill]} <strong>${d.value}</strong>${c && c.gap > 0 ? `<i class="fuCover">補う +${c.gap}</i>` : ""}</b></div>`; }).join(""); };
+    // v4.3.0: the factors that stay after this fusion, and what each one does to the new player
+    const facRow = (f, born) => { const b = bodyOf(f.k); return `<div class="fuFac"><span>${b ? window.HoopBodyIcon(b.id) : skillIcon}</span><p><b>${facName(f.k)}${stars(f.s, f.up)}</b><small>${b ? (born ? (born.includes(b.id) ? "体に出た" : "今回は体に出なかった。因子は残る") : bodyPct(f.s) + " の確率で体に出る（1v1で効く）") : "OVR の" + Math.round(STAR_UP * f.s * 100) + "%ぶん高くなる"}</small></p></div>`; };
+    const facBox = () => { const L = blend(reach(trio(team, keys())).order, T).filter(f => facName(f.k)); return L.length ? `<h3>新選手に残る因子</h3><div class="fuFacs">${L.map(f => facRow(f)).join("")}</div><p>星の多い順に、能力の因子が2つ、体の因子が1つまで残る。同じ因子を2人以上が持つと星が1つ増える（最大3つ）。能力の因子が伸ばした分だけほかの能力が下がり、OVR は変わらない。</p>` : ""; };
     const backToCollection = () => { SFX.tick(); back(); };
     function selectScreen() {
       const missing = pool.length < NEED;
@@ -143,7 +155,7 @@
       const input = keys();
       screen("fuReview", `${header("合成の確認")}
        <div class="fuPair">${slots(true)}</div>
-       <section class="fuNotes"><h3>合成後の OVR と確率</h3>${oddsBox()}<h3>新選手が引き継ぐ能力</h3>${inherit(preview)}${fitBox(preview)}
+       <section class="fuNotes"><h3>合成後の OVR と確率</h3>${oddsBox()}${facBox()}<h3>新選手が引き継ぐ能力</h3>${inherit(preview)}${fitBox(preview)}
         <p>${grow()}肩書きと受賞歴は引き継がない。</p></section>
        <div class="fuWarning"><strong>選んだ3人は消えます</strong><span>新しい選手1人が控えに加わります。合成後は元に戻せません。</span></div>
        <p role="alert" id="fusionError" hidden></p>
@@ -205,7 +217,7 @@
           <span class="face front"><span class="pic" style="--f:url(${document.baseURI.replace(/[^/]*$/, '')}img/cut/${faceNo(card)}.webp)"></span><span class="fr"></span>
             <span class="ovr"><small>OVR</small>${card.ovr}</span>${ctx.nickTag ? ctx.nickTag(card) : ""}
             <span class="nmc"><span class="nmt">${name(card)}</span></span></span></button>
-        ${rise}<div class="fuStats">${stats}</div>${ctx.nickList ? ctx.nickList(card) : ""}
+        ${rise}<div class="fuStats">${stats}</div>${card.fusion.fac && card.fusion.fac.length ? `<div class="fuFacs">${card.fusion.fac.filter(f => facName(f.k)).map(f => facRow(f, T(card.face))).join("")}</div>` : ""}${ctx.nickList ? ctx.nickList(card) : ""}
         <p class="fuThanks">控えに入った。カードをタップすると合成元を見られる</p>
        </div><div class="fuActions">${button("fusionDone","カード一覧で見る","primary")}</div>`);
       const cardEl = get("#fusionCard");

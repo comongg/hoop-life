@@ -11,7 +11,7 @@ import { makeMoves, HZ, HY, SL, TR } from './moves.js?v=1';
    when a ball goes in. It knows nothing of points, prizes or saves. Units are metres: x across the court, z along it; the own team attacks z = -HZ.
    v3.3.0 (owner: the badges should move with care): where everybody runs, jumps and passes is worked out in moves.js; here it is drawn. */
 const canvas = document.querySelector('#mz'), S = window.DropSnd, PI = Math.PI, rnd = Math.random, col = h => new THREE.Color(h), lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), outC = k => 1 - (1 - k) ** 3;
-const FLOOR = { '': 0x0c3040, street: 0x30343c, ice: 0x3b86a8, neon: 0x3a0f70, gold: 0x6a4608 };
+const FLOOR = { '': 0x0c3040, street: 0x30343c, ice: 0x3b86a8, neon: 0x3a0f70, gold: 0x6a4608, sakura: 0x6e2f45, sea: 0x0a5a6e, lava: 0x6a1a08, space: 0x241058 };
 
 /* ---------- renderer ---------- */
 if (window.gpuFree) await window.gpuFree();

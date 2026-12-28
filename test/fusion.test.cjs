@@ -1,6 +1,6 @@
 const {test}=require("node:test");
 const assert=require("node:assert/strict");
-const {bench,plan,commit,reach,odds,TITLE_IDS}=require("../fx/hl-fusion.js");
+const {bench,plan,commit,reach,odds,factors,blend,TITLE_IDS}=require("../fx/hl-fusion.js");
 const names={faces:141};
 const stats=["fin","sht","hdl","pas","def","reb","ath","iq"];
 const avg=st=>Math.round(Object.values(st).reduce((a,b)=>a+b,0)/8);
@@ -23,7 +23,7 @@ test("three donors become a new player that keeps each one's best skill; preview
  assert.deepEqual(p.fusion.parents.map(x=>x.name),["選手 a","選手 b","選手 c"]);
  assert.equal(new Set(p.fusion.parents.map(x=>x.skill)).size,3);
  for(const x of p.fusion.parents)assert(p.st[x.skill]>=x.value);
- assert.equal(p.st.sht,95);assert.equal(p.st.def,95);assert.equal(p.st.reb,95);
+ assert(p.st.sht>=95&&p.st.def>=95&&p.st.reb>=95);
  assert.equal(p.ovr,avg(p.st));
  assert(p.ovr>=t.coll[1].ovr);
  // v1.6.42: no career title, rank, bonus or life record is carried over; only the fusion titles (x..) are given
@@ -217,4 +217,23 @@ test("fusion titles: every fused card gets 三人分の魂, the rest follow the 
  for(let i=0;i<300;i++){const c=fuse([shaped("p"+i,60,"sht","reb","COLLEGE PLAYER"),shaped("q"+i,60,"reb","sht","COLLEGE PLAYER"),shaped("r"+i,59,"def","fin","COLLEGE PLAYER")]);assert.equal(c.nks.includes("x07"),c.ovr-60>=4)}
  // no OVR bonus field on fused cards
  assert(!("nb" in a)&&!("nb" in b));
+});
+test("v4.3.0 factors: best skill and body, stars grow only when shared, three stay with one body at most, the OVR never changes, the body comes by its chance",()=>{
+ const traits=n=>n%4===0?["wing"]:n%4===1?["strong","hand"]:[];
+ const card=(id,o,strong,face)=>{const st=Object.fromEntries(stats.map(k=>[k,o]));st[strong]+=14;st[strong==="iq"?"pas":"iq"]-=14;return {id,name:"選手 "+id+"・"+id,pos:"SG",h:190,face,title:"UBA PLAYER",ovr:o,st}};
+ const go=cards=>plan({coll:cards,eq:{},slots:{}},cards.map(c=>c.id),{faces:141,traits});
+ assert.deepEqual(factors(card("a",200,"sht",5),traits),[{k:"sht",s:1},{k:"b:strong",s:1},{k:"b:hand",s:1}]);
+ assert.deepEqual(factors({title:"FUSION",fusion:{parents:[{skill:"fin"},{skill:"def"},{skill:"reb"}]}},traits).map(f=>f.k),["fin","def"]);
+ assert.deepEqual(factors({title:"FUSION",fusion:{fac:[{k:"x",s:9},{k:"sht",s:9},{k:"sht",s:1},null]}}),[{k:"sht",s:3}]);
+ const two=blend([card("a",200,"sht",4),card("b",199,"sht",8),card("c",198,"def",2)],traits);
+ assert.deepEqual(two.map(f=>[f.k,f.s]),[["sht",2],["b:wing",2],["def",1]]);
+ let out=0;const N=400;
+ for(let i=0;i<N;i++){const t=[card("p"+i,200,"sht",4),card("q"+i,200,"sht",8),card("r"+i,196,"def",2)],c=go(t);
+  assert.equal(c.ovr,avg(c.st));assert(c.ovr>=200&&c.ovr<=204);assert(c.st.sht>=214+13,JSON.stringify(c.st));assert.deepEqual(c.fusion.fac,[{k:"sht",s:2},{k:"b:wing",s:2},{k:"def",s:1}]);if(traits(c.face).includes("wing"))out++}
+ assert(Math.abs(out/N-.7)<.08,String(out/N));
+ // handed on for ten generations: three stars, a skill stays within half as much again as the OVR, no skill below 70 % of it
+ let g=card("g",200,"sht",4);for(let i=0;i<10;i++)g=go([g,card("x"+i,200,"sht",4),card("y"+i,200,"def",8)]);
+ assert(g.fusion.fac.every(f=>f.s===3)&&g.fusion.fac.length===3,JSON.stringify(g.fusion.fac));assert(traits(g.face).includes("wing"));
+ assert(Math.max(...Object.values(g.st))<=g.ovr*1.24&&Math.min(...Object.values(g.st))>=g.ovr*.78,JSON.stringify([g.ovr,g.st]));
+ console.log(g.ovr,JSON.stringify(g.st));
 });

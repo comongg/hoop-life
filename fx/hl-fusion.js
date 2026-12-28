@@ -91,6 +91,43 @@
     }
     return {base: R.base, list};
   }
+  // v4.3.0 因子 (owner: "合成の因子も導入して"; the rules and numbers are Claude's): every player carries factors, a fusion mixes those of the three.
+  //   A player from a life has his best skill (one star) and what his body has (one star each, by the picture of his face); a fused one has the up to
+  //   three he was given (fusion.fac; cards fused before have the skills of the two strongest, one star each).
+  //   Mixing: the stars of the best holder, one more when two or three hold the same factor (3 at most); those with the most stars stay, two skills and one body at most.
+  //   A skill factor moves STAR_UP x OVR per star into that skill and takes it from skills without a factor, so the OVR stays; SHARP and BLUNT bound a skill
+  //   (two men of OVR 200, the computer playing both: three skills at 1.25 x won 81 % against flat ones, so two and 1.2; hoop-1v1/toon/dev/factors.mjs).
+  //   A body factor is the chance (BODY_P) that the new face is one with that body. Only a fusion uses all this: matches, the 1v1 and the versus see plain skills and a plain face.
+  const STAR_MAX = 3, SKILL_MAX = 2, STAR_UP = .04, SHARP = 1.2, BLUNT = .8, BODY_P = [0, .4, .7, 1];
+  const isBody = k => k.startsWith("b:");
+  const factors = (c, traits) => {
+    if (c.title === "FUSION") {
+      const own = Array.isArray(c.fusion?.fac) ? c.fusion.fac : (c.fusion?.parents || []).slice(0, 2).map(x => ({k: x.skill, s: 1})), seen = new Set();
+      return own.filter(f => f && typeof f.k === "string" && (isBody(f.k) || skills.includes(f.k)) && !seen.has(f.k) && seen.add(f.k)).slice(0, SKILL_MAX + 1).map(f => ({k: f.k, s: clamp(+f.s || 1, 1, STAR_MAX)}));
+    }
+    return [{k: skills.reduce((p, x) => skill(c, x) > skill(c, p) ? x : p), s: 1}, ...(traits ? traits(+c.face || 1) : []).slice(0, 2).map(t => ({k: "b:" + t, s: 1}))];
+  };
+  function blend(order, traits) {
+    const all = [];
+    for (const c of order) for (const f of factors(c, traits)) {
+      const x = all.find(y => y.k === f.k);
+      if (x) { x.s = Math.max(x.s, f.s); x.n++; } else all.push({k: f.k, s: f.s, n: 1});
+    }
+    for (const x of all) { x.up = x.n > 1 && x.s < STAR_MAX; if (x.up) x.s++; }
+    let body = 0, able = 0;
+    return all.sort((a, b) => b.s - a.s || b.n - a.n).filter(x => isBody(x.k) ? !body++ : able++ < SKILL_MAX);
+  }
+  function sharpen(st, fac, kept, target) {
+    const own = fac.filter(f => !isBody(f.k)).map(f => f.k), pool = skills.filter(k => !own.includes(k) && !kept.includes(k)), low = Math.ceil(target * BLUNT);
+    for (const f of fac) {
+      if (isBody(f.k)) continue;
+      for (let n = Math.min(Math.round(target * STAR_UP * f.s), Math.floor(target * SHARP) - st[f.k]); n > 0 && st[f.k] < TOP; n--) {
+        const from = pool.reduce((p, x) => p && st[p] >= st[x] ? p : x, "");
+        if (!from || st[from] <= low) return;
+        st[from]--; st[f.k]++;
+      }
+    }
+  }
   // v1.6.42 (owner: fused cards looked plain; titles only fusion gives): the ids match the 合成 rows of NICK in index.html,
   // rarest first, so the first one is the title the card shows. All are 普通 or 珍しい (no OVR bonus).
   const TITLES = [
@@ -130,7 +167,7 @@
       if (!blocked.includes(name)) return name;
     }
   }
-  function plan(team, ids, {faces}) {
+  function plan(team, ids, {faces, traits}) {
     const cards = trio(team, ids);
     const seed = JSON.stringify(cards.map(id));
     let state = hash(seed, 2166136261);
@@ -167,6 +204,8 @@
         difference -= d;
       }
     }
+    const fac = blend(R.order, traits);
+    sharpen(st, fac, kept, target);
     const ovr = Math.round(sum(st) / 8);
     if (ovr > TOP || ovr > Math.max(R.cap, R.base)) fail("invalid");
     const pick = (pool, blocked) => {
@@ -177,7 +216,10 @@
       }
       fail("pool");
     };
-    const face = pick(Array.from({length:faces}, (_, i) => i + 1), cards.map(x => +x.face));
+    // the body factor: a face with that body by its chance, otherwise one without it
+    const every = Array.from({length:faces}, (_, i) => i + 1), body = fac.find(f => isBody(f.k));
+    const has = n => traits(n).includes(body.k.slice(2)), given = body && traits ? random(1000) < BODY_P[body.s] * 1000 : false;
+    const face = pick(body && traits ? every.filter(n => has(n) === given) : every, cards.map(x => +x.face));
     const name = inheritedName(a, b);
     // position: random (owner's request); height follows the new position
     const index = random(positions.length);
@@ -189,7 +231,7 @@
     const nks = titles({gen, up:ovr - R.base, cover:R.cover, pros:R.pros, cards});
     return {id:key, name, face, h, pos:positions[index], st, ovr, ...(a.aby ? {aby:1} : {}), title:"FUSION", nk:nks[0], nks,
       talent:Math.round(cards.reduce((s, x) => s + talent(x), 0) / 3), type:"合成", path, awards:[], tour:[],
-      note:"合成選手・第" + gen + "世代", fusion:{parents, generation:gen, natural:ovr, pro:R.pros > 0}};
+      note:"合成選手・第" + gen + "世代", fusion:{parents, generation:gen, natural:ovr, pro:R.pros > 0, fac:fac.map(f => ({k:f.k, s:f.s}))}};
   }
   // Validate both the page snapshot and the actual persisted roster. One setItem, no
   // in-place splice or backup writes: an exception leaves the live team untouched.
@@ -211,5 +253,5 @@
     storage.setItem(key, raw);
     return {card, coll, raw, nkc};
   }
-  return Object.freeze({lean, heights:Object.fromEntries(positions.map((k, i) => [k, heights[i]])), bench, id, plan, commit, reach, odds, trio, pro, CAP_NONE, CAP_ONE, MAX_STEP, CEIL, COVER, COVER_UP, TITLE_IDS:TITLES.map(x => x[0])});
+  return Object.freeze({lean, heights:Object.fromEntries(positions.map((k, i) => [k, heights[i]])), bench, id, plan, commit, reach, odds, trio, pro, factors, blend, BODY_P, STAR_UP, CAP_NONE, CAP_ONE, MAX_STEP, CEIL, COVER, COVER_UP, TITLE_IDS:TITLES.map(x => x[0])});
 });

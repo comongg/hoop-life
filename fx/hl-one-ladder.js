@@ -32,4 +32,6 @@
       M("ヴィクター・ゴードン", "C", 213, 124, [290, 180, 210, 236, 300, 320, 290, 268], 2, { gear: [2, 2, 2] }),
       M("獅童 凱", "PF", 206, 47, [312, 280, 286, 276, 306, 310, 324, 290], 2, { gear: [3, 2, 2] }),
       M("レオ・クラウン", "SF", 205, 39, [360, 330, 340, 300, 330, 310, 360, 310], 2, { boss: "王者", tip: "17の技を全部使う。スタミナを残して、大事な1本で勝負", gear: [4, 4, 4], style: { spin: .3, run: 1, fav: ["twist", "lane", "wrap", "spin3", "nolook", "knee"] } })] }];
+  /* v4.3.0 the last boss (owner: the strongest numbers and play, moves of his own, never to be foreseen, a PG of 210 cm; open from the start). lv 3 and style.king: hoop-1v1/toon/src/king.js. gear 5: a uniform only he wears */
+  window.HOOP_ONE_KING = M("アーサー・ヴェイン", "PG", 210, 119, [480, 500, 520, 460, 470, 440, 500, 470], 3, { boss: "1v1 KING", hall: "final", at: "ラスボス", king: 1, gear: [4, 4, 4], style: { king: 1, fav: ["spin3", "nolook", "twist", "lane", "legs", "wrap", "whirl", "knee"] } });
 })();

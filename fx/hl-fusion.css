@@ -166,3 +166,13 @@
 }
 @media(max-height:600px) and (orientation:portrait){.fuResult .fuWinner{width:min(56vw,29dvh,215px)}.fuResult #fusionResult{gap:6px}}
 .fus img[src*="/cut/"]{background:linear-gradient(165deg,#93a8cf,#1d2946)}
+/* v4.3.0 因子 */
+.fuFcs{display:flex;flex-wrap:wrap;gap:4px}.fuTitle>.fuFcs{display:flex;margin-top:3px}
+.fuFc{display:inline-flex;align-items:center;gap:3px;height:19px;padding:0 6px;border-radius:6px;background:#232c49;color:#dfe6f5;font:700 11px/1 "Noto Sans JP",sans-serif;white-space:nowrap}
+.fuFc.body{background:#3a2850}.fuFc svg{width:14px;height:14px}.fuFc u{text-decoration:none;color:#ffd75e;letter-spacing:-.06em;font-size:11px}
+.fuFacs{display:grid;gap:0}.fuFac{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:1px solid #3a4965}
+.fuFac>span{display:grid;place-items:center;color:#dcb8ff}.fuFac>span svg{width:28px;height:28px}.fuFac>span svg[viewBox="0 0 20 24"]{width:18px;height:22px}
+.fuNotes .fuFac p,.fuFac p{display:grid;gap:1px;margin:0;text-align:left}.fuFac b{display:flex;align-items:center;gap:8px;font:900 14px/1.35 "Noto Sans JP",sans-serif;color:#fff}.fuFac small{font:500 12px/1.45 "Noto Sans JP",sans-serif;color:#c4cedf}
+.fuSt{text-decoration:none;display:inline-flex;font-size:15px;line-height:1}.fuSt i{font-style:normal;color:#46516e}.fuSt i.on{color:#ffd75e}.fuSt i.up{color:#fff3b8;text-shadow:0 0 7px #ffd75e,0 0 2px #fff}
+.fuResult .fuFacs{width:100%;max-width:398px;margin:0 auto;padding:2px 14px;border-radius:14px;background:#090f21f2;border:1px solid #495974}.fuResult .fuFac:first-child{border-top:0}
+.cinfo .fuFcs{gap:6px}.cinfo .fuFc{height:26px;padding:0 9px;font-size:13px;border-radius:8px}.cinfo .fuFc svg{width:18px;height:18px}.cinfo .fuFc u{font-size:13px}
