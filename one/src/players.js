@@ -1,5 +1,5 @@
 // who plays: eight abilities and a height for each man, and what they do in the game. BASE (OVR 150, where most players of HOOP LIFE are) and 195 cm = the game as it was made. No drawing here
-import { canOf } from './skills.js?v=2f70409bab'; import { bodyOf, traitsOf, given } from './body.js?v=2f70409bab';
+import { canOf } from './skills.js?v=b023d04197'; import { bodyOf, traitsOf, given } from './body.js?v=b023d04197';
 export const ABIL = [
   ['sht', 'シュート', '低いと緑が小さく、場所も動く'], ['fin', '決定力', 'レイアップの緑が広がる'], ['hdl', 'ドリブル', '技が速くなる。低いとこぼす'], ['ath', '身体能力', '出足と走りが速く、ダンクも出る'],
   ['def', '守備', '自動でつく動きが速くなる'], ['reb', 'リバウンド', 'こぼれ球に手が届く'], ['iq', 'IQ', 'ブロックの早押しを助ける'], ['pas', 'パス', 'フェイクに相手がかかる']];   // the eight of HOOP LIFE. One against one nobody passes: eyes and hands that sell a pass sell a fake

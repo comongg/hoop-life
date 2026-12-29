@@ -1,5 +1,5 @@
 // standing, walking, running into every direction, with the ball, without it, on guard: one smooth function of the step (ph 0…1) and of the dribble (b 0…1). Nothing is measured or corrected, so nothing can tremble
-import { FIELD as F, N, mirror, put, STAND, GRIP } from './rig.js?v=2f70409bab'; import { clamp, lerp, sstep } from './m3.js?v=2f70409bab';
+import { FIELD as F, N, mirror, put, STAND, GRIP } from './rig.js?v=b023d04197'; import { clamp, lerp, sstep } from './m3.js?v=b023d04197';
 const TAU = Math.PI * 2, cos = Math.cos, sin = Math.sin, hyp = Math.hypot;
 const SP = [0, 1, 2, 3.5, 5, 6.5, 8.5], tab = (T, v) => { let i = 0; while (i < SP.length - 2 && v > SP[i + 1]) i++; return lerp(T[i], T[i + 1], clamp((v - SP[i]) / (SP[i + 1] - SP[i]), 0, 1)); };
 // way of a whole step cycle (m), share of it on the floor, height the foot is lifted to: forwards, sideways, backwards

@@ -1,2 +1,2 @@
 // the two players: design B
-export * from './figureB.js?v=2f70409bab';
+export * from './figureB.js?v=b023d04197';
